@@ -6,6 +6,76 @@ Command failures and integration errors.
 
 ---
 
+## [ERR-20261126-001] git_fetch_github_flaky_needs_local_proxy
+
+**Logged**: 2026-11-26T00:00:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: infra
+
+### Summary
+从 GitHub 拉取 Work_Learn（约 1 GB 仓库，落后 29 个提交、需下载约 232 MB）时直连反复失败/挂起；改用本机 Clash 代理（`127.0.0.1:7890`）后一次成功。同时发现：Bash 工具 120 s 超时后残留多个 `git fetch` 进程与 `tmp_pack_*` 残包，会进一步抢带宽、拖慢后续重试。
+
+### Error
+```
+fatal: unable to access 'https://github.com/zlmjason/Work_Learn.git/':
+OpenSSL SSL_read: Connection was reset, errno 10054
+
+error: RPC failed; curl 92 HTTP/2 stream 0 was not closed cleanly: CANCEL (err 8)
+error: 15621 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output
+```
+
+### Context
+- Command: `git pull --ff-only` / `git fetch origin --no-tags`
+- Environment: Windows 10 Pro，Git Bash（Git 2.38.1.windows.1），FlClash 未启动时系统无代理（`ProxyEnable=0`，注册表残留 `127.0.0.1:7890`）
+- 实测直连速度：raw.githubusercontent.com 约 1.7 KB/s，git 协议约 50 KB/s；需下载 232 MB，git 不支持断点续传，失败即重来
+- 多次超时后残留 5+ 个 `git fetch` 进程并行写各自 tmp pack；`.git/objects/pack/` 累积 13 个 `tmp_pack_*` 残包共 244 MB（`git count-objects` 标记为 garbage）
+- 下载量估算坑：GitHub compare API 最多返回 300 个文件，会严重低估增量；正确做法是对 `api.github.com/repos/<owner>/<repo>/git/trees/<sha>?recursive=1` 的 blob `size` 求和，与本地 `git ls-tree -r -l -z HEAD` 做差集（不加 `-z` 会被 `core.quotepath` 转义中文路径，导致全部匹配失败）
+
+### Suggested Fix
+1. 拉取前确认代理：Clash/FlClash 启动后 mihomo 监听 `127.0.0.1:7890`（另有 7891/7892），执行 `git -c http.proxy=http://127.0.0.1:7890 fetch origin --no-tags`
+2. 先用带代理的 `git ls-remote origin HEAD` 秒级验证连通，再 fetch；fetch 成功后用 `git merge --ff-only origin/master` 完成合并（合并本身不联网）
+3. 重试前清理残留：`tasklist //FI "IMAGENAME eq git.exe"` 确认无并行 fetch，删除 `.git/objects/pack/tmp_pack_*`（git 标记为 garbage，可安全删除）
+4. 大增量（>100 MB）不要依赖直连；失败 2 次即应停下来检查代理，而不是反复重试
+
+### Metadata
+- See Also: ERR-20260804-001（push 连接超时，当时无代理可用）
+- 关联技能: `git-upload-push`
+
+---
+
+## [ERR-20261126-002] git_bash_cygwin_fork_add_item_error
+
+**Logged**: 2026-11-26T00:00:00+08:00
+**Priority**: low
+**Status**: resolved
+**Area**: infra
+
+### Summary
+Git Bash 偶发启动失败：`bash.exe: *** fatal error - add_item ("\??\C:\Program Files\Git", "/", ...) failed, errno 1`（cygwin fork/共享内存问题），同一命令重试仍复现；改用 PowerShell 调用 git 正常。
+
+### Error
+```
+  0 [main] bash (26372) C:\Program Files\Git\bin\..\usr\bin\bash.exe: *** fatal error - add_item ("\??\C:\Program Files\Git", "/", ...) failed, errno 1
+```
+
+### Context
+- Command: 任意 Bash 工具调用（如 `git status --short --branch`）
+- Environment: Windows 10 Pro 19045，Git Bash；当时 Clash/VSCode/多个 git 进程同时运行
+- 现象：连续两次出现；`powershell -NoProfile -Command "Set-Location '<repo>'; git ..."` 可正常执行
+
+### Suggested Fix
+1. 遇到该错误改用 PowerShell 调 git：`powershell -NoProfile -Command "Set-Location 'F:\Learn\MarkDown_Learn'; git ..."`
+2. 若频繁复发：重启 VSCode、结束残留 bash.exe，或升级 Git for Windows（当前 2.38.1 偏旧）
+
+### Metadata
+- 首次触发场景：大仓库 fetch 失败后的连续 git 命令
+
+---
+
 ## [ERR-20260805-001] git_bash_minimal_path_python_grep_missing
 
 **Logged**: 2026-08-05T16:00:00+08:00
