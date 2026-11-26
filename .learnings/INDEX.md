@@ -11,15 +11,15 @@
 
 ## 统计概览
 
-- **总条目数**: 30
-- **按状态**: accepted: 3, active: 8, candidate: 3, open: 2, pending: 2, proposed: 1, resolved: 14, wont_fix: 1
+- **总条目数**: 57
+- **按状态**: accepted: 3, active: 10, candidate: 3, open: 17, pending: 9, proposed: 1, resolved: 17, wont_fix: 1
 
 ## 各文件汇总
 
 | 文件 | 条目数 | 状态分布 |
 |------|--------|----------|
-| [LEARNINGS.md](./LEARNINGS.md) | 11 | active: 8, pending: 2, resolved: 3 |
-| [ERRORS.md](./ERRORS.md) | 13 | open: 2, resolved: 10, wont_fix: 1 |
+| [LEARNINGS.md](./LEARNINGS.md) | 28 | active: 10, open: 9, pending: 8, resolved: 3 |
+| [ERRORS.md](./ERRORS.md) | 23 | open: 8, pending: 1, resolved: 13, wont_fix: 1 |
 | [FEATURE_REQUESTS.md](./FEATURE_REQUESTS.md) | 0 | — |
 | [DECISIONS.md](./DECISIONS.md) | 3 | accepted: 3, proposed: 1 |
 | [PATTERNS.md](./PATTERNS.md) | 3 | candidate: 3, resolved: 1 |
@@ -39,9 +39,28 @@
 - [LRN-20260806-001] knowledge_gap/attachment-move-link-integrity
 - [LRN-20260809-001] best_practice/python-reinstall-314
 - [LRN-20260815-001] correction/output_format
+- [LRN-20260830-001] best_practice/ads_build_settings_materialized_in_debug_dir
+- [LRN-20260831-001] correction/stage_lesson_must_persist_immediately
+- [LRN-20260911-001] best_practice/big_pdf_split_pipeline_scriptified
+- [LRN-20261014-001] best_practice/dual-guide-sync-hook
+- [LRN-20261020-001] knowledge_gap/psw_is_bit_position
+- [LRN-20261020-002] correction/teach_with_questions_not_commentary
+- [LRN-20261020-003] best_practice/proactive_what_why_audit
+- [LRN-20261029-001] correction/check-manual-index-before-hunting
+- [LRN-20261029-002] best_practice/html-diagram-anti-overlap-and-selfcheck
+- [LRN-20261101-001] best_practice/html-tag-balance-after-patch
+- [LRN-20261102-001] knowledge_gap/spi-channel-buffers-allowed-semantics
+- [LRN-20261108-001] knowledge_gap/dsh-ecosystem-official-vs-community
+- [LRN-20261108-002] knowledge_gap/dsh-web-profile-skill-layering
+- [LRN-20261112-001] correction/teaching-story-layering
+- [LRN-20261112-002] correction/systematic-depth-not-surface
+- [LRN-20261112-003] knowledge_gap/freertos-first-task-timer
+- [LRN-20261113-001] correction/port-touchpoints-before-boundary
 
 ### ERRORS.md
 
+- [ERR-20261126-001] git_fetch_github_flaky_needs_local_proxy
+- [ERR-20261126-002] git_bash_cygwin_fork_add_item_error
 - [ERR-20260805-001] git_bash_minimal_path_python_grep_missing
 - [ERR-20260804-001] git_push_github_connection_timeout
 - [ERR-20260804-002] git_upload_push_chinese_commit_message_garbled
@@ -55,6 +74,14 @@
 - [ERR-20260726-001] github_push_network_blocked
 - [ERR-20260809-001] mineru_api_200_page_limit
 - [ERR-20260806-001] environment/gitbash_python_store_stub
+- [ERR-20260830-001] integration/wechat_article_fetch_all_channels_blocked
+- [ERR-20260911-001] integration/mineru_token_expired_401
+- [ERR-20260911-002] tools/bash_exit_code_after_command_substitution
+- [ERR-20261102-001] tool/subagent-402-insufficient-balance
+- [ERR-20261102-002] tools/ude_workspace_overwritten_by_com
+- [ERR-20261108-001] integration/github_raw_and_plugin_index_fetch_flaky
+- [ERR-20261108-002] integration/dsh-restart-port-conflict-invisible
+- [ERR-20261108-003] tools/ude_messageview_raw_win32_crash
 
 ### DECISIONS.md
 
@@ -70,4 +97,4 @@
 
 ---
 
-_Generated at: 2026-08-15T14:20:40.327993+08:00_
+_Generated at: 2026-11-26T11:07:46.552104+08:00_
