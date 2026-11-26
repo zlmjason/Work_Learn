@@ -805,6 +805,45 @@ qspi_start_move_counter(moves, ...);</code></pre><p>不要向上层暴露“随�
     <div class="callout" style="margin-top:12px"><b>阈值编码不一样，别照抄：</b><code>TXFIFOINT</code> 是 <b>raw+1</b>（00B=1 … 11B=4），<code>RXFIFOINT</code> 是 <b>raw</b>（00B=0 … 11B=3）。<b>Single 模式下两个阈值都是 don't care</b>——调它没用。</div>
   </div></div>
 
+  <div class="section"><div class="section-head"><h3>触发源是边沿，不是电平</h3><span>EDGE vs LEVEL</span></div><div class="board">
+    <p>Batch 的触发条件是 <b>"level 从 ≥ 阈值 掉到 &lt; 阈值" 这个迁移</b>，不是 "level &lt; 阈值" 这个状态。所以水位停在 0（早就低于阈值）不会产生任何新事件；软件清标志也不会让它复活。</p>
+    <div class="flow" style="margin:12px 0">
+      <div class="node green"><b>level 0 → 3</b><small>写 3 格：上升，不触发</small></div>
+      <div class="arrow">取走 1 格</div>
+      <div class="node amber"><b>level 3 → 2</b><small>跌破阈值 → 触发一次</small></div>
+      <div class="arrow">继续取</div>
+      <div class="node"><b>level 2 → 0</b><small>继续下降，不触发</small></div>
+      <div class="arrow">停在 0</div>
+      <div class="node"><b>清标志 / 等 ISR</b><small>无新事件</small></div>
+    </div>
+    <div class="grid2" style="margin-top:6px">
+      <div class="callout good"><b>手册原文（37.3.6.3）：</b>"an interrupt is generated <b>only at one point</b> in the TXFIFO, when the filling level <b>falls below</b> the programmed threshold"</div>
+      <div class="callout good"><b>反证——电平型不可能饿死：</b>"the <b>next interrupt would never come</b> unless the filling level is being polled and the CPU keeps refilling in a loop until the threshold has been passed"</div>
+    </div>
+    <p style="margin-top:12px">如果它是电平比较（只要低于阈值就请求），后半句"中断再也不来"根本不成立——那会变成一直来。这句警告本身就是边沿语义的证明。</p>
+    <div class="callout" style="margin-top:10px"><b>为什么你进 ISR 时总看到空 FIFO：</b><code>3→2</code> 到 <code>2→0</code> 只隔 2 帧。fSCLK 20 MHz、32-bit 帧 = 1.6 µs，两帧 3.2 µs，远快于中断响应。你观察到的是"迟到后的水位"，不是"触发时的水位"。</div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>为什么做成边沿：三个设计动机</h3><span>RATIONALE</span></div><div class="board">
+    <div class="grid3">
+      <div class="tile"><h4>① 防中断风暴</h4><p>电平型在 ISR 执行期间会反复置位：你一清，条件还在，立刻又置。中断不能抢占自己，于是<b>退出即重入</b>，CPU 被这一条源吃满。</p></div>
+      <div class="tile"><h4>② 与 DMA 搬运事件对齐</h4><p>DMA 请求的语义是"有一次搬运要做"，不是"有一个状态要看"。一次请求对应一次 move，边沿语义才自洽；电平语义会让请求数与实际搬运数脱钩。</p></div>
+      <div class="tile"><h4>③ 把补数责任压给软件</h4><p>边沿型要求必须补回阈值<b>以上</b>，否则下一次事件不产生。欠供不会被掩盖，而是直接表现为停摆。</p></div>
+    </div>
+    <div class="callout warning" style="margin-top:13px"><b>代价就是下一节的"阈值饥饿"：</b>边沿型的失效模式是<b>静默停摆</b>（没有中断、也没有错误）；电平型的失效模式是<b>中断风暴</b>。前者可以用水位轮询或超时兜底，后者会直接吃掉 CPU——这是两者最本质的取舍。</div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>两种触发源对照：怎么判断手上是哪一种</h3><span>EDGE vs LEVEL</span></div><div class="board table-wrap">
+    <table class="table"><thead><tr><th></th><th>边沿型（TC3xx Batch）</th><th>电平型（部分实现）</th></tr></thead><tbody>
+      <tr><td>触发源</td><td>≥T → &lt;T 的<b>迁移</b></td><td>&lt;T 这个<b>状态</b>持续成立</td></tr>
+      <tr><td>清标志之后</td><td>安静，直到下一次跌破</td><td><b>立刻重新置位</b></td></tr>
+      <tr><td>ISR 执行期间</td><td>不会重复请求</td><td>反复请求，无法抢占 → 退出即重入</td></tr>
+      <tr><td>欠供时的表现</td><td>中断<b>消失</b>（静默停摆）</td><td>中断<b>风暴</b>（CPU 占满）</td></tr>
+      <tr><td>软件必须做</td><td>补到阈值<b>以上</b>，不是补到等于</td><td>进 ISR 先 <b>mask</b>，补到条件失效再放行</td></tr>
+    </tbody></table>
+    <div class="callout good" style="margin-top:12px"><b>最快的判别实验：</b>清完标志后<b>故意先不补数</b>，看是否立刻重入——安静的是边沿型，连续重入的是电平型。深度只有 4 格，这个实验最多跑几毫秒，不会损伤器件。</div>
+    <div class="callout" style="margin-top:10px"><b>如果确认是电平型：</b>它不是"错的设计"，但软件模型必须换成 <b>mask → 补数 → 解 mask</b>，不能沿用边沿型的"清标志就走"。否则就会出现你遇到的现象：ISR 反复进出、边补边被打断、最后溢出漏帧。</div>
+  </div></div>
   <div class="section"><div class="section-head"><h3>阈值饥饿：中断不再产生的条件</h3><span>THRESHOLD STARVATION</span></div><div class="board">
     <p>设 <code>TXFIFOINT=10B</code>（阈值 3），FIFO 深度 4。为看清推演，下面按"每个短帧只消耗 1 个 DATA 格"算（BACON 已预装、不计；若按 C+D 两格/帧，帧数减半，结论不变）：</p>
     <div class="flow" style="margin:10px 0">
@@ -816,6 +855,151 @@ qspi_start_move_counter(moves, ...);</code></pre><p>不要向上层暴露“随�
     <div class="callout warning"><b>手册原话：</b>"the next interrupt would never come unless the filling level is being polled and the CPU keeps refilling in a loop until the threshold has been passed"。<br><b>工程含义：</b>Batch 模式下<b>不能只补固定格数</b>——必须查水位、补到阈值以上（理想是每次补满）。这也是现场"跑一会儿就停"的典型根因。</div>
   </div></div>
 
+  <div class="section"><div class="section-head"><h3>阈值与填充量怎么定：三条公式</h3><span>SIZING</span></div><div class="board">
+    <div class="formula">t_f = 帧宽 / fSCLK　·　延迟预算 = (T − 1) × t_f　·　中断周期 = (5 − T) × t_f　·　单次可写 = 5 − T</div>
+    <p style="margin-top:13px">深度固定为 4，所以 <code>T</code> 只有 2 / 3 / 4 三个可用值（<code>T=1</code> 触发时 FIFO 已空）。同一个 <code>T</code> 同时决定三件事，此消彼长：</p>
+    <div class="table-wrap" style="margin-top:10px"><table class="table"><thead><tr><th>T</th><th>触发时水位</th><th>延迟预算</th><th>中断周期</th><th>单次可写（补满）</th><th>判定</th></tr></thead><tbody>
+      <tr><td><code>1</code></td><td>0（已空）</td><td><b>0</b></td><td>4 帧</td><td>4</td><td style="color:var(--red)">不可用：没有缓冲，触发即断流</td></tr>
+      <tr><td><b><code>2</code></b></td><td>1</td><td><b>1 帧</b></td><td><b>3 帧</b></td><td><b>3</b></td><td>中断率最低，容错最小</td></tr>
+      <tr><td><b><code>3</code></b></td><td>2</td><td><b>2 帧</b></td><td>2 帧</td><td>2</td><td>常规折中</td></tr>
+      <tr><td><code>4</code></td><td>3</td><td>3 帧</td><td>1 帧</td><td>1</td><td style="color:var(--red)">中断率最高，且一次只能补 1 个</td></tr>
+    </tbody></table></div>
+    <div class="callout warning" style="margin-top:12px"><b>不溢出的硬约束：</b><code>T + N ≤ 5</code>（N = 每次写入个数）。<br><code>T=2, N=3 → 5 ✓</code>　　<code>T=3, N=2 → 5 ✓</code>　　<code>T=3, N=3 → 6 ✗</code>（这就是"阈值 3 写 3 个必溢出"的来源）。</div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>按搬运者选阈值，而不是按喜好</h3><span>CHOOSE BY AGENT</span></div><div class="board table-wrap">
+    <table class="table"><thead><tr><th>谁来搬</th><th>推荐 T</th><th>理由</th><th>前提</th></tr></thead><tbody>
+      <tr><td><b>CPU</b></td><td><code>2</code></td><td>中断率最低（3 帧一次），单次写 3 个，<code>T+N=5</code> 恰好不溢出</td><td>ISR 含响应必须 &lt; 1 帧</td></tr>
+      <tr><td><b>DMA（Batch）</b></td><td><code>3</code></td><td>DMA 响应几百 ns 量级，2 帧预算足够；中断率翻倍但由硬件承担</td><td>每次触发搬 2 个</td></tr>
+      <tr><td><b>DMA（Single）</b></td><td>无关</td><td>Single 模式下 <code>TXFIFOINT</code> 是 don't care，阈值字段不起作用</td><td>每请求搬 1 个</td></tr>
+    </tbody></table>
+    <div class="callout" style="margin-top:12px"><b>两个禁用值：</b><code>T=1</code> 触发时 FIFO 已是 0，等于没有缓冲；<code>T=4</code> 每帧中断一次、每次只补 1 个，收益为零。</div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>用 fSCLK 验算：预算够不够</h3><span>LATENCY CHECK</span></div><div class="board table-wrap">
+    <p>32-bit 帧，<code>t_f = 32 / fSCLK</code>：</p>
+    <div class="table-wrap" style="margin-top:10px"><table class="table"><thead><tr><th>fSCLK</th><th>帧时间</th><th>T=2 延迟预算</th><th>T=2 中断周期</th><th>T=3 延迟预算</th><th>T=3 中断周期</th></tr></thead><tbody>
+      <tr><td>5 MHz</td><td>6.4 µs</td><td>6.4 µs</td><td>19.2 µs</td><td>12.8 µs</td><td>12.8 µs</td></tr>
+      <tr><td>10 MHz</td><td>3.2 µs</td><td>3.2 µs</td><td>9.6 µs</td><td>6.4 µs</td><td>6.4 µs</td></tr>
+      <tr><td>20 MHz</td><td>1.6 µs</td><td>1.6 µs</td><td>4.8 µs</td><td>3.2 µs</td><td>3.2 µs</td></tr>
+    </tbody></table></div>
+    <div class="callout good" style="margin-top:12px"><b>判据：延迟预算 ≥ 3 × ISR 最坏延迟。</b>20 MHz 时 <code>T=2</code> 只剩 1.6 µs，意味着中断响应 + 搬 3 个 + 清标志要压在 500 ns 内——多数场景做不到。</div>
+    <div class="callout warning" style="margin-top:10px"><b>所以真正该动的往往不是阈值：</b>当 <code>T=2</code> 的 1 帧预算都不够时，降 fSCLK 或改用 DMA，比在 2 / 3 之间反复调更有效。4 格 FIFO 在高波特率下本来就不是给 CPU 逐帧服务的。</div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>两条容易漏掉的边界</h3><span>EDGE CASES</span></div><div class="board">
+    <div class="grid2">
+      <div class="tile"><h4>补满，不是补到阈值</h4><p><code>T=2</code> 时补到 2 只等于阈值，下一帧就再次跌破 → 每帧一次中断。补到 4 才有 3 帧周期。手册要求 "risen <b>above</b> the threshold"。</p></div>
+      <div class="tile"><h4>末尾要夹住剩余数</h4><p><code>n = min(5 − T, remaining)</code>。序列末尾不足时多写的 entry 会被当成后续帧解析，破坏下一笔事务。</p></div>
+    </div>
+    <div class="callout" style="margin-top:13px"><b>一句话选择口径：</b><code>T=2</code> 换中断率，<code>T=3</code> 换延迟余量。深度只有 4 时，二者不可兼得；CPU 搬运时真正决定成败的是 fSCLK，不是阈值。</div>
+  </div></div>
+  <div class="section"><div class="section-head"><h3>实现矩阵：谁搬 × 谁触发 × 哪种模式</h3><span>IMPLEMENTATION MATRIX</span></div><div class="board">
+    <p>先统一两个词：这里 <b>同步 = 软件主动发起</b>（轮询水位，或写 <code>CHCSR.SCH</code>），<b>异步 = 硬件事件发起</b>（中断，或 DMA 硬件请求）。它们与 TXFM/RXFM 是两个正交维度。</p>
+    <div class="table-wrap" style="margin-top:10px"><table class="table"><thead><tr><th>搬运者</th><th>触发方式</th><th>Single Move</th><th>Batch Move</th></tr></thead><tbody>
+      <tr><td rowspan="2"><b>CPU</b></td><td>同步 · 轮询</td><td>主循环读 <code>TXFIFOLEVEL</code>，补满即可；<b>不看中断标志</b></td><td>查到 <code>level ≤ T</code> 时补一批；同样不依赖中断</td></tr>
+      <tr><td>异步 · 中断</td><td style="color:var(--red)">每写一格立刻再请求 → <b>中断风暴</b>，不可用</td><td><b>推荐</b>：ISR 里补到满，退出</td></tr>
+      <tr><td rowspan="2"><b>DMA</b></td><td>同步 · SCH</td><td>写 <code>CHCSR.SCH=1</code> 触发一次，搬 1 个（<code>TREL=1</code>）</td><td>写 <code>SCH=1</code> 触发一次，搬 N 个（<code>TREL=N</code>）</td></tr>
+      <tr><td>异步 · HTRE</td><td><b>推荐</b>：<code>RROAT=0 · TREL=1 · CHMODE=1</code></td><td><b>推荐</b>：<code>RROAT=1 · TREL=N · CHMODE=1</code></td></tr>
+    </tbody></table></div>
+    <div class="callout good" style="margin-top:12px"><b>为什么这样分：</b>决定适配性的不是"谁更强"，而是<b>事件密度</b>。Single 的事件是"每搬一格一个"，只有 DMA 的响应链跟得上；Batch 把事件压到"每 (5−T) 格一个"，CPU 才接得住。</div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>CPU 的两种触发：轮询与中断</h3><span>CPU SIDE</span></div><div class="board">
+    <div class="grid2">
+      <div class="tile"><h4>同步 · 轮询（对模式不敏感）</h4><p>不看中断标志，直接按水位补。优点是确定性好、不依赖中断优先级；缺点是要有人定期跑。</p>
+        <pre style="margin-top:8px"><code>level = (QSPI0-&gt;STATUS.U &gt;&gt; 16) &amp; 7;
+n = min(4 - level, remaining);
+feed(n);</code></pre></div>
+      <div class="tile"><h4>异步 · 中断（只用 Batch）</h4><p>ISR 进来先补满，再清标志。必须先让条件失效，再清——顺序反了会立刻重入。</p>
+        <pre style="margin-top:8px"><code>level = (QSPI0-&gt;STATUS.U &gt;&gt; 16) &amp; 7;
+n = min(4 - level, remaining);
+feed(n);              /* 先补到 4 */
+FLAGSCLEAR.TXC = 1;   /* 再清 */</code></pre></div>
+    </div>
+    <div class="callout warning" style="margin-top:13px"><b>为什么 CPU 不能配 Single：</b>Single 的请求条件是"写完仍有余量就再请求"。CPU 每写一格就满足一次，于是 ISR 退出即重入，一格一次中断——深度 4、20 MHz 时相当于每 1.6 µs 一次。这不是调优能解决的，是模式选错了。</div>
+    <div class="callout" style="margin-top:10px"><b>为什么 CPU 用 Batch 要补到满：</b>补到等于阈值不算"above"，下一帧就会再次跌破（见本文件中"阈值饥饿"与"两条边界"）。</div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>DMA 的两种触发：软件请求与硬件请求</h3><span>DMA SIDE</span></div><div class="board">
+    <div class="table-wrap"><table class="table"><thead><tr><th>配合 QSPI 模式</th><th><code>RROAT</code></th><th><code>TREL</code></th><th><code>CHMODE</code></th><th>HTRE</th><th>说明</th></tr></thead><tbody>
+      <tr><td><b>Single Move</b></td><td><b>0</b></td><td><b>整笔 job 长度</b></td><td>1（连续 job）/ 0（单 job 自动收枪）</td><td>常开</td><td>一请求一 move；TREL 是总量，TCOUNT 到 0 自动结束</td></tr>
+      <tr><td><b>Batch（N 个/批）</b></td><td><b>1</b></td><td><b>N</b></td><td><b>1</b></td><td>常开</td><td>一请求一整批；Continuous 免去逐批重臂</td></tr>
+      <tr><td>Batch（手动重臂）</td><td>1</td><td>N</td><td>0</td><td>每次重 <code>ECH</code></td><td>事务末硬件自动清 HTRE，须软件补一次</td></tr>
+      <tr><td style="color:var(--red)">Batch 配错</td><td>0</td><td>N</td><td>任意</td><td>—</td><td style="color:var(--red)">只搬 1 个 → 水位回不到阈值以上 → 中断再也不来</td></tr>
+    </tbody></table></div>
+    <div class="callout good" style="margin-top:12px"><b>两个字段各管一件事：</b><code>RROAT</code> 管"一次请求搬几个"（0 = 一个，1 = 一整批）；<code>CHMODE</code> 管"事务结束后还收不收请求"（0 = 收枪，1 = 继续）。两者正交，配错任何一个都表现为"跑一会儿就停"。</div>
+    <div class="callout warning" style="margin-top:10px"><b><code>CHMODE=0</code> 为什么在 Single 下必然失败：</b>Single 配 <code>RROAT=0</code> 时 <code>TREL=1</code>，第一个 transfer 就是"最后一个 transfer"，HTRE 立刻被硬件清掉——第二个请求没人接。</div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>总量的归属：尾巴问题只存在于 Batch</h3><span>TAIL HANDLING</span></div><div class="board">
+    <p><code>TREL</code> 确实是 DMA 的"总传输数"——但它绑定的是<b>一次事务</b>，而"一次事务"的边界由 <code>RROAT</code> 决定：</p>
+    <div class="table-wrap" style="margin-top:10px"><table class="table"><thead><tr><th><code>RROAT</code></th><th>一次请求 =</th><th><code>TREL</code> 的含义</th><th>总量由谁保证</th><th>16 帧要不要特殊处理</th></tr></thead><tbody>
+      <tr><td><b>0</b></td><td>一个 transfer</td><td><b>整笔 job 的元素数</b>（如 16）</td><td>硬件：<code>TCOUNT</code> 递减到 0，事务结束</td><td><b>不用</b>，最后一帧自然收</td></tr>
+      <tr><td><b>1</b></td><td>一整笔事务</td><td><b>每批个数</b>（如 3）</td><td>软件：每次请求都从 <code>TREL</code> 重装 <code>TCOUNT</code></td><td><b>要</b>，最后一班只剩 1 个</td></tr>
+    </tbody></table></div>
+    <div class="callout good" style="margin-top:12px"><b>Single Move（<code>RROAT=0</code>）+ <code>TREL=16</code>：</b>DMA 自己知道总共搬 16 个。第 16 个搬完 <code>TCOUNT=0</code>，事务结束、HTRE 自动清——<b>没有尾巴问题</b>。这也是为什么 Single 的 <code>TREL</code> 应该配"整笔 job 长度"，而不是 1。</div>
+    <div class="callout warning" style="margin-top:10px"><b>尾巴问题只在 Batch：</b><code>RROAT=1</code> 下每次请求都从 <code>TREL=3</code> 重装一遍，硬件不累计"已经搬了多少"。所以 <code>16 = 3×5+1</code> 的余数必须由软件收。</div>
+    <p style="margin-top:13px">多写的 2 个 entry 不会消失：它们会作为后续帧被移位引擎发出去，或残留在 FIFO 里污染下一笔事务。三种收法：</p>
+    <div class="grid3" style="margin-top:12px">
+      <div class="tile"><h4>① 改 TREL</h4><p>完成回调里递减 remaining，剩 &lt; N 时把 TREL 改成剩余数。简单，但每批都要改 TCS。</p></div>
+      <div class="tile"><h4>② 换 TCS</h4><p>正常批用 <code>TREL=3</code>，尾部预置 <code>TREL=1</code> 的 TCS，链式或影子切换。</p></div>
+      <div class="tile"><h4>③ CPU 补尾</h4><p>DMA 只搬整批，最后 1 个在完成回调里手工写。改动最小。</p></div>
+    </div>
+    <div class="callout warning" style="margin-top:13px"><b>更根本的一层：</b>队列是 C/D 混合流，尾部通常还要插入一个 <code>LAST=1</code> 的 BACON。纯 DATA、固定目的地址的 DMA <b>从设计上就不覆盖收尾</b>——这正是 MCAL 为每个 Channel 单独建 TCS、末节点 <code>SHADR=NULL</code> 的原因。</div>
+    <div class="callout" style="margin-top:10px"><b>CPU 侧没有这个区别：</b>无论 Single 还是 Batch，ISR 里都可以写 <code>min(4-level, remaining)</code>，剩余数一直在软件手里。</div>
+  </div></div>
+  <div class="section"><div class="section-head"><h3>启动：第一脚必须软件踢</h3><span>SEEDING</span></div><div class="board">
+    <p>Batch 的事件是"水位跌破阈值"。FIFO 上电是 0，之后一直停在 0——<b>只有水平线，没有下降，也没有穿越</b>。所以事件永远不会自然产生，DMA 只 arm 着 HTRE 干等，一个 move 都不会发生。</p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="tile"><h4>① DMA 软件请求（推荐）</h4><p><code>RROAT=1</code> 下，一次 <code>CHCSR.SCH=1</code> 就是一个完整事务，直接搬 <code>TREL</code> 个。</p><pre style="margin-top:8px"><code>/* HTRE 已 arm 之后 */
+QSPI0_DMA_CH-&gt;CHCSR.B.SCH = 1;</code></pre></div>
+      <div class="tile"><h4>② CPU 直接写 FIFO</h4><p>把水位推过阈值，第一次跌破时事件产生，DMA 从第二批接管。</p><pre style="margin-top:8px"><code>feed(T + 1);   /* 至少 T+1，推荐写满 */</code></pre></div>
+    </div>
+    <div class="formula" style="margin-top:14px">启动序列：配置模式与阈值 → arm HTRE → seed（SCH 或 CPU 写） → 水位上升 → 跌破 → 硬件请求接管</div>
+    <div class="grid3" style="margin-top:13px">
+      <div class="tile"><h4>seed 要记账</h4><p>用 <code>SCH</code> 启动的那一批也是真实 move，<code>remaining</code> 必须减掉，否则末尾多发一批。</p></div>
+      <div class="tile"><h4>先 arm，后 seed</h4><p>反过来的话，seed 写入瞬间产生的事件可能没被接收。顺序固定为 <code>ECH</code> → <code>SCH</code>。</p></div>
+      <div class="tile"><h4>seed 必须 &gt; T</h4><p>只写 1、2 个（T=2 时）水位从没超过阈值，第一次跌破不会发生——DMA 依然不动。</p></div>
+    </div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>完成中断：两个触发点，别选错</h3><span>DMA COMPLETION</span></div><div class="board">
+    <div class="table-wrap"><table class="table"><thead><tr><th><code>ADICR.INTCT[0]</code></th><th>触发时机</th><th>在 Batch 下的含义</th></tr></thead><tbody>
+      <tr><td><code>0</code></td><td><b>每个 transfer 完成</b>都触发</td><td>每批 N 次中断，通常过密</td></tr>
+      <tr><td><code>1</code> + <code>IRDV=0</code></td><td><code>TCOUNT</code> 减到 0，<b>事务结束</b></td><td><b>每批一次</b>，正是改 TREL 的时机</td></tr>
+      <tr><td><code>1</code> + <code>IRDV≠0</code></td><td><code>TCOUNT</code> 匹配 IRDV 时</td><td>提前若干 transfer 回调，给软件留准备时间</td></tr>
+    </tbody></table></div>
+    <div class="callout" style="margin-top:12px"><b>标志与清除：</b>中断标志是 <code>CHCSR.ICH</code>，软件写 <code>CHCSR.CICH=1</code>（或 <code>TSR.RST=1</code>）清除。</div>
+    <div class="callout good" style="margin-top:10px"><b>为什么只有 Batch 能"每批一次"：</b><code>RROAT=1</code> 时一次请求 = 一个事务，事务结束中断天然对齐批次。<code>RROAT=0</code> 时整笔 job 才是一个事务，事务结束中断只在 job 末尾来一次。</div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>改 TREL 的原子性：三种做法</h3><span>ATOMIC UPDATE</span></div><div class="board">
+    <p>批次完成时通道还 armed（HTRE=1），直接在中断里改 DMARAM 的 TCS，有和下一个请求竞争的风险。</p>
+    <div class="table-wrap" style="margin-top:10px"><table class="table"><thead><tr><th>做法</th><th>机制</th><th>代价 / 风险</th></tr></thead><tbody>
+      <tr><td><b>先 disarm</b></td><td><code>TSR.DCH=1</code> → 改 TCS → <code>TSR.ECH=1</code></td><td>多两条寄存器写；最简单可靠</td></tr>
+      <tr><td><b>影子 TCS</b></td><td>通过 <code>SHADR</code> 影子寄存器，更新在下一事务生效</td><td>不需 disarm；要理解影子语义</td></tr>
+      <tr><td><b>链式 TCS</b></td><td>正常批 <code>TREL=3</code>，尾部预置 <code>TREL=1</code>，链起来</td><td>运行期零判断；job 开始前就决定</td></tr>
+    </tbody></table></div>
+    <div class="callout warning" style="margin-top:12px"><b>时间窗口：</b>批次完成时水位是满的，下次跌破还要 <code>5−T</code> 帧。T=2 时 3 帧（20 MHz / 32-bit 约 4.8 µs）。够用，但依赖中断及时性——链式 TCS 不依赖，因此更稳。</div>
+  </div></div>
+
+  <div class="section"><div class="section-head"><h3>驱动 Checklist：本章所有"软件必须做"</h3><span>DRIVER CHECKLIST</span></div><div class="board table-wrap">
+    <table class="table"><thead><tr><th>#</th><th>事项</th><th>判据 / 做法</th></tr></thead><tbody>
+      <tr><td>1</td><td>选模式</td><td>CPU → Batch；DMA → Single 或 Batch（Single 不适合 CPU）</td></tr>
+      <tr><td>2</td><td>定阈值</td><td><code>T ∈ {2,3}</code>；<code>T + N ≤ 5</code>；按搬运者与 fSCLK 选</td></tr>
+      <tr><td>3</td><td>填充量</td><td>补<b>满</b>（到 4），不是补到阈值</td></tr>
+      <tr><td>4</td><td>夹尾</td><td><code>n = min(4 − level, remaining)</code></td></tr>
+      <tr><td>5</td><td>启动 seed</td><td><code>SCH=1</code> 或 CPU 写 ≥ <code>T+1</code>；先 arm 后 seed</td></tr>
+      <tr><td>6</td><td>DMA 字段配对</td><td>Single：<code>RROAT=0</code>；Batch：<code>RROAT=1</code>；<code>CHMODE</code> 按是否连续 job 选</td></tr>
+      <tr><td>7</td><td>完成中断</td><td><code>INTCT[0]=1, IRDV=0</code> → 每批一次</td></tr>
+      <tr><td>8</td><td>改 TREL</td><td><code>DCH → 改 → ECH</code>，或用影子/链式 TCS</td></tr>
+      <tr><td>9</td><td>收尾</td><td><code>remaining=0</code> → 停 TX 请求 + 队尾 <code>LAST=1</code> BACON</td></tr>
+      <tr><td>10</td><td>兜底</td><td>边沿型会<b>静默停摆</b>：加水位轮询或超时监控</td></tr>
+      <tr><td>11</td><td>RX 侧镜像</td><td>阈值方向相反（<b>超过</b>才触发）；<code>SRF</code> 只在主机有效</td></tr>
+      <tr><td>12</td><td>假溢出</td><td>FIFO 未满也可能溢出——先分清看的是 level 还是 <code>ERRORFLAGS</code></td></tr>
+    </tbody></table></div>
+  </div>
   <div class="section"><div class="section-head"><h3>Combined 模式：双中断与每次搬 2 个</h3><span>TWO CLOSE INTERRUPTS</span></div><div class="board">
     <p>Combined 模式下，FIFO 每被取走一格就触发一次。而 <b>BACON 和紧随其后的 DATA1 是连着被取走的</b>，于是产生两个挨得极近的中断。BACON 那个几乎必然在 DATA1 到来之前没被服务 → <b>被覆盖丢失</b>。</p>
     <div class="grid2" style="margin-top:12px">
