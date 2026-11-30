@@ -6,27 +6,27 @@
 
 ---
 
-## 1. 结论摘要
+##  1. 结论摘要
 
 ### 1.1 最关键结论
 
 1. **Cold Power-on Reset 后，SRAM 内容未定义，所有要使用的 DSPR / PSPR / DLMU / LMU / DAMRAM 都必须完成初始化，至少要建立正确 ECC。**  
-   TC3xx 手册明确要求 DLMU、DSPR、PSPR、LPB 在使用前必须完整初始化，以避免伪 ECC 错误；初始化可以由软件或硬件自动完成。fileciteturn5file4
+   TC3xx 手册明确要求 DLMU、DSPR、PSPR、LPB 在使用前必须完整初始化，以避免伪 ECC 错误；初始化可以由软件或硬件自动完成。
 
 2. **System Reset / Warm POR 不是简单“清 RAM”。**  
-   从 SSW 视角，System Reset/Warm POR 启动时 RAM 内容与触发复位前相同，但 SSW 仍可能根据 `DMU_HF_PROCONRAM` 配置对选定 RAM 执行零填充和 ECC 初始化。fileciteturn7file1 fileciteturn8file3
+   从 SSW 视角，System Reset/Warm POR 启动时 RAM 内容与触发复位前相同，但 SSW 仍可能根据 `DMU_HF_PROCONRAM` 配置对选定 RAM 执行零填充和 ECC 初始化。
 
 3. **Application Reset 对 RAM 内容和 RAM surrounding logic 本身不产生复位影响。**  
-   手册说明 Application Reset 下，Flash 保持 read mode，RAMs and surrounding logic、clock system、system-reset 域寄存器不受影响。fileciteturn7file1 但用户启动代码/C runtime 仍可能清 `.bss`、拷贝 `.data`，这属于软件行为，不是硬件复位行为。
+   手册说明 Application Reset 下，Flash 保持 read mode，RAMs and surrounding logic、clock system、system-reset 域寄存器不受影响。但用户启动代码/C runtime 仍可能清 `.bss`、拷贝 `.data`，这属于软件行为，不是硬件复位行为。
 
 4. **CPU0 DSPR 和 CPU0 PSPR 存在 SSW 覆盖风险。**  
-   启动过程可覆盖 CPU0 DSPR 起始最多 8 KiB、CPU0 PSPR 起始最多 1 KiB。因此不要把需要跨复位保留的数据或代码放在这些区域。fileciteturn7file2
+   启动过程可覆盖 CPU0 DSPR 起始最多 8 KiB、CPU0 PSPR 起始最多 1 KiB。因此不要把需要跨复位保留的数据或代码放在这些区域。
 
 5. **DSPR/PSPR 按 CPU RAM 选择初始化，DLMU/LMU/DAMRAM 按 LMU RAM 选择初始化。**  
-   `DMU_HF_PROCONRAM.RAMINSEL` 选择 CPUx 的 PSPR/DSPR/PCACHE/DCACHE；`LMUINSEL` 选择 CPUx LMU/DLMU 以及 standalone LMU + DAMRAM。fileciteturn9file4
+   `DMU_HF_PROCONRAM.RAMINSEL` 选择 CPUx 的 PSPR/DSPR/PCACHE/DCACHE；`LMUINSEL` 选择 CPUx LMU/DLMU 以及 standalone LMU + DAMRAM。
 
 6. **“寄存器复位”与“RAM 内容复位”必须分开看。**  
-   例如 DAM 的 SFR 为 Application Reset 复位，但 DAMRAM 内容是否被清零取决于 RAM initialization 配置或软件初始化，不应把 DAM 寄存器 reset value 等同于 DAMRAM 数据内容被清除。fileciteturn6file15 fileciteturn9file4
+   例如 DAM 的 SFR 为 Application Reset 复位，但 DAMRAM 内容是否被清零取决于 RAM initialization 配置或软件初始化，不应把 DAM 寄存器 reset value 等同于 DAMRAM 数据内容被清除。
 
 ---
 
@@ -42,9 +42,9 @@
 
 ### 2.1 TC3xx 典型容量
 
-TC3xx 家族内存映射章节列出：CPU0/CPU1 通常各含 64 KiB PSPR、240 KiB DSPR、32 KiB P-cache、16 KiB D-cache、64 KiB DLMU；CPU2~CPU5 通常各含 64 KiB PSPR、96 KiB DSPR、相同 cache 配置和 64 KiB DLMU。LMU 侧包含 LMU SRAM 和 DAM SRAM。fileciteturn3file7
+TC3xx 家族内存映射章节列出：CPU0/CPU1 通常各含 64 KiB PSPR、240 KiB DSPR、32 KiB P-cache、16 KiB D-cache、64 KiB DLMU；CPU2~CPU5 通常各含 64 KiB PSPR、96 KiB DSPR、相同 cache 配置和 64 KiB DLMU。LMU 侧包含 LMU SRAM 和 DAM SRAM。
 
-以 TC39x-B 为例，CPU0 的 DSPR 地址为 `0x7000_0000~0x7003_BFFF`，PSPR 地址为 `0x7010_0000~0x7010_FFFF`，CPU0 DLMU cached/non-cached 地址分别为 `0x9000_0000` / `0xB000_0000`；CPU1~CPU5 也有各自 DSPR/PSPR/DLMU 映射。fileciteturn9file2 standalone LMU0/1/2 分别为 256 KiB，典型地址区间为 `0x9004_0000~0x900F_FFFF`；DAM0/1 在 TC39x-B 中每实例 64 KiB，cached 地址为 `0x9040_0000`、`0x9041_0000`，non-cached 地址为 `0xB040_0000`、`0xB041_0000`。fileciteturn9file10 fileciteturn6file0
+以 TC39x-B 为例，CPU0 的 DSPR 地址为 `0x7000_0000~0x7003_BFFF`，PSPR 地址为 `0x7010_0000~0x7010_FFFF`，CPU0 DLMU cached/non-cached 地址分别为 `0x9000_0000` / `0xB000_0000`；CPU1~CPU5 也有各自 DSPR/PSPR/DLMU 映射。standalone LMU0/1/2 分别为 256 KiB，典型地址区间为 `0x9004_0000~0x900F_FFFF`；DAM0/1 在 TC39x-B 中每实例 64 KiB，cached 地址为 `0x9040_0000`、`0x9041_0000`，non-cached 地址为 `0xB040_0000`、`0xB041_0000`。
 
 ---
 
@@ -60,7 +60,7 @@ TC3xx 家族内存映射章节列出：CPU0/CPU1 通常各含 64 KiB PSPR、240 
 | Application Reset | 初始化 application system：peripherals、CPUs、部分 SCU | 不复位 system reset 域 | RAMs and surrounding logic 不受影响；内容保持，除非软件/C runtime 清除 |
 | Module Reset | 单模块复位 | 不影响系统其他部分 | 仅影响被复位模块；LMU 无 module reset capability；CPU module reset 仅影响对应 CPU |
 
-TC3xx 手册对 Power-on/System/Debug/Application/Module reset 作了明确分类；其中 Power-on reset 会生成 Debug/System/Application Reset，System Reset 会生成 Application Reset，Application Reset 覆盖 peripherals、CPUs 和部分 SCU。fileciteturn6file14
+TC3xx 手册对 Power-on/System/Debug/Application/Module reset 作了明确分类；其中 Power-on reset 会生成 Debug/System/Application Reset，System Reset 会生成 Application Reset，Application Reset 覆盖 peripherals、CPUs 和部分 SCU。
 
 ### 3.2 Reset trigger 与 reset type 的对应
 
@@ -77,7 +77,7 @@ TC3xx 手册对 Power-on/System/Debug/Application/Module reset 作了明确分�
 | Cerberus RSTCL3 | Activated | Not Activated | Not Activated | Application reset 路径 |
 | Module reset | Not Activated | Not Activated | Not Activated | 单模块局部 reset |
 
-该触发关系来自 SCU reset source overview。fileciteturn6file14
+该触发关系来自 SCU reset source overview。
 
 ---
 
@@ -85,9 +85,9 @@ TC3xx 手册对 Power-on/System/Debug/Application/Module reset 作了明确分�
 
 ### 4.1 SSW 基本启动路径
 
-TC3xx 的 Startup Software（SSW）是芯片复位后首先执行的软件，运行在 CPU0 上；其他 CPU 在 boot 阶段保持 Halt-state，之后由用户软件启动。SSW 起始地址来自 CPU0 PC reset value 对应的 BootROM 入口，最后一条 SSW 指令跳转到用户代码第一条指令。fileciteturn7file0
+TC3xx 的 Startup Software（SSW）是芯片复位后首先执行的软件，运行在 CPU0 上；其他 CPU 在 boot 阶段保持 Halt-state，之后由用户软件启动。SSW 起始地址来自 CPU0 PC reset value 对应的 BootROM 入口，最后一条 SSW 指令跳转到用户代码第一条指令。
 
-SSW 主流程可概括为：fileciteturn8file3
+SSW 主流程可概括为：
 
 ```mermaid
 flowchart TD
@@ -115,11 +115,11 @@ flowchart TD
 | System reset / warm power-on | RAM 内容与 reset 触发前相同 | Flash under reset | 初始状态 | 类似 warm power-on 路径 |
 | Application reset | RAMs and surrounding logic 不受影响 | Flash in read mode | clock 不变 | 最快；但仍会进入 SSW 并按相关路径处理 |
 
-这些状态来自 SSW event handling 描述。fileciteturn7file0 fileciteturn7file1
+这些状态来自 SSW event handling 描述。
 
 ### 4.3 SSW RAM initialization 的本质
 
-SSW 支持基于 UCB_DFLASH 配置的 RAM 初始化，启动时将配置安装到 `DMU_HF_PROCONRAM`。该初始化过程会把选定 RAM 填充为全 0，并安装正确 ECC bits，使后续访问不会因为未初始化 ECC 而产生 uncorrectable ECC error。fileciteturn8file3
+SSW 支持基于 UCB_DFLASH 配置的 RAM 初始化，启动时将配置安装到 `DMU_HF_PROCONRAM`。该初始化过程会把选定 RAM 填充为全 0，并安装正确 ECC bits，使后续访问不会因为未初始化 ECC 而产生 uncorrectable ECC error。
 
 ```mermaid
 flowchart LR
@@ -136,6 +136,19 @@ flowchart LR
 
 ### 4.4 `DMU_HF_PROCONRAM` 初始化选择
 
+`DMU_HF_PROCONRAM` 偏移 `0x8C`，只读（`rh`），内容来自 UCB——**不是运行时可写的配置项**，要改必须改 UCB 并重新烧录。
+
+| 字段 | 位 | 说明 |
+|---|---|---|
+| `RAMIN` | [1:0] | 何时初始化（见 4.4.1） |
+| 保留 | [15:2] | 回读 UCB 内容 |
+| `RAMINSEL` | [21:16] | CPU RAM 选择，**0 = 选中**（见 4.4.2） |
+| 保留 | [23:22] | 回读 UCB 内容 |
+| `LMUINSEL` | [30:24] | LMU/DAM 选择，**0 = 选中**（见 4.4.3） |
+| 保留 | [31] | 回读 UCB 内容 |
+
+> **极性陷阱**：选择位是"**0 才选中**"。复位值表给出的 `0x0000_0000` 并不表示"什么都不做"，而是 `RAMIN=Init_All` + 6 个 CPU 全选 + 全部 LMU/DAMRAM 全选——即**最大范围初始化**。按"置 1 选中"去读这张表，结论会完全反过来。
+
 #### 4.4.1 RAMIN：何时初始化
 
 | RAMIN 编码 | 含义 | 工程评价 |
@@ -145,7 +158,7 @@ flowchart LR
 | `10B` | cold power-on reset 后初始化 | 常用：冷启动建立 ECC，warm reset 可保留 RAM |
 | `11B` | no RAM initialization | 仅在软件明确负责完整初始化/ECC 时使用 |
 
-`RAMIN` 模式和选择位由 `HF_PROCONRAM` 提供。fileciteturn9file4
+`RAMIN` 模式和选择位由 `HF_PROCONRAM` 提供。
 
 #### 4.4.2 RAMINSEL：CPU RAM 选择
 
@@ -156,7 +169,7 @@ flowchart LR
 - PCACHE
 - DCACHE
 
-手册表述为：CPUx 的 RAMs（PSPR, DSPR, PCACHE and DCACHE）被选择初始化。fileciteturn9file4
+手册表述为：CPUx 的 RAMs（PSPR, DSPR, PCACHE and DCACHE）被选择初始化。
 
 #### 4.4.3 LMUINSEL：LMU/DLMU/DAM 选择
 
@@ -172,7 +185,25 @@ flowchart LR
 | CPU5 LMU | CPU5 DLMU |
 | Standalone LMU and DAMRAM | LMU0/1/2 等 standalone LMU RAM + DAMRAM |
 
-该选择来自 `HF_PROCONRAM.LMUINSEL` 描述。fileciteturn9file4
+该选择来自 `HF_PROCONRAM.LMUINSEL` 描述。
+
+#### 4.4.4 与 MBIST / SSH 的联动
+
+`RAMIN` 不只决定"复位后要不要初始化"，它还控制 **MTU 使能某块 RAM 的自测（SSH）时是否先自动初始化**。
+
+| `RAMIN` | 复位时自动初始化 | 使能 SSH 或改 `MTU_MEMMAP` 时 |
+|---|---|---|
+| `00B` / `01B` / `10B`（Init_*） | 按所选复位类型执行 | **触发对应 RAM 的自动初始化**（含 partial erase） |
+| `11B`（No_Init） | 不执行 | **不触发**，SSH 可直接用于错误注入或运行时测试 |
+
+要点：
+
+- 这一行为由 `RAMIN` 决定，**与 `RAMINSEL` 的启动选择无关**——`RAMINSEL` 只筛"启动时初始化哪些 RAM"，不筛"使能 SSH 时初始化哪些"。
+- Init_* 模式下，使能 `MTU_MEMTEST.MEMx_EN` 会擦除该 RAM 内容并重建 ECC，**不能指望数据穿过一次 SSH 使能/关闭**。
+- 软件可通过 `MTU_MEMSTATi` 轮询，确认由 `MEMTEST`/`MEMMAP` 变化触发的初始化是否完成。
+- 手册明确：auto-data-init 与 partial-erase 是 nominal function，不保证任何条件下都不可中断。
+
+出处：TC3xx UM part1 Ch13.3.4.1（Security-Sensitive Memories and AutoInitialization，p1207–1208）；寄存器字段见 Ch6.5.3.2 `HF_PROCONRAM`（p6-96～6-97）。
 
 ---
 
@@ -229,13 +260,13 @@ flowchart TD
 
 ### 6.1.1 定位与访问特性
 
-DSPR 是 CPU 本地 Data Scratch-Pad RAM，为 CPU 提供快速、确定性的数据访问，适合性能关键数据、栈、CSA 和实时控制数据。DSPR 也可以通过 SRI slave interface 被其他 bus master 读写。fileciteturn5file1
+DSPR 是 CPU 本地 Data Scratch-Pad RAM，为 CPU 提供快速、确定性的数据访问，适合性能关键数据、栈、CSA 和实时控制数据。DSPR 也可以通过 SRI slave interface 被其他 bus master 读写。
 
-DSPR 支持 16-bit aligned unaligned access 无额外 penalty；DSPR 以 multiple memory towers 组织，允许 CPU 从任意 16-bit aligned 地址访问 64-bit 数据。fileciteturn5file1
+DSPR 支持 16-bit aligned unaligned access 无额外 penalty；DSPR 以 multiple memory towers 组织，允许 CPU 从任意 16-bit aligned 地址访问 64-bit 数据。
 
 ### 6.1.2 ECC 与未初始化访问风险
 
-DSPR ECC 以 16-bit data 为粒度。半字及以上写入会并行计算并写入 ECC；byte write 会转化为 read-modify-write。如果 byte write 访问未初始化 DSPR，read phase 会检测到 ECC error，write phase 不执行。fileciteturn5file1
+DSPR ECC 以 16-bit data 为粒度。半字及以上写入会并行计算并写入 ECC；byte write 会转化为 read-modify-write。如果 byte write 访问未初始化 DSPR，read phase 会检测到 ECC error，write phase 不执行。
 
 因此工程上不能用零散 byte write 作为未初始化 DSPR 的第一访问方式。推荐路径是：
 
@@ -255,7 +286,7 @@ DSPR ECC 以 16-bit data 为粒度。半字及以上写入会并行计算并写�
 
 ### 6.1.4 CPU0 DSPR 保留区限制
 
-SSW 可能覆盖 **CPU0 DSPR 起始最多 8 KiB**。该区域不应放置跨 reset 保留数据。fileciteturn7file2
+SSW 可能覆盖 **CPU0 DSPR 起始最多 8 KiB**。该区域不应放置跨 reset 保留数据。
 
 建议 linker 规划：
 
@@ -271,13 +302,13 @@ CPU0_DSPR_APP          : ORIGIN = 0x70002000, LENGTH = 232K
 
 ### 6.2.1 定位与访问特性
 
-PSPR 是 Program Scratch-Pad RAM，通常用于低延迟执行代码、启动下载代码、关键 ISR/函数等。TC3xx 各 CPU 典型含 64 KiB PSPR。fileciteturn3file7
+PSPR 是 Program Scratch-Pad RAM，通常用于低延迟执行代码、启动下载代码、关键 ISR/函数等。TC3xx 各 CPU 典型含 64 KiB PSPR。
 
-TriCore 还有私有视角访问：PSPR 可通过 `C000_0000H` 访问，DSPR 可通过 `D000_0000H` 访问；这与系统总线地址视图并存。fileciteturn3file7
+TriCore 还有私有视角访问：PSPR 可通过 `C000_0000H` 访问，DSPR 可通过 `D000_0000H` 访问；这与系统总线地址视图并存。
 
 ### 6.2.2 与 Bootloader 的关系
 
-在 Bootstrap Loader 模式下，SSW 可通过 ASC/CAN 等方式下载代码或数据到 CPU0 PSPR，并将用户 start address 设置为 PSPR 起始地址。fileciteturn7file3
+在 Bootstrap Loader 模式下，SSW 可通过 ASC/CAN 等方式下载代码或数据到 CPU0 PSPR，并将用户 start address 设置为 PSPR 起始地址。
 
 ### 6.2.3 不同复位下 PSPR 行为
 
@@ -291,7 +322,7 @@ TriCore 还有私有视角访问：PSPR 可通过 `C000_0000H` 访问，DSPR 可
 
 ### 6.2.4 CPU0 PSPR 保留区限制
 
-SSW 可覆盖 **CPU0 PSPR 起始最多 1 KiB**。该区域不应用于跨 reset 保留代码。手册同时说明，这里的 CPU0 PSPR overwrite 不包括 BSL 下载例程，BSL 代码会被正确处理。fileciteturn7file2
+SSW 可覆盖 **CPU0 PSPR 起始最多 1 KiB**。该区域不应用于跨 reset 保留代码。手册同时说明，这里的 CPU0 PSPR overwrite 不包括 BSL 下载例程，BSL 代码会被正确处理。
 
 ---
 
@@ -299,13 +330,13 @@ SSW 可覆盖 **CPU0 PSPR 起始最多 1 KiB**。该区域不应用于跨 reset 
 
 ### 6.3.1 定位与访问方式
 
-DLMU 是 Distributed LMU SRAM，每个 CPU 实例通常有 64 KiB。它同时可作为本 CPU 较近的共享 RAM，也可通过 SRI cached/non-cached 地址被其他 master 访问。TC39x-B 中 CPU0 DLMU 典型映射为：cached `0x9000_0000`，non-cached `0xB000_0000`。fileciteturn9file2
+DLMU 是 Distributed LMU SRAM，每个 CPU 实例通常有 64 KiB。它同时可作为本 CPU 较近的共享 RAM，也可通过 SRI cached/non-cached 地址被其他 master 访问。TC39x-B 中 CPU0 DLMU 典型映射为：cached `0x9000_0000`，non-cached `0xB000_0000`。
 
 ### 6.3.2 ECC 与访问风险
 
-DLMU 按 64-bit basis 进行 ECC 保护。CPU 对 DLMU load 时若检测到 uncorrectable error，会向 CPU 报告并触发 asynchronous DIE trap；总线接口访问检测到 uncorrectable error 时会返回 bus error，并向 SMU 产生独立 alarm。fileciteturn5file4
+DLMU 按 64-bit basis 进行 ECC 保护。CPU 对 DLMU load 时若检测到 uncorrectable error，会向 CPU 报告并触发 asynchronous DIE trap；总线接口访问检测到 uncorrectable error 时会返回 bus error，并向 SMU 产生独立 alarm。
 
-DLMU 小于 double-word 的写入会转化为 read-modify-write，因此如果目标位置未初始化，也可能在 RMW read phase 暴露 ECC 错误。fileciteturn5file4
+DLMU 小于 double-word 的写入会转化为 read-modify-write，因此如果目标位置未初始化，也可能在 RMW read phase 暴露 ECC 错误。
 
 ### 6.3.3 不同复位下 DLMU 行为
 
@@ -317,7 +348,7 @@ DLMU 小于 double-word 的写入会转化为 read-modify-write，因此如果�
 | CPUx Module Reset | 一般不清 DLMU 内容 | CPUx 状态复位，不等于 DLMU 清零 | 重新建立访问保护/cache策略 |
 | Standby wake-up | CPU0/CPU1 DLMU 可能保持供电 | 若 standby RAM supplied，SSW 不初始化 CPU0/CPU1 DLMU | 适合作 retention RAM，但必须校验内容 |
 
-SSW 对 CPU0_DLMU、CPU1_DLMU 有 standby 例外：如果这些 RAM 在 standby 中保持供电，即使 `DMU_HF_PROCONRAM` 选择初始化，wake-up 后也不会初始化。fileciteturn8file3
+SSW 对 CPU0_DLMU、CPU1_DLMU 有 standby 例外：如果这些 RAM 在 standby 中保持供电，即使 `DMU_HF_PROCONRAM` 选择初始化，wake-up 后也不会初始化。
 
 ---
 
@@ -333,11 +364,11 @@ LMU 是全局共享 SRAM，适合多核共享数据、DMA buffer、系统级缓�
 | LMU1 | `0x9008_0000~0x900B_FFFF` | 256 KiB |
 | LMU2 | `0x900C_0000~0x900F_FFFF` | 256 KiB |
 
-地址映射见 TC39x-B memory map。fileciteturn9file10
+地址映射见 TC39x-B memory map。
 
 ### 6.4.2 初始化选择
 
-Standalone LMU 与 DAMRAM 在 `LMUINSEL` 中作为一个选择项：`Standalone LMU and DAMRAM is selected for initialization`。每个选择 bit 为 `0` 时表示选中初始化。fileciteturn9file4
+Standalone LMU 与 DAMRAM 在 `LMUINSEL` 中作为一个选择项：`Standalone LMU and DAMRAM is selected for initialization`。每个选择 bit 为 `0` 时表示选中初始化。
 
 ### 6.4.3 复位影响
 
@@ -349,7 +380,7 @@ Standalone LMU 与 DAMRAM 在 `LMUINSEL` 中作为一个选择项：`Standalone 
 | Debug Reset | 不影响 RAM | debug system 影响可见性/访问能力 | 一般不清 RAM |
 | Module Reset | LMU 无 module reset capability | 不适用 | 不能通过普通 module reset 清 LMU |
 
-SCU 的 module reset 表中明确 LMU 无 module reset capability。fileciteturn9file1
+SCU 的 module reset 表中明确 LMU 无 module reset capability。
 
 ### 6.4.4 多核和 DMA 使用注意
 
@@ -367,7 +398,7 @@ LMU 是多 master 共享 RAM。工程上需要额外关注：
 
 ### 6.5.1 定位与 TC39x-B 典型配置
 
-DAM 是 Default Application Memory。TC39x-B 中 DAM 每实例 64 KiB，DAM0/DAM1 分别提供 cached/non-cached RAM 地址和 SFR 地址空间。fileciteturn6file0
+DAM 是 Default Application Memory。TC39x-B 中 DAM 每实例 64 KiB，DAM0/DAM1 分别提供 cached/non-cached RAM 地址和 SFR 地址空间。
 
 | 实例 | Cached RAM | Non-cached RAM | SFR 地址空间 | RAM size |
 |---|---|---|---|---|
@@ -376,7 +407,7 @@ DAM 是 Default Application Memory。TC39x-B 中 DAM 每实例 64 KiB，DAM0/DAM
 
 ### 6.5.2 DAM SFR reset 与 DAMRAM 内容不是一回事
 
-DAM 的寄存器表显示 CLC、MODID、ACCEN0/1、MEMCON、区域地址/访问控制寄存器等均为 Application Reset reset class；这些寄存器 supervisor only，并受 EndInit/Safety EndInit 类保护。fileciteturn6file15
+DAM 的寄存器表显示 CLC、MODID、ACCEN0/1、MEMCON、区域地址/访问控制寄存器等均为 Application Reset reset class；这些寄存器 supervisor only，并受 EndInit/Safety EndInit 类保护。
 
 这意味着：
 
@@ -386,7 +417,7 @@ DAM 的寄存器表显示 CLC、MODID、ACCEN0/1、MEMCON、区域地址/访问�
 
 ### 6.5.3 DAM MEMCON 与错误监控
 
-DAM `MEMCON` 提供 memory integrity checking 和向 SMU error signalling 的监控能力。字段包括 `INTERR`、`RMWERR`、`DATAERR`、`ADDERR`、`PMIC`、`ERRDIS` 等，`MEMCON` reset value 为 `0x0000_0000`，reset class 为 Application Reset。fileciteturn6file13
+DAM `MEMCON` 提供 memory integrity checking 和向 SMU error signalling 的监控能力。字段包括 `INTERR`、`RMWERR`、`DATAERR`、`ADDERR`、`PMIC`、`ERRDIS` 等，`MEMCON` reset value 为 `0x0000_0000`，reset class 为 Application Reset。
 
 ### 6.5.4 不同复位下 DAM 行为
 
@@ -439,11 +470,117 @@ flowchart TD
 
 ---
 
+### 7.4 MTU 内存自测（MBIST / SSH）
+
+#### 7.4.1 是什么
+
+- **MTU（Memory Test Unit）**：挂在 SPB 上，提供统一寄存器接口，用来控制各块 SRAM 旁边的 SSH。
+- **SSH（SRAM Support Hardware）**：每块 SRAM 外围都有一套，负责 ECC、MBIST 和告警。它把 CE / UCE / ME 三类告警送给 MTU，再由 MTU 转给 SMU。
+- 一个 MTU 管多个 SSH；软件通过 MTU 的寄存器间接操作对应 SSH。
+
+所以"跑 MBIST"这件事，软件看到的是 `MTU_*` 和 `MCi_*` 两组寄存器，实际执行体是每块 SRAM 自己的 SSH。
+
+#### 7.4.2 为什么要有
+
+| 目的 | 说明 |
+|---|---|
+| **安全（潜在故障）** | 启动时对 SRAM 做一次 MBIST，检测固定型、耦合型故障，满足 ISO 26262 对潜在故障的覆盖要求 |
+| **建立已知状态** | 测试前需要确定的 ECC 状态；与 `PROCONRAM` 的 auto-init 配合（见 4.4.4） |
+| **运行时诊断** | 非破坏性测试（NDT）可以在不破坏内容的前提下检查 SRAM |
+| **验证诊断通路** | 错误注入（`RANGE.INJERR`、`ECCMAP`、`SFLE`）用来确认 ECC/SMU 告警链路真的能报出来 |
+| **快速初始化** | `MCONTROL.SRAM_CLR` 清零整块、`MCONTROL.DINIT` 按模式填充 |
+
+#### 7.4.3 在哪个阶段
+
+```text
+BootROM Platform SSW
+  ├─ Flash ramp-up / Device configuration
+  ├─ 按 UCB 初始化 RAM/ECC（PROCONRAM）
+  ├─ 可选 LBIST（逻辑自检）
+  └─ 跳转 STAD
+
+应用启动软件（__StartUpSoftware）
+  ├─ Phase1 最小环境
+  ├─ Phase2 电源与早期自检
+  ├─ Phase3 USTACK / CSA
+  ├─ Phase4 WDT + PLL + 【MBIST】   ← 在这里
+  ├─ Phase5 SMU 告警处理
+  └─ Phase6 Daisy-chain 启动从核
+```
+
+要点：
+
+- **BootROM 做的是 LBIST，MBIST 在应用启动的 Phase4**。
+- 必须放在**从核和 DMA 全面运行之前**：MBIST 会暂停目标 RAM 的正常访问，也可能破坏内容。
+- 运行时也能做 NDT，但要保证该 RAM 没有被业务使用，或先把它切出内存映射。
+
+#### 7.4.4 怎么用
+
+```text
+1. 选内存区        MTU_MEMMAP
+2. 使能 SSH        MTU_MEMTESTx.MEMxEN = 1
+                   （RAMIN = Init_* 时，这一步会触发自动初始化/擦除，见 4.4.4）
+3. 配置测试        MCi_CONFIG0（ACCSTYPE、NUMACCS）
+                   MCi_CONFIG1（ACCSPAT、AG_MOD）
+4. 设范围          MCi_RANGE
+5. 启动            MCi_MCONTROL.START = 1，随后由软件清 START
+6. 等完成          轮询 MCi_MSTATUS.DONE / MTU_MEMDONEi；或等 MTU 中断
+7. 取结果          MSTATUS.FAIL；明细看 FDA + RDBFL（失败位图）+ ETRR（失败地址）
+8. 失败处理        FAILDMP 停测并转储；RESUME 继续剩余序列
+9. 收尾            按需清 MEMxEN
+```
+
+注意第 5 步的细节：**`MSTATUS.DONE` 是在软件清掉 `START` 之后由硬件置位的**，不是 START 一置位就开始等 DONE。
+
+#### 7.4.5 破坏性测试与非破坏性测试
+
+| 类型 | 是否破坏内容 | 结果怎么看 | 典型用途 |
+|---|---|---|---|
+| 破坏性 march | 是 | `MSTATUS.FAIL` | 启动自检 |
+| 非破坏性 NDT | 否（`CONFIG1.AG_MOD` 配置） | `FAIL` **不置位**，查 `ECCD` / `ETRR` / `ERRINFO` | 运行时自检 |
+
+复杂算法需要多次 march 启动才能覆盖完整算法。
+
+#### 7.4.6 与 RAM 初始化的关系
+
+MTU 提供了两条**软件显式**的初始化路径，注意与 `PROCONRAM` 的**硬件自动**初始化区分：
+
+| 路径 | 寄存器 | 覆盖范围 | 备注 |
+|---|---|---|---|
+| 硬件自动初始化 | `PROCONRAM.RAMIN` / `RAMINSEL` / `LMUINSEL` | 选定的物理 RAM | 复位时、或使能 SSH 时触发 |
+| 整块清零 | `MCONTROL.SRAM_CLR` | 整块 SRAM | 所有 SSH/SRAM 都支持 |
+| 按模式填充 | `MCONTROL.DINIT` + `RDBFL` + `RANGE` | 指定范围 | 部分 SRAM 不支持，需查型号附录 |
+
+#### 7.4.7 寄存器速查
+
+| 寄存器 | 作用 |
+|---|---|
+| `MTU_MEMMAP` | 内存映射选择 |
+| `MTU_MEMTESTx`（x=0–2） | `MEMxEN`，逐块使能 SSH |
+| `MTU_MEMDONEi`（i=0–2） | 测试完成状态（映射各 SSH 的 DONE） |
+| `MCi_CONFIG0` / `MCi_CONFIG1` | 访问类型、访问次数、访问模式、地址生成方式 |
+| `MCi_RANGE` | 测试范围；错误注入（`INJERR`、`RAEN`、`ADDR`） |
+| `MCi_MCONTROL` | `START` / `DINIT` / `SRAM_CLR` / `FAILDMP` / `RESUME` |
+| `MCi_MSTATUS` | `DONE` / `FAIL` / `FDA` |
+| `MCi_RDBFL` / `ETRR` / `ERRINFO` / `ECCD` | 失败位图、失败地址、错误信息、ECC 数据 |
+
+#### 7.4.8 工程注意
+
+1. **执行前先确认资源所有权**：目标 RAM 不能正被 CPU、DMA、HSM 使用。
+2. **Init_* 模式下使能 SSH 会擦除内容**——不要把这一步放在需要保留数据的流程中间。
+3. **MBIST 可能改变 ECC 状态**，测试后如果该 RAM 要交给应用，需确认初始化已完成（`MEMSTATi`）。
+4. **告警链路要提前配好**：CE/UCE/ME 会送 SMU，SMU 的响应策略应在测试前确定。
+5. **错误注入是验证手段，不是故障**：注入后必须能观察到预期告警，否则说明诊断通路有问题。
+
+出处：TC3xx UM part1 Ch13（MTU，p1204–1215）；MBIST 在启动流程中的位置见 [HW_Boot_AURIX_TC3xx_SSW_START_to_coreX_main.md](../../04_Boot/02_BootROM/HW_Boot_AURIX_TC3xx_SSW_START_to_coreX_main.md) §10.3。
+
+---
+
 ## 8. ECC / EDC 与安全机制影响
 
 ### 8.1 为什么未初始化 RAM 不能直接读
 
-TC3xx 的 DSPR、PSPR、DLMU、LMU、DAMRAM 等 SRAM 均处在 SRAM safety mechanism 管理范围内。Safety Manual 将 CPU DSPR、PSPR、DLMU、LMU RAM、AMU LMU_DAM 等列为功能块 SRAM，并说明 SRAM 数据可受永久硬件故障、soft error、写入错误、读出错误影响，硬件通过 ECC/EDC、地址监控、控制逻辑监控等机制检测。fileciteturn5file9
+TC3xx 的 DSPR、PSPR、DLMU、LMU、DAMRAM 等 SRAM 均处在 SRAM safety mechanism 管理范围内。Safety Manual 将 CPU DSPR、PSPR、DLMU、LMU RAM、AMU LMU_DAM 等列为功能块 SRAM，并说明 SRAM 数据可受永久硬件故障、soft error、写入错误、读出错误影响，硬件通过 ECC/EDC、地址监控、控制逻辑监控等机制检测。
 
 对于未初始化 RAM，数据位和 ECC/check bits 不匹配是常见风险。因此：
 
@@ -454,7 +591,7 @@ TC3xx 的 DSPR、PSPR、DLMU、LMU、DAMRAM 等 SRAM 均处在 SRAM safety mecha
 
 ### 8.2 安全应用中的错误响应
 
-Safety Manual 对 SRAM error handling 给出原则：SBE correction 的 alarm 可按配置不反应；DBE、address error、ETRR overflow 等事件的反应取决于 RAM 所承载功能的 ASIL 要求。对 ASIL 功能，出现首次事件后通常应执行 Application Reset 并在重新使用 RAM 前完成 reinitialization。fileciteturn5file9
+Safety Manual 对 SRAM error handling 给出原则：SBE correction 的 alarm 可按配置不反应；DBE、address error、ETRR overflow 等事件的反应取决于 RAM 所承载功能的 ASIL 要求。对 ASIL 功能，出现首次事件后通常应执行 Application Reset 并在重新使用 RAM 前完成 reinitialization。
 
 工程建议：
 
@@ -506,7 +643,7 @@ flowchart TD
 
 **目标：快速恢复 application domain，同时显式管理 RAM 保留。**
 
-硬件层面 Application Reset 不影响 RAM 内容和 RAM surrounding logic。fileciteturn7file1 但软件层面通常会重新进入用户 startup，可能执行 `.bss` 清零、`.data` 拷贝、OS/BSP 初始化。
+硬件层面 Application Reset 不影响 RAM 内容和 RAM surrounding logic。但软件层面通常会重新进入用户 startup，可能执行 `.bss` 清零、`.data` 拷贝、OS/BSP 初始化。
 
 推荐动作：
 
@@ -519,7 +656,7 @@ flowchart TD
 
 ### 9.4 CPUx Module Reset
 
-SCU 章节说明 CPU module reset 对单个 CPU 的效果类似 Application Reset，但不会完整重新初始化 CPU 外部的其他系统元素；CPU0 module reset 后跳 application start，其他 CPUs module reset 后处于 HALT mode。fileciteturn9file1
+SCU 章节说明 CPU module reset 对单个 CPU 的效果类似 Application Reset，但不会完整重新初始化 CPU 外部的其他系统元素；CPU0 module reset 后跳 application start，其他 CPUs module reset 后处于 HALT mode。
 
 推荐动作：
 
@@ -599,20 +736,20 @@ Debug Reset 只初始化 debug system，不应作为 RAM 初始化手段。调�
 
 | 主题 | 依据 |
 |---|---|
-| SSW 入口、CPU0 执行、其他 CPU halt、Cold POR 条件 | fileciteturn7file0 |
-| System Reset / Application Reset 下 RAM、Flash、clock 条件 | fileciteturn7file1 |
-| CPU0 DSPR/PSPR 启动覆盖范围 | fileciteturn7file2 |
-| SSW 主流程与 RAM initialization 机制 | fileciteturn8file3 |
-| Reset type 与 reset trigger 关系 | fileciteturn6file14 |
-| CPU module reset 行为、LMU 无 module reset capability | fileciteturn9file1 |
-| TC3xx MEMMAP 中 DSPR/PSPR/DLMU/LMU/DAM 概览 | fileciteturn3file7 |
-| TC39x-B CPU RAM/DLMU 地址示例 | fileciteturn9file2 fileciteturn9file6 |
-| TC39x-B LMU/DAM 地址示例 | fileciteturn9file10 fileciteturn6file0 |
-| `HF_PROCONRAM` RAMIN/RAMINSEL/LMUINSEL | fileciteturn9file4 |
-| DSPR/DLMU ECC 与初始化要求 | fileciteturn5file1 fileciteturn5file4 |
-| DAM SFR reset class 与 MEMCON 错误监控 | fileciteturn6file15 fileciteturn6file13 |
-| SRAM safety mechanism 与 ECC/EDC 概念 | fileciteturn5file9 |
-| 典型 reset/boot timing，device/step dependent | fileciteturn8file13 |
+| SSW 入口、CPU0 执行、其他 CPU halt、Cold POR 条件 | |
+| System Reset / Application Reset 下 RAM、Flash、clock 条件 | |
+| CPU0 DSPR/PSPR 启动覆盖范围 | |
+| SSW 主流程与 RAM initialization 机制 | |
+| Reset type 与 reset trigger 关系 | |
+| CPU module reset 行为、LMU 无 module reset capability | |
+| TC3xx MEMMAP 中 DSPR/PSPR/DLMU/LMU/DAM 概览 | |
+| TC39x-B CPU RAM/DLMU 地址示例 | |
+| TC39x-B LMU/DAM 地址示例 | |
+| `HF_PROCONRAM` RAMIN/RAMINSEL/LMUINSEL | |
+| DSPR/DLMU ECC 与初始化要求 | |
+| DAM SFR reset class 与 MEMCON 错误监控 | |
+| SRAM safety mechanism 与 ECC/EDC 概念 | |
+| 典型 reset/boot timing，device/step dependent | |
 
 ---
 

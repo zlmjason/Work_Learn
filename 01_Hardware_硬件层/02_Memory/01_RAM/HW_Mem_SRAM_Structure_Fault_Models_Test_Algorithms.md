@@ -304,7 +304,7 @@ ISO 26262 的逻辑闭环：启动 March 覆盖**永久故障**，ECC 覆盖**�
 - [TC3xx_Mem_RAM_DSPR_Structure_Bus_Interface_CPU_Mapping.md](TC3xx_Mem_RAM_DSPR_Structure_Bus_Interface_CPU_Mapping.md) — DSPR 物理结构与总线映射（地址扰码的芯片级背景）
 - [TC3xx_Mem_RAM_Timing_ECC_Access_Width.md](TC3xx_Mem_RAM_Timing_ECC_Access_Width.md) — ECC 机制与访问宽度（ECC 掩盖效应的芯片级细节）
 - [TC3xx_Mem_RAM_DSPR_Read_Write_VFT_Shmoo.md](TC3xx_Mem_RAM_DSPR_Read_Write_VFT_Shmoo.md) — VFT Shmoo 实测（算法+扫参的落地方法）
-- [AURIX_TC3xx_Mem_RAM_Reset_Init_Report.md](../AURIX_TC3xx_Mem_RAM_Reset_Init_Report.md) — RAM 复位初始化（启动测试的时序上下文）
+- [AURIX_TC3xx_Mem_RAM_Reset_Init_Report.md](AURIX_TC3xx_Mem_RAM_Reset_Init_Report.md) — RAM 复位初始化（启动测试的时序上下文）
 
 ## 待补充问题
 
