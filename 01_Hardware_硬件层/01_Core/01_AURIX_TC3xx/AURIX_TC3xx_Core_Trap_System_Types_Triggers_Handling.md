@@ -81,7 +81,7 @@ TriCore 的 trap 分几类？每一类在什么条件下触发？硬件进入 tr
 | 1 | **PSE** Program Fetch Synchronous Error | 同步 | 取指总线错误；或取指目标段没有 code fetch 属性 |
 | 2 | **DSE** Data Access Synchronous Error | 同步 | **load** 总线错误；DSPR load/store 越界；cache refill 的 load 阶段出错 |
 | 3 | **DAE** Data Access Asynchronous Error | 异步 | **store** 总线错误；cache 管理指令或 cache line writeback 出错 |
-| 4 | **CAE** Coprocessor Trap Asynchronous Error | 异步 | 协处理器报告错误；FPU 算术异常在相应 trap 使能后是实例。**未实现/不存在的 FPU 指令**属于架构条件下的 UOPC，不等同于已安装 FPU 报告的 CAE |
+| 4 | **CAE** Coprocessor Trap Asynchronous Error | 异步 | 协处理器报告错误；FPU 算术异常在相应 trap 使能后是实例。**目标实现没有 FPU 时执行 FPU 指令**产生 UOPC；架构还允许某些未实现协处理器指令由协处理器报告 CAE，两者需按实现条件区分 |
 | 5 | **PIE** Program Memory Integrity Error | 同步 | 取指遇到**不可纠正**的 memory integrity error |
 | 6 | **DIE** Data Memory Integrity Error | 异步（TC3xx 固定为异步） | 数据访问遇到**不可纠正**的 memory integrity error |
 | 7 | **TAE** Temporal Asynchronous Error | 异步 | 时间保护系统的活动定时器减到 0（任务超时保护） |
@@ -206,9 +206,9 @@ TC3xx 正常运行时不预期发生 VAF/VAP；若调试器显示 Class 0，应�
 以下流程针对 **TC3xx CPU 自身已进入 trap** 的现场。记录数据所用的 RAM、栈和调用路径也要可用；尤其 Class 3/4 的故障现场，不应先进入会额外消耗 CSA 的普通日志函数。
 
 1. **确认是哪颗 CPU 和哪一类**：停在入口时读该核的 `BTV`、向量位置确定 TCN，立即保存 `D[15]` 的 TIN。仅凭 A11 或“进入了错误处理函数”不能确定异常类型。
-2. **保存上下文线索**：记录 `A[11]`、`PCXI`、`PSW`、`FCX`、`LCX`，必要时保存相应内存映射/保护组和任务标识。普通同步 trap 的 A11 是触发指令；SYS 指向下一条；异步 DAE/DIE 的 A11 是**接下来将执行的指令**，不能拿它直接给之前的 store 或 ECC 访问定罪。[Architecture vol1] Ch6.2.3（p6-4）
-3. **按 TCN/TIN 选择证据寄存器**：MPR/MPW/MPP/MPN、ALN、MEM、DSE 先看 `DSTR` 与 `DEADD`；DAE 看 `DATR` 与 `DEADD`；PSE 查 `PSTR`；PIE/DIE 分别看 `PIETR/PIEAR`、`DIETR/DIEAR`。寄存器只能解释**对应的 trap**，不要将 DSTR 误用为所有 Class 4 错误的证据。[TC3xx UM part1] Ch5.3.4.5、Ch5.3.6.4.4（p5-13～5-14、p5-87～p5-92）
-4. **先保存后清标志**：`DSTR` 仅在自身无旧标志时更新；`DATR` 非零时抑制后续 DAE；`DEADD` 只在对应状态有效时解释，并在清 `DSTR/DATR` **之前**读取。同样，`PIETR.IED/DIETR.IED` 会抑制后续 PIE/DIE，记录地址、状态与故障关联后才按具体手册清标志。**先清后读会丢定位证据**。[TC3xx UM part1] Ch5.3.4.5、Ch5.3.6.4.4（p5-14、p5-90～p5-92）
+2. **保存上下文线索**：记录 `A[11]`、当前 `PCXI/PSW`、`FCX/LCX`，并沿 `PCXI` 所指 upper CSA 取得触发前的 PSW 等上下文；必要时保存相应内存映射/保护组和任务标识。trap 入口已改变当前 `PSW.IO/PRS/CDC`，不要当作触发前配置。普通同步 trap 的 A11 是触发指令；SYS 指向下一条；异步 DAE/DIE 的 A11 是**接下来将执行的指令**，不能拿它直接给之前的 store 或 ECC 访问定罪。[Architecture vol1] Ch6.2.3（p6-4）
+3. **按 TCN/TIN 选择证据寄存器**：MPR/MPW/MPP/MPN、ALN、MEM、DSE 先看 `DSTR` 与 `DEADD`；DAE 看 `DATR` 与 `DEADD`；PSE 查 `PSTR`（PMI，Ch5.3.6.3.2）；PIE/DIE 分别看 `PIETR/PIEAR`、`DIETR/DIEAR`。寄存器只能解释**对应的 trap**，不要将 DSTR 误用为所有 Class 4 错误的证据。[TC3xx UM part1] Ch5.3.4.5、Ch5.3.6.3.2、Ch5.3.6.4.4（p5-13～5-14、p5-83～5-84、p5-87～p5-92）
+4. **先保存后清标志**：`DSTR` 仅在自身无旧标志时更新；`DATR` 非零时抑制后续 DAE；`DEADD` 只在相关状态有效时解释，并在清 `DSTR/DATR` **之前**读取；若两者同时带旧标志，不能把同一个地址无条件归属当前 TCN/TIN，须结合时间顺序核查。同样，`PIETR.IED/DIETR.IED` 会抑制后续 PIE/DIE，记录地址、状态与故障关联后才按具体手册清标志。**先清后读会丢定位证据**。[TC3xx UM part1] Ch5.3.4.5、Ch5.3.6.4.4（p5-14、p5-90～p5-92）
 5. **决定是否允许返回**：只有弄清触发条件、已修正错误且能安全重试时，才考虑 `RFE` 回到同步 trap 的 A11。若原指令没有修复，直接 `RFE` 会反复触发；异步错误的 A11 不定位前一个出错操作；FCU 已失去架构状态，应走故障处理/复位路径。实际安全反应由应用要求和 OS 策略确定。[Architecture vol1] Ch6.2.3、Ch6.3.4（p6-4、p6-9）
 
 > **现场记录建议**：`CPU_ID | TCN | TIN | A11 | PCXI | PSW | FCX | LCX | DSTR | DATR | DEADD | PSTR | PIETR/PIEAR | DIETR/DIEAR | SMU alarm | 当前任务`。这是一份**候选字段清单**，不是要求 FCU handler 逐个读取并格式化输出；按 trap 类别采集所需字段，先保证记录路径自身安全。
@@ -239,13 +239,13 @@ FCX → ... → LCX 指向的 CSA → 预留 CSA-1 → 预留 CSA-2 → ...
 #### 1. 空指针访问：MPN 还是别的访存异常
 
 - **触发链**：代码用地址 0 做 load/store → Class 1 / MPN（TIN 6）→ 进入保护类 trap。此处的 0 是**数据有效地址**，不是代码 PC。
-- **采证**：读 `A[11]` 找发生访问的指令；在状态有效时读 `DSTR`、`DEADD`，确认 `DEADD=0`；回溯基址寄存器与上游指针赋值。核对当前 `PSW.PRS`，排除同时存在的 MPU 配置问题。
+- **采证**：读 `A[11]` 找发生访问的指令；在状态有效时读 `DSTR`、`DEADD`，确认 `DEADD=0`；回溯基址寄存器与上游指针赋值。从保存的 upper context 读取**触发前**的 `PSW.PRS`，并核对当时的 MPU 范围配置；trap 入口已将当前 `PSW.PRS` 设为 0。
 - **判别与处理**：`A[11]` 是出错指令的位置，`DEADD` 是数据地址；修正空指针或数据流后才允许重试。仅凭 `DSTR.MPE` 无法确定一定是 MPN，应以 TCN/TIN + 地址共同判断。[Architecture vol1] Ch6.3.2；[TC3xx UM part1] Ch5.3.4.5、Ch5.3.6.4.4
 
 #### 2. 指针偏移造成未对齐：ALN
 
 - **触发链**：访问类型要求对齐而有效地址不满足 → Class 2 / ALN（TIN 4）。不应笼统认为所有非 4 字节对齐访问都触发，具体由指令和访问宽度决定。
-- **采证**：记录 `A[11]` 的指令及访存宽度、`DSTR.ALN`、`DEADD`，对照结构体布局、指针强转以及 DMA/报文缓冲的偏移计算。
+- **采证**：记录 `A[11]` 的指令及访存宽度、`DSTR.ALN`、`DEADD`，对照结构体布局、指针强转及 CPU 读取 DMA 填充缓冲区时的指针/偏移计算；DMA 自身的访问不会直接触发该 CPU 的 ALN。
 - **判别与处理**：区分“地址没对齐”与“对象跨越段边界（MEM）”；修正布局或改用合法宽度的访问，不用盲目跳过原指令。[Architecture vol1] Ch6.3.3；[TC3xx UM part1] Ch5.3.6.4.4
 
 #### 3. MPU 拦截写入或执行：MPW / MPX
@@ -257,8 +257,8 @@ FCX → ... → LCX 指向的 CSA → 预留 CSA-1 → 预留 CSA-2 → ...
 #### 4. 程序跑飞到无效区域：IOPC / MPX / PSE / PIE
 
 - **触发链**：PC 越界后**不保证**都是 IOPC；取到非法编码可能是 Class 2 / IOPC，违反执行权限可能是 Class 1 / MPX，取指总线错误为 Class 4 / PSE，取指遇不可纠正完整性错误为 Class 4 / PIE。
-- **采证**：先按 TCN/TIN 分流；`A[11]` 与 map 文件核对实际代码位置；PSE 记录 `PSTR`，PIE 记录 `PIETR/PIEAR`，MPX 查原保护组与取指组。还要核查跳转目标的函数指针、返回地址/CSA 链。
-- **判别与处理**：`0x36` 填充区只在确认取指**成功且属于该非法编码**后才作为 IOPC 线索；若先发生总线/完整性错误，不能把填充值当根因。[Architecture vol1] Ch6.3.2～6.3.5；[TC3xx UM part1] Ch5.3.4.5、Ch5.3.6.4.3
+- **采证**：先按 TCN/TIN 分流；`A[11]` 与 map 文件核对实际代码位置；PSE 记录 `PSTR`（先确认没有旧标志，否则新现场不能覆盖旧值），PIE 记录 `PIETR/PIEAR`，MPX 查原保护组与取指组。还要核查跳转目标的函数指针、返回地址/CSA 链。
+- **判别与处理**：`0x36` 填充区只在确认取指**成功且属于该非法编码**后才作为 IOPC 线索；若先发生总线/完整性错误，不能把填充值当根因。[Architecture vol1] Ch6.3.2～6.3.5；[TC3xx UM part1] Ch5.3.4.5、Ch5.3.6.3.2
 
 #### 5. 外设读写报错：DSE 与 DAE 的时间差
 
@@ -307,7 +307,7 @@ FCX → ... → LCX 指向的 CSA → 预留 CSA-1 → 预留 CSA-2 → ...
 ## 参考手册与核验入口
 
 - [Architecture vol1] [TriCore TC1.6.2 Core Architecture Manual Volume 1](https://www.infineon.com/row/public/documents/10/44/infineon-aurix-architecture-vol1-usermanual-en.pdf) Ch6.1～6.4（trap 类别、入口与异常优先级）、Ch7.2（完整性错误）、Ch9.1（FPU）；本文页码沿用手册印刷页码。
-- [TC3xx UM part1] [AURIX TC3xx User Manual Part 1](https://www.infineon.com/assets/row/public/documents/10/44/infineon-aurix-tc3xx-part1-usermanual-en.pdf) Ch5.2、Ch5.3.4.5、Ch5.3.6.2、Ch5.3.6.4.3～4（CPU/FPU、trap 差异、ECC、状态寄存器）。
+- [TC3xx UM part1] [AURIX TC3xx User Manual Part 1](https://www.infineon.com/assets/row/public/documents/10/44/infineon-aurix-tc3xx-part1-usermanual-en.pdf) Ch5.2、Ch5.3.4.5、Ch5.3.6.2、Ch5.3.6.3.2、Ch5.3.6.4.4（CPU/FPU、trap 差异、ECC、PMI/DMI 状态寄存器）。
 - [Infineon KBA: Understanding reactions for each trap class on AURIX TC3XX](https://community.infineon.com/t5/Knowledge-Base-Articles/Understanding-reactions-for-each-trap-class-on-AURIX-TC3XX/ta-p/871222)：用于 TC3xx 无 MMU 的厂商明确说明；寄存器细节仍以手册为准。
 
 ## 校验记录
@@ -315,7 +315,7 @@ FCX → ... → LCX 指向的 CSA → 预留 CSA-1 → 预留 CSA-2 → ...
 | 日期 | 范围 | 方式 | 结论 |
 |---|---|---|---|
 | 2026-11-27 | 全文：TIN 表、进入状态、优先级、DSTR/DATR、应用场景 | 独立 agent 对抗复核 | 发现 **1 错 / 5 失准 / 3 存疑**，已全部修正：①MPN 定位改用 `DEADD`（A[11] 是 PC，不是故障地址）②"表项不可跨页"→"不可被跨越延伸"③SCE/MEM 的"段内跨界"→"跨越两个段"④FCD 与任务栈解耦⑤ALN 定位改用 `DEADD` + 访问类型规则⑥"无 CPU trap"与 NMI 矛盾⑦表 9 适用范围改为"同一指令的多个同步 trap"⑧补 CDC 上限 64⑨标注 Exception Timer 为 deprecated |
-| 2026-11-30 | 增补诊断顺序、寄存器清除时序、FCD/FCU 示例、九个排障剧本及 Class 0/FPU 边界 | 手册原文自查；未做独立校验 | 待独立复核；新增排障步骤是通用分析路径，具体清标志和恢复策略以目标型号、OS 与安全需求验证为准 |
+| 2026-11-30 | 增补诊断顺序、寄存器清除时序、FCD/FCU 示例、九个排障剧本及 Class 0/FPU 边界 | 独立 agent 只读对抗复核 + 手册复查 | 发现 1 错 / 4 失准 / 1 边界条件，已修正：①读取触发前 PRS 而非当前 PRS ②区分 handler 当前 PSW 与 upper CSA 原 PSW ③PSTR 引用改为 PMI Ch5.3.6.3.2 ④ALN 仅按 CPU 访问的 DMA 缓冲偏移定位 ⑤无 FPU 的 UOPC 与 CAE 分开 ⑥DEADD 共用及 PSTR 旧标志；具体恢复策略仍须按目标型号、OS 与安全要求验证 |
 
 ## 标签
 
