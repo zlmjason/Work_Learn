@@ -20,7 +20,7 @@
 | 书籍 / 主题 | 进度 | 入口 |
 |---|---|---|
 | **SoC 设计基础教程** | 路线页 + 第 2 章（处理器子系统）；最后更新 2026-08-23 | [SoC_Book_00_学习路线与问题地图.md](01_Hardware_硬件层/00_SoC_Design_Book_精读/SoC_Book_00_学习路线与问题地图.md) |
-| **Cortex-M7 CPU 与总线架构** | 资料已入库（CM7 TRM/DGUG、ARMv7-M ARM、AMBA AXI/ACE）；**路线文档未建** | `99_Attachments_附件/Processor_Architecture_处理器架构/`、`99_Attachments_附件/Bus_Architecture_总线架构/` |
+| **Cortex-M7 CPU 与总线架构** | 路线已建（S01–S06 + 按需/暂缓两阶段）；素材四份一手规范齐备 | [ARM_M7_Core_CPU_Bus_00_学习路线与问题地图.md](01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M7_Core_CPU_Bus_00_学习路线与问题地图.md) · 素材：`99_Attachments_附件/Processor_Architecture_处理器架构/`、`Bus_Architecture_总线架构/` |
 
 ### C. 项目学习与实践
 
