@@ -13,7 +13,7 @@
 |---|---|---|---|
 | **QSPI** | 图谱 13 章 + END + APP；MCAL 6 篇；总线章 | 空白 | [HW_Periph_Comm_QSPI_INDEX.md](01_Hardware_硬件层/05_Peripherals/01_Communication/01_SPI/HW_Periph_Comm_QSPI_INDEX.md) |
 | **RAM** | 复位/ECC/PROCONRAM/MTU 已整理 | 空白 | [TC3xx_Mem_RAM_INDEX.md](01_Hardware_硬件层/02_Memory/01_RAM/TC3xx_Mem_RAM_INDEX.md) |
-| **Core / Trap-Exception** | Trap 8 类 + TIN；现场诊断与 9 个排障剧本（复核中） | 异常模型（已复核修正） | [TriCore 篇](01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md) · [ARM 篇](01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M7_Core_Exception_Model_Types_Entry_Return.md) · [对比篇](01_Hardware_硬件层/01_Core/03_Comparison/Core_Comparison_TriCore_Trap_vs_CortexM7_Exception.md) |
+| **Core / Trap-Exception** | Trap 8 类 + TIN；现场诊断与 9 个排障剧本（已复核） | 异常模型（已复核修正） | [TriCore 篇](01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md) · [ARM 篇](01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M7_Core_Exception_Model_Types_Entry_Return.md) · [对比篇](01_Hardware_硬件层/01_Core/03_Comparison/Core_Comparison_TriCore_Trap_vs_CortexM7_Exception.md) |
 
 ### B. 书籍系统学习
 
@@ -45,7 +45,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 |---|---|---|---|
 | QSPI | A | 第 7 章触发语义/阈值选型/实现矩阵；第 8 章总线足迹与拓扑图 | ECC 错误路径（PIE/DIE vs SMU alarm）尚未落进章节 |
 | RAM | A | §4.4 PROCONRAM 全字段 + §4.4.4 MBIST 联动 + §7.4 MTU 自测 | ARM 列；MTU 错误注入的实践记录 |
-| Core / Trap | A | TC3xx Trap 补诊断流程、FCD/FCU 与 9 个场景（复核中） | 完成独立复核；补 NMI 告警映射和 PIE/DIE 位域 |
+| Core / Trap | A | TC3xx Trap 补诊断流程、FCD/FCU 与 9 个场景（已独立复核） | 补 NMI 告警映射和 PIE/DIE 位域 |
 | FreeRTOS | C | 路线 S0–S9 + SP 系列已定；port/CSA 两篇成稿 | 按 `FreeRTOS_01_学习TODO.md` 取下一支点 |
 | 具身智能 | C | INDEX 建立，硬件定稿 | Phase 0 硬件清单与接口边界 |
 
