@@ -16,6 +16,7 @@
 | 专题 | AURIX | ARM | 入口 |
 |---|---|---|---|
 | **Core / Trap-Exception** | Trap 系统 8 类 + TIN（已成稿，已复核修正） | Cortex-M7 异常模型（已成稿，已复核修正） | [TriCore 篇](01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md) · [ARM 篇](01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M7_Core_Exception_Model_Types_Entry_Return.md) · [对比篇](01_Hardware_硬件层/01_Core/03_Comparison/Core_Comparison_TriCore_Trap_vs_CortexM7_Exception.md) |
+| **具身智能视觉随动关节** | TC397 实时控制（Phase 0 起步） | Jetson Orin Nano Super 8GB（Phase 5 迁移） | [Embodied_AI_INDEX.md](03_Application_应用层/01_Embodied_AI_具身智能/Embodied_AI_INDEX.md) |
 
 ## 实践工程
 
