@@ -1,0 +1,972 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>BSP Setup &#8212; Jetson Orin Nano Developer Kit - User Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/nvidia-sphinx-theme.css?v=df3ac72c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/spacing.css?v=e6f486bb" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script rel="preload" src="_static/modal-table.js"></script>
+    <script src="_static/documentation_options.js?v=f14c5857"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=dc43c2b6"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-YbM1pG3wWnzhyYN49g5fPnen+2CKEFaZfopkkwSpNtY=" src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <script src="_static/mermaid-init.js?v=d222787b"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'setup_bsp';</script>
+    <script src="_static/version-patch.js?v=3e13fdd2"></script>
+    <script src="_static/ga4-downloads.js?v=3e67a78e"></script>
+    <script>initMermaid();</script>
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="JetPack 6.x Update Path" href="update_firmware.html" />
+    <link rel="prev" title="Quick Start Guide" href="quick_start.html" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Aug 13, 2026"/>
+
+<!-- Google tag (gtag.js) -->
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HMX93MW4L1"></script>
+
+<script>
+
+window.dataLayer = window.dataLayer || [];
+
+function gtag(){dataLayer.push(arguments);}
+
+gtag('js', new Date());
+
+gtag('config', 'G-HMX93MW4L1');
+
+</script>
+
+
+  <script >bazadebezolkohpepadr="91357736"</script><script type="text/javascript" src="https://docs.nvidia.com/akam/13/57202a6"  defer></script></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Jetson Orin Nano Developer Kit - User Guide - Home"/>
+    <img src="_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Jetson Orin Nano Developer Kit - User Guide - Home"/>
+  
+  
+    <p class="title logo__title">Jetson Orin Nano Developer Kit - User Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/nvidiarobotics" title="twitter" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-x-twitter fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">twitter</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.youtube.com/@NVIDIADeveloper" title="youtube" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-youtube fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">youtube</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" title="www" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-globe fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">www</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Jetson Orin Nano Developer Kit - User Guide - Home"/>
+    <img src="_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Jetson Orin Nano Developer Kit - User Guide - Home"/>
+  
+  
+    <p class="title logo__title">Jetson Orin Nano Developer Kit - User Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/nvidiarobotics" title="twitter" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-x-twitter fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">twitter</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.youtube.com/@NVIDIADeveloper" title="youtube" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-youtube fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">youtube</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" title="www" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-globe fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">www</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Detailed Setup Guides</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">BSP Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="update_firmware.html">JetPack 6.x Update Path</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setup_docker.html">Docker Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setup_cuda.html">CUDA Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setup_jetpack.html">JetPack SDK Setup</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="hardware_layout.html">Hardware Layout</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported_hardware.html">Supported Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="howto.html">How-to Guides</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Extra Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="interim_solutions.html">Interim Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshoot.html">Troubleshooting Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="additional_docs.html">Additional Docs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">BSP Setup</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="bsp-setup">
+<h1>BSP Setup<a class="headerlink" href="#bsp-setup" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="#bsp-installation">BSP Installation</a></p></li>
+<li><p><a class="reference internal" href="#force-recovery-mode">Force Recovery Mode</a></p></li>
+</ul>
+<section id="bsp-installation">
+<h2>BSP Installation<a class="headerlink" href="#bsp-installation" title="Link to this heading">#</a></h2>
+<p>The Jetson Linux BSP provides the boot firmware, Linux kernel, Ubuntu root file system, NVIDIA drivers, and low-level platform support for Jetson Orin Nano Developer Kit.</p>
+<p>For the current JetPack 7.2.1 release (Jetson Linux (L4T) r39.2.1), the recommended first-time setup path is Jetson ISO. On Jetson Orin Nano Developer Kit, Jetson ISO is supported for JetPack 7.2 and later. Jetson ISO lets you boot an installation USB flash drive and install Jetson Linux directly on target storage attached to the developer kit, such as a microSD card or a NVMe SSD.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>JetPack 7.2 and later installations require JetPack 6.x-generation Jetson UEFI/QSPI firmware on Jetson Orin Nano Developer Kit. If the kit still has older factory firmware, complete the JetPack 6.x update path before booting the JetPack 7.2.1 image. See <a class="reference internal" href="update_firmware.html"><span class="doc">JetPack 6.x Update Path</span></a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Unlike Jetson AGX Thor Developer Kit, Jetson Orin Nano Developer Kit does not include target storage in the box. Prepare either a microSD card or a NVMe SSD before installing Jetson Linux.</p>
+</div>
+<section id="installation-options">
+<h3>Installation Options<a class="headerlink" href="#installation-options" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head stub"></th>
+<th class="head"><p>Jetson ISO</p></th>
+<th class="head"><p>SDK Manager</p></th>
+<th class="head"><p>Flash script</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><th class="stub"><p>Short summary</p></th>
+<td><p>USB installation media that installs Jetson Linux to microSD or NVMe SSD</p></td>
+<td><p>GUI workflow for flashing and optional JetPack components</p></td>
+<td><p>Command-line workflow using Jetson Linux tools</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>Host PC</p></th>
+<td><p>Windows, macOS, or Linux computer to create USB media</p></td>
+<td><p>Ubuntu x86_64 host PC</p></td>
+<td><p>Ubuntu x86_64 host PC</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Target storage</p></th>
+<td><p>microSD card or NVMe SSD installed on the developer kit</p></td>
+<td><p>microSD card, NVMe SSD, or other supported target</p></td>
+<td><p>microSD card, NVMe SSD, or other supported target</p></td>
+</tr>
+<tr class="row-odd"><th class="stub"><p>Best for</p></th>
+<td><p>JetPack 7.2.1, for first-time setup without an Ubuntu host PC</p></td>
+<td><p>Guided setup, recovery, and JetPack component installation</p></td>
+<td><p>Automation and advanced flashing</p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Covered here</p></th>
+<td><p>See <a class="reference internal" href="quick_start.html"><span class="doc">Quick Start Guide</span></a></p></td>
+<td><p>Starter guidance below</p></td>
+<td><p>Starter guidance below</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="option-1-jetson-iso-installation-usb">
+<h3>Option 1. Jetson ISO Installation USB<a class="headerlink" href="#option-1-jetson-iso-installation-usb" title="Link to this heading">#</a></h3>
+<p><strong>Supported for JetPack 7.2 and later on Jetson Orin Nano Developer Kit. This guide uses JetPack 7.2.1 / Jetson Linux (L4T) r39.2.1.</strong></p>
+<p>This method is illustrated in <a class="reference internal" href="quick_start.html"><span class="doc">Quick Start Guide</span></a>.</p>
+</section>
+<section id="option-2-nvidia-sdk-manager">
+<h3>Option 2. NVIDIA SDK Manager<a class="headerlink" href="#option-2-nvidia-sdk-manager" title="Link to this heading">#</a></h3>
+<p>Use NVIDIA SDK Manager when you want a guided host-PC workflow for flashing Jetson Linux, updating firmware, and installing JetPack components.</p>
+<p>Choose SDK Manager when:</p>
+<ul class="simple">
+<li><p>You have an Ubuntu 20.04 or 22.04 x86_64 host PC available.</p></li>
+<li><p>You want to flash firmware and a supported JetPack release in one guided workflow.</p></li>
+<li><p>You want to install Jetson Linux directly to a NVMe SSD instead of using a microSD card.</p></li>
+<li><p>You need to recover or reflash a developer kit from Force Recovery Mode.</p></li>
+<li><p>You prefer a host-driven flow instead of Jetson ISO.</p></li>
+</ul>
+<section id="sdk-manager-toolbox">
+<h4>SDK Manager Toolbox<a class="headerlink" href="#sdk-manager-toolbox" title="Link to this heading">#</a></h4>
+<p>Prepare these items before starting the SDK Manager method.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Requirement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Host PC</p></td>
+<td><p>x86 PC running <strong>Ubuntu 22.04</strong> or <strong>Ubuntu 20.04</strong>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Target storage</p></td>
+<td><p>microSD card, 64GB or larger, or NVMe SSD.</p></td>
+</tr>
+<tr class="row-even"><td><p>Flashing supply</p></td>
+<td><p>USB cable for the USB-C port on Jetson Orin Nano Developer Kit and a jumper pin or metal paper clip.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Display or console</p></td>
+<td><p>DisplayPort monitor and USB keyboard, DisplayPort-to-HDMI display path and USB keyboard, or USB to TTL serial cable.</p></td>
+</tr>
+<tr class="row-even"><td><p>Account and network</p></td>
+<td><p>Internet access and an NVIDIA Developer Program account.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><a class="reference internal image-reference" href="_images/microsd_64gb.png"><img alt="microSD card" src="_images/microsd_64gb.png" style="width: 90px;" />
+</a>
+</td>
+<td><p><strong>microSD card:</strong> 64GB or larger.</p></td>
+</tr>
+<tr class="row-even"><td><a class="reference internal image-reference" href="_images/ssd_nvme_1tb.png"><img alt="NVMe SSD" src="_images/ssd_nvme_1tb.png" style="width: 260px;" />
+</a>
+</td>
+<td><p><strong>NVMe SSD:</strong> Recommended for better storage performance.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="overall-flow">
+<h4>Overall Flow<a class="headerlink" href="#overall-flow" title="Link to this heading">#</a></h4>
+<div data-mermaid="flowchart LR
+   startNode([Start])
+   install[&quot;0. Install SDK Manager&quot;]
+   connect[&quot;1. Connect target hardware&quot;]
+   select[&quot;2. Select software components&quot;]
+   download[&quot;3. Download on host PC&quot;]
+   flash[&quot;4. Flash&quot;]
+   boot[&quot;5. Boot and initial setup&quot;]
+   readyNode([Ready])
+
+   startNode --&gt; install --&gt; connect --&gt; select --&gt; download --&gt; flash --&gt; boot --&gt; readyNode"><div class="mermaid">
+            flowchart LR
+   startNode([Start])
+   install[&quot;0. Install SDK Manager&quot;]
+   connect[&quot;1. Connect target hardware&quot;]
+   select[&quot;2. Select software components&quot;]
+   download[&quot;3. Download on host PC&quot;]
+   flash[&quot;4. Flash&quot;]
+   boot[&quot;5. Boot and initial setup&quot;]
+   readyNode([Ready])
+
+   startNode --&gt; install --&gt; connect --&gt; select --&gt; download --&gt; flash --&gt; boot --&gt; readyNode
+        </div></div></section>
+<section id="install-sdk-manager">
+<h4>0. Install SDK Manager<a class="headerlink" href="#install-sdk-manager" title="Link to this heading">#</a></h4>
+<p>Install SDK Manager on the Ubuntu host PC. For more information, see the <a class="reference external" href="https://docs.nvidia.com/sdk-manager/">NVIDIA SDK Manager documentation</a> and the <a class="reference external" href="https://docs.nvidia.com/sdk-manager/download-run-sdkm/index.html">Download and Run SDK Manager</a> page.</p>
+<p>Select the tab that matches your Ubuntu host version.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+Ubuntu 22.04</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-keyring_1.1-1_all.deb
+sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>cuda-keyring_1.1-1_all.deb
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>sdkmanager
+</pre></div>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+Ubuntu 20.04</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/cuda-keyring_1.1-1_all.deb
+sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>cuda-keyring_1.1-1_all.deb
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>sdkmanager
+</pre></div>
+</div>
+</div>
+</div>
+<p>Launch SDK Manager:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sdkmanager
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">First time using SDK Manager</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">When using SDK Manager for the first time, log in with your NVIDIA Developer credentials. Select <strong>Stay logged in</strong>, then click <strong>LOGIN</strong>.</p>
+<a class="reference internal image-reference" href="_images/sdkm-login.png"><img alt="SDK Manager login screen" src="_images/sdkm-login.png" style="width: 45%;" />
+</a>
+<p class="sd-card-text">A browser window opens. Enter the email address registered with your NVIDIA Developer account.</p>
+<a class="reference internal image-reference" href="_images/sdkm-browser-login.png"><img alt="NVIDIA Developer browser login" src="_images/sdkm-browser-login.png" style="width: 45%;" />
+</a>
+<p class="sd-card-text">Two-factor authentication may appear.</p>
+<a class="reference internal image-reference" href="_images/sdkm-2fa-challenge.png"><img alt="Two-factor authentication challenge" src="_images/sdkm-2fa-challenge.png" style="width: 45%;" />
+</a>
+<p class="sd-card-text">After authentication, the browser redirects back to SDK Manager.</p>
+<a class="reference internal image-reference" href="_images/sdkm-login-redirect.png"><img alt="Browser redirect after authentication" src="_images/sdkm-login-redirect.png" style="width: 45%;" />
+</a>
+<p class="sd-card-text">SDK Manager completes the login.</p>
+<a class="reference internal image-reference" href="_images/sdkm-logging-in.png"><img alt="SDK Manager login in progress" src="_images/sdkm-logging-in.png" style="width: 45%;" />
+</a>
+</div>
+</details><p>After login completes, SDK Manager is ready.</p>
+<a class="reference internal image-reference" href="_images/sdkm-ready.png"><img alt="SDK Manager ready screen" src="_images/sdkm-ready.png" style="width: 65%;" />
+</a>
+</section>
+<section id="connect-the-target-hardware">
+<h4>1. Connect the Target Hardware<a class="headerlink" href="#connect-the-target-hardware" title="Link to this heading">#</a></h4>
+<p>After SDK Manager is running, connect Jetson Orin Nano Developer Kit to the Ubuntu host PC and power it on in Force Recovery Mode.</p>
+<ol class="arabic">
+<li><p>Connect Jetson Orin Nano Developer Kit to the host PC with a USB cable.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Connect the USB cable to the USB-C port on the developer kit carrier board.</p>
+</div>
+</li>
+<li><p>Short <strong>pin 9</strong> and <strong>pin 10</strong> of the <code class="docutils literal notranslate"><span class="pre">J14</span></code> header located below the Jetson module with a jumper pin, then insert the DC power supply plug into the DC jack to power on the developer kit.</p>
+<a class="reference internal image-reference" href="_images/sdkm-carrier-board-topview.png"><img alt="Jetson Orin Nano carrier board top view" src="_images/sdkm-carrier-board-topview.png" style="width: 65%;" />
+</a>
+<p>You can also use a metal paper clip.</p>
+<a class="reference internal image-reference" href="_images/sdkm-jumper-pins.png"><img alt="Jumper pins used for Force Recovery Mode" src="_images/sdkm-jumper-pins.png" style="width: 55%;" />
+</a>
+</li>
+<li><p>In SDK Manager, select <strong>Jetson Orin Nano [8GB developer kit version]</strong> and click <strong>OK</strong>.</p>
+<a class="reference internal image-reference" href="_images/sdkm-select-device.png"><img alt="SDK Manager device selection" src="_images/sdkm-select-device.png" style="width: 45%;" />
+</a>
+</li>
+<li><p>Clear <strong>Host Machine</strong> so only the Jetson target remains selected.</p>
+<a class="reference internal image-reference" href="_images/sdkm-target-selected.png"><img alt="SDK Manager target hardware selected" src="_images/sdkm-target-selected.png" style="width: 65%;" />
+</a>
+</li>
+<li><p>Click <strong>Continue</strong>.</p></li>
+</ol>
+</section>
+<section id="select-software-components-to-install">
+<h4>2. Select Software Components to Install<a class="headerlink" href="#select-software-components-to-install" title="Link to this heading">#</a></h4>
+<ol class="arabic">
+<li><p>Keep only <strong>Jetson Linux</strong> selected and clear the other components if you only want to flash the BSP.</p>
+<a class="reference internal image-reference" href="_images/sdkm-select-components.png"><img alt="SDK Manager component selection" src="_images/sdkm-select-components.png" style="width: 65%;" />
+</a>
+</li>
+<li><p>Select <strong>I accept the terms and conditions of the license agreements</strong>.</p></li>
+<li><p>Click <strong>Continue</strong>.</p></li>
+<li><p>Enter your host PC <code class="docutils literal notranslate"><span class="pre">sudo</span></code> password when prompted.</p>
+<a class="reference internal image-reference" href="_images/sdkm-sudo-password.png"><img alt="SDK Manager sudo password prompt" src="_images/sdkm-sudo-password.png" style="width: 45%;" />
+</a>
+</li>
+</ol>
+</section>
+<section id="download-on-host-pc">
+<h4>3. Download on Host PC<a class="headerlink" href="#download-on-host-pc" title="Link to this heading">#</a></h4>
+<ol class="arabic">
+<li><p>SDK Manager downloads the BSP package and root file system package.</p>
+<a class="reference internal image-reference" href="_images/sdkm-downloading.png"><img alt="SDK Manager downloading BSP and rootfs packages" src="_images/sdkm-downloading.png" style="width: 65%;" />
+</a>
+</li>
+<li><p>After downloads complete, SDK Manager extracts the packages and generates the images to flash.</p>
+<a class="reference internal image-reference" href="_images/sdkm-generating-images.png"><img alt="SDK Manager generating images" src="_images/sdkm-generating-images.png" style="width: 65%;" />
+</a>
+</li>
+<li><p>When the images are ready, SDK Manager opens the flashing prompt.</p>
+<a class="reference internal image-reference" href="_images/sdkm-ready-to-flash.png"><img alt="SDK Manager ready to flash prompt" src="_images/sdkm-ready-to-flash.png" style="width: 65%;" />
+</a>
+</li>
+</ol>
+</section>
+<section id="flash">
+<h4>4. Flash<a class="headerlink" href="#flash" title="Link to this heading">#</a></h4>
+<ol class="arabic">
+<li><p>In the flashing prompt, select <strong>Runtime</strong> for <strong>OEM Configuration</strong>.</p>
+<a class="reference internal image-reference" href="_images/sdkm-runtime-selection.png"><img alt="SDK Manager runtime OEM configuration selection" src="_images/sdkm-runtime-selection.png" style="width: 45%;" />
+</a>
+</li>
+<li><p>Select <strong>NVMe</strong> to flash Jetson Linux to a NVMe SSD, or select <strong>SD Card</strong> to flash to a microSD card.</p>
+<a class="reference internal image-reference" href="_images/sdkm-storage-selection.png"><img alt="SDK Manager storage selection" src="_images/sdkm-storage-selection.png" style="width: 45%;" />
+</a>
+</li>
+<li><p>Click <strong>Flash</strong>.</p>
+<a class="reference internal image-reference" href="_images/sdkm-flashing-started.png"><img alt="SDK Manager flashing started" src="_images/sdkm-flashing-started.png" style="width: 45%;" />
+</a>
+</li>
+<li><p>Watch the flash progress.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Details</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/sdkm-flash-progress-details.png"><img alt="SDK Manager flash progress details" src="_images/sdkm-flash-progress-details.png" style="width: 65%;" />
+</a>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-3">
+Terminal</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/sdkm-flash-progress-terminal.png"><img alt="SDK Manager flash progress terminal output" src="_images/sdkm-flash-progress-terminal.png" style="width: 65%;" />
+</a>
+</div>
+</div>
+</li>
+<li><p>Confirm that flashing completes successfully.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-4">
+Details</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/sdkm-flash-complete-details.png"><img alt="SDK Manager flash complete details" src="_images/sdkm-flash-complete-details.png" style="width: 65%;" />
+</a>
+</div>
+<input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-5">
+Terminal</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/sdkm-flash-complete-terminal.png"><img alt="SDK Manager flash complete terminal output" src="_images/sdkm-flash-complete-terminal.png" style="width: 65%;" />
+</a>
+</div>
+</div>
+</li>
+</ol>
+</section>
+<section id="boot-and-initial-setup">
+<h4>5. Boot and Initial Setup<a class="headerlink" href="#boot-and-initial-setup" title="Link to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p>Remove the jumper from the <code class="docutils literal notranslate"><span class="pre">J14</span></code> header if it is still installed.</p></li>
+<li><p>Connect display and input peripherals, or connect a USB to TTL serial cable for headless setup.</p></li>
+<li><p>Power cycle the developer kit by unplugging the power supply and plugging it back in.</p></li>
+<li><p>The developer kit boots Jetson Linux from the target storage selected in SDK Manager.</p></li>
+<li><p>Complete the initial software setup, also called <code class="docutils literal notranslate"><span class="pre">oem-config</span></code>.</p></li>
+</ol>
+</section>
+<section id="switch-to-maxn-super-mode">
+<h4>Switch to MAXN SUPER Mode<a class="headerlink" href="#switch-to-maxn-super-mode" title="Link to this heading">#</a></h4>
+<p>The default power mode on JetPack 6.2 or above is typically <strong>25W</strong>. To enable maximum performance:</p>
+<ol class="arabic simple">
+<li><p>Click the current power mode in the Ubuntu desktop top bar.</p></li>
+<li><p>Select <strong>Power Mode</strong>.</p></li>
+<li><p>Choose <strong>MAXN SUPER</strong>.</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/jons_power-mode-to-maxn-super.png"><img alt="Selecting MAXN SUPER power mode" src="_images/jons_power-mode-to-maxn-super.png" style="width: 30%;" />
+</a>
+</section>
+<section id="next-steps-for-sdk-manager-setup">
+<h4>Next Steps for SDK Manager Setup<a class="headerlink" href="#next-steps-for-sdk-manager-setup" title="Link to this heading">#</a></h4>
+<p>After Jetson Linux boots, use SDK Manager again if needed to install optional JetPack components such as CUDA, developer tools, samples, or additional runtime packages.</p>
+</section>
+</section>
+<section id="option-3-flash-script">
+<h3>Option 3. Flash Script<a class="headerlink" href="#option-3-flash-script" title="Link to this heading">#</a></h3>
+<p>Use the <a class="reference external" href="https://docs.nvidia.com/jetson/archives/r39.2.1/DeveloperGuide/SD/FlashingSupport.html">Jetson Linux flashing tools</a> when you need a command-line workflow.</p>
+<ol class="arabic simple">
+<li><p>Download the Jetson Linux Driver Package and sample root file system for the JetPack release you plan to use.</p></li>
+<li><p>Extract the Driver Package on an Ubuntu x86_64 host PC.</p></li>
+<li><p>Extract the sample root file system into <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/rootfs</span></code>.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">apply_binaries.sh</span></code> from <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra</span></code>.</p></li>
+<li><p>Put the developer kit into Force Recovery Mode.</p></li>
+<li><p>Run the appropriate flash command for the Jetson Orin Nano Developer Kit target.</p></li>
+</ol>
+<p>Refer to the <a class="reference external" href="https://docs.nvidia.com/jetson/archives/r39.2.1/DeveloperGuide/">Jetson Linux Developer Guide</a> for target names and detailed flashing commands.</p>
+</section>
+<section id="force-recovery-mode">
+<h3>Force Recovery Mode<a class="headerlink" href="#force-recovery-mode" title="Link to this heading">#</a></h3>
+<p>Force Recovery Mode is required when flashing the developer kit from a host PC.</p>
+<ol class="arabic simple">
+<li><p>Power off the developer kit.</p></li>
+<li><p>Press and hold the Force Recovery button.</p></li>
+<li><p>Connect power, or press the power button if needed.</p></li>
+<li><p>Release the Force Recovery button after the host PC detects the device.</p></li>
+</ol>
+<p>Use <code class="docutils literal notranslate"><span class="pre">lsusb</span></code> on the Ubuntu host PC to confirm that an NVIDIA USB device is present before starting the flash operation.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="quick_start.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Quick Start Guide</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="update_firmware.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">JetPack 6.x Update Path</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bsp-installation">BSP Installation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#installation-options">Installation Options</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-1-jetson-iso-installation-usb">Option 1. Jetson ISO Installation USB</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-2-nvidia-sdk-manager">Option 2. NVIDIA SDK Manager</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sdk-manager-toolbox">SDK Manager Toolbox</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#overall-flow">Overall Flow</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#install-sdk-manager">0. Install SDK Manager</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#connect-the-target-hardware">1. Connect the Target Hardware</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#select-software-components-to-install">2. Select Software Components to Install</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#download-on-host-pc">3. Download on Host PC</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flash">4. Flash</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#boot-and-initial-setup">5. Boot and Initial Setup</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#switch-to-maxn-super-mode">Switch to MAXN SUPER Mode</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps-for-sdk-manager-setup">Next Steps for SDK Manager Setup</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#option-3-flash-script">Option 3. Flash Script</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#force-recovery-mode">Force Recovery Mode</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Manage My Privacy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/preferences/start/">Do Not Sell or Share My Data</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Aug 13, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  <noscript><img src="https://docs.nvidia.com/akam/13/pixel_57202a6?a=dD03NWFlNmJkZDI0NDg4NGRkZTNmMTliODlkMmJmMjM5MTY1YTAyYTJkJmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+</html>

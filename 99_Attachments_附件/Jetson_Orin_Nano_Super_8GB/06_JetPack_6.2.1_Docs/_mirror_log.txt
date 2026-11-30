@@ -1,0 +1,8 @@
+start=https://docs.nvidia.com/jetson/jetpack/index.html
+prefix=https://docs.nvidia.com/jetson/jetpack/
+saved=5 errors=0
+index.html
+introduction/index.html
+release-notes/index.html
+install-setup/index.html
+eula/index.html

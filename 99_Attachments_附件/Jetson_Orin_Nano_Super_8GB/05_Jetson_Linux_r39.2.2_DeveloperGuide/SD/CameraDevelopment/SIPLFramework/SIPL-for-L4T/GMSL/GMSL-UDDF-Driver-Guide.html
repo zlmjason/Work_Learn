@@ -1,0 +1,1863 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Guide to Writing GMSL UDDF Drivers &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../../../../_static/modal-table.js"></script>
+    <script src="../../../../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide';</script>
+    <script src="../../../../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../../../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" />
+    <link rel="next" title="Integrating GMSL UDDF Drivers with SIPL" href="GMSL-SIPL-Integration.html" />
+    <link rel="prev" title="Directory Layout and Build" href="GMSL-Directory-Layout-Build.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../CameraDevelopment.html">Camera Development</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../SIPLFramework.html">SIPL Framework</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4 current active"><a class="current reference internal" href="#">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../CameraDevelopment.html" class="nav-link">Camera Development</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../SIPLFramework.html" class="nav-link">SIPL Framework</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="GMSLCameraDevelopment.html" class="nav-link">GMSL Camera Development Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Guide to Writing GMSL UDDF Drivers</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="guide-to-writing-gmsl-uddf-drivers">
+<span id="gmsl-uddf-driver-guide"></span><h1>Guide to Writing GMSL UDDF Drivers<a class="headerlink" href="#guide-to-writing-gmsl-uddf-drivers" title="Link to this heading">#</a></h1>
+<p>This guide explains how to implement UDDF drivers for GMSL camera systems. It covers all
+five driver types and uses runnable sample code drawn directly from
+<code class="docutils literal notranslate"><span class="pre">sipl/uddf/samples/drivers/gmsl/</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sipl/uddf/samples/drivers/gmslpower/</span></code>.</p>
+<p>Before reading this guide, you should be familiar with the UDDF driver model described in
+<a class="reference internal" href="../UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html#guide-to-write-uddf-drivers"><span class="std std-ref">Guide to Writing UDDF Drivers</span></a> and the GMSL topology described in
+<a class="reference internal" href="GMSL-Architecture-Overview.html#gmsl-architecture-overview"><span class="std std-ref">GMSL Architecture Overview</span></a>.</p>
+<nav class="contents local" id="on-this-page">
+<p class="topic-title">On this page</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview-of-driver-types" id="id6">Overview of Driver Types</a></p></li>
+<li><p><a class="reference internal" href="#deserializer-driver-igmsldeserializer" id="id7">Deserializer Driver (IGmslDeserializer)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#class-declaration" id="id8">Class Declaration</a></p></li>
+<li><p><a class="reference internal" href="#entrypoint-reference" id="id9">Entrypoint Reference</a></p></li>
+<li><p><a class="reference internal" href="#deserializercontext-fields" id="id10">DeserializerContext Fields</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#camera-module-driver-igmslmodulecontrol" id="id11">Camera Module Driver (IGmslModuleControl)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id1" id="id12">Class Declaration</a></p></li>
+<li><p><a class="reference internal" href="#id2" id="id13">Entrypoint Reference</a></p></li>
+<li><p><a class="reference internal" href="#stereo-fsync-hooks" id="id14">Stereo FSYNC Hooks</a></p></li>
+<li><p><a class="reference internal" href="#gmslmodulecontext-fields" id="id15">GmslModuleContext Fields</a></p></li>
+<li><p><a class="reference internal" href="#imodulecomponentaccess" id="id16">IModuleComponentAccess</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#serializer-sub-component-igmslserializer" id="id17">Serializer Sub-Component (IGmslSerializer)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#interface-methods" id="id18">Interface Methods</a></p></li>
+<li><p><a class="reference internal" href="#gmslserializercontext-fields" id="id19">GmslSerializerContext Fields</a></p></li>
+<li><p><a class="reference internal" href="#i2c-address-translation" id="id20">I2C Address Translation</a></p></li>
+<li><p><a class="reference internal" href="#runtime-address-remapping-hsli2caddress" id="id21">Runtime Address Remapping (hslI2cAddress)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#deserializer-power-driver-igmsldeserializerpowercontrol" id="id22">Deserializer Power Driver (IGmslDeserializerPowerControl)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id3" id="id23">Class Declaration</a></p></li>
+<li><p><a class="reference internal" href="#context-fields" id="id24">Context Fields</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#module-power-driver-igmslmodulepowercontrol" id="id25">Module Power Driver (IGmslModulePowerControl)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#id4" id="id26">Class Declaration</a></p></li>
+<li><p><a class="reference internal" href="#power-control-methods" id="id27">Power Control Methods</a></p></li>
+<li><p><a class="reference internal" href="#id5" id="id28">Context Fields</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#uddf-building-blocks-ubb" id="id29">UDDF Building Blocks (UBB)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#writing-a-module-driver-with-ubb" id="id30">Writing a Module Driver with UBB</a></p></li>
+<li><p><a class="reference internal" href="#extending-ubb-with-custom-component-types" id="id31">Extending UBB with Custom Component Types</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#driver-library-entry-point" id="id32">Driver Library Entry Point</a></p></li>
+<li><p><a class="reference internal" href="#checklist-for-gmsl-driver-development" id="id33">Checklist for GMSL Driver Development</a></p>
+<ul>
+<li><p><a class="reference internal" href="#interface-implementation" id="id34">Interface Implementation</a></p></li>
+<li><p><a class="reference internal" href="#hardware-access-and-hsl" id="id35">Hardware Access and HSL</a></p></li>
+<li><p><a class="reference internal" href="#discovery" id="id36">Discovery</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="overview-of-driver-types">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Overview of Driver Types</a><a class="headerlink" href="#overview-of-driver-types" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Driver Type</p></th>
+<th class="head"><p>Interface Header</p></th>
+<th class="head"><p>Context Struct</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Deserializer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uddf/ddi/interfaces/IGmslDeserializer.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DeserializerContext</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Camera module</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uddf/ddi/interfaces/IGmslModuleControl.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GmslModuleContext</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Serializer (sub-component)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uddf/ddi/interfaces/IGmslSerializer.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GmslSerializerContext</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Deserializer power</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uddf/ddi/interfaces/IGmslDeserializerPowerControl.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GmslDeserializerPowerControlContext</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Module power</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uddf/ddi/interfaces/IGmslModulePowerControl.hpp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GmslModulePowerControlContext</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All context structs provide two CDI handles, available at every entrypoint except
+<code class="docutils literal notranslate"><span class="pre">ConfigureDriver()</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hwAccess</span></code> (<code class="docutils literal notranslate"><span class="pre">uddf::cdi::IHardwareAccess*</span></code>) – hardware communication (I2C, GPIO, HSL).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">driverServices</span></code> (<code class="docutils literal notranslate"><span class="pre">uddf::cdi::IDriverServices*</span></code>) – logging.</p></li>
+</ul>
+<p>For <code class="docutils literal notranslate"><span class="pre">ConfigureDriver()</span></code>, <code class="docutils literal notranslate"><span class="pre">hwAccess</span></code> is <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> to prevent hardware access before
+the device table is established.</p>
+</section>
+<section id="deserializer-driver-igmsldeserializer">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Deserializer Driver (IGmslDeserializer)</a><a class="headerlink" href="#deserializer-driver-igmsldeserializer" title="Link to this heading">#</a></h2>
+<p>A deserializer driver controls a GMSL deserializer chip such as the MAX96712 or MAX96724.
+Your class inherits from both <code class="docutils literal notranslate"><span class="pre">uddf::ddi::IDriver</span></code> and
+<code class="docutils literal notranslate"><span class="pre">uddf::ddi::interfaces::IGmslDeserializer</span></code>.</p>
+<section id="class-declaration">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Class Declaration</a><a class="headerlink" href="#class-declaration" title="Link to this heading">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;uddf/ddi/IDriver.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;uddf/ddi/interfaces/IGmslDeserializer.hpp&quot;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">uddf</span><span class="o">::</span><span class="nn">ddi</span><span class="o">::</span><span class="nn">interfaces</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyDeserDriver</span><span class="w"> </span><span class="k">final</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">IDriver</span><span class="p">,</span>
+<span class="w">                            </span><span class="k">public</span><span class="w"> </span><span class="n">IGmslDeserializer</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">IInterface</span><span class="o">*</span><span class="w"> </span><span class="n">GetInterface</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">UUID</span><span class="o">&amp;</span><span class="w"> </span><span class="n">uuid</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">uuid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">IGmslDeserializer</span><span class="o">::</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">IGmslDeserializer</span><span class="o">*&gt;</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">ConfigureDriver</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                         </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DeviceTable</span><span class="o">&amp;</span><span class="w"> </span><span class="n">i2cDevices</span><span class="p">,</span>
+<span class="w">                         </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">GpioPinTable</span><span class="o">&amp;</span><span class="w"> </span><span class="n">gpioPins</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">ProbeHardware</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                       </span><span class="kt">bool</span><span class="w"> </span><span class="n">alreadyInitialized</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Init</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">InitWithSerializer</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                            </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">linkIndex</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">FinalizeInitWithSerializer</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                                    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">linkIndex</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">ControlLink</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                     </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">linkIndex</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">enableLink</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">CheckLinkLock</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                       </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">linkMask</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">GetErrorSize</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                      </span><span class="kt">size_t</span><span class="o">&amp;</span><span class="w"> </span><span class="n">maxErrorSize</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">GetErrorInfo</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                      </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">bufferSize</span><span class="p">,</span>
+<span class="w">                      </span><span class="kt">size_t</span><span class="o">&amp;</span><span class="w"> </span><span class="n">actualSize</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="o">&amp;</span><span class="w"> </span><span class="n">isRemoteError</span><span class="p">,</span>
+<span class="w">                      </span><span class="kt">uint8_t</span><span class="o">&amp;</span><span class="w"> </span><span class="n">linkErrorMask</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">StartStreaming</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                        </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">linkMask</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">StopStreaming</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                       </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">linkMask</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Deinit</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Reset</span><span class="p">(</span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="entrypoint-reference">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">Entrypoint Reference</a><a class="headerlink" href="#entrypoint-reference" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 62.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ConfigureDriver(context,</span> <span class="pre">i2cDevices,</span> <span class="pre">gpioPins)</span></code></p></td>
+<td><p><strong>First call.</strong> Register all I2C devices and GPIO pins in the output tables. Hardware
+access is not permitted (<code class="docutils literal notranslate"><span class="pre">context.hwAccess</span></code> is <code class="docutils literal notranslate"><span class="pre">nullptr</span></code>). Validate the
+configuration in <code class="docutils literal notranslate"><span class="pre">context.basicConfig</span></code> and return <code class="docutils literal notranslate"><span class="pre">false</span></code> to reject unsupported
+configurations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProbeHardware(context,</span> <span class="pre">alreadyInitialized)</span></code></p></td>
+<td><p>Verify the deserializer is present and is the expected hardware revision. When
+<code class="docutils literal notranslate"><span class="pre">alreadyInitialized</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code>, CBA has already set up the hardware; check state
+without re-initializing. <code class="docutils literal notranslate"><span class="pre">Init()</span></code> will not be called in this case.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Init(context)</span></code></p></td>
+<td><p>Perform full hardware initialization after a successful probe.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ControlLink(context,</span> <span class="pre">linkIndex,</span> <span class="pre">enableLink)</span></code></p></td>
+<td><p>Enable or disable a single GMSL link. Called before <code class="docutils literal notranslate"><span class="pre">SerInit()</span></code> to isolate one link.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">InitWithSerializer(context,</span> <span class="pre">linkIndex)</span></code></p></td>
+<td><p>Called after <code class="docutils literal notranslate"><span class="pre">IGmslSerializer::SerInit()</span></code> completes on <code class="docutils literal notranslate"><span class="pre">linkIndex</span></code>. The serializer
+is available at <code class="docutils literal notranslate"><span class="pre">context.initConfig.serializers[linkIndex]</span></code>. Use this for GPIO
+forwarding setup and initial diagnostic tests.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FinalizeInitWithSerializer(context,</span> <span class="pre">linkIndex)</span></code></p></td>
+<td><p>Called after all module elements on <code class="docutils literal notranslate"><span class="pre">linkIndex</span></code> are initialized. Other links may
+now be re-enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CheckLinkLock(context,</span> <span class="pre">linkMask)</span></code></p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">true</span></code> if all links set in <code class="docutils literal notranslate"><span class="pre">linkMask</span></code> (bit 0 = link 0) have achieved lock.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GetErrorSize(context,</span> <span class="pre">maxErrorSize)</span></code></p></td>
+<td><p>Populate <code class="docutils literal notranslate"><span class="pre">maxErrorSize</span></code> with the maximum buffer size that <code class="docutils literal notranslate"><span class="pre">GetErrorInfo()</span></code> may
+write. Required for safety-critical pre-allocated error buffers.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GetErrorInfo(context,</span> <span class="pre">buffer,</span> <span class="pre">bufferSize,</span> <span class="pre">actualSize,</span> <span class="pre">isRemoteError,</span> <span class="pre">linkErrorMask)</span></code></p></td>
+<td><p>Fill <code class="docutils literal notranslate"><span class="pre">buffer</span></code> with diagnostic error data. Set <code class="docutils literal notranslate"><span class="pre">isRemoteError</span></code> if a remote
+serializer fault is detected. Set bits in <code class="docutils literal notranslate"><span class="pre">linkErrorMask</span></code> for each link that
+has an error.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StartStreaming(context,</span> <span class="pre">linkMask)</span></code></p></td>
+<td><p>Start video streaming on the links in <code class="docutils literal notranslate"><span class="pre">linkMask</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StopStreaming(context,</span> <span class="pre">linkMask)</span></code></p></td>
+<td><p>Stop video streaming on the links in <code class="docutils literal notranslate"><span class="pre">linkMask</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Deinit(context)</span></code></p></td>
+<td><p>Shut down the deserializer hardware.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Reset(context)</span></code></p></td>
+<td><p>Reset to a known-good state equivalent to post-<code class="docutils literal notranslate"><span class="pre">Init()</span></code>. Called to recover from
+a failure that occurred after <code class="docutils literal notranslate"><span class="pre">Init()</span></code> succeeded.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="deserializercontext-fields">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">DeserializerContext Fields</a><a class="headerlink" href="#deserializercontext-fields" title="Link to this heading">#</a></h3>
+<p>The following fields are available at every entrypoint after <code class="docutils literal notranslate"><span class="pre">ConfigureDriver()</span></code>:</p>
+<p><code class="docutils literal notranslate"><span class="pre">context.basicConfig</span></code></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Deserializer driver name (for example, <code class="docutils literal notranslate"><span class="pre">&quot;Max96724GmslDeserializer&quot;</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i2cAddress</span></code></p></td>
+<td><p>I2C address of the deserializer chip.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i2cPortNum</span></code></p></td>
+<td><p>SoC I2C bus number.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">desI2CPort</span></code></p></td>
+<td><p>Deserializer-side I2C port number.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pwrPort</span></code></p></td>
+<td><p>Power port number.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">txPortNum</span></code></p></td>
+<td><p>TX port number (<code class="docutils literal notranslate"><span class="pre">UINT32_MAX</span></code> if unused).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">csiPort</span></code></p></td>
+<td><p>CSI port enum (<code class="docutils literal notranslate"><span class="pre">CSI_PORT_A</span></code>, <code class="docutils literal notranslate"><span class="pre">CSI_PORT_AB</span></code>, etc.).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">phyMode</span></code></p></td>
+<td><p>PHY mode: <code class="docutils literal notranslate"><span class="pre">PhyMode::DPHY</span></code> or <code class="docutils literal notranslate"><span class="pre">PhyMode::CPHY</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dphyRate</span></code> / <code class="docutils literal notranslate"><span class="pre">cphyRate</span></code></p></td>
+<td><p>PHY rates in kHz for each lane configuration index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fsyncMode</span></code></p></td>
+<td><p>Frame sync mode: <code class="docutils literal notranslate"><span class="pre">FsyncMode::EXTERNAL</span></code> or <code class="docutils literal notranslate"><span class="pre">FsyncMode::OSC_MANUAL</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dataType</span></code></p></td>
+<td><p>Image format: <code class="docutils literal notranslate"><span class="pre">RAW8</span></code>, <code class="docutils literal notranslate"><span class="pre">RAW10</span></code>, <code class="docutils literal notranslate"><span class="pre">RAW12</span></code>, <code class="docutils literal notranslate"><span class="pre">RAW16</span></code>, <code class="docutils literal notranslate"><span class="pre">RGB</span></code>, <code class="docutils literal notranslate"><span class="pre">YUV_8</span></code>, <code class="docutils literal notranslate"><span class="pre">YUV_10</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">replicationInfo</span></code></p></td>
+<td><p>Up to two optional <code class="docutils literal notranslate"><span class="pre">ReplicationEntry</span></code> pairs (source PHY → destination PHY).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">longCables</span></code> (non-safety only)</p></td>
+<td><p>Per-link long-cable flag array.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">context.initConfig</span></code> (available from <code class="docutils literal notranslate"><span class="pre">ProbeHardware()</span></code> onwards):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">linkMask</span></code></p></td>
+<td><p>Bitmask of active links.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">linkModes</span></code></p></td>
+<td><p>Per-link <code class="docutils literal notranslate"><span class="pre">DeserializerLinkModeConfig</span></code> (index and <code class="docutils literal notranslate"><span class="pre">DeserializerLinkMode</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">serializers</span></code></p></td>
+<td><p>Array of <code class="docutils literal notranslate"><span class="pre">ModuleComponent*</span></code> pointers, one per link. Use
+<code class="docutils literal notranslate"><span class="pre">interface_cast&lt;IGmslSerializer&gt;</span></code> to access the serializer interface.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isEmbeddedDataTypeEnabled</span></code></p></td>
+<td><p>Per-link flag indicating whether embedded data lines are active.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">numSensorsPerLink</span></code></p></td>
+<td><p>Number of sensors per link (for example, 2 for a HAWK dual-sensor module).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">moduleConfigObjects</span></code></p></td>
+<td><p>Per-link <code class="docutils literal notranslate"><span class="pre">IInterfaceProvider*</span></code> for deserializer-to-module configuration objects.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="camera-module-driver-igmslmodulecontrol">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Camera Module Driver (IGmslModuleControl)</a><a class="headerlink" href="#camera-module-driver-igmslmodulecontrol" title="Link to this heading">#</a></h2>
+<p>A camera module driver controls all hardware components on one camera module. It implements
+both <code class="docutils literal notranslate"><span class="pre">IGmslModuleControl</span></code> (lifecycle control) and <code class="docutils literal notranslate"><span class="pre">IModuleComponentAccess</span></code> (component
+enumeration).</p>
+<section id="id1">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Class Declaration</a><a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;uddf/ddi/IDriver.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;uddf/ddi/interfaces/IGmslModuleControl.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;uddf/ddi/interfaces/IModuleComponentAccess.hpp&quot;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">uddf</span><span class="o">::</span><span class="nn">ddi</span><span class="o">::</span><span class="nn">interfaces</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyModuleDriver</span><span class="w"> </span><span class="k">final</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">IDriver</span><span class="p">,</span>
+<span class="w">                             </span><span class="k">public</span><span class="w"> </span><span class="n">IGmslModuleControl</span><span class="p">,</span>
+<span class="w">                             </span><span class="k">public</span><span class="w"> </span><span class="n">IModuleComponentAccess</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">IInterface</span><span class="o">*</span><span class="w"> </span><span class="n">GetInterface</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">UUID</span><span class="o">&amp;</span><span class="w"> </span><span class="n">uuid</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">uuid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">IGmslModuleControl</span><span class="o">::</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">IGmslModuleControl</span><span class="o">*&gt;</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">uuid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">IModuleComponentAccess</span><span class="o">::</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">IModuleComponentAccess</span><span class="o">*&gt;</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// IGmslModuleControl</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">ConfigureDriver</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                         </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DeviceTable</span><span class="o">&amp;</span><span class="w"> </span><span class="n">i2cDevices</span><span class="p">,</span>
+<span class="w">                         </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">GpioPinTable</span><span class="o">&amp;</span><span class="w"> </span><span class="n">gpioPins</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">ProbeHardware</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                       </span><span class="kt">bool</span><span class="w"> </span><span class="n">alreadyInitialized</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Init</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">StartStreaming</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">StopStreaming</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Deinit</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Reset</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Authenticate</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">BeforePowerOff</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">AfterPowerOn</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// IModuleComponentAccess</span>
+<span class="w">    </span><span class="n">ModuleComponent</span><span class="o">*</span><span class="w"> </span><span class="nf">GetComponent</span><span class="p">(</span><span class="n">ModuleComponentType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span>
+<span class="w">                                  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">componentIndex</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="nf">GetComponentCount</span><span class="p">(</span><span class="n">ModuleComponentType</span><span class="w"> </span><span class="n">type</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Entrypoint Reference</a><a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 62.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ConfigureDriver(context,</span> <span class="pre">i2cDevices,</span> <span class="pre">gpioPins)</span></code></p></td>
+<td><p><strong>First call.</strong> Register I2C devices and GPIO pins. <code class="docutils literal notranslate"><span class="pre">context.hwAccess</span></code> is
+<code class="docutils literal notranslate"><span class="pre">nullptr</span></code>. Validate <code class="docutils literal notranslate"><span class="pre">context.config</span></code> and return <code class="docutils literal notranslate"><span class="pre">false</span></code> to reject.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AfterPowerOn(context)</span></code></p></td>
+<td><p>Called after the module power rail is enabled. Restore hardware state or perform
+post-power checks. Called before <code class="docutils literal notranslate"><span class="pre">ProbeHardware()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ProbeHardware(context,</span> <span class="pre">alreadyInitialized)</span></code></p></td>
+<td><p>Verify hardware identity. When <code class="docutils literal notranslate"><span class="pre">alreadyInitialized</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code>, verify state
+without reinitializing (<code class="docutils literal notranslate"><span class="pre">Init()</span></code> will not be called).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Init(context)</span></code></p></td>
+<td><p>Initialize the module hardware (typically delegates to serializer, sensor, and
+EEPROM sub-components in order).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">StartStreaming(context)</span></code></p></td>
+<td><p>Start sensor streaming.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">StopStreaming(context)</span></code></p></td>
+<td><p>Stop sensor streaming.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Authenticate(context)</span></code></p></td>
+<td><p>Perform hardware authentication. Return <code class="docutils literal notranslate"><span class="pre">true</span></code> if authentication is not required.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">BeforePowerOff(context)</span></code></p></td>
+<td><p>Prepare hardware for power removal.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Deinit(context)</span></code></p></td>
+<td><p>Shut down module hardware.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Reset(context)</span></code></p></td>
+<td><p>Reset to a known-good post-<code class="docutils literal notranslate"><span class="pre">Init()</span></code> state.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="stereo-fsync-hooks">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Stereo FSYNC Hooks</a><a class="headerlink" href="#stereo-fsync-hooks" title="Link to this heading">#</a></h3>
+<p>JetPack 7.2 adds public hooks for GMSL stereo external-FSYNC routing:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">IGmslModuleControl::GetModuleFsyncTxId()</span></code> lets a module driver report the
+serializer RX ID used for FSYNC routing. Return <code class="docutils literal notranslate"><span class="pre">0x1F</span></code> when the module does
+not require a specific route.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GmslSerializerContext::GmslSerializerConfig::useExternalFsync</span></code> tells the
+serializer driver to configure GPIO routing for external FSYNC.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DeserializerContext::InitConfig::fsyncTxIdPerLink</span></code> carries the per-link
+FSYNC TX ID to the deserializer driver during initialization.</p></li>
+</ul>
+</section>
+<section id="gmslmodulecontext-fields">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">GmslModuleContext Fields</a><a class="headerlink" href="#gmslmodulecontext-fields" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">context.config</span></code></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">linkIndex</span></code></p></td>
+<td><p>Zero-based link index this module is attached to on the deserializer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">csiPort</span></code></p></td>
+<td><p>CSI port assigned to this module.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fsyncMode</span></code></p></td>
+<td><p>Frame sync mode: <code class="docutils literal notranslate"><span class="pre">EXTERNAL</span></code> or <code class="docutils literal notranslate"><span class="pre">OSC_MANUAL</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sensorInfoList</span></code></p></td>
+<td><p>List of <code class="docutils literal notranslate"><span class="pre">SensorInfo</span></code> structs, one per sensor. Each provides <code class="docutils literal notranslate"><span class="pre">i2cAddress</span></code>,
+<code class="docutils literal notranslate"><span class="pre">resolution</span></code>, <code class="docutils literal notranslate"><span class="pre">pixelFormat</span></code>, <code class="docutils literal notranslate"><span class="pre">frameRate</span></code>, <code class="docutils literal notranslate"><span class="pre">isAuthEnabled</span></code>, and embedded
+line counts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deserConfigObject</span></code></p></td>
+<td><p>Optional <code class="docutils literal notranslate"><span class="pre">IInterfaceProvider*</span></code> from the deserializer driver. May be <code class="docutils literal notranslate"><span class="pre">nullptr</span></code>
+if the deserializer does not provide a config object, or during <code class="docutils literal notranslate"><span class="pre">ConfigureDriver()</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="imodulecomponentaccess">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">IModuleComponentAccess</a><a class="headerlink" href="#imodulecomponentaccess" title="Link to this heading">#</a></h3>
+<p>The camera HAL retrieves sub-components through <code class="docutils literal notranslate"><span class="pre">IModuleComponentAccess</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">compAccess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interface_cast</span><span class="o">&lt;</span><span class="n">IModuleComponentAccess</span><span class="o">&gt;</span><span class="p">(</span><span class="n">moduleDriver</span><span class="p">);</span>
+
+<span class="c1">// Retrieve the serializer</span>
+<span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">ser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interface_cast</span><span class="o">&lt;</span><span class="n">IGmslSerializer</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">    </span><span class="n">compAccess</span><span class="o">-&gt;</span><span class="n">GetComponent</span><span class="p">(</span><span class="n">MODULE_COMPONENT_SERIALIZER</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+
+<span class="c1">// Retrieve the first sensor</span>
+<span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">sensor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">interface_cast</span><span class="o">&lt;</span><span class="n">ICameraSensorControl</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">    </span><span class="n">compAccess</span><span class="o">-&gt;</span><span class="n">GetComponent</span><span class="p">(</span><span class="n">MODULE_COMPONENT_SENSOR</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>Standard component type constants are defined in <code class="docutils literal notranslate"><span class="pre">uddf/ddi/ModuleComponentTypes.hpp</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Constant</p></th>
+<th class="head"><p>Component type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MODULE_COMPONENT_SENSOR</span></code></p></td>
+<td><p>Camera sensor (<code class="docutils literal notranslate"><span class="pre">ICameraSensorControl</span></code>, <code class="docutils literal notranslate"><span class="pre">ICameraSensorInfo</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MODULE_COMPONENT_SERIALIZER</span></code></p></td>
+<td><p>GMSL serializer (<code class="docutils literal notranslate"><span class="pre">IGmslSerializer</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MODULE_COMPONENT_EEPROM</span></code></p></td>
+<td><p>EEPROM (<code class="docutils literal notranslate"><span class="pre">IEEPromAccess</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MODULE_COMPONENT_ILLUMINATOR</span></code></p></td>
+<td><p>IR illuminator or LED (custom interface)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="serializer-sub-component-igmslserializer">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">Serializer Sub-Component (IGmslSerializer)</a><a class="headerlink" href="#serializer-sub-component-igmslserializer" title="Link to this heading">#</a></h2>
+<p>The serializer is not a top-level UDDF driver. It is a sub-component of the camera module
+driver, returned by <code class="docutils literal notranslate"><span class="pre">IModuleComponentAccess::GetComponent(MODULE_COMPONENT_SERIALIZER,</span> <span class="pre">0)</span></code>.
+The SIPL camera HAL calls the serializer methods directly through <code class="docutils literal notranslate"><span class="pre">IGmslSerializer</span></code>.</p>
+<section id="interface-methods">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">Interface Methods</a><a class="headerlink" href="#interface-methods" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 42.0%" />
+<col style="width: 58.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SerGetInfo(info)</span></code></p></td>
+<td><p>Populate <code class="docutils literal notranslate"><span class="pre">info.model</span></code> with the serializer model string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SerInit(context)</span></code></p></td>
+<td><p>Initialize the serializer while the link is isolated. Set up I2C address
+translations from <code class="docutils literal notranslate"><span class="pre">context.config.addressTranslations</span></code>. This is step 2 of
+the serdes initialization sequence.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SerPrepareForModuleInit(context)</span></code></p></td>
+<td><p>Complete any remaining serializer setup before the rest of the module is
+initialized. This is step 4 of the serdes initialization sequence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SerFinalizeInit(context)</span></code></p></td>
+<td><p>Complete serializer initialization after all module elements are ready.
+This is step 7 of the serdes initialization sequence.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SerEnableErrorPin(context,</span> <span class="pre">enable)</span></code></p></td>
+<td><p>Enable or disable the ERRB error reporting pin.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SerConfigureGPIOForwarding(context,</span> <span class="pre">gpioForwarding)</span></code></p></td>
+<td><p>Configure GPIO forwarding between the deserializer and the camera module.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="gmslserializercontext-fields">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">GmslSerializerContext Fields</a><a class="headerlink" href="#gmslserializercontext-fields" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hwAccess</span></code></p></td>
+<td><p>Hardware access interface.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">driverServices</span></code></p></td>
+<td><p>Driver services interface.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">config.name</span></code></p></td>
+<td><p>Serializer name string.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">config.addressTranslations</span></code></p></td>
+<td><p>Vector of <code class="docutils literal notranslate"><span class="pre">AddressTranslation</span></code> structs, each mapping a <code class="docutils literal notranslate"><span class="pre">physicalAddress</span></code> to
+a <code class="docutils literal notranslate"><span class="pre">virtualAddress</span></code>. Apply these in <code class="docutils literal notranslate"><span class="pre">SerInit()</span></code> by programming the serializer’s
+address translation table.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="i2c-address-translation">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">I2C Address Translation</a><a class="headerlink" href="#i2c-address-translation" title="Link to this heading">#</a></h3>
+<p>GMSL serializers support I2C address translation so that multiple camera modules with
+devices at the same physical address can be programmed independently via unique virtual
+addresses. UDDF assigns virtual addresses automatically. Drivers must apply the translations
+provided in <code class="docutils literal notranslate"><span class="pre">context.config.addressTranslations</span></code> during <code class="docutils literal notranslate"><span class="pre">SerInit()</span></code>.</p>
+<p>By default, all I2C operations go through virtual address translation. To bypass virtual
+translation and use the physical address directly – necessary during serializer
+initialization before the translation table is set up – use the
+<code class="docutils literal notranslate"><span class="pre">I2CAddressMode</span></code> enum (from <code class="docutils literal notranslate"><span class="pre">CDITypes.hpp</span></code>):</p>
+<p><strong>Static HSL (PyHSL)</strong> – use the <code class="docutils literal notranslate"><span class="pre">no_virtual_address</span></code> flag:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Address used before virtual translations are configured</span>
+<span class="n">phys_ser</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="n">SER_PHYS_ADDR</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">&#39;ser_phys&#39;</span><span class="p">,</span> <span class="n">no_virtual_address</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Address used after virtual translations are configured</span>
+<span class="n">virt_ser</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="n">SER_VIRT_ADDR</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">&#39;ser_virt&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Raw ReadI2C</strong> – pass <code class="docutils literal notranslate"><span class="pre">I2CAddressMode::Physical</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">context</span><span class="p">.</span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">ReadI2C</span><span class="p">(</span><span class="n">deviceIdx</span><span class="p">,</span><span class="w"> </span><span class="n">offset</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span>
+<span class="w">                           </span><span class="n">uddf</span><span class="o">::</span><span class="n">cdi</span><span class="o">::</span><span class="n">I2CAddressMode</span><span class="o">::</span><span class="n">Physical</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><strong>Dynamic HSL</strong> – select the I2C builder by mode:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">seq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">GetDynamicSequence</span><span class="p">();</span>
+
+<span class="c1">// Physical address (bypass translation)</span>
+<span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">phys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seq</span><span class="p">.</span><span class="n">i2cBuilder</span><span class="p">(</span><span class="n">deviceIdx</span><span class="p">,</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">cdi</span><span class="o">::</span><span class="n">I2CAddressMode</span><span class="o">::</span><span class="n">Physical</span><span class="p">);</span>
+
+<span class="c1">// Virtual address (default, translation applied)</span>
+<span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">virt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">seq</span><span class="p">.</span><span class="n">i2cBuilder</span><span class="p">(</span><span class="n">deviceIdx</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Both <code class="docutils literal notranslate"><span class="pre">ReadI2C</span></code> and <code class="docutils literal notranslate"><span class="pre">i2cBuilder</span></code> default to <code class="docutils literal notranslate"><span class="pre">I2CAddressMode::Virtual</span></code>.</p>
+</section>
+<section id="runtime-address-remapping-hsli2caddress">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink">Runtime Address Remapping (hslI2cAddress)</a><a class="headerlink" href="#runtime-address-remapping-hsli2caddress" title="Link to this heading">#</a></h3>
+<p>When a device’s runtime I2C address differs from the address compiled into a PyHSL sequence
+(for example, a power loadswitch whose address varies across board revisions), use the
+optional <code class="docutils literal notranslate"><span class="pre">hslI2cAddress</span></code> field in the driver’s device table:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">i2cDevices</span><span class="p">.</span><span class="n">push_back</span><span class="p">({</span>
+<span class="w">    </span><span class="p">.</span><span class="n">i2cAddress</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x29</span><span class="p">,</span><span class="w">   </span><span class="c1">// Actual runtime address</span>
+<span class="w">    </span><span class="p">.</span><span class="n">hslI2cAddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x28</span><span class="p">,</span><span class="w">   </span><span class="c1">// Address used in PyHSL sequences</span>
+<span class="w">    </span><span class="p">.</span><span class="n">offsetWidth</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">dataWidth</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="p">});</span>
+</pre></div>
+</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">hslI2cAddress</span></code> is present, the camera HAL rewrites PyHSL sequences to use
+<code class="docutils literal notranslate"><span class="pre">i2cAddress</span></code> transparently.</p>
+</section>
+</section>
+<section id="deserializer-power-driver-igmsldeserializerpowercontrol">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">Deserializer Power Driver (IGmslDeserializerPowerControl)</a><a class="headerlink" href="#deserializer-power-driver-igmsldeserializerpowercontrol" title="Link to this heading">#</a></h2>
+<p>This optional driver controls the power rail for the deserializer chip. It is declared in
+<code class="docutils literal notranslate"><span class="pre">uddf/ddi/interfaces/IGmslDeserializerPowerControl.hpp</span></code>.</p>
+<section id="id3">
+<h3><a class="toc-backref" href="#id23" role="doc-backlink">Class Declaration</a><a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;uddf/ddi/IDriver.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;uddf/ddi/interfaces/IGmslDeserializerPowerControl.hpp&quot;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">uddf</span><span class="o">::</span><span class="nn">ddi</span><span class="o">::</span><span class="nn">interfaces</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyDeserPowerDriver</span><span class="w"> </span><span class="k">final</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">IDriver</span><span class="p">,</span>
+<span class="w">      </span><span class="k">public</span><span class="w"> </span><span class="n">IGmslDeserializerPowerControl</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">IInterface</span><span class="o">*</span><span class="w"> </span><span class="n">GetInterface</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">UUID</span><span class="o">&amp;</span><span class="w"> </span><span class="n">uuid</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">uuid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">IGmslDeserializerPowerControl</span><span class="o">::</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">IGmslDeserializerPowerControl</span><span class="o">*&gt;</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">ConfigureDriver</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">GmslDeserializerPowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">        </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DeviceTable</span><span class="o">&amp;</span><span class="w"> </span><span class="n">i2cDevices</span><span class="p">,</span>
+<span class="w">        </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">GpioPinTable</span><span class="o">&amp;</span><span class="w"> </span><span class="n">gpioPins</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">ProbeHardware</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">GmslDeserializerPowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">alreadyInitialized</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Init</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslDeserializerPowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Deinit</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslDeserializerPowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Reset</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslDeserializerPowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">EnablePower</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">GmslDeserializerPowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">DisablePower</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">GmslDeserializerPowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="context-fields">
+<h3><a class="toc-backref" href="#id24" role="doc-backlink">Context Fields</a><a class="headerlink" href="#context-fields" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">context.config</span></code></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">busNumber</span></code></p></td>
+<td><p>I2C bus number the deserializer is on. Valid range: 0–15 for hardware buses,
+255 for simulator.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gpioPinIndex</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">std::optional&lt;uint32_t&gt;</span></code>. When present, a GPIO pin controls the deserializer
+power supply (direct GPIO backend). When absent, an I/O expander is used.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On NVIDIA Orin, both an I/O expander and direct GPIO control are supported. On NVIDIA
+Thor, only direct GPIO control is available (no I/O expander).</p>
+</div>
+</section>
+</section>
+<section id="module-power-driver-igmslmodulepowercontrol">
+<h2><a class="toc-backref" href="#id25" role="doc-backlink">Module Power Driver (IGmslModulePowerControl)</a><a class="headerlink" href="#module-power-driver-igmslmodulepowercontrol" title="Link to this heading">#</a></h2>
+<p>This optional driver controls power for individual camera modules on a single deserializer.
+It is declared in <code class="docutils literal notranslate"><span class="pre">uddf/ddi/interfaces/IGmslModulePowerControl.hpp</span></code>.</p>
+<section id="id4">
+<h3><a class="toc-backref" href="#id26" role="doc-backlink">Class Declaration</a><a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;uddf/ddi/IDriver.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;uddf/ddi/interfaces/IGmslModulePowerControl.hpp&quot;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">uddf</span><span class="o">::</span><span class="nn">ddi</span><span class="o">::</span><span class="nn">interfaces</span><span class="p">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyModulePowerDriver</span><span class="w"> </span><span class="k">final</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">IDriver</span><span class="p">,</span>
+<span class="w">      </span><span class="k">public</span><span class="w"> </span><span class="n">IGmslModulePowerControl</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">IInterface</span><span class="o">*</span><span class="w"> </span><span class="n">GetInterface</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">UUID</span><span class="o">&amp;</span><span class="w"> </span><span class="n">uuid</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">uuid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">IGmslModulePowerControl</span><span class="o">::</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">IGmslModulePowerControl</span><span class="o">*&gt;</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">ConfigureDriver</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">GmslModulePowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">        </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DeviceTable</span><span class="o">&amp;</span><span class="w"> </span><span class="n">i2cDevices</span><span class="p">,</span>
+<span class="w">        </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">GpioPinTable</span><span class="o">&amp;</span><span class="w"> </span><span class="n">gpioPins</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">ProbeHardware</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">GmslModulePowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">alreadyInitialized</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Init</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModulePowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Deinit</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModulePowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Reset</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModulePowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">EnableModulePower</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">GmslModulePowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">        </span><span class="kt">size_t</span><span class="w"> </span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">DisableModulePower</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">GmslModulePowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">        </span><span class="kt">size_t</span><span class="w"> </span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">EnableModulePowerMask</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">GmslModulePowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">        </span><span class="kt">size_t</span><span class="w"> </span><span class="n">mask</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">DisableModulePowerMask</span><span class="p">(</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">GmslModulePowerControlContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">        </span><span class="kt">size_t</span><span class="w"> </span><span class="n">mask</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+<section id="power-control-methods">
+<h3><a class="toc-backref" href="#id27" role="doc-backlink">Power Control Methods</a><a class="headerlink" href="#power-control-methods" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EnableModulePower(context,</span> <span class="pre">index)</span></code></p></td>
+<td><p>Enable power for the module at zero-based <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DisableModulePower(context,</span> <span class="pre">index)</span></code></p></td>
+<td><p>Disable power for the module at zero-based <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EnableModulePowerMask(context,</span> <span class="pre">mask)</span></code></p></td>
+<td><p>Enable power for all modules whose bit is set in <code class="docutils literal notranslate"><span class="pre">mask</span></code> (bit 0 = module 0).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DisableModulePowerMask(context,</span> <span class="pre">mask)</span></code></p></td>
+<td><p>Disable power for all modules whose bit is set in <code class="docutils literal notranslate"><span class="pre">mask</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="id5">
+<h3><a class="toc-backref" href="#id28" role="doc-backlink">Context Fields</a><a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">context.config.i2cAddress</span></code> — the native I2C address of the module power control device
+(for example, a MAX20087 load switch).</p>
+</section>
+</section>
+<section id="uddf-building-blocks-ubb">
+<h2><a class="toc-backref" href="#id29" role="doc-backlink">UDDF Building Blocks (UBB)</a><a class="headerlink" href="#uddf-building-blocks-ubb" title="Link to this heading">#</a></h2>
+<p>UBB is an optional convenience layer that reduces boilerplate for standard GMSL module
+drivers. It handles interface routing, component registration, device table aggregation, and
+lifecycle ordering automatically. UBB does not change the UDDF DDI interfaces; it is purely
+a thin wrapper.</p>
+<p>UBB header files are located under <code class="docutils literal notranslate"><span class="pre">uddf/drivers/common/</span></code> and <code class="docutils literal notranslate"><span class="pre">uddf/coSerDes/common/</span></code>.</p>
+<p><strong>When to use UBB:</strong> Your module follows the standard—one serializer, one or more
+sensors, optional EEPROM—and you want to focus on hardware-specific logic rather than
+boilerplate.</p>
+<p><strong>When to use raw DDI:</strong> You need non-standard <code class="docutils literal notranslate"><span class="pre">GetInterface()</span></code> routing, multiple
+serializers on one module, or a lifecycle ordering that differs from the built-in UBB order.</p>
+<section id="writing-a-module-driver-with-ubb">
+<h3><a class="toc-backref" href="#id30" role="doc-backlink">Writing a Module Driver with UBB</a><a class="headerlink" href="#writing-a-module-driver-with-ubb" title="Link to this heading">#</a></h3>
+<p>Step 1 – Derive component classes from the UBB bases:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;common/SensorUbb.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;common/SerializerUbb.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;common/EepromUbb.hpp&quot;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyCamSensor</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">gmslubb</span><span class="o">::</span><span class="n">SensorUbb</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">MyCamSensor</span><span class="p">(</span><span class="n">GmslModuleContext</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">SensorUbb</span><span class="p">(</span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">GetName</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;MyCam-sensor&quot;</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">Configure</span><span class="p">(</span><span class="n">GmslModuleContext</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w">  </span><span class="c1">// validate config fields here</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DeviceTable</span><span class="w"> </span><span class="n">GetDeviceTable</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{{</span><span class="w"> </span><span class="p">.</span><span class="n">i2cAddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1A</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">offsetWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">dataWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}};</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">GpioPinTable</span><span class="w"> </span><span class="n">GetGpioPinTable</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Implement ICameraSensorControl, ICameraSensorInfo, etc.</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>Step 2 – Derive the module driver from <code class="docutils literal notranslate"><span class="pre">ModuleUbb</span></code> and implement <code class="docutils literal notranslate"><span class="pre">doCreateUbbObjects()</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;common/ModuleUbb.hpp&quot;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyCamModuleDriver</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">gmslubb</span><span class="o">::</span><span class="n">ModuleUbb</span><span class="w"> </span><span class="p">{</span>
+<span class="k">protected</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">doCreateUbbObjects</span><span class="p">(</span>
+<span class="w">        </span><span class="n">GmslModuleContext</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">addSensorUbb</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">MyCamSensor</span><span class="o">&gt;</span><span class="p">(</span><span class="n">config</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">               </span><span class="n">addEepromUbb</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">MyCamEeprom</span><span class="o">&gt;</span><span class="p">(</span><span class="n">config</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">               </span><span class="n">addSerializerUbb</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">MyCamSerializer</span><span class="o">&gt;</span><span class="p">(</span><span class="n">config</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>Component initialization order matches the <code class="docutils literal notranslate"><span class="pre">addXxxUbb()</span></code> call order.
+<code class="docutils literal notranslate"><span class="pre">Deinit()</span></code> runs in reverse order automatically.</p>
+<p>Step 3 – Override hooks as needed:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Override ProbeHardware to run serializer GPIO setup before sensor probing</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">MyCamModuleDriver::ProbeHardware</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">alreadyInitialized</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m_serializerUbb</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">GmslSerializerContext</span><span class="w"> </span><span class="n">serCtx</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">        </span><span class="n">serCtx</span><span class="p">.</span><span class="n">hwAccess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">hwAccess</span><span class="p">;</span>
+<span class="w">        </span><span class="n">serCtx</span><span class="p">.</span><span class="n">driverServices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">driverServices</span><span class="p">;</span>
+<span class="w">        </span><span class="n">m_serializerUbb</span><span class="o">-&gt;</span><span class="n">SetGPIOLevel</span><span class="p">(</span><span class="n">serCtx</span><span class="p">,</span><span class="w"> </span><span class="n">FSYNC_GPIO</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ModuleUbb</span><span class="o">::</span><span class="n">ProbeHardware</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">alreadyInitialized</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// Override doPreInit to read EEPROM part name before sensor init</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">MyCamModuleDriver::doPreInit</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">GmslModuleContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">m_eepromUbbObjects</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">m_eepromUbbObjects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">PrintNvidiaCameraPartName</span><span class="p">(</span><span class="n">context</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Available UBB lifecycle hooks:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Hook</p></th>
+<th class="head"><p>When to use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doCreateUbbObjects()</span></code> <strong>(required)</strong></p></td>
+<td><p>Create and register component objects. Called during <code class="docutils literal notranslate"><span class="pre">ConfigureDriver()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ProbeHardware()</span></code> override</p></td>
+<td><p>Pre-probe work such as serializer GPIO setup.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doPreInit()</span></code> override</p></td>
+<td><p>Cross-component logic before individual component <code class="docutils literal notranslate"><span class="pre">Init()</span></code> calls.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">doPostInit()</span></code> override</p></td>
+<td><p>Cross-component logic after all components have initialized.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">SerializerUbb</span></code> declares <code class="docutils literal notranslate"><span class="pre">ProbeHardware()</span></code> and <code class="docutils literal notranslate"><span class="pre">Init()</span></code> as <code class="docutils literal notranslate"><span class="pre">override</span> <span class="pre">final</span></code>
+returning <code class="docutils literal notranslate"><span class="pre">true</span></code>. The serializer lifecycle is driven by the serdes initialization sequence
+through <code class="docutils literal notranslate"><span class="pre">IGmslSerializer</span></code>, not by the module driver directly.</p>
+</section>
+<section id="extending-ubb-with-custom-component-types">
+<h3><a class="toc-backref" href="#id31" role="doc-backlink">Extending UBB with Custom Component Types</a><a class="headerlink" href="#extending-ubb-with-custom-component-types" title="Link to this heading">#</a></h3>
+<p>For components beyond sensor/serializer/EEPROM (such as illuminators or IMUs), derive from
+<code class="docutils literal notranslate"><span class="pre">DeviceUbb</span></code> and register with <code class="docutils literal notranslate"><span class="pre">addUbb()</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyCamIlluminator</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">gmslubb</span><span class="o">::</span><span class="n">DeviceUbb</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">MyCamIlluminator</span><span class="p">(</span><span class="n">GmslModuleContext</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">DeviceUbb</span><span class="p">(</span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">GetName</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;MyCam-illuminator&quot;</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">Configure</span><span class="p">(</span><span class="n">GmslModuleContext</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DeviceTable</span><span class="w"> </span><span class="n">GetDeviceTable</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{{</span><span class="w"> </span><span class="p">.</span><span class="n">i2cAddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x60</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">offsetWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">dataWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}};</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">GpioPinTable</span><span class="w"> </span><span class="n">GetGpioPinTable</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">{};</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">ProbeHardware</span><span class="p">(</span><span class="n">GmslModuleContext</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ctx</span><span class="p">,</span>
+<span class="w">                       </span><span class="kt">bool</span><span class="w"> </span><span class="n">alreadyInit</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">Init</span><span class="p">(</span><span class="n">GmslModuleContext</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ctx</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="c1">// In doCreateUbbObjects():</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">doCreateUbbObjects</span><span class="p">(</span><span class="n">GmslModuleContext</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">addSensorUbb</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">MyCamSensor</span><span class="o">&gt;</span><span class="p">(</span><span class="n">config</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">           </span><span class="n">addSerializerUbb</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">MyCamSerializer</span><span class="o">&gt;</span><span class="p">(</span><span class="n">config</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">           </span><span class="n">addUbb</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">MyCamIlluminator</span><span class="o">&gt;</span><span class="p">(</span><span class="n">config</span><span class="p">),</span>
+<span class="w">                  </span><span class="n">MODULE_COMPONENT_ILLUMINATOR</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="driver-library-entry-point">
+<h2><a class="toc-backref" href="#id32" role="doc-backlink">Driver Library Entry Point</a><a class="headerlink" href="#driver-library-entry-point" title="Link to this heading">#</a></h2>
+<p>Package all your drivers into a shared library that exports <code class="docutils literal notranslate"><span class="pre">uddf_discover_drivers()</span></code>.
+A single library may expose any combination of deserializer, module, and power drivers.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;uddf/ddi/discovery.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MyDeserDriver.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MyModuleDriver.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MyDeserPowerDriver.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MyModulePowerDriver.hpp&quot;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DriverInfo</span><span class="w"> </span><span class="n">g_deserInfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">name</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;MyGmslDeserializer&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;MAX96724 deserializer driver for MyCam platform&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">vendor</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;MyCorp&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">revision</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DriverInfo</span><span class="w"> </span><span class="n">g_moduleInfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">name</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;MyCamModule&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Camera module driver for MyCam sensors&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">vendor</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;MyCorp&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">revision</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;1.0.0&quot;</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">MyCamEnumerator</span><span class="w"> </span><span class="k">final</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">IDriverEnumerator</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">GetName</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;MyCamProvider&quot;</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">GetDriverCount</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DriverInfo</span><span class="o">*</span><span class="w"> </span><span class="n">GetDriverInfo</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_deserInfo</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_moduleInfo</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">IDriver</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CreateDriver</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">MyDeserDriver</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">MyModuleDriver</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">extern</span><span class="w"> </span><span class="s">&quot;C&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DriverEnumeratorPtr</span><span class="w"> </span><span class="nf">uddf_discover_drivers</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">MyCamEnumerator</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code> field is the key used to match your driver to JSON configuration
+entries. See <a class="reference internal" href="GMSL-SIPL-Integration.html#gmsl-sipl-integration"><span class="std std-ref">Integrating GMSL UDDF Drivers with SIPL</span></a> for the exact matching rules.</p>
+</section>
+<section id="checklist-for-gmsl-driver-development">
+<h2><a class="toc-backref" href="#id33" role="doc-backlink">Checklist for GMSL Driver Development</a><a class="headerlink" href="#checklist-for-gmsl-driver-development" title="Link to this heading">#</a></h2>
+<section id="interface-implementation">
+<h3><a class="toc-backref" href="#id34" role="doc-backlink">Interface Implementation</a><a class="headerlink" href="#interface-implementation" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Inherit from <code class="docutils literal notranslate"><span class="pre">IDriver</span></code> and implement <code class="docutils literal notranslate"><span class="pre">GetInterface()</span></code>, returning the correct interface
+pointer for each UUID your driver handles and <code class="docutils literal notranslate"><span class="pre">nullptr</span></code> for all others.</p></li>
+<li><p>Implement all pure virtual methods of <code class="docutils literal notranslate"><span class="pre">IGmslDeserializer</span></code> or <code class="docutils literal notranslate"><span class="pre">IGmslModuleControl</span></code>.
+Methods that are not applicable to your hardware should return <code class="docutils literal notranslate"><span class="pre">true</span></code> as a no-op.</p></li>
+<li><p>For the module driver, also implement <code class="docutils literal notranslate"><span class="pre">IModuleComponentAccess</span></code>.</p></li>
+<li><p>Expose the serializer sub-component via <code class="docutils literal notranslate"><span class="pre">GetComponent(MODULE_COMPONENT_SERIALIZER,</span> <span class="pre">0)</span></code>.</p></li>
+</ul>
+</section>
+<section id="hardware-access-and-hsl">
+<h3><a class="toc-backref" href="#id35" role="doc-backlink">Hardware Access and HSL</a><a class="headerlink" href="#hardware-access-and-hsl" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Register all I2C devices and GPIO pins in <code class="docutils literal notranslate"><span class="pre">ConfigureDriver()</span></code> before returning.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">no_virtual_address=True</span></code> in PyHSL and <code class="docutils literal notranslate"><span class="pre">I2CAddressMode::Physical</span></code> in raw reads
+for any device that must be addressed before virtual translations are configured.</p></li>
+<li><p>Apply all <code class="docutils literal notranslate"><span class="pre">AddressTranslation</span></code> entries from <code class="docutils literal notranslate"><span class="pre">context.config.addressTranslations</span></code> in
+<code class="docutils literal notranslate"><span class="pre">SerInit()</span></code>.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">hslI2cAddress</span></code> in the device table when the runtime I2C address differs from the
+PyHSL sequence address.</p></li>
+<li><p>Never throw C++ exceptions from any entrypoint.</p></li>
+<li><p>Do not access <code class="docutils literal notranslate"><span class="pre">context.hwAccess</span></code> from <code class="docutils literal notranslate"><span class="pre">ConfigureDriver()</span></code>; it will be <code class="docutils literal notranslate"><span class="pre">nullptr</span></code>.</p></li>
+</ul>
+</section>
+<section id="discovery">
+<h3><a class="toc-backref" href="#id36" role="doc-backlink">Discovery</a><a class="headerlink" href="#discovery" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Export <code class="docutils literal notranslate"><span class="pre">uddf_discover_drivers()</span></code> with C linkage.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code> to a string that exactly matches the <code class="docutils literal notranslate"><span class="pre">deserInfo.name</span></code>,
+<code class="docutils literal notranslate"><span class="pre">serInfo.name</span></code>, or <code class="docutils literal notranslate"><span class="pre">powerControlInfo.deserializerInfo.name</span></code> / <code class="docutils literal notranslate"><span class="pre">moduleInfo.name</span></code>
+fields in your JSON configuration files (case-sensitive).</p></li>
+<li><p>Install the compiled shared library to <code class="docutils literal notranslate"><span class="pre">/usr/lib/nvsipl_drv</span></code>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="GMSL-Directory-Layout-Build.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Directory Layout and Build</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="GMSL-SIPL-Integration.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Integrating GMSL UDDF Drivers with SIPL</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview-of-driver-types">Overview of Driver Types</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deserializer-driver-igmsldeserializer">Deserializer Driver (IGmslDeserializer)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#class-declaration">Class Declaration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#entrypoint-reference">Entrypoint Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deserializercontext-fields">DeserializerContext Fields</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#camera-module-driver-igmslmodulecontrol">Camera Module Driver (IGmslModuleControl)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Class Declaration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Entrypoint Reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stereo-fsync-hooks">Stereo FSYNC Hooks</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gmslmodulecontext-fields">GmslModuleContext Fields</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imodulecomponentaccess">IModuleComponentAccess</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#serializer-sub-component-igmslserializer">Serializer Sub-Component (IGmslSerializer)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-methods">Interface Methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gmslserializercontext-fields">GmslSerializerContext Fields</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#i2c-address-translation">I2C Address Translation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#runtime-address-remapping-hsli2caddress">Runtime Address Remapping (hslI2cAddress)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deserializer-power-driver-igmsldeserializerpowercontrol">Deserializer Power Driver (IGmslDeserializerPowerControl)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Class Declaration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#context-fields">Context Fields</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-power-driver-igmslmodulepowercontrol">Module Power Driver (IGmslModulePowerControl)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Class Declaration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#power-control-methods">Power Control Methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Context Fields</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uddf-building-blocks-ubb">UDDF Building Blocks (UBB)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-a-module-driver-with-ubb">Writing a Module Driver with UBB</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extending-ubb-with-custom-component-types">Extending UBB with Custom Component Types</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#driver-library-entry-point">Driver Library Entry Point</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checklist-for-gmsl-driver-development">Checklist for GMSL Driver Development</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interface-implementation">Interface Implementation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hardware-access-and-hsl">Hardware Access and HSL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discovery">Discovery</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

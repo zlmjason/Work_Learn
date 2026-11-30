@@ -1,0 +1,1742 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>AF_XDP Zero-Copy Ethernet Validation &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../_static/modal-table.js"></script>
+    <script src="../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/Kernel/AF_XDP';</script>
+    <script src="../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Kernel Boot Time Optimization" href="KernelBootTimeOptimization.html" />
+    <link rel="prev" title="Enable 25 Gigabit Ethernet on QSFP Port" href="Enable25GbEthernetOnQSFP.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../Kernel.html">Kernel</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../CameraDevelopment.html">Camera Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../CameraDevelopment/CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPLFramework.html">SIPL Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../Kernel.html" class="nav-link">Kernel</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">AF_XDP Zero-Copy Ethernet Validation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="af-xdp-zero-copy-ethernet-validation">
+<h1>AF_XDP Zero-Copy Ethernet Validation<a class="headerlink" href="#af-xdp-zero-copy-ethernet-validation" title="Link to this heading">#</a></h1>
+<p>AF_XDP is a Linux socket interface for sending and receiving packets through
+XDP with low overhead. In zero-copy mode, packet buffers are shared between the
+application and the Ethernet driver, avoiding the normal socket-buffer copy in
+the data path.</p>
+<p>On Jetson AGX Thor, AF_XDP zero-copy was validated on the MGBE interface for
+high-throughput packet processing and motor-control style latency workloads.
+This page describes what was tested, how it was tested, and the measured
+results.</p>
+<p>The AF_XDP support described on this page is available in JetPack 7.2.2 and
+later.</p>
+<section id="validated-functionality">
+<h2>Validated Functionality<a class="headerlink" href="#validated-functionality" title="Link to this heading">#</a></h2>
+<p>The validation covered the native XDP and AF_XDP support added to the NVIDIA
+MGBE Ethernet driver:</p>
+<ul class="simple">
+<li><p>XDP program attach and detach support.</p></li>
+<li><p>XDP actions for <code class="docutils literal notranslate"><span class="pre">XDP_PASS</span></code>, <code class="docutils literal notranslate"><span class="pre">XDP_DROP</span></code>, and <code class="docutils literal notranslate"><span class="pre">XDP_REDIRECT</span></code>.</p></li>
+<li><p>AF_XDP zero-copy receive and transmit support.</p></li>
+<li><p>AF_XDP queue setup, UMEM validation, DMA mapping, and teardown handling.</p></li>
+<li><p>Transmit doorbell batching for AF_XDP zero-copy TX.</p></li>
+</ul>
+<p>The transmit batching keeps descriptor ownership ordering intact, but reduces
+how often the driver has to notify hardware. In simple terms, each packet still
+gets a valid descriptor, but the hardware doorbell update can be amortized
+across a small batch.</p>
+</section>
+<section id="test-topology">
+<h2>Test Topology<a class="headerlink" href="#test-topology" title="Link to this heading">#</a></h2>
+<p>The validation used a Jetson AGX Thor device under test connected back-to-back
+to a Linux host:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Configuration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Device under test</p></td>
+<td><p>Jetson AGX Thor running Jetson Linux with MGBE AF_XDP support</p></td>
+</tr>
+<tr class="row-odd"><td><p>DUT Ethernet port</p></td>
+<td><p>MGBE, tested with one AF_XDP queue</p></td>
+</tr>
+<tr class="row-even"><td><p>Peer</p></td>
+<td><p>Linux host with a 10 GbE port</p></td>
+</tr>
+<tr class="row-odd"><td><p>Link</p></td>
+<td><p>10 Gbps full duplex</p></td>
+</tr>
+<tr class="row-even"><td><p>Traffic model</p></td>
+<td><p>TX and RX, zero-copy, blocking poll and busy poll</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For performance testing, a single AF_XDP queue was used. RSS was configured so
+the test traffic reached the queue used by the AF_XDP socket.</p>
+</section>
+<section id="software-and-package-requirements">
+<h2>Software and Package Requirements<a class="headerlink" href="#software-and-package-requirements" title="Link to this heading">#</a></h2>
+<p>The performance setup has two endpoints: the Jetson device under test (DUT)
+and a Linux traffic-generator host. The automation controller can be the same
+machine as the traffic-generator host.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>System</p></th>
+<th class="head"><p>Required tools and packages</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Linux host/controller</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python3</span></code>, <code class="docutils literal notranslate"><span class="pre">openssh-client</span></code>, <code class="docutils literal notranslate"><span class="pre">sshpass</span></code>, <code class="docutils literal notranslate"><span class="pre">ethtool</span></code>,
+<code class="docutils literal notranslate"><span class="pre">iproute2</span></code>, <code class="docutils literal notranslate"><span class="pre">iputils-ping</span></code>, <code class="docutils literal notranslate"><span class="pre">kmod</span></code>, and <code class="docutils literal notranslate"><span class="pre">file</span></code></p></td>
+<td><p>Runs the sweep, controls both endpoints, configures the link, and
+collects results. <code class="docutils literal notranslate"><span class="pre">sshpass</span></code> is needed only by the automated runner;
+it is not required for a manual test.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Linux traffic-generator host</p></td>
+<td><p>Kernel <code class="docutils literal notranslate"><span class="pre">pktgen</span></code> support, provided by <code class="docutils literal notranslate"><span class="pre">CONFIG_NET_PKTGEN</span></code> as a module
+or built in</p></td>
+<td><p>Generates fixed-MAC, line-rate Layer-2 traffic for AF_XDP RX tests.</p></td>
+</tr>
+<tr class="row-even"><td><p>Jetson DUT</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ethtool</span></code>, <code class="docutils literal notranslate"><span class="pre">iproute2</span></code>, <code class="docutils literal notranslate"><span class="pre">iputils-ping</span></code>, <code class="docutils literal notranslate"><span class="pre">kmod</span></code>, <code class="docutils literal notranslate"><span class="pre">file</span></code>,
+<code class="docutils literal notranslate"><span class="pre">util-linux</span></code>, <code class="docutils literal notranslate"><span class="pre">procps</span></code>, and <code class="docutils literal notranslate"><span class="pre">libbpf1</span></code></p></td>
+<td><p>Runs the AArch64 AF_XDP application, configures RSS, and provides
+<code class="docutils literal notranslate"><span class="pre">taskset</span></code> and process inspection tools.</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU trace analysis</p></td>
+<td><p>Python 3 and a kernel with tracefs, <code class="docutils literal notranslate"><span class="pre">sched_switch</span></code>, IRQ, and softirq
+trace events enabled</p></td>
+<td><p>Produces workload-only CPU utilization from the idle and workload
+ftrace captures.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On Ubuntu or Debian-based systems, the runtime tools can be installed with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Linux host/controller and performance traffic generator</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3<span class="w"> </span>openssh-client<span class="w"> </span>sshpass<span class="w"> </span>ethtool<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>iproute2<span class="w"> </span>iputils-ping<span class="w"> </span>kmod<span class="w"> </span>file<span class="w"> </span>bzip2
+
+<span class="c1"># Jetson DUT runtime packages</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>ethtool<span class="w"> </span>iproute2<span class="w"> </span>iputils-ping<span class="w"> </span>kmod<span class="w"> </span>file<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>util-linux<span class="w"> </span>procps<span class="w"> </span>libbpf1
+</pre></div>
+</div>
+<p>Package names can differ on non-Ubuntu distributions. The Jetson Linux image
+normally provides <code class="docutils literal notranslate"><span class="pre">nvpmodel</span></code> and <code class="docutils literal notranslate"><span class="pre">jetson_clocks</span></code>. The validation did not
+change Ethernet interrupt-coalescing parameters.</p>
+<p>Download <code class="docutils literal notranslate"><span class="pre">nveth_af_xdp_src.tbz2</span></code> from the
+Jetson Downloads page.
+The archive contains the prebuilt AArch64 <code class="docutils literal notranslate"><span class="pre">nveth_xsk_perf</span></code> executable,
+host runner scripts, application sources, and license notices.
+See <a class="reference internal" href="#sd-kernel-af-xdp-tools"><span class="std std-ref">Test Tools and Deployment</span></a> for extraction and deployment instructions.</p>
+<p>The supplied <code class="docutils literal notranslate"><span class="pre">nveth_xsk_perf</span></code> application incorporates Linux kernel AF_XDP
+selftest components. See <code class="docutils literal notranslate"><span class="pre">THIRD_PARTY_NOTICES.txt</span></code> and the accompanying
+license files in the supplied archive for copyright and licensing
+information.</p>
+<p>The required test binaries are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">nveth_xsk_perf</span></code> on the DUT for AF_XDP TX and RX performance.</p></li>
+</ul>
+<p>Verify that the DUT binary is an AArch64 executable and that its runtime
+libraries resolve before testing:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span>./nveth_xsk_perf
+ldd<span class="w"> </span>./nveth_xsk_perf
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">nveth_xsk_perf</span></code> requires <code class="docutils literal notranslate"><span class="pre">libbpf.so.1</span></code>.</p>
+<p>Compilation is optional when using the supplied AArch64 executable. To build
+it from the supplied source archive, see <a class="reference internal" href="#sd-kernel-af-xdp-rebuild"><span class="std std-ref">Rebuild the Application on the DUT (Optional)</span></a>.</p>
+<p>Root access, or equivalent capabilities, is required. AF_XDP program loading
+needs <code class="docutils literal notranslate"><span class="pre">CAP_NET_ADMIN</span></code> and <code class="docutils literal notranslate"><span class="pre">CAP_BPF</span></code>; ftrace collection needs access to
+tracefs; host <code class="docutils literal notranslate"><span class="pre">pktgen</span></code> setup needs administrative access. These requirements
+apply to the AF_XDP TX and RX performance tests. The latency results that
+follow are included for reference only.</p>
+</section>
+<section id="performance-methodology">
+<h2>Performance Methodology<a class="headerlink" href="#performance-methodology" title="Link to this heading">#</a></h2>
+<p>Each performance point used the same basic sequence:</p>
+<ol class="arabic simple">
+<li><p>Start from a clean boot or clean driver state.</p></li>
+<li><p>Configure the DUT and peer Ethernet interfaces on the same private subnet.</p></li>
+<li><p>Confirm link, carrier, and bidirectional ping before measurement.</p></li>
+<li><p>Configure RSS so packets route to the AF_XDP queue under test.</p></li>
+<li><p>Run the AF_XDP application and wait until the socket and UMEM are ready.</p></li>
+<li><p>Run traffic with a 10-second warm-up and a 60-second measurement window.</p></li>
+<li><p>Collect trace-derived workload CPU utilization for the measurement window.</p></li>
+<li><p>Reject any run with link drop, application failure, or trace overwrite.</p></li>
+</ol>
+<p>The performance matrix was:</p>
+<ul class="simple">
+<li><p>Direction: TX and RX.</p></li>
+<li><p>Mode: AF_XDP zero-copy.</p></li>
+<li><p>Wait mode: blocking poll and busy poll.</p></li>
+<li><p>Payload sizes: 64, 128, 512, 1024, and 1432 bytes.</p></li>
+<li><p>Queue: one AF_XDP queue.</p></li>
+</ul>
+<p>CPU utilization in the following tables is trace-derived workload CPU. It is
+summed across CPUs, so values can exceed 100%.</p>
+</section>
+<section id="gbps-performance-results">
+<h2>10 Gbps Performance Results<a class="headerlink" href="#gbps-performance-results" title="Link to this heading">#</a></h2>
+<p>The validation run passed all 20 zero-copy performance cases, with no link drops
+during measurement and no trace overwrite.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Wait mode</p></th>
+<th class="head"><p>Peak throughput</p></th>
+<th class="head"><p>Peak payload</p></th>
+<th class="head"><p>CPU range</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>TX</p></td>
+<td><p>Blocking poll</p></td>
+<td><p>9.827 Gbps</p></td>
+<td><p>1432 B</p></td>
+<td><p>50.2% to 151.2%</p></td>
+</tr>
+<tr class="row-odd"><td><p>TX</p></td>
+<td><p>Busy poll</p></td>
+<td><p>9.827 Gbps</p></td>
+<td><p>1432 B</p></td>
+<td><p>100.5% to 200.3%</p></td>
+</tr>
+<tr class="row-even"><td><p>RX</p></td>
+<td><p>Blocking poll</p></td>
+<td><p>9.674 Gbps</p></td>
+<td><p>1024 B</p></td>
+<td><p>6.4% to 18.1%</p></td>
+</tr>
+<tr class="row-odd"><td><p>RX</p></td>
+<td><p>Busy poll</p></td>
+<td><p>9.669 Gbps</p></td>
+<td><p>1024 B</p></td>
+<td><p>99.9% to 100.5%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Key observations:</p>
+<ul class="simple">
+<li><p>TX zero-copy reached line rate at 512-byte and larger payloads.</p></li>
+<li><p>RX zero-copy reached line rate at 512-byte and larger payloads in blocking
+poll mode.</p></li>
+<li><p>Busy-poll mode intentionally consumes CPU while polling for low latency.</p></li>
+<li><p>All performance cases completed successfully with no measured link drop.</p></li>
+</ul>
+<a class="sd-rounded-3 sd-shadow-lg reference internal image-reference" href="../../_images/tx_zc_poll.png"><img alt="AF_XDP TX zero-copy blocking-poll performance" class="sd-rounded-3 sd-shadow-lg" src="../../_images/tx_zc_poll.png" style="width: 100%;" />
+</a>
+<a class="sd-rounded-3 sd-shadow-lg reference internal image-reference" href="../../_images/rx_zc_poll.png"><img alt="AF_XDP RX zero-copy blocking-poll performance" class="sd-rounded-3 sd-shadow-lg" src="../../_images/rx_zc_poll.png" style="width: 100%;" />
+</a>
+<section id="detailed-10-gbps-zero-copy-data">
+<h3>Detailed 10 Gbps Zero-Copy Data<a class="headerlink" href="#detailed-10-gbps-zero-copy-data" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Wait</p></th>
+<th class="head"><p>Payload</p></th>
+<th class="head"><p>Throughput</p></th>
+<th class="head"><p>Workload CPU</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>TX</p></td>
+<td><p>poll</p></td>
+<td><p>64 B</p></td>
+<td><p>4.314 Gbps</p></td>
+<td><p>126.3%</p></td>
+</tr>
+<tr class="row-odd"><td><p>TX</p></td>
+<td><p>poll</p></td>
+<td><p>128 B</p></td>
+<td><p>7.732 Gbps</p></td>
+<td><p>50.2%</p></td>
+</tr>
+<tr class="row-even"><td><p>TX</p></td>
+<td><p>poll</p></td>
+<td><p>512 B</p></td>
+<td><p>9.530 Gbps</p></td>
+<td><p>151.2%</p></td>
+</tr>
+<tr class="row-odd"><td><p>TX</p></td>
+<td><p>poll</p></td>
+<td><p>1024 B</p></td>
+<td><p>9.758 Gbps</p></td>
+<td><p>52.9%</p></td>
+</tr>
+<tr class="row-even"><td><p>TX</p></td>
+<td><p>poll</p></td>
+<td><p>1432 B</p></td>
+<td><p>9.827 Gbps</p></td>
+<td><p>54.2%</p></td>
+</tr>
+<tr class="row-odd"><td><p>TX</p></td>
+<td><p>busy</p></td>
+<td><p>64 B</p></td>
+<td><p>4.229 Gbps</p></td>
+<td><p>200.3%</p></td>
+</tr>
+<tr class="row-even"><td><p>TX</p></td>
+<td><p>busy</p></td>
+<td><p>128 B</p></td>
+<td><p>7.522 Gbps</p></td>
+<td><p>200.2%</p></td>
+</tr>
+<tr class="row-odd"><td><p>TX</p></td>
+<td><p>busy</p></td>
+<td><p>512 B</p></td>
+<td><p>9.530 Gbps</p></td>
+<td><p>200.1%</p></td>
+</tr>
+<tr class="row-even"><td><p>TX</p></td>
+<td><p>busy</p></td>
+<td><p>1024 B</p></td>
+<td><p>9.758 Gbps</p></td>
+<td><p>102.3%</p></td>
+</tr>
+<tr class="row-odd"><td><p>TX</p></td>
+<td><p>busy</p></td>
+<td><p>1432 B</p></td>
+<td><p>9.827 Gbps</p></td>
+<td><p>100.5%</p></td>
+</tr>
+<tr class="row-even"><td><p>RX</p></td>
+<td><p>poll</p></td>
+<td><p>64 B</p></td>
+<td><p>1.448 Gbps</p></td>
+<td><p>18.1%</p></td>
+</tr>
+<tr class="row-odd"><td><p>RX</p></td>
+<td><p>poll</p></td>
+<td><p>128 B</p></td>
+<td><p>2.652 Gbps</p></td>
+<td><p>17.5%</p></td>
+</tr>
+<tr class="row-even"><td><p>RX</p></td>
+<td><p>poll</p></td>
+<td><p>512 B</p></td>
+<td><p>9.528 Gbps</p></td>
+<td><p>16.1%</p></td>
+</tr>
+<tr class="row-odd"><td><p>RX</p></td>
+<td><p>poll</p></td>
+<td><p>1024 B</p></td>
+<td><p>9.674 Gbps</p></td>
+<td><p>9.1%</p></td>
+</tr>
+<tr class="row-even"><td><p>RX</p></td>
+<td><p>poll</p></td>
+<td><p>1432 B</p></td>
+<td><p>9.569 Gbps</p></td>
+<td><p>6.4%</p></td>
+</tr>
+<tr class="row-odd"><td><p>RX</p></td>
+<td><p>busy</p></td>
+<td><p>64 B</p></td>
+<td><p>1.437 Gbps</p></td>
+<td><p>100.5%</p></td>
+</tr>
+<tr class="row-even"><td><p>RX</p></td>
+<td><p>busy</p></td>
+<td><p>128 B</p></td>
+<td><p>2.630 Gbps</p></td>
+<td><p>100.3%</p></td>
+</tr>
+<tr class="row-odd"><td><p>RX</p></td>
+<td><p>busy</p></td>
+<td><p>512 B</p></td>
+<td><p>9.254 Gbps</p></td>
+<td><p>100.3%</p></td>
+</tr>
+<tr class="row-even"><td><p>RX</p></td>
+<td><p>busy</p></td>
+<td><p>1024 B</p></td>
+<td><p>9.669 Gbps</p></td>
+<td><p>100.0%</p></td>
+</tr>
+<tr class="row-odd"><td><p>RX</p></td>
+<td><p>busy</p></td>
+<td><p>1432 B</p></td>
+<td><p>9.595 Gbps</p></td>
+<td><p>99.9%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<a class="sd-rounded-3 sd-shadow-lg reference internal image-reference" href="../../_images/tx_zc_busy.png"><img alt="AF_XDP TX zero-copy busy-poll performance" class="sd-rounded-3 sd-shadow-lg" src="../../_images/tx_zc_busy.png" style="width: 100%;" />
+</a>
+<a class="sd-rounded-3 sd-shadow-lg reference internal image-reference" href="../../_images/rx_zc_busy.png"><img alt="AF_XDP RX zero-copy busy-poll performance" class="sd-rounded-3 sd-shadow-lg" src="../../_images/rx_zc_busy.png" style="width: 100%;" />
+</a>
+</section>
+</section>
+<section id="motor-control-latency-results">
+<h2>Motor-Control Latency Results<a class="headerlink" href="#motor-control-latency-results" title="Link to this heading">#</a></h2>
+<p>The validation recorded hardware-timestamped latency. The accepted
+cases used 64-byte payloads at 1 kHz for 300 seconds. All cases passed with
+100% delivery.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Motors</p></th>
+<th class="head"><p>HW p50</p></th>
+<th class="head"><p>HW p99</p></th>
+<th class="head"><p>HW p99.9</p></th>
+<th class="head"><p>HW max</p></th>
+<th class="head"><p>Workload CPU</p></th>
+<th class="head"><p>Delivery</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>socket busy poll</p></td>
+<td><p>1</p></td>
+<td><p>18.37 µs</p></td>
+<td><p>22.89 µs</p></td>
+<td><p>25.14 µs</p></td>
+<td><p>71.76 µs</p></td>
+<td><p>100.2%</p></td>
+<td><p>100%</p></td>
+</tr>
+<tr class="row-odd"><td><p>socket busy poll</p></td>
+<td><p>33</p></td>
+<td><p>33.50 µs</p></td>
+<td><p>42.43 µs</p></td>
+<td><p>46.84 µs</p></td>
+<td><p>943.23 µs</p></td>
+<td><p>100.1%</p></td>
+<td><p>100%</p></td>
+</tr>
+<tr class="row-even"><td><p>no socket busy poll</p></td>
+<td><p>1</p></td>
+<td><p>527.53 µs</p></td>
+<td><p>528.18 µs</p></td>
+<td><p>529.20 µs</p></td>
+<td><p>535.55 µs</p></td>
+<td><p>100.1%</p></td>
+<td><p>100%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<a class="sd-rounded-3 sd-shadow-lg reference internal image-reference" href="../../_images/latency_socket_busy_poll.svg"><img alt="AF_XDP socket busy-poll motor latency" class="sd-rounded-3 sd-shadow-lg" src="../../_images/latency_socket_busy_poll.svg" style="width: 100%;" />
+</a>
+<a class="sd-rounded-3 sd-shadow-lg reference internal image-reference" href="../../_images/latency_no_socket_busy_poll.svg"><img alt="AF_XDP no-socket-busy-poll motor latency" class="sd-rounded-3 sd-shadow-lg" src="../../_images/latency_no_socket_busy_poll.svg" style="width: 100%;" />
+</a>
+</section>
+<section id="how-to-reproduce-the-setup">
+<h2>How to Reproduce the Setup<a class="headerlink" href="#how-to-reproduce-the-setup" title="Link to this heading">#</a></h2>
+<p>The exact application can vary by release package, but the validation flow is:</p>
+<ol class="arabic">
+<li><p>Install a Jetson Linux image that contains the MGBE AF_XDP driver support.</p></li>
+<li><p>Connect the Jetson MGBE port directly to a 10 GbE Linux host port.</p></li>
+<li><p>Configure a private subnet on both ends.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Jetson</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>&lt;jetson-mgbe-interface&gt;<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>replace<span class="w"> </span><span class="m">192</span>.168.100.2/24<span class="w"> </span>dev<span class="w"> </span>&lt;jetson-mgbe-interface&gt;
+
+<span class="c1"># Host</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>&lt;host-ethernet-interface&gt;<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>replace<span class="w"> </span><span class="m">192</span>.168.100.1/24<span class="w"> </span>dev<span class="w"> </span>&lt;host-ethernet-interface&gt;
+</pre></div>
+</div>
+</li>
+<li><p>Confirm basic connectivity.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">5</span><span class="w"> </span><span class="m">192</span>.168.100.1
+</pre></div>
+</div>
+</li>
+<li><p>Configure RSS so the traffic reaches the AF_XDP queue being tested.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ethtool<span class="w"> </span>-X<span class="w"> </span>&lt;jetson-mgbe-interface&gt;<span class="w"> </span>equal<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run the AF_XDP test application with the selected queue, direction, wait
+mode, and payload size.</p></li>
+<li><p>Capture throughput, link status, driver logs, and CPU trace data.</p></li>
+</ol>
+<section id="commands-used-for-the-tx-and-rx-performance-tests">
+<h3>Commands Used for the TX and RX Performance Tests<a class="headerlink" href="#commands-used-for-the-tx-and-rx-performance-tests" title="Link to this heading">#</a></h3>
+<p>The following commands reproduce one zero-copy data point from the accepted
+performance sweep. Repeat them with <code class="docutils literal notranslate"><span class="pre">PAYLOAD</span></code> set to <code class="docutils literal notranslate"><span class="pre">64</span></code>, <code class="docutils literal notranslate"><span class="pre">128</span></code>, <code class="docutils literal notranslate"><span class="pre">512</span></code>,
+<code class="docutils literal notranslate"><span class="pre">1024</span></code>, and <code class="docutils literal notranslate"><span class="pre">1432</span></code>. Set <code class="docutils literal notranslate"><span class="pre">WAIT_MODE=poll</span></code> for blocking poll or
+<code class="docutils literal notranslate"><span class="pre">WAIT_MODE=busy</span></code> for busy poll.</p>
+<p>Set the common variables on the DUT:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">DUT_IF</span><span class="o">=</span>mgbe0_0
+<span class="nv">DUT_IP</span><span class="o">=</span><span class="m">192</span>.168.100.2
+<span class="nv">HOST_MAC</span><span class="o">=</span>&lt;host-test-interface-mac&gt;
+<span class="nv">APP</span><span class="o">=</span>/path/to/nveth_xsk_perf
+<span class="nv">PAYLOAD</span><span class="o">=</span><span class="m">64</span>
+<span class="nv">WAIT_MODE</span><span class="o">=</span>poll
+</pre></div>
+</div>
+<p>AF_XDP zero-copy attach was performed while the DUT interface was down. After
+the application printed <code class="docutils literal notranslate"><span class="pre">READY</span></code>, a second DUT terminal brought the interface
+up and reapplied the IP address and single-queue RSS configuration.</p>
+<section id="tx-zero-copy">
+<h4>TX Zero-Copy<a class="headerlink" href="#tx-zero-copy" title="Link to this heading">#</a></h4>
+<p>Run the following in DUT terminal 1:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT_IF</span><span class="s2">&quot;</span><span class="w"> </span>down
+sudo<span class="w"> </span>taskset<span class="w"> </span>-c<span class="w"> </span><span class="m">0</span>-13<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$APP</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--if<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT_IF</span><span class="s2">&quot;</span><span class="w"> </span>--op<span class="w"> </span>tx<span class="w"> </span>--mode<span class="w"> </span>zc<span class="w"> </span>--queue<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--warmup<span class="w"> </span><span class="m">10</span><span class="w"> </span>--seconds<span class="w"> </span><span class="m">60</span><span class="w"> </span>--payload<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PAYLOAD</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ring-size<span class="w"> </span><span class="m">16384</span><span class="w"> </span>--umem-frames<span class="w"> </span><span class="m">131072</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--rx-batch<span class="w"> </span><span class="m">64</span><span class="w"> </span>--tx-batch<span class="w"> </span><span class="m">128</span><span class="w"> </span>--rx-budget-per-loop<span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tx-kick-mode<span class="w"> </span>need<span class="w"> </span>--wait-mode<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$WAIT_MODE</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--poll-timeout-ms<span class="w"> </span><span class="m">1</span><span class="w"> </span>--dst<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$HOST_MAC</span><span class="s2">&quot;</span><span class="w"> </span>--tx-start-delay<span class="w"> </span><span class="m">5</span>
+</pre></div>
+</div>
+<p>When terminal 1 prints <code class="docutils literal notranslate"><span class="pre">READY</span></code>, run this in DUT terminal 2:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT_IF</span><span class="s2">&quot;</span><span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>addr<span class="w"> </span>replace<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT_IP</span><span class="s2">&quot;</span>/24<span class="w"> </span>dev<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT_IF</span><span class="s2">&quot;</span>
+sudo<span class="w"> </span>ethtool<span class="w"> </span>-X<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT_IF</span><span class="s2">&quot;</span><span class="w"> </span>equal<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>Check the host RX counters before and after the test. The packet delta should
+track the DUT application’s <code class="docutils literal notranslate"><span class="pre">tx_completed</span></code> value:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ip<span class="w"> </span>-s<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>&lt;host-test-interface&gt;
+ethtool<span class="w"> </span>-S<span class="w"> </span>&lt;host-test-interface&gt;
+</pre></div>
+</div>
+</section>
+<section id="rx-zero-copy">
+<h4>RX Zero-Copy<a class="headerlink" href="#rx-zero-copy" title="Link to this heading">#</a></h4>
+<p>Run the following in DUT terminal 1:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT_IF</span><span class="s2">&quot;</span><span class="w"> </span>down
+sudo<span class="w"> </span>taskset<span class="w"> </span>-c<span class="w"> </span><span class="m">0</span>-13<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$APP</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--if<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT_IF</span><span class="s2">&quot;</span><span class="w"> </span>--op<span class="w"> </span>rx<span class="w"> </span>--mode<span class="w"> </span>zc<span class="w"> </span>--queue<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--warmup<span class="w"> </span><span class="m">10</span><span class="w"> </span>--seconds<span class="w"> </span><span class="m">60</span><span class="w"> </span>--payload<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$PAYLOAD</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--ring-size<span class="w"> </span><span class="m">16384</span><span class="w"> </span>--umem-frames<span class="w"> </span><span class="m">131072</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--rx-batch<span class="w"> </span><span class="m">64</span><span class="w"> </span>--tx-batch<span class="w"> </span><span class="m">128</span><span class="w"> </span>--rx-budget-per-loop<span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--tx-kick-mode<span class="w"> </span>need<span class="w"> </span>--wait-mode<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$WAIT_MODE</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--poll-timeout-ms<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>After the application prints <code class="docutils literal notranslate"><span class="pre">READY</span></code>, bring the DUT interface up from DUT
+terminal 2 using the same three commands shown for TX. Reapplying
+<code class="docutils literal notranslate"><span class="pre">ethtool</span> <span class="pre">-X</span></code> after <code class="docutils literal notranslate"><span class="pre">READY</span></code> is important because the zero-copy attach can
+cycle the interface and reset queue steering.</p>
+<p>On the traffic-generator host, configure kernel <code class="docutils literal notranslate"><span class="pre">pktgen</span></code> with the DUT MAC.
+The example runs for 72 seconds, covering the 10-second application warm-up,
+60-second measurement, and a two-second margin:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">HOST_IF</span><span class="o">=</span>&lt;host-test-interface&gt;
+<span class="nv">HOST_MAC</span><span class="o">=</span><span class="k">$(</span>cat<span class="w"> </span>/sys/class/net/<span class="s2">&quot;</span><span class="nv">$HOST_IF</span><span class="s2">&quot;</span>/address<span class="k">)</span>
+<span class="nv">DUT_MAC</span><span class="o">=</span>&lt;dut-mgbe-mac&gt;
+<span class="nv">DUT_IP</span><span class="o">=</span><span class="m">192</span>.168.100.2
+<span class="nv">PAYLOAD</span><span class="o">=</span><span class="m">64</span>
+<span class="nv">FRAME_LEN</span><span class="o">=</span><span class="k">$((</span><span class="nv">PAYLOAD</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">14</span><span class="k">))</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$FRAME_LEN</span><span class="s2">&quot;</span><span class="w"> </span>-lt<span class="w"> </span><span class="m">60</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">FRAME_LEN</span><span class="o">=</span><span class="m">60</span><span class="p">;</span><span class="w"> </span><span class="k">fi</span>
+
+sudo<span class="w"> </span>modprobe<span class="w"> </span>pktgen
+sudo<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+<span class="s2">    echo reset &gt; /proc/net/pktgen/pgctrl</span>
+<span class="s2">    echo rem_device_all &gt; /proc/net/pktgen/kpktgend_0 2&gt;/dev/null || true</span>
+<span class="s2">    echo add_device </span><span class="nv">$HOST_IF</span><span class="s2"> &gt; /proc/net/pktgen/kpktgend_0</span>
+<span class="s2">    echo clone_skb 0 &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo pkt_size </span><span class="nv">$FRAME_LEN</span><span class="s2"> &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo count 0 &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo delay 0 &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo queue_map_min 0 &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo queue_map_max 0 &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo dst_mac </span><span class="nv">$DUT_MAC</span><span class="s2"> &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo src_mac </span><span class="nv">$HOST_MAC</span><span class="s2"> &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo dst </span><span class="nv">$DUT_IP</span><span class="s2"> &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo udp_src_min 9 &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo udp_src_max 9 &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo udp_dst_min 10 &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    echo udp_dst_max 10 &gt; /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">    (echo start &gt; /proc/net/pktgen/pgctrl) &amp;</span>
+<span class="s2">    PKTGEN_PID=\$!</span>
+<span class="s2">    sleep 72</span>
+<span class="s2">    echo stop &gt; /proc/net/pktgen/pgctrl</span>
+<span class="s2">    wait \$PKTGEN_PID || true</span>
+<span class="s2">    cat /proc/net/pktgen/</span><span class="nv">$HOST_IF</span>
+<span class="s2">&quot;</span>
+</pre></div>
+</div>
+<p>Before accepting an RX result, verify that traffic reached queue 0 rather than
+another RSS queue:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ethtool<span class="w"> </span>-S<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT_IF</span><span class="s2">&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;chan_rx_pkt_n\[0\]&#39;</span>
+</pre></div>
+</div>
+<p>For both directions, accept the point only when the application reports a
+successful <code class="docutils literal notranslate"><span class="pre">RESULT</span></code>, the expected counters increase, no link drop occurs
+during the measurement interval, and no new driver error appears in <code class="docutils literal notranslate"><span class="pre">dmesg</span></code>.</p>
+</section>
+</section>
+</section>
+<section id="gbps-and-motor-control-result-interpretation">
+<h2>10 Gbps and Motor-Control Result Interpretation<a class="headerlink" href="#gbps-and-motor-control-result-interpretation" title="Link to this heading">#</a></h2>
+<p>The 10 Gbps single-queue and motor-control latency results show that
+AF_XDP zero-copy is functional and stable on the validated Jetson AGX Thor
+stack:</p>
+<ul class="simple">
+<li><p>TX zero-copy reaches line rate for medium and large packets.</p></li>
+<li><p>RX zero-copy reaches line rate for 512-byte and larger packets in blocking
+poll mode.</p></li>
+<li><p>Busy-poll mode provides low latency but intentionally consumes CPU.</p></li>
+<li><p>Motor-control latency completed with 100% delivery in all tested cases.</p></li>
+</ul>
+<p>These results are representative of the tested release, topology, clock state,
+payload sizes, and queue configuration. Different cables, peers, interrupt
+affinity, CPU governor settings, or application behavior can change both
+throughput and latency.</p>
+</section>
+<section id="gbps-multiqueue-back-to-back-validation">
+<h2>25 Gbps Multiqueue Back-to-Back Validation<a class="headerlink" href="#gbps-multiqueue-back-to-back-validation" title="Link to this heading">#</a></h2>
+<p>A separate validation used two Jetson AGX Thor devices connected directly
+through one or four pairs of 25 Gbps MGBE ports. Both endpoints ran
+<code class="docutils literal notranslate"><span class="pre">nveth_xsk_perf</span></code> in zero-copy mode with four queues per controller. A Linux
+control host with SSH access to both devices ran the automated sweep; it did
+not generate the test traffic. This setup does not require kernel <code class="docutils literal notranslate"><span class="pre">pktgen</span></code>.</p>
+<p>The single-controller test reached near-line-rate application throughput in
+both directions. With four controllers active in parallel, average DUT TX
+throughput reached 99.481 Gbps across the four 25 Gbps links. Average DUT RX
+throughput was 93.712 Gbps. These results supplement the preceding 10 Gbps
+single-queue and latency results; they use a different topology and method.</p>
+<section id="test-configuration">
+<h3>Test Configuration<a class="headerlink" href="#test-configuration" title="Link to this heading">#</a></h3>
+<p>For the 25 Gbps multiqueue tests, each device needs 4 GiB of RAM for UMEM
+with one controller, or 16 GiB with four controllers. Additional RAM is
+required for the OS and other allocations. UMEM usage is frame size multiplied
+by frame count per queue, queues per controller, and controller count. Ring
+size adds separate descriptor and bookkeeping memory and affects the minimum
+buffer supply; it is not another multiplier of the UMEM allocation.</p>
+<p>Connect matching ports on the two devices: <code class="docutils literal notranslate"><span class="pre">mgbe0_0</span></code> to <code class="docutils literal notranslate"><span class="pre">mgbe0_0</span></code>, and
+similarly for <code class="docutils literal notranslate"><span class="pre">mgbe1_0</span></code> through <code class="docutils literal notranslate"><span class="pre">mgbe3_0</span></code>. Each link must report 25 Gbps
+full duplex and carrier before traffic starts.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Validated configuration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Endpoints</p></td>
+<td><p>Two Jetson AGX Thor devices</p></td>
+</tr>
+<tr class="row-odd"><td><p>Link capacity</p></td>
+<td><p>25 Gbps per controller; 100 Gbps across four controllers</p></td>
+</tr>
+<tr class="row-even"><td><p>Queues per controller</p></td>
+<td><p>0, 1, 2, and 3; RSS distributed across all four queues</p></td>
+</tr>
+<tr class="row-odd"><td><p>Application mode</p></td>
+<td><p>AF_XDP zero-copy, busy polling</p></td>
+</tr>
+<tr class="row-even"><td><p>Packet format</p></td>
+<td><p>UDP, with varying flows for RSS distribution</p></td>
+</tr>
+<tr class="row-odd"><td><p>Requested interface MTU</p></td>
+<td><p>3792 bytes</p></td>
+</tr>
+<tr class="row-even"><td><p>Reported interface MTU</p></td>
+<td><p>3758 bytes on the tested MACsec-enabled driver configuration</p></td>
+</tr>
+<tr class="row-odd"><td><p>Application payload / Ethernet frame length</p></td>
+<td><p>3758 / 3772 bytes</p></td>
+</tr>
+<tr class="row-even"><td><p>UMEM frame size / count</p></td>
+<td><p>4096 bytes / 262144 frames per queue</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ring size</p></td>
+<td><p>32768 descriptors per RX, TX, fill, and completion ring, per queue</p></td>
+</tr>
+<tr class="row-even"><td><p>UMEM allocation per device</p></td>
+<td><p>4 GiB for one controller; 16 GiB for four controllers</p></td>
+</tr>
+<tr class="row-odd"><td><p>Warm-up / measurement</p></td>
+<td><p>10 / 60 seconds for each direction</p></td>
+</tr>
+<tr class="row-even"><td><p>Repetitions</p></td>
+<td><p>One for the single-controller result; five for four controllers</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--payload</span></code> specifies bytes after the 14-byte Ethernet header, including the
+network and transport headers when UDP packet generation is selected. Thus,
+payload 3758 produces a 3772-byte Ethernet frame, excluding the Ethernet FCS.
+Throughput is calculated from application frame bytes; it does not include
+the Ethernet FCS, preamble, or inter-packet gap and is not a wire-rate counter.</p>
+<p>The tested driver subtracts 34 bytes from the requested MTU for MACsec. This
+MTU adjustment does not by itself establish that test packets are encrypted.
+The runner reports both requested and effective MTU values and verifies that
+the selected payload fits the effective MTU.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Both devices need driver support for XDP with MTUs above 1500 bytes,
+including validation that the RX buffer fits each attached XSK pool.
+Do not disable UMEM frame-size checks to enable this test. A 4096-byte
+UMEM frame does not imply that an interface MTU of 4096 is supported,
+because RX headroom and driver overhead also occupy buffer space.
+With the documented 4096-byte UMEM frames and zero configured UMEM headroom,
+the maximum requested MTU is 3792 bytes for the tested driver configuration,
+reported as 3758 bytes after the MACsec adjustment.</p>
+</div>
+</section>
+<section id="limits-and-troubleshooting">
+<h3>Limits and Troubleshooting<a class="headerlink" href="#limits-and-troubleshooting" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Error</p></th>
+<th class="head"><p>Cause and action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-95</span></code> (Operation not supported), with an XSK frame-size error</p></td>
+<td><p>The required RX buffer exceeds usable UMEM space. With the documented
+4096-byte frames, use a requested MTU no greater than 3792 bytes
+(reported as 3758 bytes on the tested MACsec-enabled configuration).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-105</span></code> (No buffer space available), with fill-queue exhaustion</p></td>
+<td><p>Too few FILL buffers are available to initialize the hardware RX ring.
+The tested setup requires at least 4096 valid FILL buffers per affected
+queue. Use the documented ring size and UMEM frame count; increasing
+frame count alone does not help if the FILL ring is too small.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="test-tools-and-deployment">
+<span id="sd-kernel-af-xdp-tools"></span><h3>Test Tools and Deployment<a class="headerlink" href="#test-tools-and-deployment" title="Link to this heading">#</a></h3>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">nveth_af_xdp_src.tbz2</span></code> archive downloaded from the
+Jetson Downloads page.
+It includes the prebuilt AArch64 <code class="docutils literal notranslate"><span class="pre">nveth_xsk_perf</span></code> executable and matching
+<code class="docutils literal notranslate"><span class="pre">run_af_xdp_perf_sweep.sh</span></code> and <code class="docutils literal notranslate"><span class="pre">run_af_xdp_perf_sweep.py</span></code> host scripts for
+both the single-controller and four-controller tests. Compilation is not
+required to run these tests. The executable must support <code class="docutils literal notranslate"><span class="pre">--queues</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--packet</span></code>, and <code class="docutils literal notranslate"><span class="pre">--start-file</span></code>.</p>
+<p>On a Linux control host with SSH access to both devices, extract the archive
+where you copied it. Copy the two host scripts and the prebuilt executable
+to your test directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/archive-directory
+tar<span class="w"> </span>-xjf<span class="w"> </span>nveth_af_xdp_src.tbz2
+mkdir<span class="w"> </span>-p<span class="w"> </span>/path/to/package-directory/af-xdp<span class="w"> </span>/path/to/package-directory/bins
+cp<span class="w"> </span>af-xdp/host_scripts/run_af_xdp_perf_sweep.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>af-xdp/host_scripts/run_af_xdp_perf_sweep.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>/path/to/package-directory/af-xdp/
+cp<span class="w"> </span>af-xdp/bins/nveth_xsk_perf<span class="w"> </span>/path/to/package-directory/bins/
+</pre></div>
+</div>
+<p>Place the three supplied files on the control host in the following layout:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;package-directory&gt;/
+    af-xdp/
+        run_af_xdp_perf_sweep.sh
+        run_af_xdp_perf_sweep.py
+    bins/
+        nveth_xsk_perf
+</pre></div>
+</div>
+<p>Replace the example package path in the following commands with its actual
+location. Make the launcher and executable runnable, then verify that the
+binary is AArch64, even if the control host itself is x86:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/package-directory/af-xdp
+chmod<span class="w"> </span>+x<span class="w"> </span>run_af_xdp_perf_sweep.sh<span class="w"> </span>../bins/nveth_xsk_perf
+file<span class="w"> </span>../bins/nveth_xsk_perf
+</pre></div>
+</div>
+<p>The control host needs <code class="docutils literal notranslate"><span class="pre">bzip2</span></code> to extract the archive, Python 3, OpenSSH
+client tools, <code class="docutils literal notranslate"><span class="pre">file</span></code>, and <code class="docutils literal notranslate"><span class="pre">sshpass</span></code> when password authentication is used.
+Both devices need the runtime packages listed earlier, including
+<code class="docutils literal notranslate"><span class="pre">libbpf1</span></code>, and permission to run the setup commands as root. The runner
+copies the executable to both
+devices, so manual copying to the DUTs is not required. No separate BPF
+objects, compilers, or kernel sources are required to run these tests.
+Do not execute the AArch64 binary on an x86 control host.</p>
+<p>Run the following commands from <code class="docutils literal notranslate"><span class="pre">&lt;package-directory&gt;/af-xdp/</span></code> on the
+control host.
+Replace the management addresses and credentials with your setup.
+Management addresses are used for SSH; the per-interface addresses in the
+test commands are used for the MGBE links. MAC addresses are discovered
+automatically on both devices.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_DUT_HOST</span><span class="o">=</span><span class="s1">&#39;&lt;dut-management-ip&gt;&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_PEER_HOST</span><span class="o">=</span><span class="s1">&#39;&lt;peer-management-ip&gt;&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_DUT_USER</span><span class="o">=</span><span class="s1">&#39;&lt;dut-user&gt;&#39;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_PEER_USER</span><span class="o">=</span><span class="s1">&#39;&lt;peer-user&gt;&#39;</span>
+<span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>-s<span class="w"> </span>-p<span class="w"> </span><span class="s1">&#39;DUT SSH/sudo password: &#39;</span><span class="w"> </span>AF_XDP_DUT_PASS
+<span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;\n&#39;</span>
+<span class="nb">read</span><span class="w"> </span>-r<span class="w"> </span>-s<span class="w"> </span>-p<span class="w"> </span><span class="s1">&#39;Peer SSH/sudo password: &#39;</span><span class="w"> </span>AF_XDP_PEER_PASS
+<span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;\n&#39;</span>
+<span class="nb">export</span><span class="w"> </span>AF_XDP_DUT_PASS<span class="w"> </span>AF_XDP_PEER_PASS
+
+<span class="nb">unset</span><span class="w"> </span>AF_XDP_DUT_APP<span class="w"> </span>AF_XDP_PEER_APP<span class="w"> </span>AF_XDP_REMOTE_DIR
+<span class="nb">unset</span><span class="w"> </span>AF_XDP_DUT_CPUSETS<span class="w"> </span>AF_XDP_PEER_CPUSETS
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_BIN_DIR</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/../bins&quot;</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_DEPLOY</span><span class="o">=</span><span class="m">1</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_TEST_TOPOLOGY</span><span class="o">=</span>back-to-back
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_STREAM_MODE</span><span class="o">=</span>multi
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_QUEUES</span><span class="o">=</span><span class="s1">&#39;0,1,2,3&#39;</span><span class="w"> </span><span class="nv">AF_XDP_RSS_QUEUES</span><span class="o">=</span><span class="m">4</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_PACKET</span><span class="o">=</span>udp<span class="w"> </span><span class="nv">AF_XDP_MODES</span><span class="o">=</span>zc
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_OPS</span><span class="o">=</span><span class="s1">&#39;tx rx&#39;</span><span class="w"> </span><span class="nv">AF_XDP_WAIT_MODES</span><span class="o">=</span>busy
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_MTU</span><span class="o">=</span><span class="m">3792</span><span class="w"> </span><span class="nv">AF_XDP_PAYLOADS</span><span class="o">=</span><span class="m">3758</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_KEEP_MTU</span><span class="o">=</span><span class="m">0</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_RING_SIZE</span><span class="o">=</span><span class="m">32768</span><span class="w"> </span><span class="nv">AF_XDP_UMEM_FRAMES</span><span class="o">=</span><span class="m">262144</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_DURATION_SECONDS</span><span class="o">=</span><span class="m">60</span><span class="w"> </span><span class="nv">AF_XDP_WARMUP_SECONDS</span><span class="o">=</span><span class="m">10</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AF_XDP_REPEATS</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p>With deployment enabled, the runner copies the host executable to
+<code class="docutils literal notranslate"><span class="pre">/tmp/af-xdp-perf-b2b/nveth_xsk_perf</span></code> on both devices before testing. It
+does not compile the application. Set <code class="docutils literal notranslate"><span class="pre">AF_XDP_DEPLOY=0</span></code> for subsequent runs
+only when the matching executable is already installed at both destinations.</p>
+<p>The runner configures the selected interface addresses, changes MTU while
+the interfaces are down when required, brings the links up, and configures
+RSS. Use a dedicated test network. Do not run this sweep concurrently with
+the original <code class="docutils literal notranslate"><span class="pre">pktgen</span></code> workflow on the same devices.</p>
+</section>
+<section id="single-controller-test">
+<h3>Single-Controller Test<a class="headerlink" href="#single-controller-test" title="Link to this heading">#</a></h3>
+<p>This command runs four queues on <code class="docutils literal notranslate"><span class="pre">mgbe0_0</span></code>. Example interface addresses are
+shown; replace them if needed without changing the management addresses.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">AF_XDP_DUT_IFS</span><span class="o">=</span><span class="s1">&#39;mgbe0_0&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">AF_XDP_PEER_IFS</span><span class="o">=</span><span class="s1">&#39;mgbe0_0&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">AF_XDP_DUT_IPS</span><span class="o">=</span><span class="s1">&#39;192.168.100.1/24&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">AF_XDP_PEER_IPS</span><span class="o">=</span><span class="s1">&#39;192.168.100.2/24&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">AF_XDP_REPEATS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">AF_XDP_RESULTS_DIR</span><span class="o">=</span><span class="s2">&quot;/tmp/af_xdp_mgbe0_multi_</span><span class="k">$(</span>date<span class="w"> </span>+%Y%m%d_%H%M%S<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+./run_af_xdp_perf_sweep.sh
+</pre></div>
+</div>
+</section>
+<section id="four-controller-parallel-test">
+<h3>Four-Controller Parallel Test<a class="headerlink" href="#four-controller-parallel-test" title="Link to this heading">#</a></h3>
+<p>After the single-controller test completes, run all four controller pairs.
+Interface and address lists must have matching lengths and ordering. This
+command repeats the TX and RX tests five times.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">AF_XDP_DUT_IFS</span><span class="o">=</span><span class="s1">&#39;mgbe0_0 mgbe1_0 mgbe2_0 mgbe3_0&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">AF_XDP_PEER_IFS</span><span class="o">=</span><span class="s1">&#39;mgbe0_0 mgbe1_0 mgbe2_0 mgbe3_0&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">AF_XDP_DUT_IPS</span><span class="o">=</span><span class="s1">&#39;192.168.100.1/24 192.168.101.1/24 192.168.102.1/24 192.168.103.1/24&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">AF_XDP_PEER_IPS</span><span class="o">=</span><span class="s1">&#39;192.168.100.2/24 192.168.101.2/24 192.168.102.2/24 192.168.103.2/24&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">AF_XDP_REPEATS</span><span class="o">=</span><span class="m">5</span><span class="w"> </span><span class="se">\</span>
+<span class="nv">AF_XDP_RESULTS_DIR</span><span class="o">=</span><span class="s2">&quot;/tmp/af_xdp_4mgbe_multi_r5_</span><span class="k">$(</span>date<span class="w"> </span>+%Y%m%d_%H%M%S<span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+./run_af_xdp_perf_sweep.sh
+</pre></div>
+</div>
+<p>In each repetition, all selected controllers transmit concurrently from DUT
+to peer, then all receive concurrently from peer to DUT. TX and RX are
+separate tests, not simultaneous full-duplex traffic. The runner waits for
+the applications to be ready and coordinates their measurement windows.
+The total elapsed time includes allocation, setup, warm-up, measurement,
+log collection, and cleanup; it is longer than 60 seconds.</p>
+</section>
+<section id="measured-results">
+<h3>Measured Results<a class="headerlink" href="#measured-results" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-text">Application Throughput</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>DUT TX</p></th>
+<th class="head"><p>DUT RX</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>One controller, four queues</p></td>
+<td><p>24.883 Gbps</p></td>
+<td><p>24.842 Gbps</p></td>
+</tr>
+<tr class="row-odd"><td><p>Four controllers, four queues each; five-run average</p></td>
+<td><p>99.481 Gbps</p></td>
+<td><p>93.712 Gbps</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The five four-controller repetitions produced the following aggregate rates:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-text">Four-Controller Aggregate Throughput</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Repetition</p></th>
+<th class="head"><p>DUT TX (Gbps)</p></th>
+<th class="head"><p>DUT RX (Gbps)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>99.473</p></td>
+<td><p>94.033</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>99.404</p></td>
+<td><p>93.656</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>99.493</p></td>
+<td><p>93.019</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>99.520</p></td>
+<td><p>94.107</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>99.515</p></td>
+<td><p>93.744</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All five TX and five RX cases passed the runner’s functional and timing
+checks. The conservative common measurement overlap exceeded 59 seconds for
+every case. Clock-calibration uncertainty was approximately 0.241 seconds.</p>
+<p>Read results from the timestamped directory on the control host, not from
+the DUT’s <code class="docutils literal notranslate"><span class="pre">/tmp</span></code> directory:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">af_xdp_4x25g_links.csv</span></code> contains one row per controller and direction.
+Use <code class="docutils literal notranslate"><span class="pre">dut_tx_gbps</span></code> for TX rows and <code class="docutils literal notranslate"><span class="pre">dut_rx_gbps</span></code> for RX rows.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">af_xdp_4x25g_aggregate.csv</span></code> sums the selected controllers. Use
+<code class="docutils literal notranslate"><span class="pre">aggregate_dut_tx_gbps</span></code> for TX and <code class="docutils literal notranslate"><span class="pre">aggregate_dut_rx_gbps</span></code> for RX.
+<code class="docutils literal notranslate"><span class="pre">aggregate_primary_gbps</span></code> selects the appropriate DUT direction.</p></li>
+</ul>
+</section>
+<section id="gbps-result-interpretation">
+<h3>25 Gbps Result Interpretation<a class="headerlink" href="#gbps-result-interpretation" title="Link to this heading">#</a></h3>
+<p>The four-controller tests achieved 99.481 Gbps aggregate DUT TX and
+93.712 Gbps aggregate DUT RX, averaged over five repetitions.</p>
+<p>During the DUT TX tests, aggregate peer RX averaged 94.016 Gbps, below the
+99.481 Gbps DUT TX average. The results demonstrate near-line-rate aggregate
+TX capability and approximately 94 Gbps received throughput.</p>
+<p>The original single-queue <code class="docutils literal notranslate"><span class="pre">pktgen</span></code> workflow remains the default when
+<code class="docutils literal notranslate"><span class="pre">AF_XDP_TEST_TOPOLOGY</span></code> is unset. Clear the variable before returning to that
+workflow; merely omitting it from a command does not override an exported
+<code class="docutils literal notranslate"><span class="pre">back-to-back</span></code> value.</p>
+</section>
+<section id="rebuild-the-application-on-the-dut-optional">
+<span id="sd-kernel-af-xdp-rebuild"></span><h3>Rebuild the Application on the DUT (Optional)<a class="headerlink" href="#rebuild-the-application-on-the-dut-optional" title="Link to this heading">#</a></h3>
+<p>The supplied AArch64 executable can be used without compilation. To rebuild
+it, copy <code class="docutils literal notranslate"><span class="pre">nveth_af_xdp_src.tbz2</span></code> to <code class="docutils literal notranslate"><span class="pre">/tmp/</span></code> on an Ubuntu 24.04 Jetson DUT.
+The archive includes the kernel source files needed by this application; a
+full kernel checkout and Makefile changes are not required.</p>
+<ol class="arabic">
+<li><p>Install the build prerequisites on the DUT:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>clang<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libbpf-dev<span class="w"> </span>libelf-dev<span class="w"> </span>zlib1g-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>linux-tools-common<span class="w"> </span>linux-tools-generic<span class="w"> </span>file<span class="w"> </span>bzip2
+</pre></div>
+</div>
+</li>
+<li><p>Extract the archive and locate <code class="docutils literal notranslate"><span class="pre">bpftool</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/tmp
+tar<span class="w"> </span>-xjf<span class="w"> </span>nveth_af_xdp_src.tbz2
+<span class="nb">cd</span><span class="w"> </span>af-xdp
+
+<span class="nb">export</span><span class="w"> </span><span class="nv">BPFTOOL</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span>find<span class="w"> </span>/usr/lib<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span>bpftool<span class="w"> </span>-executable<span class="w"> </span>-print<span class="w"> </span>-quit<span class="k">)</span><span class="s2">&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;BPFTOOL=</span><span class="nv">$BPFTOOL</span><span class="s2">&quot;</span>
+<span class="nb">test</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BPFTOOL</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$BPFTOOL</span><span class="s2">&quot;</span><span class="w"> </span>version
+ls<span class="w"> </span>-l<span class="w"> </span>/usr/include/bpf/bpf_helper_defs.h
+</pre></div>
+</div>
+<p>Continue only if <code class="docutils literal notranslate"><span class="pre">bpftool</span></code> reports its version and the header exists.
+Use the executable path found in <code class="docutils literal notranslate"><span class="pre">/usr/lib</span></code> to avoid a wrapper requiring
+tools for the exact Tegra kernel version.</p>
+</li>
+<li><p>Compile the application:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-B<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">KERNEL_SRC</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$PWD</span><span class="s2">/kernel&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">BPFTOOL</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$BPFTOOL</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>build/nveth_xsk_perf
+</pre></div>
+</div>
+</li>
+<li><p>Verify the new executable:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>file<span class="w"> </span>build/nveth_xsk_perf
+ldd<span class="w"> </span>build/nveth_xsk_perf
+./build/nveth_xsk_perf<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>Confirm that <code class="docutils literal notranslate"><span class="pre">file</span></code> reports AArch64, no runtime library is reported as
+<code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">found</span></code>, and the application displays its help output.</p>
+</li>
+</ol>
+<p>On the control host, copy the rebuilt executable and the two host scripts
+from the DUT into the same test layout:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">DUT</span><span class="o">=</span><span class="s1">&#39;&lt;dut-user&gt;@&lt;dut-management-ip&gt;&#39;</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span>/path/to/package-directory/af-xdp<span class="w"> </span>/path/to/package-directory/bins
+scp<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT</span><span class="s2">:/tmp/af-xdp/host_scripts/run_af_xdp_perf_sweep.sh&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">&quot;</span><span class="nv">$DUT</span><span class="s2">:/tmp/af-xdp/host_scripts/run_af_xdp_perf_sweep.py&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>/path/to/package-directory/af-xdp/
+scp<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$DUT</span><span class="s2">:/tmp/af-xdp/build/nveth_xsk_perf&quot;</span><span class="w"> </span>/path/to/package-directory/bins/
+<span class="nb">cd</span><span class="w"> </span>/path/to/package-directory/af-xdp
+chmod<span class="w"> </span>+x<span class="w"> </span>run_af_xdp_perf_sweep.sh<span class="w"> </span>../bins/nveth_xsk_perf
+</pre></div>
+</div>
+<p>Run the single-controller or four-controller commands from this directory.
+Keep <code class="docutils literal notranslate"><span class="pre">AF_XDP_DEPLOY=1</span></code> so the runner deploys the rebuilt executable to both
+devices.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="Enable25GbEthernetOnQSFP.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Enable 25 Gigabit Ethernet on QSFP Port</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="KernelBootTimeOptimization.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Kernel Boot Time Optimization</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validated-functionality">Validated Functionality</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-topology">Test Topology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#software-and-package-requirements">Software and Package Requirements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#performance-methodology">Performance Methodology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gbps-performance-results">10 Gbps Performance Results</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#detailed-10-gbps-zero-copy-data">Detailed 10 Gbps Zero-Copy Data</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motor-control-latency-results">Motor-Control Latency Results</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-reproduce-the-setup">How to Reproduce the Setup</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#commands-used-for-the-tx-and-rx-performance-tests">Commands Used for the TX and RX Performance Tests</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#tx-zero-copy">TX Zero-Copy</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#rx-zero-copy">RX Zero-Copy</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gbps-and-motor-control-result-interpretation">10 Gbps and Motor-Control Result Interpretation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gbps-multiqueue-back-to-back-validation">25 Gbps Multiqueue Back-to-Back Validation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#test-configuration">Test Configuration</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#limits-and-troubleshooting">Limits and Troubleshooting</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#test-tools-and-deployment">Test Tools and Deployment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-controller-test">Single-Controller Test</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#four-controller-parallel-test">Four-Controller Parallel Test</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#measured-results">Measured Results</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gbps-result-interpretation">25 Gbps Result Interpretation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rebuild-the-application-on-the-dut-optional">Rebuild the Application on the DUT (Optional)</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

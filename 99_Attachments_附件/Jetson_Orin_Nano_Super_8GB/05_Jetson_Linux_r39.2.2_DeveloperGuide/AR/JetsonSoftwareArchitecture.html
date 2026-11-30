@@ -1,0 +1,840 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Jetson Software Architecture &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../_static/modal-table.js"></script>
+    <script src="../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'AR/JetsonSoftwareArchitecture';</script>
+    <script src="../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Yocto on Jetson Platforms" href="YoctoOnJetson.html" />
+    <link rel="prev" title="Quick Start" href="../IN/QuickStart.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  <script >bazadebezolkohpepadr="91357736"</script><script type="text/javascript" src="https://docs.nvidia.com/akam/13/57202a6"  defer></script></head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SD/FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SD/FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../SD/EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SD/RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SD/Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SD/Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SD/Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SD/Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SD/Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../SD/HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SD/Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SD/Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SD/WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SD/WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SD/CameraDevelopment.html">Camera Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SD/CameraDevelopment/CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SD/CameraDevelopment/ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPLFramework.html">SIPL Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/CameraDevelopment/SIPLFramework/nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SD/Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SD/Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SD/Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SD/Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SD/Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SD/Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SD/Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../SD/CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SD/MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../SD/PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../SD/PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../SD/SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SD/JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SD/BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SD/WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../SD/TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Jetson Software Architecture</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="jetson-software-architecture">
+<h1>Jetson Software Architecture<a class="headerlink" href="#jetson-software-architecture" title="Link to this heading">#</a></h1>
+<p>NVIDIA Jetson software is the most advanced AI software stack yet, purpose-built for the next era of edge computing, where physical AI, generative models, and real-time intelligence converge. At the highest level, Jetson software is optimized for humanoid robotics and machines that interact dynamically with the physical world. It is fully ready for generative AI, enabling developers to deploy large language models (LLM), diffusion models, and vision-language models (VLM) directly at the edge. Jetson software supports the entire developer journey—from rapid prototyping to robust production deployment—ensuring a seamless path from innovation to market.</p>
+<p>At the platform level, NVIDIA JetPack provides support for any generative AI model. JetPack is tuned to meet the latency and determinism requirements of real-time applications such as robotics, medical imaging, and industrial automation. It leverages the full power of the NVIDIA AI stack—from the cloud to the edge—with microservices and support for agentic workflows that simplify integration of perception, planning, and control in intelligent systems.</p>
+<p>At its core, Jetson software includes the latest JetPack SDK. JetPack is built on a modern foundation with a redesigned compute stack featuring Linux kernel 6.8 and Jetson Linux, which is derived from Ubuntu 24.04 LTS. It introduces several critical technical advancements: The Holoscan Sensor Bridge enables flexible, high-throughput sensor data integration; Multi-Instance GPU (MIG) support brings resource partitioning to Jetson, allowing concurrent and isolated workloads; and the inclusion of a PREEMPT_RT kernel unlocks true deterministic performance for mission-critical, real-time use cases. JetPack also includes support for Jetson Platform Services (JPS) and is architected for the next-generation platform—Jetson Thor.</p>
+<p>JetPack sets a new standard for edge AI, combining support for generative AI, real-time performance, and a rich ecosystem to accelerate development. It’s the fastest path to building intelligent, responsive systems across humanoids, robotics, healthcare, and industrial automation.</p>
+<p>The following diagram illustrates the full Jetson software stack. Built on the Jetson GPU, the stack includes the JetPack layer and reference frameworks, with developer applications sitting at the top. This layered architecture enables developers to easily build applications using the components provided. The Jetson software stack also offers seamless integration with AI training systems and Omniverse simulation platforms.</p>
+<img alt="Block diagram of the Jetson software stack" src="../_images/jetson-software-stack.jpg" />
+<p>The following diagram illustrates a more detailed structure of the Jetson Linux stack. The stack provides a board support package (BSP) and hosts multiple modules from NVIDIA, community, and third-party libraries. NVIDIA also provides an expansive set of host-side tools.</p>
+<img alt="Block diagram of the Jetson Linux stack" src="../_images/jetson-linux-stack.jpg" />
+<p>At the core of the stack lies the BSP, which includes the kernel, bootloader, sample root filesystem, toolchain, and sources, enabling full customization and low-level development. Atop the BSP lies critical software blocks across domains such as graphics (like Vulkan, OpenGL, and Wayland), multimedia (like NVCodec and FFMPEG), display (supporting HDMI, DP, and direct rendering), camera frameworks (like V4L2 and Argus), security features (like secure boot, TPM, and encryption),and power management (like SC7, rail gating, and dynamic scaling). These modules ensure robust support for high-performance, power-efficient embedded AI applications.</p>
+<p>The entire stack is complemented by a suite of host tools for cross-compilation, diagnostics, and device flashing, providing a complete, end-to-end development environment for edge AI solutions.</p>
+<p>Above the Jetson Linux stack lies the NVIDIA AI Compute Stack. The stack begins with the CUDA layer, which comprises the latest CUDA-x libraries, including CUDA, cuDNN, and TensorRT. The Frameworks layer above the CUDA layer supports several NVIDIA and community-supported AI frameworks. The Jetson Thor software stack supports all popular AI frameworks. This group includes frameworks officially supported by NVIDIA, like NVIDIA TensorRT, PyTorch, vLLM, and SGLang, which are provided with regularly updated wheels and containers through the NVIDIA GPU Cloud (NGC). Additionally, the stack offers community-driven support for popular projects such as llama.cpp, MLC, JAX, and Hugging Face Transformers, with NVIDIA releasing the latest containers for these frameworks on Jetson through Jetson AI Lab.</p>
+<p>Jetson Thor can seamlessly run state-of-the-art architectures across LLMs, VLMs, and vision language action models (VLAs). All popular models—including DeepSeek, Llama, Qwen, Gemma, Mistral, Phi, and Physical Intelligence—are accelerated on Jetson Thor.</p>
+<img alt="Block diagram of the NVIDIA AI Compute Stack" src="../_images/jetson-ai-compute-stack.jpg" />
+<section id="documentation">
+<h2>Documentation<a class="headerlink" href="#documentation" title="Link to this heading">#</a></h2>
+<p>This Developer Guide is the primary technical reference for Jetson Linux. It provides a structured overview of the Jetson Linux architecture and detailed documentation on its features and components. The guide includes instructions for kernel customization, driver integration, peripheral interfacing, and system-level configuration. It also covers topics such as boot flow, power management, security, multimedia, and camera subsystems. Designed to support development across a range of Jetson platforms, this guide is intended for developers who are building and deploying AI-powered embedded systems at the edge.</p>
+<p>In addition to this guide, the NVIDIA Jetson ecosystem offers a wide range of documentation and resources to support development, deployment, and scaling of applications. You can find additional reference materials and tools at the following locations:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://developer.nvidia.com/embedded/develop/software">NVIDIA Jetson Software</a> provides high-level resources for the Jetson software.</p></li>
+<li><p><a class="reference external" href="https://developer.nvidia.com/embedded/jetpack">JetPack SDK</a> contains the detailed view of the latest JetPack SDK and its components and the resources.</p></li>
+<li><p><a class="reference external" href="https://developer.nvidia.com/embedded/downloads">JetPack Download Center</a> provides documentation, module datasheets, reference designs, application notes, and changes in hardware and software.</p></li>
+<li><p><a class="reference external" href="https://docs.nvidia.com/jetson/archives/r38.2/DeveloperGuide/index.html">Jetson Linux Developer Guide</a> provides detailed documentation on Jetson Linux features and components.</p></li>
+<li><p><a class="reference external" href="https://docs.nvidia.com/jetson/archives/r38.2/ReleaseNotes/Jetson_Linux_Release_Notes_r38.2.pdf">Jetson Linux Release Notes</a> summarize the latest updates, features, enhancements, and known issues.</p></li>
+<li><p><a class="reference external" href="https://docs.nvidia.com/jetson/archives/r38.2/ApiReference/index.html">Jetson Linux API Reference</a> provides detailed documentation on Jetson Linux APIs and API extensions to help you develop applications.</p></li>
+</ul>
+</section>
+<section id="ai-components">
+<h2>AI Components<a class="headerlink" href="#ai-components" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://developer.nvidia.com/cuda-toolkit">CUDA Toolkit</a>: The NVIDIA® CUDA® Toolkit provides a powerful development environment for creating GPU-accelerated applications, including a compiler, math libraries, and debugging tools.</p></li>
+<li><p><a class="reference external" href="https://developer.nvidia.com/cudnn">cuDNN</a>: The CUDA Deep Neural Network library offers high-performance primitives for deep learning, with optimized implementations for convolution, pooling, normalization, and activation layers.</p></li>
+<li><p><a class="reference external" href="https://developer.nvidia.com/tensorrt">TensorRT</a>: NVIDIA TensorRT is a high-performance inference runtime that optimizes and accelerates deep learning models, delivering low latency and high throughput across major frameworks.</p></li>
+</ul>
+</section>
+<section id="ai-frameworks">
+<h2>AI Frameworks<a class="headerlink" href="#ai-frameworks" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://pytorch.org/">PyTorch</a>: PyTorch is a fast, flexible deep learning framework with NGC containers for easy deployment across AI tasks like NLP, computer vision, and recommendation systems.</p></li>
+<li><p><a class="reference external" href="https://www.tensorflow.org/">TensorFlow</a>: TensorFlow is an open-source machine learning platform offering comprehensive tools and libraries for flexible deployment across diverse platforms and AI applications.</p></li>
+<li><p><a class="reference external" href="https://jax.readthedocs.io/">JAX</a>: JAX is a framework for high-performance numerical computing and machine learning research. It combines numpy-like APIs, automatic differentiation, XLA acceleration, and simple primitives for scaling across GPUs.</p></li>
+<li><p><a class="reference external" href="https://developer.nvidia.com/triton-inference-server">Triton Inference Server</a>: NVIDIA Triton Inference Server™ enables seamless AI deployment across cloud and edge environments, ensuring consistency and performance optimization.</p></li>
+</ul>
+</section>
+<section id="jetson-linux-components-and-libraries">
+<h2>Jetson Linux Components and Libraries<a class="headerlink" href="#jetson-linux-components-and-libraries" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.nvidia.com/jetson/archives/r38.2/DeveloperGuide/SD/FlashingSupportJetsonThor.html">Flashing</a>: Jetson devices can be flashed with Jetson Linux through multiple methods, from command-line tools to automated scripts, with NVIDIA SDK Manager offering the most user-friendly option.</p></li>
+<li><p><a class="reference external" href="https://docs.nvidia.com/jetson/archives/r38.2/DeveloperGuide/SD/Security.html">Security</a>: Jetson Linux delivers a comprehensive suite of security features spanning edge to cloud, including secure boot, disk encryption, runtime integrity, fTPM, and secure OTA updates.</p></li>
+<li><p><a class="reference external" href="https://docs.nvidia.com/jetson/archives/r38.2/DeveloperGuide/SD/SoftwarePackagesAndTheUpdateMechanism.html#over-the-air-update">OTA</a>: Over-the-Air (OTA) updates on Jetson enable seamless, remote delivery of software and security upgrades, keeping devices up-to-date without manual intervention.</p></li>
+<li><p><a class="reference external" href="https://docs.nvidia.com/jetson/archives/r38.2/ApiReference/graph_group.html">Graphics Libraries</a>: Jetson supports various graphics APIs, including OpenGL, Vulkan, and EGL, enabling GPU-accelerated rendering and compute for advanced 3D graphics and UI rendering.</p></li>
+<li><p><a class="reference external" href="https://docs.nvidia.com/jetson/archives/r38.2/ApiReference/mmapi_group.html">Multimedia APIs</a>: Jetson Linux Multimedia APIs provide low-level access to camera and video processing hardware. This lets you create high-performance applications with fine-grained control over multimedia pipelines.</p></li>
+<li><p><a class="reference external" href="https://developer.nvidia.com/computer-vision-sdk">Computer Vision Libraries</a>: JetPack includes optimized computer vision libraries like OpenCV and VisionWorks that accelerate image processing and vision tasks on Jetson platforms using GPUs and dedicated hardware.</p></li>
+</ul>
+</section>
+<section id="other-jetpack-components">
+<h2>Other JetPack Components<a class="headerlink" href="#other-jetpack-components" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://developer.nvidia.com/nsight-developer">Nsight Developer Tools</a>: NVIDIA Nsight™ developer tools provide powerful profiling, debugging, and performance analysis for optimizing GPU-accelerated applications across AI, graphics, and compute workloads.</p></li>
+<li><p><strong>Cross-compiler and diagnostic utilities</strong>: Jetson Linux BSP includes a toolchain for compiling applications on an Ubuntu host system, and a suite of development tools for debugging and optimizing them.</p></li>
+</ul>
+</section>
+<section id="supported-sdks">
+<h2>Supported SDKs<a class="headerlink" href="#supported-sdks" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://developer.nvidia.com/deepstream-sdk">NVIDIA DeepStream SDK</a>: The NVIDIA DeepStream SDK gives you a powerful toolkit for building AI-powered vision applications, enabling real-time video analytics with accelerated inference and object tracking.</p></li>
+<li><p><a class="reference external" href="https://developer.nvidia.com/isaac/ros">NVIDIA Isaac ROS</a>: NVIDIA Isaac ROS is a collection of hardware-accelerated ROS 2 packages for NVIDIA Jetson. It’s ideal for high-performance perception, localization, and AI in robotics applications.</p></li>
+<li><p><a class="reference external" href="https://developer.nvidia.com/holoscan-sdk">NVIDIA Holoscan SDK</a>: NVIDIA Holoscan SDK is a streaming AI framework for building real-time sensor-processing applications at the edge. It enables high-performance pipelines for healthcare, robotics, and industrial use cases.</p></li>
+</ul>
+</section>
+<section id="community-support">
+<h2>Community Support<a class="headerlink" href="#community-support" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://developer.nvidia.com/nvidia-ai-lab">Jetson AI Lab</a>: Jetson AI Lab is an interactive platform for learning and experimenting with AI on NVIDIA Jetson, offering hands-on projects, tutorials, and tools tailored for edge AI development.</p></li>
+<li><p><a class="reference external" href="https://forums.developer.nvidia.com/c/robotics-edge-computing/jetson-embedded-systems/70">Developer Forums</a>: NVIDIA Developer Forums are a community hub for developers to ask questions, share knowledge, and get support on NVIDIA technologies, platforms, and SDKs.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../IN/QuickStart.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Quick Start</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="YoctoOnJetson.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Yocto on Jetson Platforms</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#documentation">Documentation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-components">AI Components</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-frameworks">AI Frameworks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jetson-linux-components-and-libraries">Jetson Linux Components and Libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-jetpack-components">Other JetPack Components</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#supported-sdks">Supported SDKs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#community-support">Community Support</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  <noscript><img src="https://docs.nvidia.com/akam/13/pixel_57202a6?a=dD03NWFlNmJkZDI0NDg4NGRkZTNmMTliODlkMmJmMjM5MTY1YTAyYTJkJmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+</html>

@@ -1,0 +1,1514 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Factory Secure Key and Expansion Key Provisioning &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../_static/modal-table.js"></script>
+    <script src="../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/Security/FSKP';</script>
+    <script src="../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Hafnium Secure Partition Manager" href="Hafnium.html" />
+    <link rel="prev" title="Kernel Module Signing" href="SecureBoot/KernelModuleSigning.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../CameraDevelopment.html">Camera Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../CameraDevelopment/CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPLFramework.html">SIPL Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../Security.html">Security</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../Security.html" class="nav-link">Security</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Factory Secure Key and Expansion Key Provisioning</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="factory-secure-key-and-expansion-key-provisioning">
+<span id="security-fskp"></span><h1>Factory Secure Key and Expansion Key Provisioning<a class="headerlink" href="#factory-secure-key-and-expansion-key-provisioning" title="Link to this heading">#</a></h1>
+<blockquote>
+<div><p><strong>Applies to</strong> the Jetson AGX Thor series, the Jetson AGX Orin series, the Jetson Orin NX series, and the Jetson Orin Nano series.</p>
+</div></blockquote>
+<p>Factory Secure Key Provisioning (FSKP) is a technique to securely burn
+fuses on the factory floor. The fuse data contains a sensitive device
+and encryption keys that establish the root of trust on the target
+device. FSKP protection is important because the factory floor might not
+have a high level of security and can pose security risks.</p>
+<p>FSKP provides a way to securely transfer fuse data to NVIDIA® Jetson™
+using encryption. This encryption is completed with a shared platform
+key called the FSKP key, and this key is available on the OEM’s hardware
+security module (HSM) server for encryption and in the chip’s RTL or internal
+ROM (KROM) for decryption.</p>
+<p>The following diagram shows the FSKP fuse-burning flow.</p>
+<figure class="align-default" style="width: 650px">
+<img alt="Diagram showing the workflow for FSKP fuse burning." src="../../_images/FSKP_Fuse_Burning_Flow.png" />
+</figure>
+<p>Jetson devices are programmed with FSKP root keys, which are AES 256-bit symmetric keys
+stored on the chip. These root keys are used to derive the FSKP keys using the key derivation function (KDF),
+enabling key management to scale across multiple OEMs and use cases.</p>
+<p>NVIDIA provides various types of keys to customers depending on the platform:</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-text">Table 0‑1. Platform-Specific FSKP Implementation</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Platform</strong></p></th>
+<th class="head"><p><strong>Root Key Storage</strong></p></th>
+<th class="head"><p><strong>Keys Provided to Customers</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Jetson Orin</p></td>
+<td><p>Internal ROM
+(KROM)</p></td>
+<td><p>A pair of FSKP expansion keys
+along with per-OEM unique
+configuration strings.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Jetson Thor</p></td>
+<td><p>RTL keys</p></td>
+<td><p>A FSKP key derivation key (KDK)
+along with a per-OEM unique
+selection string.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The overall FSKP handling procedure is as follows:</p>
+<ol class="arabic simple">
+<li><p>Get your FSKP key from NVIDIA.</p></li>
+<li><p>Generate a secure fuse blob using the FSKP key at a highly secure location.</p></li>
+<li><p>Use the secure fuse blob to burn fuses at the factory.</p></li>
+</ol>
+<section id="requesting-fskp-keys-from-nvidia">
+<h2>Requesting FSKP Keys from NVIDIA<a class="headerlink" href="#requesting-fskp-keys-from-nvidia" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Contact your NVIDIA representative to start the process.</p></li>
+<li><p>Generate a one-time RSA key pair with a cryptographic tool. We recommend using OpenSSL. For detailed instructions, refer to <a class="reference internal" href="#sd-security-fskp-generate-rsa-key-pair-create-certificate-with-public-key-openssl"><span class="std std-ref">Generating an RSA Key Pair and Creating a Certificate with the Public Key (Option 2 with OpenSSL)</span></a>.</p></li>
+<li><p>Send <code class="docutils literal notranslate"><span class="pre">public_key.cer</span></code> to NVIDIA.</p></li>
+<li><p>After the request is approved, NVIDIA encrypts the FSKP keys with <code class="docutils literal notranslate"><span class="pre">public_key.cer</span></code> and sends them back to you inside a <code class="docutils literal notranslate"><span class="pre">Results.zip</span></code> file.</p></li>
+<li><p>You can use the keys to prepare your encrypted and signed fuse blob.</p></li>
+</ol>
+</section>
+<section id="generating-and-verifying-the-self-signed-x-509-certificate">
+<h2>Generating and Verifying the Self-Signed X.509 Certificate<a class="headerlink" href="#generating-and-verifying-the-self-signed-x-509-certificate" title="Link to this heading">#</a></h2>
+<p>The self-signed X.509 certificate is the certificate that the FSKP owner
+emails to the key custodian.</p>
+<p>Here are the requirements to generate and verify the certificate:</p>
+<ul class="simple">
+<li><p>A Linux system with the Java key tool utility (keytool) installed. Refer to <a class="reference external" href="https://docs.oracle.com/javase/7/docs/technotes/tools/windows/keytool.html">keytool - Key and Certificate Management
+Tool</a> for more information.</p></li>
+<li><p>The OpenSSL toolkit. Refer to the home page of the OpenSSL Project, <a class="reference external" href="https://www.openssl.org/">Welcome to Open SSL!</a> for more information.</p></li>
+</ul>
+<p>To generate a self-signed X.509 certificate, use <code class="docutils literal notranslate"><span class="pre">keytool</span></code> or <code class="docutils literal notranslate"><span class="pre">openssl</span></code>.</p>
+<section id="generating-an-rsa-key-pair-and-creating-a-certificate-with-the-public-key-option-1-with-keytool">
+<span id="sd-security-fskp-generate-rsa-key-pair-create-certificate-with-public-key-keytool"></span><h3>Generating an RSA Key Pair and Creating a Certificate with the Public Key (Option 1 with keytool)<a class="headerlink" href="#generating-an-rsa-key-pair-and-creating-a-certificate-with-the-public-key-option-1-with-keytool" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>On the Linux system, create a directory to store the private and
+public key:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ mkdir ~/CKMS
+</pre></div>
+</div>
+</li>
+<li><p>Generate a Java keystore and an RSA key pair and place the key pair
+in the Java keystore.</p>
+<p>A Java keystore (JKS) is a storage area in the Linux file system
+where the Java key tool utility stores cryptographic keys and
+certificates. You can use the keytool command to generate the key
+pair and place it in the Java keystore where <em>&lt;alias&gt;</em> is an alias
+that keytool uses to identify the key pair. Although the alias is
+arbitrary, it must be unique in the Java keystore because the alias
+is used as the basename of the CER (certificate) file.</p>
+</li>
+<li><p>To access the keystore, enter a password.</p></li>
+<li><p>To access the RSA key pair, enter a password.</p></li>
+<li><p>Export the public key to a certificate (CER) file:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>keytool -export -alias &lt;alias&gt; -file ~/CKMS/&lt;alias&gt;.cer -keystore ~/CKMS/mystore.jks
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">&lt;alias&gt;</span></code> is assigned to the key pair, and the keytool utility
+creates the CER file with the specified name and stores the
+certificate in the CER file and the Java keystore.</p>
+</li>
+<li><p>Email the CER file to the NVIDIA key custodian.</p></li>
+</ol>
+</section>
+<section id="generating-an-rsa-key-pair-and-creating-a-certificate-with-the-public-key-option-2-with-openssl">
+<span id="sd-security-fskp-generate-rsa-key-pair-create-certificate-with-public-key-openssl"></span><h3>Generating an RSA Key Pair and Creating a Certificate with the Public Key (Option 2 with OpenSSL)<a class="headerlink" href="#generating-an-rsa-key-pair-and-creating-a-certificate-with-the-public-key-option-2-with-openssl" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Generate 4096 bits RSA Public and private keys:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>openssl genrsa -aes-256-cbc -out oem_rsa_priv.pem 4096
+</pre></div>
+</div>
+</li>
+<li><p>Generate RSA x509 based Certification:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>openssl req -new -x509 –outform PEM -key oem_rsa_priv.pem -out oem_publickey.cer -days 365
+</pre></div>
+</div>
+</li>
+<li><p>Email the CER file to the NVIDIA key custodian.</p></li>
+</ol>
+</section>
+</section>
+<section id="content-of-the-results-zip-file">
+<h2>Content of the Results.zip File<a class="headerlink" href="#content-of-the-results-zip-file" title="Link to this heading">#</a></h2>
+<p>Your FSKP expansion keys, wrapped and encrypted with the OEM <code class="docutils literal notranslate"><span class="pre">public_key.cer</span></code> certificate, will be sent from NVIDIA in a file named <code class="docutils literal notranslate"><span class="pre">Results.zip</span></code>.</p>
+<p>The contents of <code class="docutils literal notranslate"><span class="pre">Results.zip</span></code> are as follows:</p>
+<ul class="simple">
+<li><p>Jetson Thor series:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">oem_fskp_per_entry_psc.bin.rsa_wrap</span></code>: The FSKP Key wrapped with the RSA public key (binary).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">oem_fskp_per_entry_psc.bin.rsa_wrap.info</span></code>: A file that contains information about the key (including the metadata, label, and string/context used in the KDF) and the KCV of the FSKP key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fskp_select.txt</span></code>: A file that includes the FSKP context string to be used by the FSKP fusing scripts, <code class="docutils literal notranslate"><span class="pre">fskp_fuseburn.py</span></code>.</p></li>
+</ul>
+</li>
+<li><p>Jetson Orin series:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">fskp_ak.bin.rsa_wrap</span></code>: The FSKP_AK key wrapped with the RSA public key (binary).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fskp_ak.bin.rsa_wrap.info</span></code>: The metadata, label, and string/context used in the KDF and the KCV of FSKP_AK.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fskp_ek.bin.rsa_wrap</span></code>: The FSKP_EK key wrapped with the RSA public key (binary).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fskp_ek.bin.rsa_wrap.info</span></code>: The metadata, label, and string/context used in the KDF and the KCV of FSKP_EK.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fskp_conf.txt</span></code>: Includes the AK and EK strings for use by <code class="docutils literal notranslate"><span class="pre">fskp_fuseburn.py</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="an-example-preparing-the-encrypted-and-signed-blob-at-hsm">
+<h2>An Example: Preparing the Encrypted and Signed Blob at HSM<a class="headerlink" href="#an-example-preparing-the-encrypted-and-signed-blob-at-hsm" title="Link to this heading">#</a></h2>
+<p>Here are the software requirements:</p>
+<ul class="simple">
+<li><p>Ubuntu 18.04, 20.04, or 22.04.</p></li>
+<li><p>JetPack public release package:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Jetson_Linux_R3x.x.0_aarch64.tbz2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Tegra_Linux_Sample-Root-Filesystem_R3x.x.0_aarch64.tbz2</span></code></p></li>
+</ul>
+</li>
+<li><p>FSKP tool package: <code class="docutils literal notranslate"><span class="pre">host_overlay_fskp_tools_R3x.x.0_aarch64.tbz2</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Results.zip</span></code>: Obtained from NVIDIA.</p></li>
+<li><p>OpenSSL: <a class="reference external" href="https://www.openssl.org/">https://www.openssl.org/</a>.</p></li>
+</ul>
+<ol class="arabic">
+<li><p>Untar the JetPack release and the FSKP tool package file:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ tar xpfv ${L4T_RELEASE_PACKAGE}
+$ sudo tar xpf ${SAMPLE_FS_PACKAGE} -C Linux_for_Tegra/rootfs/
+
+# Copy host_overlay_fskp_tools_R3x.x.0_aarch64.tbz2 to the same directory
+
+$ tar xvjf host_overlay_fskp_tools_R3x.x.0_aarch64.tbz2
+$ cd Linux_for_Tegra/
+
+$ sudo ./apply_binaries.sh
+$ sudo ./tools/l4t_flash_prerequisites.sh
+$ cd l4t/tools/flashtools/fuseburn
+</pre></div>
+</div>
+</li>
+<li><p>Copy the <code class="docutils literal notranslate"><span class="pre">Results.zip</span></code> file to the <code class="docutils literal notranslate"><span class="pre">l4t/tools/flashtools/fuseburn</span></code> folder and unzip it:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ unzip Results.zip
+</pre></div>
+</div>
+</li>
+<li><p>Navigate to the <code class="docutils literal notranslate"><span class="pre">fuseburn</span></code> scripts directory:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd l4t/tools/flashtools/fuseburn/Results
+</pre></div>
+</div>
+</li>
+<li><p>Decrypt the <code class="docutils literal notranslate"><span class="pre">*.rsa_warp</span></code> files (encrypted keys). To restore keys, run the <code class="docutils literal notranslate"><span class="pre">openssl</span></code> command:</p>
+<ul>
+<li><p>Jetson Thor series:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl rsautl -decrypt -inkey oem_rsa_priv.pem -in oem_fskp_per_entry_psc.bin.rsa_wrap &gt; fskp_key.bin
+</pre></div>
+</div>
+</li>
+<li><p>Jetson Orin series:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl rsautl -decrypt -inkey oem_rsa_priv.pem -in fskp_ak.bin.rsa_wrap &gt; fskp_ak.bin
+
+$ openssl rsautl -decrypt -inkey oem_rsa_priv.pem -in fskp_ek.bin.rsa_wrap &gt; fskp_ek.bin
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Copy these files from the <code class="docutils literal notranslate"><span class="pre">Results</span></code> directory to the <code class="docutils literal notranslate"><span class="pre">fuseburn</span></code> directory (one level higher):</p>
+<ul>
+<li><p>Jetson Thor series:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ mv fskp_key.bin ..
+$ mv fskp_select.txt ..
+</pre></div>
+</div>
+</li>
+<li><p>Jetson Orin series:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ mv fskp_ak.bin ..
+$ mv fskp_ek.bin ..
+$ mv fskp_conf.txt ..
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ol>
+<section id="preparing-the-encrypted-and-signed-blob">
+<h3>Preparing the Encrypted and Signed Blob<a class="headerlink" href="#preparing-the-encrypted-and-signed-blob" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Make sure the board specifications files and the board configuration
+files have the correct information. The board specification file
+contains a non-exhaustive list of environment variables to pass to
+the NVIDIA-provided board configuration file to generate a list of
+files to use for the FSKP process. We recommend that you provide the
+following variables for the board specification:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">BOARDID</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CHIP_SKU</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BOARDSKU</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RAMCODE_ID</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">FAB</span></code></p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All these variables can be retrieved by <code class="docutils literal notranslate"><span class="pre">flash.sh</span></code> with the <code class="docutils literal notranslate"><span class="pre">--read-info</span></code> command option. For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./flash.sh --read-info jetson-agx-thor-devkit internal
+
+   Board ID(3834) version(TS1) sku(0008) revision(B.1) Platform ID() Board Boot Device()
+   RAMCODE is 0
+   Chip SKU(00:00:00:E2) ramcode(0) fuselevel(fuselevel_production) board_FAB(TS1)
+</pre></div>
+</div>
+<p>The corresponding board-spec variables for the Jetson AGX Thor developer kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>BOARDID=3834
+FAB=TS1
+BOARDSKU=0008
+CHIP_SKU=00:00:00:E2
+RAMCODE_ID=0
+</pre></div>
+</div>
+</div>
+<p>Throughout the rest of this guide, we refer to the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra</span></code> directory as <code class="docutils literal notranslate"><span class="pre">&lt;top&gt;</span></code>. Some utilities must be run from this parent directory and are denoted with <code class="docutils literal notranslate"><span class="pre">&lt;top&gt;</span></code> in the command path.</p>
+</li>
+<li><p>Run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd &lt;top&gt;/l4t/tools/flashtools/fuseburn
+</pre></div>
+</div>
+</li>
+<li><p>Generate the encrypted fuse blob. For example,</p>
+<ul>
+<li><p>Jetson AGX Thor developer kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># Check the FSKP context string in the ``fskp_select.txt`` file
+$ cat fskp_select.txt
+02TEST0264082500
+
+$ sudo ./fskp_fuseburn.py --board-spec thor-agx-board-spec.txt -f fuseblob.xml -i 02TEST0264082500 --test -k fskp_key.bin -g out/ -c 0x26 -B &lt;top&gt;/jetson-agx-thor-devkit.conf
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">fuseblob.xml</span></code> file contains the fuse blob data to burn.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The FSKP key context <code class="docutils literal notranslate"><span class="pre">fskp_select.txt</span></code> file content shown, <strong>02TEST0264082500</strong>, is for demonstration only. You use your own FSKP context string in the <code class="docutils literal notranslate"><span class="pre">fskp_select.txt</span></code> file provided by NVIDIA.</p>
+</div>
+</li>
+<li><p>Jetson AGX Orin developer kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./fskp_fuseburn.py --board-spec orin-agx-board-spec.txt -f fuseblob.xml -i 62 --test --key-exp fskp_ak.bin fskp_ek.bin --fskpcfg fskp_conf.txt -g out/ -c 0x23 -B &lt;top&gt;/jetson-agx-orin-devkit.conf
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">fuseblob.xml</span></code> file contains the fuse blob data to burn.</p>
+</li>
+<li><p>Jetson Orin Nano developer kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span> $ sudo ./fskp_fuseburn.py --board-spec orinnano-board-spec.txt -f fuseblob.xml -i 62 --test --key-exp fskp_ak.bin fskp_ek.bin --fskpcfg fskp_conf.txt -g out/ -c 0x23 -B &lt;top&gt;/jetson-orin-nano-devkit.conf
+
+The ``fuseblob.xml`` file contains the fuse blob data to burn.
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This example uses the <code class="docutils literal notranslate"><span class="pre">--test</span></code> argument that does not burn the fuses. To burn the fuses, you need to use the <code class="docutils literal notranslate"><span class="pre">-b</span></code> argument instead.</p>
+</div>
+</li>
+</ul>
+</li>
+<li><p>When prompted whether to continue the fuse operations, enter <strong>No</strong>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>do you want to continue the fuse operations on device (Yes/No) No
+
+The out directory will be generated, and it will contain the encrypted
+and signed blob files that can be delivered to the factory floor.
+</pre></div>
+</div>
+</li>
+<li><p>Archive the <code class="docutils literal notranslate"><span class="pre">out</span></code> directory:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>tar cf out.tar out/
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="an-example-using-the-encrypted-and-signed-blob-at-the-factory">
+<h2>An Example: Using the Encrypted and Signed Blob at the Factory<a class="headerlink" href="#an-example-using-the-encrypted-and-signed-blob-at-the-factory" title="Link to this heading">#</a></h2>
+<p>The software requirements are as follows:</p>
+<ul class="simple">
+<li><p>Ubuntu 18.04, 20.04, or 22.04.</p></li>
+<li><p>JetPack public release package:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Jetson_Linux_R3x.x.0_aarch64.tbz2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Tegra_Linux_Sample-Root-Filesystem_R3x.x.0_aarch64.tbz2</span></code></p></li>
+</ul>
+</li>
+<li><p>FSKP tool package: <code class="docutils literal notranslate"><span class="pre">host_overlay_fskp_tools_R3x.x.0_aarch64.tbz2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">out.tar</span></code>: Generated in 1.5 and is delivered to the factory floor.</p></li>
+</ul>
+<section id="single-device-workflow">
+<h3>Single Device Workflow<a class="headerlink" href="#single-device-workflow" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Untar the JetPack release and the <code class="docutils literal notranslate"><span class="pre">host_overlay_fskp_tools_R3x.x.0_aarch64.tbz2</span></code> file:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ tar xpfv ${L4T_RELEASE_PACKAGE}
+$ sudo tar xpf ${SAMPLE_FS_PACKAGE} -C Linux_for_Tegra/rootfs/
+
+# Copy host_overlay_fskp_tools_R3x.x.0_aarch64.tbz2 to the same directory
+
+$ tar xvjf host_overlay_fskp_tools_R3x.x.0_aarch64.tbz2
+$ cd Linux_for_Tegra/
+$ sudo ./apply_binaries.sh
+$ sudo ./tools/l4t_flash_prerequisites.sh
+$ cd l4t/tools/flashtools/fuseburn
+</pre></div>
+</div>
+<p>The Tegra UART output is as follows:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo minicom -D /dev/ttyACM0
+</pre></div>
+</div>
+<p>You need to capture the Tegra UART output to determine whether the fuse burning process was successful.</p>
+</li>
+<li><p>Place the device in Recovery mode:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd &lt;top&gt;/tools/board_automation
+$ sudo ./boardctl -t topo recovery
+</pre></div>
+</div>
+</li>
+<li><p>Navigate to the <code class="docutils literal notranslate"><span class="pre">fuseburn</span></code> scripts directory:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd &lt;top&gt;/l4t/tools/flashtools/fuseburn
+</pre></div>
+</div>
+</li>
+<li><p>Copy the <code class="docutils literal notranslate"><span class="pre">out.tar</span></code> file that was delivered to the factory:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#Untar the out.tar
+$ tar xpfv out.tar
+</pre></div>
+</div>
+</li>
+<li><p>Burn the fuses.</p>
+<ul>
+<li><p>Jetson AGX Thor developer kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo ./fskp_fuseburn.py --board-spec thor-agx-board-spec.txt -P ./out -c 0x26 -B &lt;top&gt;/jetson-agx-thor-devkit.conf
+</pre></div>
+</div>
+</li>
+<li><p>Jetson AGX Orin developer kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo ./fskp_fuseburn.py --board-spec orin-agx-board-spec.txt -P ./out -c 0x23 -B &lt;top&gt;/jetson-agx-orin-devkit.conf
+</pre></div>
+</div>
+</li>
+<li><p>Jetson Orin Nano developer kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo ./fskp_fuseburn.py --board-spec orinnano-board-spec.txt -P ./out -c 0x23 -B &lt;top&gt;/jetson-orin-nano-devkit.conf
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>When prompted about continuing the fuse operations, enter <strong>Yes</strong>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>do you want to continue the fuse operations on device (Yes/No) Yes
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>User can add <code class="docutils literal notranslate"><span class="pre">-s</span></code> option into the above <code class="docutils literal notranslate"><span class="pre">Burn</span> <span class="pre">the</span> <span class="pre">fuses</span></code> command line to skip the interactive step.</p>
+</div>
+</li>
+</ol>
+</section>
+<section id="mass-fuse-burn-workflow">
+<h3>Mass Fuse Burn Workflow<a class="headerlink" href="#mass-fuse-burn-workflow" title="Link to this heading">#</a></h3>
+<p>To burn multiple devices with the <strong>same fuse configuration</strong> simultaneously, verify that <em>all</em> of the following requirements are met:</p>
+<ul class="simple">
+<li><p>All devices are connected to the same host.</p></li>
+<li><p>Each device’s UART output is visible.</p></li>
+<li><p>All devices have <em>identical</em> board specifications (including BOARDID, BOARDSKU, FAB, CHIP_SKU, RAMCODE_ID).</p></li>
+</ul>
+<p>Then use the following steps to burn the fuses to multiple devices at once:</p>
+<ol class="arabic">
+<li><p>Untar the JetPack release and the <code class="docutils literal notranslate"><span class="pre">host_overlay_fskp_tools_R3x.x.0_aarch64.tbz2</span></code> file:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ tar xpfv ${L4T_RELEASE_PACKAGE}
+$ sudo tar xpf ${SAMPLE_FS_PACKAGE} -C Linux_for_Tegra/rootfs/
+
+# Copy host_overlay_fskp_tools_R3x.x.0_aarch64.tbz2 to the same directory
+
+$ tar xvjf host_overlay_fskp_tools_R3x.x.0_aarch64.tbz2
+$ cd Linux_for_Tegra/
+$ sudo ./apply_binaries.sh
+$ sudo ./tools/l4t_flash_prerequisites.sh
+$ cd l4t/tools/flashtools/fuseburn
+</pre></div>
+</div>
+<p>You need to capture the Tegra UART output to determine whether the fuse burning process was successful.</p>
+</li>
+<li><p>Put all devices in Recovery mode.</p>
+<ul>
+<li><p>Method 1: Manually put each device in Recovery mode.</p></li>
+<li><p>Method 2: Use the topo list command to list all devices, and then use the topo recovery command to put each device in Recovery mode. For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd &lt;top&gt;/tools/board_automation
+
+# List all devices
+$ sudo ./nvtopo.py list
+   Index   Serial Number
+   0       TOPOA4608C45
+   1       TOPO9EB11ECF
+   2       TOPO9EB11ECE
+
+# Put each device in Recovery mode
+$ sudo ./boardctl -t topo recovery -s TOPOA4608C45
+$ sudo ./boardctl -t topo recovery -s TOPO9EB11ECF
+$ sudo ./boardctl -t topo recovery -s TOPO9EB11ECE
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Navigate to the <code class="docutils literal notranslate"><span class="pre">fuseburn</span></code> scripts directory:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd &lt;top&gt;/l4t/tools/flashtools/fuseburn
+</pre></div>
+</div>
+</li>
+<li><p>Copy the <code class="docutils literal notranslate"><span class="pre">out.tar</span></code> file that was delivered to the factory:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#Untar the out.tar
+$ tar xpfv out.tar
+</pre></div>
+</div>
+</li>
+<li><p>Burn the fuses.</p>
+<ul>
+<li><p>Jetson AGX Thor developer kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo python3 ./fskp_massfuseburn.py --skipconfirmation --burnfuse --board-spec thor-agx-board-spec.txt  -P ./out -c 0x26 -B ../../../../jetson-agx-thor-devkit.conf
+</pre></div>
+</div>
+</li>
+<li><p>Jetson AGX Orin developer kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo python3 ./fskp_massfuseburn.py --skipconfirmation --burnfuse --board-spec orin-agx-board-spec.txt  -P ./out -c 0x23 -B ../../../../jetson-agx-orin-devkit.conf
+</pre></div>
+</div>
+</li>
+<li><p>Jetson Orin Nano developer kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo python3 ./fskp_massfuseburn.py --skipconfirmation --burnfuse --board-spec orinnano-board-spec.txt -P ./out -c 0x23 -B ../../../../jetson-orin-nano-devkit.conf
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="burn-status">
+<h3>Burn Status<a class="headerlink" href="#burn-status" title="Link to this heading">#</a></h3>
+<p>To determine the burn status:</p>
+<ol class="arabic">
+<li><p>On the Linux Host, verify that the following message is displayed:</p>
+<ul>
+<li><p>Single device workflow:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>FSKP execution successful
+</pre></div>
+</div>
+</li>
+<li><p>Mass fuse burn workflow:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>MassFSKP Fuse burn complete (SUCCESS)
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>On the target (Tegra UART output), check the message:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Successfully burnt fuses as per fuse info
+</pre></div>
+</div>
+</li>
+</ol>
+<p>Here is a sample UART log:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>I&gt; Task: Burn fuses (0x500039e4)
+I&gt; Index : 1 Kdk0 size: 32
+I&gt; Index : 2 OemK1 size: 32
+I&gt; Index : 3 PublicKeyHash size: 64
+I&gt; Index : 4 SecureBootKey size: 32
+I&gt; Index : 5 BootSecurityInfo size: 4
+I&gt; Index : 6 OdmId size: 8
+I&gt; Index : 7 OdmInfo size: 4
+I&gt; Fuse Blob found
+I&gt;
+I&gt; ...
+I&gt; Successfully burnt fuses as per fuse info
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-text">Table 1‑1. Burn Status Actions</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Action</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td rowspan="2"><p>Burned
+successfully</p></td>
+<td><p>On the host, find this text:</p>
+<p><strong>FSKP execution successful</strong></p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>On the target (Tegra UART output), find this text:</p>
+<p><strong>Successfully burnt fuses as per fuse info</strong></p>
+</td>
+</tr>
+<tr class="row-even"><td><p>Failed to burn</p></td>
+<td><p>If missing either of the texts from the host or the
+target.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="fskp-tools-in-depth">
+<h2>FSKP Tools in Depth<a class="headerlink" href="#fskp-tools-in-depth" title="Link to this heading">#</a></h2>
+<p>The FSKP fusing scripts include the following:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fskp_fuseburn.py</span></code>: Provides a high-level script that is invoked by the user. The script prepares encrypted and signed blobs, performs fuse burning, and invokes other tools based on the input parameters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fskp_helper.py</span></code>, <code class="docutils literal notranslate"><span class="pre">fskp_parser.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">fskp_shell_helper.py</span></code>: helper scripts for the <code class="docutils literal notranslate"><span class="pre">fskp_fuseburn.py</span></code> scripts.</p></li>
+</ul>
+<p>The FSKP tools include the following:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">tegraparser_v2</span></code>: Parses a fuse XML configuration file and uses it to
+generate a blob that contains the fuse data and an FSKP target-binary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tegrarcm_v2</span></code>: Manages communication between the host and the target
+and exchanges data and commands over USB with target’s BootROM and
+bootloader.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tegrasign_v3.py</span></code>: Encrypts and signs an input image with the specified
+key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tegrabct_v2</span></code>: Creates BR_BCT, MB1_BCT, and the derivatives key
+binaries are used to encrypt and sign the fskp_blob.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tegrahost_v2</span></code>: Appends the necessary header and brushes binaries to
+help sign and encrypt the binary.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fskp.bin</span></code>: This FSKP target-binary is a minimal bootloader that is
+used to burn fuses and write to storage. Optionally, it also completes RPMB provisioning for the Jetson Orin series.</p></li>
+<li><p><a class="reference external" href="#fuse-configuration-file">Fuse configuration file</a>:
+An XML file that contains the <strong>fuse list</strong> that is read by the tegraparser_v2 tool. The fuse list specifies the name, length, and value of each fuse to be burned in the order in which they are listed.</p></li>
+</ul>
+<section id="fskp-fuse-burn-script">
+<h3>FSKP Fuse Burn Script<a class="headerlink" href="#fskp-fuse-burn-script" title="Link to this heading">#</a></h3>
+<p><strong>Before</strong> you can use the <code class="docutils literal notranslate"><span class="pre">fskp_fuseburn.py</span></code> tool, the Python programming
+software must be installed on the host system.</p>
+<p>Here is an example of how the script is used:</p>
+<ul>
+<li><p>For Jetson Thor series:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./fskp_fuseburn.py [--test|-b] --board-spec &lt;board_spec&gt; -f &lt;fuse_config&gt; -i &lt;fskp_select&gt; -k &lt;FSKP_key&gt; [-g &lt;out&gt;|-P &lt;out&gt;] -c 0x26 -B &lt;board&gt;
+</pre></div>
+</div>
+</li>
+<li><p>For Jetson Orin series:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./fskp_fuseburn.py [--test|-b] --board-spec &lt;board_spec&gt; -f &lt;fuse_config&gt; -i 62 --key-exp &lt;fskp_ak&gt; &lt;fskp_ek&gt; --fskpcfg fskp_conf.txt [-g &lt;out&gt;|-P &lt;out&gt;] -c 0x23 -B &lt;board&gt;
+</pre></div>
+</div>
+</li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="table" id="id3">
+<caption><span class="caption-text">Table 2‑1. Accepted Arguments</span><a class="headerlink" href="#id3" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Argument</strong></p></th>
+<th class="head"><p><strong>Description</strong></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>--help (or -h)</p></td>
+<td><p>Displays the help menu.</p></td>
+</tr>
+<tr class="row-odd"><td><p>--burnfuse (or -b)</p></td>
+<td><p>Performs fuse burning.</p></td>
+</tr>
+<tr class="row-even"><td><p>--board (or -B)</p></td>
+<td><p>Board name for which you want to create a
+fuse blob or program fuses. Check help for
+the default supported boards.</p></td>
+</tr>
+<tr class="row-odd"><td><p>--chip (or -c)
+&lt;chip&gt;</p></td>
+<td><p>Sets tegra chipid, for example, 0x23 for
+NVIDIA Orin SoC.</p></td>
+</tr>
+<tr class="row-even"><td><p>--fskpcfg (or -C)
+&lt;file&gt;</p></td>
+<td><p>Sets the derivation strings values from a
+text file instead of using the default
+values.</p></td>
+</tr>
+<tr class="row-odd"><td><p>--ecid (or -e)</p></td>
+<td><p>Gets the ECID of the target.</p></td>
+</tr>
+<tr class="row-even"><td><p>--fusefile (or -f)
+&lt;file&gt;</p></td>
+<td><p>Specifies the fuse configuration file.</p></td>
+</tr>
+<tr class="row-odd"><td><p>--outdir (or -g)
+&lt;path&gt;</p></td>
+<td><p>Generates a blob at &lt;path&gt; and does not
+perform a burn.</p></td>
+</tr>
+<tr class="row-even"><td><p>--keyindex (or -i)</p>
+<p>&lt;index&gt;</p>
+</td>
+<td><p>For Orin, FSKP key index.
+For Thor, FSKP context string, fskp_select,
+allocated to the OEM.</p></td>
+</tr>
+<tr class="row-odd"><td><p>--key (or -k)</p></td>
+<td><p>FSKP key file provided to OEMs as per
+keyindex.</p></td>
+</tr>
+<tr class="row-even"><td><p>--key-exp
+&lt;AK_keyfile&gt;
+&lt;EK_keyfile&gt;</p></td>
+<td><p>FSKP expansion key file pair that is provided
+to OEMs as per the key index.</p></td>
+</tr>
+<tr class="row-odd"><td><p>--board-spec &lt;file&gt;</p></td>
+<td><p>A board specification contains the BOARDSKU,
+FAB, and other board specific values. For
+example, <code class="docutils literal notranslate"><span class="pre">thor-agx-board-spec.txt</span></code> contains
+the following:</p>
+<ul class="simple">
+<li><p>BOARDID=3834</p></li>
+<li><p>BOARDSKU=0008</p></li>
+<li><p>FAB=TS4</p></li>
+<li><p>CHIP_SKU=”00:00:00:A0”</p></li>
+<li><p>RAMCODE_ID=12</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">orin-agx-board-spec.txt</span></code> contains:</p>
+<ul class="simple">
+<li><p>BOARDID=3701</p></li>
+<li><p>BOARDSKU=0004</p></li>
+<li><p>FAB=000</p></li>
+<li><p>CHIP_SKU=”00:00:00:D0”</p></li>
+<li><p>RAMCODE_ID=0</p></li>
+</ul>
+</td>
+</tr>
+<tr class="row-even"><td><p>--skipconfirmation
+(or -s)</p></td>
+<td><p>Skips the confirmation message while burning
+the fuse.</p></td>
+</tr>
+<tr class="row-odd"><td><p>--test (or -t)</p></td>
+<td><p>Performs a dummy operation and does not burn
+fuses.</p></td>
+</tr>
+<tr class="row-even"><td><p>--skipuid (or -u)</p></td>
+<td><p>Skips querying the UID of the target.</p></td>
+</tr>
+<tr class="row-odd"><td><p>--verbose (or -v)</p></td>
+<td><p>Enables verbose logs.</p></td>
+</tr>
+<tr class="row-even"><td><p>--skipfskpkey (or
+-K)</p></td>
+<td><p>Use FSKP without using a FSKP key. With this
+option, no <code class="docutils literal notranslate"><span class="pre">-i</span></code> and <code class="docutils literal notranslate"><span class="pre">--key</span></code>/<code class="docutils literal notranslate"><span class="pre">--key-exp</span></code>
+are needed. This option generates an
+unencrypted fuse blob. It can be used for
+engineering development or for a user who has
+no secure factory requirements.</p></td>
+</tr>
+<tr class="row-odd"><td><p>--prebuilt (or -P)
+&lt;path&gt;</p></td>
+<td><p>Picks a prebuilt blob from &lt;path&gt; and does
+not generate a blob.</p></td>
+</tr>
+<tr class="row-even"><td><p>--version (or -V)</p></td>
+<td><p>Identifies the version number.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="fuse-burning-without-fskp-key">
+<h2>Fuse Burning Without FSKP Key<a class="headerlink" href="#fuse-burning-without-fskp-key" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fskp_fuseburn.py</span></code> allows you to fuse the device without a FSKP key by using the <code class="docutils literal notranslate"><span class="pre">--skipfskpkey</span></code> option.
+However, ensure that fuse burning is performed in a secure environment and that the fuse blob is stored securely, because the fuse blob generated with this option is not encrypted.</p>
+<ol class="arabic">
+<li><p>Run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd &lt;top&gt;/l4t/tools/flashtools/fuseburn
+</pre></div>
+</div>
+</li>
+<li><p>Generate the non-encrypted fuse blob. For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./fskp_fuseburn.py --board-spec thor-agx-board-spec.txt -f fuseblob.xml --skipfskpkey --test -g out/ -c 0x26 -B &lt;top&gt;/jetson-agx-thor-devkit.conf
+</pre></div>
+</div>
+</li>
+<li><p>When prompted whether to continue the fuse operations, enter <strong>No</strong>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>do you want to continue the fuse operations on device (Yes/No) No
+</pre></div>
+</div>
+</li>
+<li><p>Run the following command to burn the fuses on the device:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./fskp_fuseburn.py --board-spec thor-agx-board-spec.txt -P ./out -c 0x26 -B &lt;top&gt;/jetson-agx-thor-devkit.conf
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This example uses the <code class="docutils literal notranslate"><span class="pre">--test</span></code> argument that does not burn the fuses. To burn the fuses, use the <code class="docutils literal notranslate"><span class="pre">-b</span></code> argument instead.</p>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="SecureBoot/KernelModuleSigning.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Kernel Module Signing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="Hafnium.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Hafnium Secure Partition Manager</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#requesting-fskp-keys-from-nvidia">Requesting FSKP Keys from NVIDIA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-and-verifying-the-self-signed-x-509-certificate">Generating and Verifying the Self-Signed X.509 Certificate</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-an-rsa-key-pair-and-creating-a-certificate-with-the-public-key-option-1-with-keytool">Generating an RSA Key Pair and Creating a Certificate with the Public Key (Option 1 with keytool)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-an-rsa-key-pair-and-creating-a-certificate-with-the-public-key-option-2-with-openssl">Generating an RSA Key Pair and Creating a Certificate with the Public Key (Option 2 with OpenSSL)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#content-of-the-results-zip-file">Content of the Results.zip File</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-example-preparing-the-encrypted-and-signed-blob-at-hsm">An Example: Preparing the Encrypted and Signed Blob at HSM</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-the-encrypted-and-signed-blob">Preparing the Encrypted and Signed Blob</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-example-using-the-encrypted-and-signed-blob-at-the-factory">An Example: Using the Encrypted and Signed Blob at the Factory</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#single-device-workflow">Single Device Workflow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mass-fuse-burn-workflow">Mass Fuse Burn Workflow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#burn-status">Burn Status</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fskp-tools-in-depth">FSKP Tools in Depth</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fskp-fuse-burn-script">FSKP Fuse Burn Script</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fuse-burning-without-fskp-key">Fuse Burning Without FSKP Key</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

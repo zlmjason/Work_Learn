@@ -1,0 +1,1011 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>How to Install and Configure JetPack SDK &#8212; JetPack</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=a746c00c" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/nvidia-sphinx-theme.css?v=c5edffae" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script rel="preload" src="../_static/modal-table.js"></script>
+    <script src="../_static/documentation_options.js?v=8a427e03"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'install-setup/index';</script>
+    <script src="../_static/version-patch.js?v=c24f8c5d"></script>
+    <script src="../_static/geoip/geoip.js"></script>
+    <link rel="icon" href="../_static/favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="EULA" href="../eula/index.html" />
+    <link rel="prev" title="JetPack 6.2.1 Release Notes" href="../release-notes/index.html" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+    <meta name="docbuild:last-update" content="Jun 26, 2025"/>
+
+
+  <script >bazadebezolkohpepadr="91357736"</script><script type="text/javascript" src="https://docs.nvidia.com/akam/13/57202a6"  defer></script></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="JetPack - Home"/>
+    <script>document.write(`<img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark" alt="JetPack - Home"/>`);</script>
+  
+  
+    <p class="title logo__title">JetPack</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="JetPack - Home"/>
+    <script>document.write(`<img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark" alt="JetPack - Home"/>`);</script>
+  
+  
+    <p class="title logo__title">JetPack</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">NVIDIA JetPack SDK</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../introduction/index.html">Introduction to NVIDIA JetPack SDK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release-notes/index.html">JetPack 6.2.1 Release Notes</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Installation and Setup</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">How to Install and Configure JetPack SDK</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Copyright and License Notices</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../eula/index.html">EULA</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">How to...</li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="how-to-install-and-configure-jetpack-sdk">
+<h1>How to Install and Configure JetPack SDK<a class="headerlink" href="#how-to-install-and-configure-jetpack-sdk" title="Link to this heading">#</a></h1>
+<p>Depending on your Jetson device, there are multiple ways to install JetPack.</p>
+<section id="sd-card-image">
+<h2>SD Card Image<a class="headerlink" href="#sd-card-image" title="Link to this heading">#</a></h2>
+<p>For NVIDIA Jetson Orin Nano developer kit users, follow the instructions below:</p>
+<ul class="simple">
+<li><p>For Jetson Orin Nano Developer Kit currently running JetPack 6.x: You can download the SD Card image from the <a class="reference external" href="https://developer.nvidia.com/embedded/jetpack">JetPack SDK</a> page and use Balena Etcher to prepare the SD Card with JetPack 6.2. Follow the instructions provided in the <a class="reference external" href="https://developer.nvidia.com/embedded/learn/get-started-jetson-orin-nano-devkit">Getting Started Guide</a>.</p></li>
+<li><p>For other Jetson Orin Nano Developer Kit (fresh unboxed unit or existing unit currently running JetPack 5.x): Jetson Orin Nano Developer Kit comes with an old firmware flashed at the factory which is NOT compatible with JetPack 6.x. Therefore, the unit’s firmware MUST be updated first before inserting the JetPack 6.2 SD card. Follow the instructions in the <a class="reference external" href="https://www.jetson-ai-lab.com/initial_setup_jon.html">Initial Setup Guide for Jetson Orin Nano Developer Kit</a>.</p></li>
+</ul>
+</section>
+<section id="nvidia-sdk-manager">
+<h2>NVIDIA SDK Manager<a class="headerlink" href="#nvidia-sdk-manager" title="Link to this heading">#</a></h2>
+<p><a class="reference external" href="https://developer.nvidia.com/nvidia-sdk-manager">NVIDIA SDK Manager</a> supports JetPack installation on these Jetson products:</p>
+<ul class="simple">
+<li><p>NVIDIA Jetson AGX Orin Developer Kit</p></li>
+<li><p>NVIDIA Jetson Orin Nano Developer Kit</p></li>
+<li><p>NVIDIA Jetson AGX Orin 32GB module on a Jetson AGX Orin Developer Kit carrier board</p></li>
+<li><p>NVIDIA Jetson AGX Xavier series modules on a Jetson AGX Xavier Developer Kit carrier board</p></li>
+<li><p>NVIDIA Jetson Xavier NX modules on a Jetson Xavier NX Developer Kit carrier board</p></li>
+</ul>
+<p>A Linux host computer running Ubuntu Linux x64 version 22.04 or 20.04 is required to run <a class="reference external" href="https://docs.nvidia.com/sdk-manager/index.html">NVIDIA SDK Manager</a>.</p>
+</section>
+<section id="package-management-tool">
+<h2>Package Management Tool<a class="headerlink" href="#package-management-tool" title="Link to this heading">#</a></h2>
+<p>NVIDIA offers JetPack components as Debian packages. The Debian package management server can be accessed at <a class="reference external" href="https://repo.download.nvidia.com/jetson/">https://repo.download.nvidia.com/jetson/</a>.</p>
+<ul class="simple">
+<li><p>Upgrading from JetPack 6.0/6.1 to JetPack 6.2 using this method will not enable Super Mode, as the source build does not support Super Mode.</p></li>
+<li><p>Upgrading from JetPack 6.1 Rev1, which supports Super Mode, to JetPack 6.2 will enable Super Mode on the Jetson Orin Nano Developer Kit.</p></li>
+</ul>
+<section id="install-jetpack-components-on-jetson-linux">
+<h3>Install JetPack Components on Jetson Linux<a class="headerlink" href="#install-jetpack-components-on-jetson-linux" title="Link to this heading">#</a></h3>
+<p>This step assumes your Jetson developer kit has been flashed with and is running L4T 36.2 or newer releases. The following commands will install all other JetPack components that correspond to your version of Jetson Linux L4T:</p>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt update
+sudo apt install nvidia-jetpack
+</pre></div>
+</div>
+</div></blockquote>
+<p>To view individual Debian packages which are part of nvidia-jetpack metapackage, enter the command:</p>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt show nvidia-jetpack
+</pre></div>
+</div>
+</div></blockquote>
+<p>Refer to the NVIDIA Jetson Linux Developer Guide for details about L4T specific Debian packages.</p>
+<p>If disk space is limited, use these commands:</p>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt update
+apt depends nvidia-jetpack | awk &#39;{print $2}&#39; | xargs -I {} sudo apt install -y {}
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="upgrade-jetpack">
+<h3>Upgrade JetPack<a class="headerlink" href="#upgrade-jetpack" title="Link to this heading">#</a></h3>
+<p>To upgrade from previous JetPack 6.x releases, first edit <code class="docutils literal notranslate"><span class="pre">etc/apt/sources.list.d/nvidia-l4t-apt-source.list</span></code> to point to the 36.4 repo (just change the version to r36.4 in both lines).</p>
+<p>Next, use the following commands, then physically reboot the system:</p>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo apt update
+sudo apt dist-upgrade
+sudo apt install --fix-broken -o Dpkg::Options::=&quot;--force-overwrite&quot;
+</pre></div>
+</div>
+</div></blockquote>
+<p>If you see the below error:</p>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ERROR. Procedure for A_kernel-dtb update FAILED.
+</pre></div>
+</div>
+</div></blockquote>
+<p>Use the following three commands, then re-attempt the upgrade. Do not reboot the device after running the below command, before re-attempting the upgrade.</p>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>sudo parted /dev/mmcblk0 -s rm 4
+sudo parted /dev/mmcblk0 -s resizepart 3 67.9MB
+sudo parted /dev/mmcblk0 mkpart A_reserved_on_user 67.9MB 101MB
+</pre></div>
+</div>
+</div></blockquote>
+<p>Select <code class="docutils literal notranslate"><span class="pre">Ignore</span></code> when prompted.</p>
+</section>
+<section id="upgradable-compute-stack">
+<h3>Upgradable Compute Stack<a class="headerlink" href="#upgradable-compute-stack" title="Link to this heading">#</a></h3>
+<p>Developers on Jetson Linux 36.3 can now install the latest compute stack available with JetPack 6.1 release.</p>
+<p>Follow these steps to install the latest compute stack:</p>
+<ol class="arabic">
+<li><p>Add the R36.4/JP 6.1 repo:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ echo &quot;deb https://repo.download.nvidia.com/jetson/common r36.4 main&quot; | sudo tee -a /etc/apt/sources.list.d/nvidia-l4t-apt-source.list
+
+$ echo &quot;deb https://repo.download.nvidia.com/jetson/t234 r36.4 main&quot; | sudo tee -a /etc/apt/sources.list.d/nvidia-l4t-apt-source.list
+</pre></div>
+</div>
+</li>
+<li><p>Update the apt repo:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo apt-get update
+</pre></div>
+</div>
+</li>
+<li><p>Install Jetpack compute components:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo apt-get install nvidia-jetpack
+</pre></div>
+</div>
+</li>
+<li><p>Remove the R36.4/JP 6.1 repo to avoid installing <code class="docutils literal notranslate"><span class="pre">nvidia-l4t</span> <span class="pre">bsp</span></code> packages accidentally later.</p>
+<blockquote>
+<div><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Do not use <code class="docutils literal notranslate"><span class="pre">apt-get</span> <span class="pre">upgrade</span></code> because that will upgrade L4T packages too.</p>
+</div>
+</div></blockquote>
+</li>
+</ol>
+</section>
+</section>
+<section id="list-of-debian-packages">
+<h2>List of Debian Packages<a class="headerlink" href="#list-of-debian-packages" title="Link to this heading">#</a></h2>
+<p>The following is a list of Debian update packages for JetPack components for Jetson devices as of the time of JetPack 6.1. Please refer to the <a class="reference external" href="https://docs.nvidia.com/jetson/archives/r36.4/DeveloperGuide/SD/SoftwarePackagesAndTheUpdateMechanism.html#update-packages-for-jetson-devices">Jetson Linux Developer Guide</a> for the list of Jetson Linux Debian packages.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-text">Jetson Linux Debian Packages</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Component Group</p></th>
+<th class="head"><p>Packages</p></th>
+<th class="head"><p>Packages (cont’d.)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>CUDA Toolkit for L4T</strong></p></td>
+<td><p>cuda</p>
+<p>cuda-12-2</p>
+<p>cuda-cccl-12-2</p>
+<p>cuda-command-line-tools-12-2</p>
+<p>cuda-compat-12-2</p>
+<p>cuda-compiler-12-2</p>
+<p>cuda-crt-12-2</p>
+<p>cuda-cudart-12-2</p>
+<p>cuda-cudart-dev-12-2</p>
+<p>cuda-cuobjdump-12-2</p>
+<p>cuda-cupti-12-2</p>
+<p>cuda-cupti-dev-12-2</p>
+<p>cuda-cuxxfilt-12-2</p>
+<p>cuda-documentation-12-2</p>
+<p>cuda-driver-dev-12-2</p>
+<p>cuda-gdb-12-2</p>
+<p>cuda-gdb-src-12-2</p>
+<p>cuda-libraries-12-2</p>
+<p>cuda-libraries-dev-12-2</p>
+<p>cuda-minimal-build-12-2</p>
+<p>cuda-nsight-compute-12-2</p>
+<p>cuda-nvcc-12-2</p>
+<p>cuda-nvdisasm-12-2</p>
+<p>cuda-nvml-dev-12-2</p>
+<p>cuda-nvprune-12-2</p>
+<p>cuda-nvrtc-12-2</p>
+<p>cuda-nvrtc-dev-12-2</p>
+<p>cuda-nvtx-12-2</p>
+<p>cuda-nvvm-12-2</p>
+<p>cuda-profiler-api-12-2</p>
+<p>cuda-runtime-12-2</p>
+<p>cuda-sanitizer-12-2</p>
+<p>cuda-toolkit</p>
+<p>cuda-toolkit-12</p>
+<p>cuda-toolkit-12-2</p>
+</td>
+<td><p>cuda-toolkit-12-2-config-common</p>
+<p>cuda-toolkit-12-config-common</p>
+<p>cuda-toolkit-config-common</p>
+<p>cuda-tools-12-2</p>
+<p>cuda-visual-tools-12-2</p>
+<p>gds-tools-12-2</p>
+<p>libcublas-12-2</p>
+<p>libcublas-dev-12-2</p>
+<p>libcudla-12-2</p>
+<p>libcudla-dev-12-2</p>
+<p>libcufft-12-2</p>
+<p>libcufft-dev-12-2</p>
+<p>libcufile-12-2</p>
+<p>libcufile-dev-12-2</p>
+<p>libcurand-12-2</p>
+<p>libcurand-dev-12-2</p>
+<p>libcusolver-12-2</p>
+<p>libcusolver-dev-12-2</p>
+<p>libcusparse-12-2</p>
+<p>libcusparse-dev-12-2</p>
+<p>libnpp-12-2</p>
+<p>libnpp-dev-12-2</p>
+<p>libnvjitlink-12-2</p>
+<p>libnvjitlink-dev-12-2</p>
+<p>libnvjpeg-12-2</p>
+<p>libnvjpeg-dev-12-2</p>
+<p>nsight-compute-2023.2.2</p>
+<p>nvidia-l4t-cudadebuggingsupport</p>
+<p>nvidia-fs</p>
+<p>nvidia-fs-dkms</p>
+<p>nvidia-gds</p>
+<p>nvidia-gds-12-2</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>cuDNN</strong></p></td>
+<td><p>libcudnn8</p>
+<p>libcudnn8-dev</p>
+</td>
+<td><p>libcudnn8-samples</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>TensorRT</strong></p></td>
+<td><p>graphsurgeon-tf</p>
+<p>libnvinfer-bin</p>
+<p>libnvinfer-dev</p>
+<p>libnvinfer-dispatch-dev</p>
+<p>libnvinfer-dispatch8</p>
+<p>libnvinfer-headers-dev</p>
+<p>libnvinfer-headers-plugin-dev</p>
+<p>libnvinfer-lean-dev</p>
+<p>libnvinfer-lean8</p>
+<p>libnvinfer-plugin-dev</p>
+<p>libnvinfer-plugin8</p>
+<p>libnvinfer-samples</p>
+<p>libnvinfer8</p>
+<p>libnvinfer-vc-plugin-dev</p>
+<p>libnvinfer-vc-plugin8</p>
+</td>
+<td><p>libnvinfer8</p>
+<p>libnvonnxparsers-dev</p>
+<p>libnvonnxparsers8</p>
+<p>libnvparsers-dev</p>
+<p>libnvparsers8</p>
+<p>onnx-graphsurgeon</p>
+<p>python3-libnvinfer</p>
+<p>python3-libnvinfer-dev</p>
+<p>python3-libnvinfer-dispatch</p>
+<p>python3-libnvinfer-lean</p>
+<p>tensorrt</p>
+<p>tensorrt-dev</p>
+<p>tensorrt-libs</p>
+<p>uff-converter-tf</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>OpenCV</strong></p></td>
+<td><p>libopencv</p>
+<p>libopencv-dev</p>
+<p>libopencv-python</p>
+</td>
+<td><p>libopencv-samples</p>
+<p>opencv-licenses</p>
+<p>opencv-samples-data</p>
+</td>
+</tr>
+<tr class="row-even"><td><p><strong>VPI</strong></p></td>
+<td><p>libnvvpi3</p>
+<p>python3.10-vpi3</p>
+<p>vpi3-dev</p>
+</td>
+<td><p>vpi3-python-src</p>
+<p>vpi3-samples</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>NVIDIA container runtime with Docker integration</strong></p></td>
+<td><p>libnvidia-container-tools</p>
+<p>libnvidia-container1</p>
+</td>
+<td><p>nvidia-container-toolkit</p>
+<p>nvidia-container-toolkit-base</p>
+</td>
+</tr>
+<tr class="row-even"><td><p><strong>DLA Compiler</strong></p></td>
+<td><p>nvidia-l4t-dla-compiler</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Gstreamer</strong></p></td>
+<td><p>nvidia-l4t-gstreamer</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Multimedia API</strong></p></td>
+<td><p>nvidia-l4t-jetson-multimedia-api</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>CUPVA</strong></p></td>
+<td><p>cupva-2.3-l4t</p></td>
+<td><p>pva-allow-1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The following is a list of meta-packages that are available to easily install on Jetson. At a higher level, the <code class="docutils literal notranslate"><span class="pre">nvidia-jetpack</span></code> meta-package includes <code class="docutils literal notranslate"><span class="pre">nvidia-jetpack-runtime</span></code> meta-package and <code class="docutils literal notranslate"><span class="pre">nvidia-jetpack-dev</span></code> meta-package. <code class="docutils literal notranslate"><span class="pre">nvidia-jetpack-runtime</span></code> includes runtime only parts of JetPack components and does not include samples, documentation, etc. Meanwhile, the nvidia-jetpack-dev meta-package includes everything required for development.</p>
+<p>You can install either the higher level meta-packages using <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">install</span></code>, OR install individual component meta-packages depending on your requirements. These meta-packages can be installed either on top of Jetson Linux, or in a container running on Jetson Linux.</p>
+<img alt="../_images/jetpack-metapackage.png" class="image" src="../_images/jetpack-metapackage.png" />
+</section>
+<section id="jetpack-debian-packages-on-host">
+<h2>JetPack Debian Packages on Host<a class="headerlink" href="#jetpack-debian-packages-on-host" title="Link to this heading">#</a></h2>
+<p>NVIDIA provides a group of Debian packages that add or update JetPack components on the host computer.</p>
+<p>To prepare the host computer to install JetPack components, do the following steps:</p>
+<blockquote>
+<div><ol class="arabic">
+<li><p>Enter the following command to install the public key of the x86_64 repository of the public APT server:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo apt-key adv --fetch-key http://repo.download.nvidia.com/jetson/jetson-ota-public.asc
+</pre></div>
+</div>
+</li>
+<li><p>Add the following x86_64 repository to the host system’s source list.
+-  For an Ubuntu 20.04 host:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>deb http://repo.download.nvidia.com/jetson/x86_64/focal 36.4 main
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>For an Ubuntu 22.04 host:</p></li>
+</ul>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>deb http://repo.download.nvidia.com/jetson/x86_64/jammy r36.4 main
+</pre></div>
+</div>
+</li>
+<li><p>Enter the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo apt update
+</pre></div>
+</div>
+</li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">apt</span></code> to download and install the required packages.</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo apt-get install cuda-toolkit-12-2 cuda-cross-aarch64-12-2 nvsci libnvvpi3 vpi3-dev vpi3-cross-aarch64-l4t python3.9-vpi3 vpi3-samples vpi3-python-src nsight-systems-2023.4.3 nsight-graphics-for-embeddedlinux-2023.3.0.0
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+<p>The following table lists JetPack components that you can install with <code class="docutils literal notranslate"><span class="pre">apt</span></code>, and the packages that contain them.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-text">Jetson Linux Debian Packages</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 40.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Component Group</p></th>
+<th class="head"><p>Packages</p></th>
+<th class="head"><p>Packages (cont’d)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>CUDA Toolkit for L4T</strong></p></td>
+<td><p>cuda</p>
+<p>cuda-12-2</p>
+<p>cuda-cccl-12-2</p>
+<p>cuda-command-line-tools-12-2</p>
+<p>cuda-compat-12-2</p>
+<p>cuda-compiler-12-2</p>
+<p>cuda-crt-12-2</p>
+<p>cuda-cudart-12-2</p>
+<p>cuda-cudart-dev-12-2</p>
+<p>cuda-cuxxfilt-12-2</p>
+<p>cuda-demo-suite-12-2</p>
+<p>cuda-documentation-12-2</p>
+<p>cuda-driver-dev-12-2</p>
+<p>cuda-drivers</p>
+<p>cuda-drivers-535</p>
+<p>cuda-gdb-12-2</p>
+<p>cuda-gdb-src-12-2</p>
+<p>cuda-libraries-12-2</p>
+<p>cuda-libraries-dev-12-2</p>
+<p>cuda-minimal-build-12-2</p>
+<p>cuda-nsight-12-2</p>
+<p>cuda-nsight-compute-12-2</p>
+<p>cuda-nsight-systems-12-2</p>
+<p>cuda-nvcc-12-2</p>
+<p>cuda-nvdisasm-12-2</p>
+<p>cuda-nvml-dev-12-2</p>
+<p>cuda-nvprof-12-2</p>
+<p>cuda-nvprune-12-2</p>
+<p>cuda-nvrtc-12-2</p>
+<p>cuda-nvrtc-dev-12-2</p>
+<p>cuda-nvtx-12-2</p>
+<p>cuda-nvvm-12-2</p>
+<p>cuda-nvvp-12-2</p>
+<p>cuda-opencl-12-2</p>
+<p>cuda-opencl-dev-12-2</p>
+<p>cuda-profiler-api-12-2</p>
+<p>cuda-runtime-12-2</p>
+<p>cuda-sanitizer-12-2</p>
+<p>cuda-toolkit</p>
+<p>cuda-toolkit-12</p>
+<p>cuda-toolkit-12-2</p>
+<p>cuda-toolkit-12-2-config-common</p>
+<p>cuda-toolkit-config-common</p>
+<p>cuda-tools-12-2</p>
+<p>cuda-visual-tools-12-2</p>
+<p>gds-tools-12-2</p>
+<p>libcublas-12-2</p>
+<p>libcublas-dev-12-2</p>
+<p>libcufft-12-2</p>
+<p>libcufft-dev-12-2</p>
+<p>libcufile-12-2</p>
+<p>libcufile-dev-12-2</p>
+</td>
+<td><p>libcurand-12-2</p>
+<p>libcurand-dev-12-2</p>
+<p>libcusparse-12-2</p>
+<p>libcusparse-dev-12-2</p>
+<p>libnpp-12-2</p>
+<p>libnpp-dev-12-2</p>
+<p>libnvidia-cfg1-430</p>
+<p>libnvidia-cfg1-535</p>
+<p>libnvidia-common-430</p>
+<p>libnvidia-common-535</p>
+<p>libnvidia-compute-430</p>
+<p>libnvidia-compute-535</p>
+<p>libnvidia-decode-430</p>
+<p>libnvidia-decode-535</p>
+<p>libnvidia-encode-430</p>
+<p>libnvidia-encode-535</p>
+<p>libnvidia-extra-535</p>
+<p>libnvidia-fbc1-430</p>
+<p>libnvidia-fbc1-535</p>
+<p>libnvidia-gl-430</p>
+<p>libnvidia-gl-535</p>
+<p>libnvjitlink-12-2</p>
+<p>libnvjitlink-dev-12-2</p>
+<p>libnvjpeg-12-2</p>
+<p>libnvjpeg-dev-12-2</p>
+<p>libxnvctrl-dev</p>
+<p>libxnvctrl0</p>
+<p>nsight-compute-2023.2.2</p>
+<p>nsight-systems-2023.2.3</p>
+<p>nvidia-compute-utils-430</p>
+<p>nvidia-compute-utils-535</p>
+<p>nvidia-dkms-430</p>
+<p>nvidia-dkms-535</p>
+<p>nvidia-driver-430</p>
+<p>nvidia-driver-535</p>
+<p>nvidia-fs</p>
+<p>nvidia-fs-dkms</p>
+<p>nvidia-gds</p>
+<p>nvidia-gds-12-2</p>
+<p>nvidia-headless-430</p>
+<p>nvidia-headless-535</p>
+<p>nvidia-headless-no-dkms-430</p>
+<p>nvidia-headless-no-dkms-535</p>
+<p>nvidia-kernel-common-430</p>
+<p>nvidia-kernel-common-535</p>
+<p>nvidia-kernel-source-430</p>
+<p>nvidia-kernel-source-535</p>
+<p>nvidia-modprobe</p>
+<p>nvidia-settings</p>
+<p>nvidia-utils-430</p>
+<p>nvidia-utils-535</p>
+<p>xserver-xorg-video-nvidia-430</p>
+<p>xserver-xorg-video-nvidia-535</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>CUDA cross-compile package (host)</strong></p></td>
+<td><p>cuda-cccl-cross-aarch64-12-2</p>
+<p>cuda-cross-aarch64</p>
+<p>cuda-cross-aarch64-12-2</p>
+<p>cuda-crt-cross-aarch64-12-2</p>
+<p>cuda-cudart-cross-aarch64-12-2</p>
+<p>cuda-cupti-cross-aarch64-12-2</p>
+<p>cuda-driver-cross-aarch64-12-2</p>
+<p>cuda-nsight-compute-addon-l4t-12-2</p>
+<p>cuda-nvcc-cross-aarch64-12-2</p>
+<p>cuda-nvml-cross-aarch64-12-2</p>
+<p>cuda-nvrtc-cross-aarch64-12-2</p>
+</td>
+<td><p>cuda-profiler-api-cross-aarch64-12-2</p>
+<p>libcublas-cross-aarch64-12-2</p>
+<p>libcudla-cross-aarch64-12-2</p>
+<p>libcufft-cross-aarch64-12-2</p>
+<p>libcurand-cross-aarch64-12-2</p>
+<p>libcusolver-cross-aarch64-12-2</p>
+<p>libcusparse-cross-aarch64-12-2</p>
+<p>libnpp-cross-aarch64-12-2</p>
+<p>libnvjitlink-cross-aarch64-12-2</p>
+<p>libnvjpeg-cross-aarch64-12-2</p>
+<p>nsight-compute-addon-l4t-2023.2.2</p>
+</td>
+</tr>
+<tr class="row-even"><td><p><strong>Computer Vision – VPI (host)</strong></p></td>
+<td><p>libnvvpi3</p>
+<p>vpi3-dev</p>
+<p>vpi3-cross-aarch64-l4t</p>
+</td>
+<td><p>python3.10-vpi3</p>
+<p>vpi3-samples</p>
+<p>vpi3-python-src</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Developer Tools</strong></p></td>
+<td><p>nsight-systems-2024.2.2</p>
+<p>nvsci</p>
+</td>
+<td><p>nsight-graphics-for-embeddedlinux-2024.1.0</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../release-notes/index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">JetPack 6.2.1 Release Notes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../eula/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">EULA</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sd-card-image">SD Card Image</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nvidia-sdk-manager">NVIDIA SDK Manager</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#package-management-tool">Package Management Tool</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-jetpack-components-on-jetson-linux">Install JetPack Components on Jetson Linux</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgrade-jetpack">Upgrade JetPack</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upgradable-compute-stack">Upgradable Compute Stack</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#list-of-debian-packages">List of Debian Packages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jetpack-debian-packages-on-host">JetPack Debian Packages on Host</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Manage My Privacy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/preferences/start/">Do Not Sell or Share My Data</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2018-2025, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Jun 26, 2025.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  <noscript><img src="https://docs.nvidia.com/akam/13/pixel_57202a6?a=dD03NWFlNmJkZDI0NDg4NGRkZTNmMTliODlkMmJmMjM5MTY1YTAyYTJkJmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+</html>

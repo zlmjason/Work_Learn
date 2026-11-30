@@ -1,0 +1,986 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>JetPack 6.x Update Path &#8212; Jetson Orin Nano Developer Kit - User Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/nvidia-sphinx-theme.css?v=df3ac72c" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/spacing.css?v=e6f486bb" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script rel="preload" src="_static/modal-table.js"></script>
+    <script src="_static/documentation_options.js?v=f14c5857"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=dc43c2b6"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-YbM1pG3wWnzhyYN49g5fPnen+2CKEFaZfopkkwSpNtY=" src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <script src="_static/mermaid-init.js?v=d222787b"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'update_firmware';</script>
+    <script src="_static/version-patch.js?v=3e13fdd2"></script>
+    <script src="_static/ga4-downloads.js?v=3e67a78e"></script>
+    <script>initMermaid();</script>
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Docker Setup" href="setup_docker.html" />
+    <link rel="prev" title="BSP Setup" href="setup_bsp.html" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Aug 13, 2026"/>
+
+<!-- Google tag (gtag.js) -->
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HMX93MW4L1"></script>
+
+<script>
+
+window.dataLayer = window.dataLayer || [];
+
+function gtag(){dataLayer.push(arguments);}
+
+gtag('js', new Date());
+
+gtag('config', 'G-HMX93MW4L1');
+
+</script>
+
+
+  <script >bazadebezolkohpepadr="91357736"</script><script type="text/javascript" src="https://docs.nvidia.com/akam/13/57202a6"  defer></script></head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Jetson Orin Nano Developer Kit - User Guide - Home"/>
+    <img src="_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Jetson Orin Nano Developer Kit - User Guide - Home"/>
+  
+  
+    <p class="title logo__title">Jetson Orin Nano Developer Kit - User Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/nvidiarobotics" title="twitter" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-x-twitter fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">twitter</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.youtube.com/@NVIDIADeveloper" title="youtube" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-youtube fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">youtube</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" title="www" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-globe fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">www</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Jetson Orin Nano Developer Kit - User Guide - Home"/>
+    <img src="_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Jetson Orin Nano Developer Kit - User Guide - Home"/>
+  
+  
+    <p class="title logo__title">Jetson Orin Nano Developer Kit - User Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://x.com/nvidiarobotics" title="twitter" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-x-twitter fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">twitter</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.youtube.com/@NVIDIADeveloper" title="youtube" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-youtube fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">youtube</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/" title="www" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-globe fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">www</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Detailed Setup Guides</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="setup_bsp.html">BSP Setup</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">JetPack 6.x Update Path</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setup_docker.html">Docker Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setup_cuda.html">CUDA Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="setup_jetpack.html">JetPack SDK Setup</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="hardware_layout.html">Hardware Layout</a></li>
+<li class="toctree-l1"><a class="reference internal" href="supported_hardware.html">Supported Hardware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="howto.html">How-to Guides</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Extra Guides</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="interim_solutions.html">Interim Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshoot.html">Troubleshooting Guide</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="additional_docs.html">Additional Docs</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">JetPack 6.x Update Path</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="jetpack-6-x-update-path">
+<h1>JetPack 6.x Update Path<a class="headerlink" href="#jetpack-6-x-update-path" title="Link to this heading">#</a></h1>
+<p>This page describes the JetPack 6.x update path for Jetson Orin Nano Developer Kit. Use this path when the developer kit has older factory firmware and must be updated before booting JetPack 6.x or the JetPack 7.2.1 Jetson ISO.</p>
+<p>Jetson Orin Nano Developer Kit uses Jetson UEFI firmware stored in QSPI-NOR flash memory. The firmware must be compatible with the JetPack release you boot.</p>
+<p>Some developer kits shipped with factory firmware that cannot boot JetPack 6.x or JetPack 7.2.1. If your kit has older firmware, update Jetson UEFI/QSPI firmware through the JetPack 6.x update path before booting the target JetPack image.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>JetPack 7.2.1 installation requires JetPack 6.x-generation Jetson UEFI/QSPI firmware. If the developer kit is still on older factory firmware, complete this JetPack 6.x update path first.</p>
+</div>
+<section id="when-this-page-is-needed">
+<h2>When This Page Is Needed<a class="headerlink" href="#when-this-page-is-needed" title="Link to this heading">#</a></h2>
+<p>Use this page if:</p>
+<ul class="simple">
+<li><p>You are setting up a new Jetson Orin Nano Developer Kit and do not know its firmware version.</p></li>
+<li><p>You want to install JetPack 7.2.1 but the developer kit may still have older factory firmware.</p></li>
+<li><p>You try to boot JetPack 6.x or JetPack 7.2.1 and the system does not reach the Ubuntu desktop.</p></li>
+<li><p>You want to move from the factory firmware to a firmware version compatible with newer JetPack releases.</p></li>
+<li><p>You want to use the microSD-only update flow instead of NVIDIA SDK Manager.</p></li>
+</ul>
+<p>If your developer kit firmware is already compatible with the target JetPack release, you can skip to <a class="reference internal" href="quick_start.html"><span class="doc">Quick Start Guide</span></a>.</p>
+</section>
+<section id="setup-methods">
+<h2>Setup Methods<a class="headerlink" href="#setup-methods" title="Link to this heading">#</a></h2>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-0">
+microSD-only update</label><div class="sd-tab-content docutils">
+<p>Use this method when you do not have an Ubuntu host PC available.</p>
+<p>You need:</p>
+<ul class="simple">
+<li><p>Jetson Orin Nano Developer Kit</p></li>
+<li><p>64GB or larger UHS-1 microSD card</p></li>
+<li><p>Computer with Internet access and an SD card reader</p></li>
+<li><p>DisplayPort display and USB keyboard, or a USB to TTL serial cable for advanced headless access</p></li>
+<li><p>Included 19V power supply</p></li>
+<li><p>JetPack 5.1.3 SD card image for the firmware bridge step</p></li>
+<li><p>Target JetPack SD card image, such as JetPack 6.2.x</p></li>
+</ul>
+<a class="reference internal image-reference" href="_images/jetson-orin-nano-dev-kit-sd-slot.jpg"><img alt="microSD card slot on Jetson Orin Nano Developer Kit" src="_images/jetson-orin-nano-dev-kit-sd-slot.jpg" style="width: 45%;" />
+</a>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-1">
+SDK Manager update</label><div class="sd-tab-content docutils">
+<p>Use NVIDIA SDK Manager if you have an Ubuntu x86_64 host PC and want a guided setup flow.</p>
+<p>SDK Manager is also the preferred method when you want to flash Jetson Linux directly to a NVMe SSD instead of using microSD as the main boot media.</p>
+<p>See <a class="reference internal" href="setup_bsp.html"><span class="doc">BSP Setup</span></a> for SDK Manager setup guidance.</p>
+</div>
+</div>
+</section>
+<section id="overall-flow">
+<h2>Overall Flow<a class="headerlink" href="#overall-flow" title="Link to this heading">#</a></h2>
+<p>The microSD-only firmware update flow has these major stages:</p>
+<div data-mermaid="flowchart TD
+   startNode([Start])
+   checkFw[&quot;Check Jetson UEFI firmware version&quot;]
+   fwDecision{&quot;Firmware newer than 36.0?&quot;}
+   jp513[&quot;Boot JetPack 5.1.3 microSD card&quot;]
+   scheduleFirst[&quot;Schedule firmware update&quot;]
+   rebootFirst[&quot;Reboot and observe firmware update&quot;]
+   installQspi[&quot;Install QSPI updater package&quot;]
+   rebootQspi[&quot;Reboot and observe QSPI update&quot;]
+   powerOff[&quot;Power off developer kit&quot;]
+   bootTarget[&quot;Boot target JetPack release&quot;]
+   finalUpdate{&quot;Target release schedules firmware update?&quot;}
+   rebootFinal[&quot;Reboot and observe target-release firmware update&quot;]
+   maxn[&quot;Enable MAXN SUPER mode&quot;]
+   readyNode([Ready])
+
+   startNode --&gt; checkFw
+   checkFw --&gt; fwDecision
+   fwDecision --&gt;|&quot;No&quot;| jp513
+   jp513 --&gt; scheduleFirst
+   scheduleFirst --&gt; rebootFirst
+   rebootFirst --&gt; installQspi
+   installQspi --&gt; rebootQspi
+   rebootQspi --&gt; powerOff
+   powerOff --&gt; bootTarget
+   fwDecision --&gt;|&quot;Yes&quot;| bootTarget
+   bootTarget --&gt; finalUpdate
+   finalUpdate --&gt;|&quot;Yes&quot;| rebootFinal
+   rebootFinal --&gt; maxn
+   finalUpdate --&gt;|&quot;No&quot;| maxn
+   maxn --&gt; readyNode"><div class="mermaid">
+            flowchart TD
+   startNode([Start])
+   checkFw[&quot;Check Jetson UEFI firmware version&quot;]
+   fwDecision{&quot;Firmware newer than 36.0?&quot;}
+   jp513[&quot;Boot JetPack 5.1.3 microSD card&quot;]
+   scheduleFirst[&quot;Schedule firmware update&quot;]
+   rebootFirst[&quot;Reboot and observe firmware update&quot;]
+   installQspi[&quot;Install QSPI updater package&quot;]
+   rebootQspi[&quot;Reboot and observe QSPI update&quot;]
+   powerOff[&quot;Power off developer kit&quot;]
+   bootTarget[&quot;Boot target JetPack release&quot;]
+   finalUpdate{&quot;Target release schedules firmware update?&quot;}
+   rebootFinal[&quot;Reboot and observe target-release firmware update&quot;]
+   maxn[&quot;Enable MAXN SUPER mode&quot;]
+   readyNode([Ready])
+
+   startNode --&gt; checkFw
+   checkFw --&gt; fwDecision
+   fwDecision --&gt;|&quot;No&quot;| jp513
+   jp513 --&gt; scheduleFirst
+   scheduleFirst --&gt; rebootFirst
+   rebootFirst --&gt; installQspi
+   installQspi --&gt; rebootQspi
+   rebootQspi --&gt; powerOff
+   powerOff --&gt; bootTarget
+   fwDecision --&gt;|&quot;Yes&quot;| bootTarget
+   bootTarget --&gt; finalUpdate
+   finalUpdate --&gt;|&quot;Yes&quot;| rebootFinal
+   rebootFinal --&gt; maxn
+   finalUpdate --&gt;|&quot;No&quot;| maxn
+   maxn --&gt; readyNode
+        </div></div><p>The flow covers these major stages:</p>
+<ol class="arabic simple">
+<li><p>Check whether Jetson UEFI firmware is newer than version <code class="docutils literal notranslate"><span class="pre">36.0</span></code>.</p></li>
+<li><p>If firmware is older than <code class="docutils literal notranslate"><span class="pre">36.0</span></code>, boot JetPack 5.1.3 from microSD to schedule the first firmware update.</p></li>
+<li><p>Reboot and let the firmware update run.</p></li>
+<li><p>Install the Jetson Orin Nano QSPI updater package.</p></li>
+<li><p>Reboot and let the QSPI update run.</p></li>
+<li><p>Power off and replace the JetPack 5.1.3 microSD card with the target JetPack boot media.</p></li>
+<li><p>Boot the target JetPack release and complete first-boot setup.</p></li>
+<li><p>Reboot once more if the target JetPack release schedules an additional Jetson UEFI firmware update.</p></li>
+<li><p>Switch to <strong>MAXN SUPER</strong> mode when setup is complete.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The complete flow can involve multiple reboot cycles. Do not remove power while a firmware update is in progress.</p>
+</div>
+</section>
+<section id="check-jetson-uefi-firmware-version">
+<span id="id1"></span><h2>Check Jetson UEFI Firmware Version<a class="headerlink" href="#check-jetson-uefi-firmware-version" title="Link to this heading">#</a></h2>
+<p>First check whether the developer kit already has firmware compatible with the target JetPack release.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-2">
+Monitor-attached</label><div class="sd-tab-content docutils">
+<ol class="arabic simple">
+<li><p>Connect a DisplayPort monitor and USB keyboard to the developer kit.</p></li>
+<li><p>Connect the included 19V power supply.</p></li>
+<li><p>Repeatedly press <strong>Esc</strong> after the NVIDIA boot splash appears.</p></li>
+<li><p>In the UEFI setup menu, check the firmware version line near the top of the screen.</p></li>
+<li><p>If the firmware version is newer than <code class="docutils literal notranslate"><span class="pre">36.0</span></code>, skip to <a class="reference internal" href="#boot-the-target-jetpack-sd-card">Boot the Target JetPack SD Card</a>.</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/vlcsnap-2025-01-09-15h00m32s319.png"><img alt="UEFI menu showing Jetson firmware version" src="_images/vlcsnap-2025-01-09-15h00m32s319.png" style="width: 80%;" />
+</a>
+</div>
+<input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-3">
+Headless serial</label><div class="sd-tab-content docutils">
+<p>Use this method if you do not have a monitor attached.</p>
+<ol class="arabic simple">
+<li><p>Connect a USB to TTL serial cable to the Button Header on the carrier board.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RXD</span></code> pin 3 connects to the adapter TX wire.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TXD</span></code> pin 4 connects to the adapter RX wire.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">GND</span></code> pin 7 connects to the adapter ground wire.</p></li>
+</ul>
+</li>
+<li><p>Open a serial console on your PC.</p></li>
+<li><p>Connect the included 19V power supply.</p></li>
+<li><p>Repeatedly press <strong>Esc</strong> in the serial console.</p></li>
+<li><p>In the UEFI setup menu, check the firmware version line near the top of the output.</p></li>
+</ol>
+<a class="reference internal image-reference" href="_images/jon_adafruit_uart_cable.jpg"><img alt="USB to TTL serial cable connected to the Jetson Orin Nano Button Header" src="_images/jon_adafruit_uart_cable.jpg" style="width: 70%;" />
+</a>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For Button Header details, see the Jetson Orin Nano Developer Kit Carrier Board Specification from the <a class="reference external" href="https://developer.nvidia.com/embedded/downloads">Jetson Download Center</a>.</p>
+</div>
+</div>
+<input id="sd-tab-item-4" name="sd-tab-set-1" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-4">
+Try target JetPack SD card</label><div class="sd-tab-content docutils">
+<p>This method is less precise and is useful only as a quick check.</p>
+<ol class="arabic simple">
+<li><p>Write the target JetPack image to the microSD card.</p></li>
+<li><p>Insert the microSD card and power on the developer kit.</p></li>
+<li><p>Wait for Ubuntu first-boot setup.</p></li>
+</ol>
+<p>If the Ubuntu desktop does not appear and the display remains black or drops to a UEFI shell, the developer kit may have firmware that is too old for the target JetPack image.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Avoid repeatedly booting an incompatible JetPack image or leaving the device at a black screen for an extended time. Power off the developer kit and use the JetPack 5.1.3 firmware bridge flow below.</p>
+</div>
+<a class="reference internal image-reference" href="_images/uefi_interactive_shell.png"><img alt="UEFI interactive shell shown when firmware is incompatible with the SD card image" src="_images/uefi_interactive_shell.png" style="width: 70%;" />
+</a>
+</div>
+</div>
+</section>
+<section id="determine-whether-qspi-update-is-required">
+<h2>Determine Whether QSPI Update Is Required<a class="headerlink" href="#determine-whether-qspi-update-is-required" title="Link to this heading">#</a></h2>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-5">
+Firmware older than 36.0</label><div class="sd-tab-content docutils">
+<p>If the firmware version is older than <code class="docutils literal notranslate"><span class="pre">36.0</span></code>, update the QSPI firmware before booting a JetPack 6.x or newer microSD card.</p>
+<p>Continue with <a class="reference internal" href="#boot-jetpack-5-1-3-sd-card">Boot JetPack 5.1.3 SD Card</a>.</p>
+</div>
+<input id="sd-tab-item-6" name="sd-tab-set-2" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-6">
+Firmware 36.x or newer</label><div class="sd-tab-content docutils">
+<p>If the firmware version is <code class="docutils literal notranslate"><span class="pre">36.x</span></code> or newer, the developer kit is already prepared for JetPack 6.x releases.</p>
+<p>Continue with <a class="reference internal" href="#boot-the-target-jetpack-sd-card">Boot the Target JetPack SD Card</a>.</p>
+</div>
+</div>
+</section>
+<section id="boot-jetpack-5-1-3-sd-card">
+<h2>Boot JetPack 5.1.3 SD Card<a class="headerlink" href="#boot-jetpack-5-1-3-sd-card" title="Link to this heading">#</a></h2>
+<p>JetPack 5.1.3 is used as a bridge release to activate firmware update support on older developer kits.</p>
+<ol class="arabic">
+<li><p>Download the latest JetPack 5.1.3 SD card image for Jetson Orin Nano Developer Kit from the <a class="reference external" href="https://developer.nvidia.com/embedded/jetpack-sdk-513">JetPack 5.1.3 page</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Use the updated JetPack 5.1.3 image. The updated image filename is <code class="docutils literal notranslate"><span class="pre">JP513-orin-nano-sd-card-image_b29.zip</span></code>.</p>
+</div>
+</li>
+<li><p>Write the JetPack 5.1.3 image to the microSD card.</p>
+<a class="reference internal image-reference" href="_images/balena_etcher.png"><img alt="Balena Etcher used to write the SD card image" src="_images/balena_etcher.png" style="width: 55%;" />
+</a>
+</li>
+<li><p>Insert the microSD card into the slot on the underside of the Jetson Orin Nano module.</p></li>
+<li><p>Connect the included 19V power supply.</p></li>
+<li><p>Complete the first-boot Ubuntu setup.</p></li>
+<li><p>Connect the developer kit to the Internet.</p></li>
+</ol>
+</section>
+<section id="confirm-bootloader-update-scheduling">
+<h2>Confirm Bootloader Update Scheduling<a class="headerlink" href="#confirm-bootloader-update-scheduling" title="Link to this heading">#</a></h2>
+<p>After JetPack 5.1.3 boots, a background service schedules the firmware update.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-7">
+GUI notification</label><div class="sd-tab-content docutils">
+<p>If a desktop notification appears for the bootloader update, allow the system to complete the scheduled update.</p>
+<a class="reference internal image-reference" href="_images/nvidia-l4t-bootloader-post-install-notification.png"><img alt="Bootloader update notification on Jetson Linux desktop" src="_images/nvidia-l4t-bootloader-post-install-notification.png" style="width: 45%;" />
+</a>
+</div>
+<input id="sd-tab-item-8" name="sd-tab-set-3" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-8">
+Command line status</label><div class="sd-tab-content docutils">
+<p>Check the bootloader configuration service:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>nv-l4t-bootloader-config
+</pre></div>
+</div>
+<p>A completed scheduling run shows the service as inactive with a successful exit status.</p>
+</div>
+</div>
+</section>
+<section id="reboot-and-observe-the-firmware-update">
+<h2>Reboot and Observe the Firmware Update<a class="headerlink" href="#reboot-and-observe-the-firmware-update" title="Link to this heading">#</a></h2>
+<p>Reboot the developer kit after confirming that the bootloader update is scheduled.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-9">
+GUI restart</label><div class="sd-tab-content docutils">
+<p>Use the Ubuntu desktop power menu and select <strong>Restart</strong>.</p>
+</div>
+<input id="sd-tab-item-10" name="sd-tab-set-4" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-10">
+Command line restart</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>reboot
+</pre></div>
+</div>
+</div>
+</div>
+<p>During reboot, observe the firmware update progress.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-11">
+With monitor</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/fw-update_from_3-0.JPG"><img alt="Firmware update progress shown on a monitor" src="_images/fw-update_from_3-0.JPG" style="width: 80%;" />
+</a>
+</div>
+<input id="sd-tab-item-12" name="sd-tab-set-5" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-12">
+Headless serial</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/fw_update_4.1-to-5.0.png"><img alt="Firmware update progress shown over serial console" src="_images/fw_update_4.1-to-5.0.png" style="width: 80%;" />
+</a>
+</div>
+</div>
+<p>After this step, the developer kit boots JetPack 5.1.3 again with updated UEFI firmware.</p>
+</section>
+<section id="install-the-qspi-updater">
+<h2>Install the QSPI Updater<a class="headerlink" href="#install-the-qspi-updater" title="Link to this heading">#</a></h2>
+<p>After the first firmware update, install the Jetson Orin Nano QSPI updater package.</p>
+<ol class="arabic">
+<li><p>Confirm the firmware version:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nvbootctrl<span class="w"> </span>dump-slots-info
+</pre></div>
+</div>
+<p>Example output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Current version: 35.5.0
+Capsule update status: 0
+Current bootloader slot: A
+Active bootloader slot: A
+num_slots: 2
+slot: 0,             status: normal
+slot: 1,             status: normal
+</pre></div>
+</div>
+</li>
+<li><p>Install the QSPI updater:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>nvidia-l4t-jetson-orin-nano-qspi-updater
+</pre></div>
+</div>
+</li>
+<li><p>Reboot the developer kit and allow the QSPI update to complete.</p></li>
+</ol>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>After the QSPI update completes, the developer kit firmware is ready for JetPack 6.x, but the JetPack 5.1.3 microSD card is no longer the target boot media. Power off the developer kit and insert the target JetPack microSD card.</p>
+</div>
+</section>
+<section id="boot-the-target-jetpack-sd-card">
+<h2>Boot the Target JetPack SD Card<a class="headerlink" href="#boot-the-target-jetpack-sd-card" title="Link to this heading">#</a></h2>
+<p>After QSPI update completes, boot the target JetPack release.</p>
+<ol class="arabic">
+<li><p>Download the target JetPack SD card image. For JetPack 6.2.1, use the <a class="reference external" href="https://developer.nvidia.com/embedded/jetpack-sdk-621">JetPack 6.2.1 page</a>.</p></li>
+<li><p>Write the image to the microSD card.</p></li>
+<li><p>Insert the microSD card into the Jetson Orin Nano module.</p></li>
+<li><p>Connect the included 19V power supply.</p></li>
+<li><p>Complete first-boot Ubuntu setup.</p></li>
+<li><p>Check whether an additional Jetson UEFI firmware update was scheduled:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>nv-l4t-bootloader-config
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>JetPack 6.2.x may schedule an additional Jetson UEFI firmware update after first boot. JetPack 7.2.1 installation requires JetPack 6.x-generation Jetson UEFI/QSPI firmware before booting the Jetson ISO. Always confirm that the developer kit firmware is compatible with the JetPack release you are booting.</p>
+<p>To install Jetson Linux directly to a NVMe SSD, use the Jetson ISO or NVIDIA SDK Manager path described in <a class="reference internal" href="setup_bsp.html"><span class="doc">BSP Setup</span></a>.</p>
+</div>
+</section>
+<section id="reboot-and-complete-final-firmware-update">
+<h2>Reboot and Complete Final Firmware Update<a class="headerlink" href="#reboot-and-complete-final-firmware-update" title="Link to this heading">#</a></h2>
+<p>If the target JetPack release schedules another firmware update, reboot once more.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-13" name="sd-tab-set-6" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-13">
+GUI restart</label><div class="sd-tab-content docutils">
+<p>Use the Ubuntu desktop power menu and select <strong>Restart</strong>.</p>
+</div>
+<input id="sd-tab-item-14" name="sd-tab-set-6" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-14">
+Command line restart</label><div class="sd-tab-content docutils">
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>reboot
+</pre></div>
+</div>
+</div>
+</div>
+<p>During boot, the firmware update screen may show progress from a JetPack 6.x firmware version to a newer version.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-15" name="sd-tab-set-7" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-15">
+With monitor</label><div class="sd-tab-content docutils">
+<a class="reference internal image-reference" href="_images/fw-update_from_36-4.3.JPG"><img alt="Firmware update progress from JetPack 6.x firmware" src="_images/fw-update_from_36-4.3.JPG" style="width: 80%;" />
+</a>
+</div>
+<input id="sd-tab-item-16" name="sd-tab-set-7" type="radio">
+<label class="sd-tab-label" for="sd-tab-item-16">
+Headless serial</label><div class="sd-tab-content docutils">
+<p>Example serial output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Jetson System firmware version 36.3.0
+ESC   to enter Setup.
+F11   to enter Boot Manager Menu.
+Enter to continue boot.
+Update Progress - 10% *****+++++++++++++++++++++++++++++
+</pre></div>
+</div>
+</div>
+</div>
+<p>After the update completes, the developer kit boots back into the target JetPack release.</p>
+</section>
+<section id="next-steps">
+<h2>Next Steps<a class="headerlink" href="#next-steps" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Continue with <a class="reference internal" href="quick_start.html"><span class="doc">Quick Start Guide</span></a> if you want to complete the JetPack 7.2.1 setup flow.</p></li>
+<li><p>Continue with <a class="reference internal" href="setup_bsp.html"><span class="doc">BSP Setup</span></a> for updating or installing any JetPack release.</p></li>
+<li><p>Review <a class="reference internal" href="howto.html"><span class="doc">How-to Guides</span></a> for power, Force Recovery, camera, and common operational tasks.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="setup_bsp.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">BSP Setup</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="setup_docker.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Docker Setup</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#when-this-page-is-needed">When This Page Is Needed</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup-methods">Setup Methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overall-flow">Overall Flow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-jetson-uefi-firmware-version">Check Jetson UEFI Firmware Version</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#determine-whether-qspi-update-is-required">Determine Whether QSPI Update Is Required</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boot-jetpack-5-1-3-sd-card">Boot JetPack 5.1.3 SD Card</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#confirm-bootloader-update-scheduling">Confirm Bootloader Update Scheduling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reboot-and-observe-the-firmware-update">Reboot and Observe the Firmware Update</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-the-qspi-updater">Install the QSPI Updater</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boot-the-target-jetpack-sd-card">Boot the Target JetPack SD Card</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reboot-and-complete-final-firmware-update">Reboot and Complete Final Firmware Update</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next-steps">Next Steps</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Manage My Privacy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/preferences/start/">Do Not Sell or Share My Data</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Aug 13, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  <noscript><img src="https://docs.nvidia.com/akam/13/pixel_57202a6?a=dD03NWFlNmJkZDI0NDg4NGRkZTNmMTliODlkMmJmMjM5MTY1YTAyYTJkJmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+</html>

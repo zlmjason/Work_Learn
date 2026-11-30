@@ -1,0 +1,8 @@
+##### Jetson_Linux_Release_Notes_r39.2.2.pdf
+JetPack mentions: []
+Ubuntu: ['Ubuntu 24.04-based root file system, NVIDIA drivers,', 'Ubuntu 24.04 and 22.04', 'Ubuntu 24.04']
+Kernel: ['Kernel', 'kernel version. 6.8']
+##### Jetson_Linux_Release_Notes_r36.5.2.pdf
+JetPack mentions: []
+Ubuntu: ['Ubuntu 22.04-based root file system, the UEFI-based Bootloader, NV', 'Ubuntu x64 20.04 or 22.04 (x64 distribution)', 'Ubuntu 22.04']
+Kernel: ['Kernel', 'kernel version. 5.15 LTS']

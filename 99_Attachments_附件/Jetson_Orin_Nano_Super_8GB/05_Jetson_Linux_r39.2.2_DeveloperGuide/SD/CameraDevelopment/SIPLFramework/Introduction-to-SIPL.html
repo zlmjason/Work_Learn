@@ -1,0 +1,1090 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Introduction to SIPL &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../../_static/modal-table.js"></script>
+    <script src="../../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/CameraDevelopment/SIPLFramework/Introduction-to-SIPL';</script>
+    <script src="../../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Camera Hardware Abstraction Layer (HAL)" href="SIPL-for-L4T/Camera-HAL.html" />
+    <link rel="prev" title="SIPL Framework" href="SIPLFramework.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../CameraDevelopment.html">Camera Development</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="SIPLFramework.html">SIPL Framework</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../CameraDevelopment.html" class="nav-link">Camera Development</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="SIPLFramework.html" class="nav-link">SIPL Framework</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Introduction to SIPL</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="introduction-to-sipl">
+<span id="id1"></span><h1>Introduction to SIPL<a class="headerlink" href="#introduction-to-sipl" title="Link to this heading">#</a></h1>
+<p>The Sensor Input Processing Library (SIPL) is NVIDIA’s modular, extensible framework for camera and image sensor integration, image processing, and control, which supports continuous streaming of image data from camera sensors.</p>
+<p>SIPL provides a unified API and driver model for a wide range of camera hardware. On Jetson Linux
+(L4T), SIPL supports GMSL and CoE camera systems, including sensors based on the Holoscan Sensor Bridge (HSB). The same core pipeline, Query/Control APIs, and UDDF driver model apply across
+supported transports.</p>
+<p>SIPL is designed for high reliability, safety, and ease of integration in Jetson embedded platforms and is released as a public SDK package for the Jetson AGX Thor Developer Kit.</p>
+<p>Gigabit Multimedia Serial Link (GMSL) is the predominant camera connectivity technology for
+automotive and robotics platforms. GMSL carries full-resolution video over a single coaxial or
+shielded twisted-pair cable with bidirectional control signaling on the same wire, and is widely
+used to integrate multiple high-resolution cameras into Jetson-based vision systems.</p>
+<p>For more details on GMSL architecture in the SIPL framework, refer to <a class="reference internal" href="SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html#gmsl-architecture-overview"><span class="std std-ref">GMSL Architecture Overview</span></a>.</p>
+<p>For more details on CoE architecture in the SIPL framework, refer to <a class="reference internal" href="SIPL-for-L4T/CoE/CoE-Solution-Overview.html#coe-solution-overview"><span class="std std-ref">Camera-over-Ethernet Overview</span></a>.</p>
+<p>For more details on HSB, refer to <a class="reference external" href="https://docs.nvidia.com/holoscan/sensor-bridge/latest/index.html">Holoscan Sensor Bridge</a>.</p>
+<p>To get started with SIPL on GStreamer using the <code class="docutils literal notranslate"><span class="pre">nvsiplsrc</span></code> source element, refer to <a class="reference internal" href="nvsiplsrc-Guide.html#nvsiplsrc-guide"><span class="std std-ref">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</span></a>.</p>
+<section id="sipl-architecture-overview">
+<span id="id2"></span><h2>SIPL Architecture Overview<a class="headerlink" href="#sipl-architecture-overview" title="Link to this heading">#</a></h2>
+<figure class="align-default" id="id3">
+<img alt="SIPL framework architecture overview" src="../../../_images/SIPL-arch1.png" />
+<figcaption>
+<p><span class="caption-text">Overview of the SIPL GMSL framework architecture.</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The preceding diagram illustrates the GMSL path on Jetson: a deserializer on the SoC side connects
+to one or more remote camera modules over GMSL links, each module containing a serializer and at
+least one image sensor (and optionally an EEPROM, PMIC, or IMU). The deserializer drives video
+into the SoC via MIPI CSI-2 (NVCSI); the same SIPL core (transport abstraction, UDDF, ISP) is
+shared with CoE, which uses MGBE and Ethernet instead of CSI/serializer links. For the full
+GMSL stack diagram, driver types, and boot flow, see
+<a class="reference internal" href="SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html"><span class="doc">GMSL Architecture Overview</span></a>.</p>
+<ul class="simple">
+<li><p>For more details on SIPL application development, refer to <a class="reference internal" href="SIPL-for-L4T/SIPL-App-Development-Guide.html"><span class="doc">SIPL Camera Application Developer Guide</span></a>.</p></li>
+<li><p>For more details on Unified Device Driver Framework (UDDF) driver development, refer to <a class="reference internal" href="SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html#guide-to-write-uddf-drivers"><span class="std std-ref">Guide to Writing UDDF Drivers</span></a>.</p></li>
+<li><p>To get started with SIPL on GStreamer using the <code class="docutils literal notranslate"><span class="pre">nvsiplsrc</span></code> source element, refer to <a class="reference internal" href="nvsiplsrc-Guide.html#nvsiplsrc-guide"><span class="std std-ref">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</span></a>.</p></li>
+</ul>
+<p>SIPL Core also connects to Query API and Control API.</p>
+</section>
+<section id="key-directories-public-headers-and-samples">
+<h2>Key Directories (Public Headers and Samples)<a class="headerlink" href="#key-directories-public-headers-and-samples" title="Link to this heading">#</a></h2>
+<p>Sample code for SIPL application and UDDF driver development is available in the SIPL package, which can be compiled and deployed on a Jetson device as needed.</p>
+<p>Refer to the following directories:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sipl/include/           # Main SIPL public API headers
+sipl/samples/           # SIPL samples (applications)
+sipl/uddf/samples/      # UDDF samples (drivers)
+sipl/uddf/include/uddf/ # UDDF public headers (ddi, cdi, helpers)
+</pre></div>
+</div>
+</section>
+<section id="key-components-of-sipl-framework">
+<h2>Key Components of SIPL Framework<a class="headerlink" href="#key-components-of-sipl-framework" title="Link to this heading">#</a></h2>
+<p>A brief overview of key components of SIPL framework:</p>
+<ul class="simple">
+<li><p><strong>JSON Configuration</strong></p>
+<ul>
+<li><p>Camera sensor and transport configuration is described in JSON files.</p></li>
+<li><p>For GMSL, these files define deserializer, serializer, sensor, and power-control component names, CSI port, PHY mode, I2C addresses, link enable masks, and module-to-link assignments. For CoE, the files instead define camera MAC and IP addresses, HSB IDs, and Ethernet transport parameters.</p></li>
+<li><p>For more details, see <a class="reference internal" href="SIPL-for-L4T/SIPL-JSON-Query-Guide.html"><span class="doc">SIPL Query JSON Guide</span></a>.</p></li>
+</ul>
+</li>
+<li><p><strong>SIPL Application Structure</strong></p>
+<ul>
+<li><p>SIPL applications use SIPL Query and Control APIs to configure and control camera sensors.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">sipl/samples/</span></code> directory contains SIPL application samples.</p></li>
+</ul>
+</li>
+<li><p><strong>Camera Sensor Driver Structure</strong></p>
+<ul>
+<li><p>Sensor drivers are implemented as UDDF shared libraries.</p></li>
+<li><p>All hardware access is performed via Hardware Sequence Language (HSL) sequences and hololink drivers.</p></li>
+<li><p>Sensor drivers are discovered and loaded dynamically by UDDF and CameraHAL.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">sipl/uddf/samples/</span></code> directory contains UDDF sensor driver samples.</p></li>
+</ul>
+</li>
+<li><p><strong>Key Interfaces and Classes</strong></p>
+<ul>
+<li><p>SIPL interfaces: <code class="docutils literal notranslate"><span class="pre">INvSIPLCamera</span></code>, <code class="docutils literal notranslate"><span class="pre">INvSIPLCameraQuery</span></code>, <code class="docutils literal notranslate"><span class="pre">INvSIPLClient</span></code>, and so on. (See <code class="docutils literal notranslate"><span class="pre">sipl/include/</span></code>).</p></li>
+<li><p>UDDF interfaces for sensor drivers: <code class="docutils literal notranslate"><span class="pre">IDriver</span></code>, <code class="docutils literal notranslate"><span class="pre">IHardwareAccess</span></code>, <code class="docutils literal notranslate"><span class="pre">ICameraSensorControl</span></code>, and so on. (See <code class="docutils literal notranslate"><span class="pre">sipl/uddf/include/uddf/</span></code>).</p></li>
+</ul>
+</li>
+<li><p><strong>Key Structures</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">ModuleConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">TransportConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">PlatformCfg</span></code>, <code class="docutils literal notranslate"><span class="pre">SensorSystemConfig</span></code>, and so on. (Defined in the <code class="docutils literal notranslate"><span class="pre">nvsipl::sensorconfig</span></code> namespace; see <code class="docutils literal notranslate"><span class="pre">sipl/include/NvSIPLCameraTypes.hpp</span></code>).</p></li>
+<li><p>UDDF: <code class="docutils literal notranslate"><span class="pre">DeviceTable</span></code>, <code class="docutils literal notranslate"><span class="pre">SensorAttributes</span></code>, and so on. (See <code class="docutils literal notranslate"><span class="pre">sipl/uddf/include/uddf/</span></code>).</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="sipl-use-cases">
+<h2>SIPL Use Cases<a class="headerlink" href="#sipl-use-cases" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Industrial and robotics vision systems.</p></li>
+<li><p>Smart city and surveillance camera networks, with continuous streaming support.</p></li>
+<li><p>High-speed, high-reliability image capture pipelines.</p></li>
+<li><p>Rapid prototyping and validation of new camera modules.</p></li>
+<li><p>Flexible support for any type of camera transports using Camera HW abstraction layer (for future development).</p></li>
+<li><p>Safety, reliability, and certification (for future development).</p></li>
+</ul>
+</section>
+<section id="benefits-and-limitations-compared-to-previous-camera-software-architecture">
+<h2>Benefits and Limitations Compared to Previous Camera Software Architecture<a class="headerlink" href="#benefits-and-limitations-compared-to-previous-camera-software-architecture" title="Link to this heading">#</a></h2>
+<p><strong>Benefits</strong></p>
+<ul class="simple">
+<li><p>Modular, extensible driver model (UDDF).</p></li>
+<li><p>Hardware abstraction via UDDF and HSL for safety and portability.</p></li>
+<li><p>JSON-based configuration for easy deployment.</p></li>
+<li><p>Designed for safety, reliability, and certification (for future development).</p></li>
+<li><p>Better CPU utilization and resource optimization with lower latency for image processing (for future development).</p></li>
+<li><p>Better support for multi-camera streaming systems and multi-camera (such as daisy-chain ,star and stereo) topologies.</p></li>
+<li><p>Unified, abstracted API for supported cameras with HSB interface.</p></li>
+</ul>
+<p><strong>Limitations</strong></p>
+<ul class="simple">
+<li><p>Requires C++17 toolchain and modern build system.</p></li>
+<li><p>Some advanced features might require vendor-specific driver extensions.</p></li>
+<li><p>Hardware support is limited to platforms with SIPL integration.</p></li>
+<li><p>Per frame control similar to Argus is not supported.</p></li>
+</ul>
+</section>
+<section id="uddf">
+<h2>UDDF<a class="headerlink" href="#uddf" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>UDDF is NVIDIA’s standardized driver framework for camera and multimedia devices.</p></li>
+<li><p>Provides a clear separation between driver logic (DDI) and hardware access (CDI).</p></li>
+<li><p>Enables third-party and vendor driver development with minimal dependencies.</p></li>
+<li><p>Supports dynamic driver discovery, loading, and management.</p></li>
+<li><p>All hardware access is performed via HSL, ensuring safety and abstraction.</p></li>
+</ul>
+</section>
+<section id="hsl">
+<h2>HSL<a class="headerlink" href="#hsl" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>HSL is a domain-specific language for describing hardware access sequences (such as I2C and GPIO).</p></li>
+<li><p>Used by UDDF drivers to interact with hardware in a safe, abstracted way.</p></li>
+<li><p>HSL sequences can be static (precompiled) or dynamic (built at runtime).</p></li>
+<li><p>PyHSL is the Python-based source language for authoring HSL sequences.</p></li>
+<li><p>HSL enables safety certification and portability by minimizing driver code complexity.</p></li>
+</ul>
+<p>For more details, see the following documentation:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="SIPL-for-L4T/UDDF/overview.html#hsl-uddf-overview"><span class="std std-ref">HSL and UDDF Overview</span></a></p></li>
+<li><p><a class="reference internal" href="SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html#guide-to-write-uddf-drivers"><span class="std std-ref">Guide to Writing UDDF Drivers</span></a></p></li>
+<li><p><a class="reference internal" href="SIPL-for-L4T/UDDF/pyhsl/PyHSL.html#pyhsl-guide"><span class="std std-ref">PyHSL</span></a></p></li>
+<li><p><a class="reference internal" href="SIPL-for-L4T/UDDF/sipl_integration.html#sipl-uddf-integration"><span class="std std-ref">Integrating UDDF Drivers with SIPL</span></a></p></li>
+</ul>
+</section>
+<section id="configuration-using-sipl-query-and-json-database">
+<h2>Configuration Using SIPL Query and JSON Database<a class="headerlink" href="#configuration-using-sipl-query-and-json-database" title="Link to this heading">#</a></h2>
+<p>SIPL supports a database-driven configuration model (JSON) to describe cameras, modules, and transports.</p>
+<p>Applications can load and validate configurations at runtime via the SIPL Query API, or construct equivalent
+configurations programmatically.</p>
+<ul class="simple">
+<li><p>SIPL Query decouples camera configuration from application code.</p></li>
+<li><p>JSON files define all camera, transport, and module settings, based on the sensor configuration.</p></li>
+<li><p>The SIPL Query API loads, validates, and provides these settings to SIPL Core at runtime to initialize the camera pipeline.</p></li>
+<li><p>Alternatively, a SIPL application can take JSON files as input to configure the camera and transport settings.</p></li>
+<li><p>For more details, see <a class="reference internal" href="SIPL-for-L4T/SIPL-JSON-Query-Guide.html"><span class="doc">SIPL Query JSON Guide</span></a>.</p></li>
+</ul>
+<p>Example JSON fragments for a GMSL camera:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;platformTransportSettings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">     </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;jetson-thor&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Thor - Jetson AGX devkit (Thor, 1 external DeSer)&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;boardIdPrefix&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Jetson Thor&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;enableMasks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;0x1111&quot;</span><span class="p">],</span>
+<span class="w">         </span><span class="nt">&quot;transportSettings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">             </span><span class="p">{</span>
+<span class="w">                 </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;transportSettings_jetson-thor_AB&quot;</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GMSL&quot;</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GMSL transport settings for CSI-AB (Thor - External DeSer)&quot;</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">&quot;csiPort&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;csi-ab&quot;</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">&quot;deserInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Max96712GmslDeserializer&quot;</span><span class="p">,</span>
+<span class="w">                     </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x29&quot;</span>
+<span class="w">                 </span><span class="p">},</span>
+<span class="w">                 </span><span class="nt">&quot;powerControlInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                     </span><span class="nt">&quot;deserializerInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                         </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TegraDeserPowerDriver&quot;</span><span class="p">,</span>
+<span class="w">                         </span><span class="nt">&quot;gpioPinIndex&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2097154</span>
+<span class="w">                     </span><span class="p">},</span>
+<span class="w">                     </span><span class="nt">&quot;moduleInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                         </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="w">                         </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x27&quot;</span>
+<span class="w">                     </span><span class="p">}</span>
+<span class="w">                 </span><span class="p">},</span>
+<span class="w">                 </span><span class="nt">&quot;i2cDevice&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">&quot;desI2CPort&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">&quot;phyMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dphy&quot;</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">&quot;groupInitProg&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">             </span><span class="p">}</span>
+<span class="w">         </span><span class="p">]</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="w">  </span><span class="nt">&quot;cameraConfigs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">     </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;R0SIM623S5RU1197NB3&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GMSL&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Smart Lead IMX623 RGGB GMSL Camera - 1920x1536 30FPS&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;serInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MAX96717F&quot;</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x40&quot;</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">         </span><span class="nt">&quot;linkMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;LINK_MODE_GMSL2_3GBPS&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;fsyncMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;external&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;mipiSettings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="nt">&quot;cphyRate&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2500000</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">&quot;phyMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cphy&quot;</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">         </span><span class="nt">&quot;sensorInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">             </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IMX623&quot;</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sony IMX623 RGGB Sensor for Smart Lead GMSL module&quot;</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x1A&quot;</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">&quot;numContext&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">&quot;virtualChannels&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                 </span><span class="p">{</span>
+<span class="w">                     </span><span class="nt">&quot;cfa&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rggb&quot;</span><span class="p">,</span>
+<span class="w">                     </span><span class="nt">&quot;embeddedTopLines&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                     </span><span class="nt">&quot;embeddedBottomLines&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">22</span><span class="p">,</span>
+<span class="w">                     </span><span class="nt">&quot;inputFormat&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;raw12rj&quot;</span><span class="p">,</span>
+<span class="w">                     </span><span class="nt">&quot;width&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                     </span><span class="nt">&quot;height&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1536</span><span class="p">,</span>
+<span class="w">                     </span><span class="nt">&quot;fps&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span>
+<span class="w">                     </span><span class="nt">&quot;isEmbeddedDataTypeEnabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">                 </span><span class="p">}</span>
+<span class="w">             </span><span class="p">]</span>
+<span class="w">         </span><span class="p">}],</span>
+<span class="w">         </span><span class="nt">&quot;eepromInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GT24C64D&quot;</span><span class="p">,</span>
+<span class="w">             </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x54&quot;</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">     </span><span class="p">}</span>
+<span class="w">   </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="public-api-quick-start">
+<h2>Public API Quick Start<a class="headerlink" href="#public-api-quick-start" title="Link to this heading">#</a></h2>
+<p>The following snippets show a typical flow using SIPL APIs to query configuration and initialize a pipeline.
+The API details should be referenced from the installed SIPL package.
+For more details, see the README.md files in the SIPL package.</p>
+<p>Example code snippet:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;NvSIPLCameraQuery.hpp&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;NvSIPLCamera.hpp&quot;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 1) Query and load configuration (JSON database)</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INvSIPLCameraQuery</span><span class="o">::</span><span class="n">GetInstance</span><span class="p">();</span>
+<span class="w">    </span><span class="n">SIPLStatus</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">query</span><span class="o">-&gt;</span><span class="n">ParseDatabase</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">NVSIPL_STATUS_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// Retrieve camera device/transport info as needed</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">CameraDeviceInfoList</span><span class="o">*</span><span class="w"> </span><span class="n">deviceList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">query</span><span class="o">-&gt;</span><span class="n">GetDeviceInfoList</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deviceList</span><span class="o">-&gt;</span><span class="n">gmslModuleList</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;GMSL module: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">mod</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">mod</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deviceList</span><span class="o">-&gt;</span><span class="n">coeModuleList</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;CoE module: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">mod</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// ... select desired modules/transports and assemble a SensorSystemConfig ...</span>
+
+<span class="w">    </span><span class="c1">// 2) Initialize camera pipeline</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">INvSIPLCamera</span><span class="o">&gt;</span><span class="w"> </span><span class="n">camera</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INvSIPLCamera</span><span class="o">::</span><span class="n">GetInstance</span><span class="p">();</span>
+<span class="w">    </span><span class="n">nvsipl</span><span class="o">::</span><span class="n">sensorconfig</span><span class="o">::</span><span class="n">SensorSystemConfig</span><span class="w"> </span><span class="n">sysConfig</span><span class="p">{};</span><span class="w"> </span><span class="c1">// Fill from query results or manual config</span>
+<span class="w">    </span><span class="n">camera</span><span class="o">-&gt;</span><span class="n">SetPlatformCfg</span><span class="p">(</span><span class="n">sysConfig</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">camera</span><span class="o">-&gt;</span><span class="n">Init</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">NVSIPL_STATUS_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">-2</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">camera</span><span class="o">-&gt;</span><span class="n">Start</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">NVSIPL_STATUS_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">-3</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 3) Capture loop (simplified)</span>
+<span class="w">    </span><span class="c1">// Use SIPL APIs to acquire frames and process them</span>
+
+<span class="w">    </span><span class="c1">// 4) Shutdown</span>
+<span class="w">    </span><span class="n">camera</span><span class="o">-&gt;</span><span class="n">Stop</span><span class="p">();</span>
+<span class="w">    </span><span class="n">camera</span><span class="o">-&gt;</span><span class="n">Deinit</span><span class="p">();</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="troubleshooting-and-diagnostics">
+<h2>Troubleshooting and Diagnostics<a class="headerlink" href="#troubleshooting-and-diagnostics" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Validate your JSON configuration</strong> using SIPL Query before deployment.</p></li>
+<li><p><strong>Ensure all required drivers</strong> are installed and referenced in the Camera config, as applicable.</p></li>
+<li><p><strong>Check logs</strong> for configuration or driver errors.</p></li>
+<li><p><strong>Use error handling APIs</strong> to retrieve detailed diagnostics.</p></li>
+<li><p><strong>Common issues:</strong></p>
+<ul>
+<li><p>Incorrect CSI port (<code class="docutils literal notranslate"><span class="pre">csiPort</span></code>) or PHY mode (<code class="docutils literal notranslate"><span class="pre">phyMode</span></code>) in JSON.</p></li>
+<li><p>Deserializer, serializer, or sensor <code class="docutils literal notranslate"><span class="pre">name</span></code> does not match the <code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code> exported by the UDDF driver library.</p></li>
+<li><p>Wrong I2C bus number or I2C address for deserializer or power-control devices.</p></li>
+<li><p>Incorrect <code class="docutils literal notranslate"><span class="pre">enableMasks</span></code> or <code class="docutils literal notranslate"><span class="pre">linkIndex</span></code> causing the desired GMSL links to remain disabled.</p></li>
+<li><p>Missing or incompatible UDDF driver libraries.</p></li>
+<li><p>Insufficient memory or bandwidth for camera streams.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="quick-start">
+<h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Configure your camera system:</strong> Write your JSON file. For more details, refer to <a class="reference internal" href="SIPL-for-L4T/SIPL-JSON-Query-Guide.html"><span class="doc">SIPL Query JSON Guide</span></a>.</p></li>
+<li><p><strong>Write your application:</strong> For more details, refer to <a class="reference internal" href="SIPL-for-L4T/SIPL-App-Development-Guide.html"><span class="doc">SIPL Camera Application Developer Guide</span></a>.</p></li>
+<li><p><strong>Optionally, use SIPL with GStreamer:</strong> For more details on the <code class="docutils literal notranslate"><span class="pre">nvsiplsrc</span></code> plugin, pipelines, and buffer interop, refer to <a class="reference internal" href="nvsiplsrc-Guide.html#nvsiplsrc-guide"><span class="std std-ref">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</span></a>.</p></li>
+<li><p><strong>Troubleshoot as needed:</strong></p>
+<ul class="simple">
+<li><p>Check logs for configuration or driver errors.</p></li>
+<li><p>Use error handling APIs to retrieve detailed diagnostics.</p></li>
+<li><p>Ensure all required drivers are installed and referenced in the Camera config.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="SIPLFramework.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">SIPL Framework</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="SIPL-for-L4T/Camera-HAL.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Camera Hardware Abstraction Layer (HAL)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sipl-architecture-overview">SIPL Architecture Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-directories-public-headers-and-samples">Key Directories (Public Headers and Samples)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-components-of-sipl-framework">Key Components of SIPL Framework</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sipl-use-cases">SIPL Use Cases</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#benefits-and-limitations-compared-to-previous-camera-software-architecture">Benefits and Limitations Compared to Previous Camera Software Architecture</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uddf">UDDF</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hsl">HSL</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-using-sipl-query-and-json-database">Configuration Using SIPL Query and JSON Database</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#public-api-quick-start">Public API Quick Start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting-and-diagnostics">Troubleshooting and Diagnostics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-start">Quick Start</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

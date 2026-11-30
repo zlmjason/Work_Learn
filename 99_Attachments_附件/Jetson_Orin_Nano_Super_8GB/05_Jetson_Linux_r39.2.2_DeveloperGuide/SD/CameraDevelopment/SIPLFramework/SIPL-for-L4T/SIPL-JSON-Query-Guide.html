@@ -1,0 +1,1856 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SIPL Query JSON Guide &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../../../_static/modal-table.js"></script>
+    <script src="../../../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-JSON-Query-Guide';</script>
+    <script src="../../../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="SIPL Camera Application Developer Guide" href="SIPL-App-Development-Guide.html" />
+    <link rel="prev" title="JetPack 7.2 SIPL Migration Guide" href="SIPL-Migration.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../CameraDevelopment.html">Camera Development</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../SIPLFramework.html">SIPL Framework</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../CameraDevelopment.html" class="nav-link">Camera Development</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../SIPLFramework.html" class="nav-link">SIPL Framework</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">SIPL Query JSON Guide</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="sipl-query-json-guide">
+<h1>SIPL Query JSON Guide<a class="headerlink" href="#sipl-query-json-guide" title="Link to this heading">#</a></h1>
+<p>This guide describes how to author SIPL Query JSON databases for GMSL and Camera over Ethernet (CoE)
+camera systems on NVIDIA Jetson platforms. CoE and GMSL use the same SIPL Query APIs
+(see <code class="docutils literal notranslate"><span class="pre">sipl/include/query/include/NvSIPLCameraQuery.hpp</span></code>); the JSON layout and file layout differ by transport.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>JetPack 7.2 JSON config change: Case-sensitive “name” fields.</strong> As of
+JetPack 7.2, module, transport, sensor, serializer, and deserializer <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code>
+fields are compared <em>case-sensitively</em> against the corresponding
+driver-exported name. Values such as <code class="docutils literal notranslate"><span class="pre">&quot;vb1940&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;VB1940&quot;</span></code> are no
+longer equivalent. JetPack 7.1 JSON configurations that worked with lowercase
+or mixed-case names must be updated to match the exact casing exported by
+the driver (for example, <code class="docutils literal notranslate"><span class="pre">&quot;VB1940&quot;</span></code>).</p>
+</div>
+<p>Use the <strong>CoE</strong> section for Ethernet/HSB camera configuration. Use the <strong>GMSL</strong> section for
+serializer/deserializer topology, sensor system config, component database files, and name-matching
+rules for GMSL drivers.</p>
+<section id="what-is-sipl-query">
+<span id="sipl-json-query-guide"></span><h2>What Is SIPL Query?<a class="headerlink" href="#what-is-sipl-query" title="Link to this heading">#</a></h2>
+<p>SIPL Query is a component of the Safe Image Processing Library (SIPL) framework that provides a database-driven approach to camera configuration and discovery. It provides APIs to load, validate, and provide camera and transport configuration to SIPL Core at runtime, enabling flexible and scalable camera integration.</p>
+<p>If you are new to SIPL, read <a class="reference internal" href="../Introduction-to-SIPL.html#introduction-to-sipl"><span class="std std-ref">Introduction to SIPL</span></a> first (including <a class="reference internal" href="../Introduction-to-SIPL.html#sipl-architecture-overview"><span class="std std-ref">SIPL Architecture Overview</span></a>);
+this JSON guide assumes that background.</p>
+<p><strong>Key Functions of SIPL Query</strong></p>
+<ul class="simple">
+<li><p>Loads camera, transport, and module configuration from JSON files.</p></li>
+<li><p>Validates configuration against schema and hardware requirements.</p></li>
+<li><p>Provides APIs for querying available cameras, transports, and their properties.</p></li>
+<li><p>Enables runtime discovery and selection of camera modules.</p></li>
+</ul>
+<p>SIPL Query is designed to decouple camera configuration from application code, making it easy to add, remove, or modify camera setups without recompiling your application and driver libraries.</p>
+</section>
+<section id="sipl-query-api-overview">
+<h2>SIPL Query API Overview<a class="headerlink" href="#sipl-query-api-overview" title="Link to this heading">#</a></h2>
+<p>The SIPL Query interface <code class="docutils literal notranslate"><span class="pre">INvSIPLCameraQuery</span></code> is defined in the public header
+<code class="docutils literal notranslate"><span class="pre">sipl/include/query/include/NvSIPLCameraQuery.hpp</span></code>.</p>
+<p><strong>Key API Calls</strong></p>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-text">SIPL Query Interface API Calls</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>API Function</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ParseDatabase()</span></code></p></td>
+<td><p>Loads the built-in sensor/module/transport database from
+<code class="docutils literal notranslate"><span class="pre">/usr/lib/nvsipl_drv/libnvsipl_qry_*.so</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ParseJsonFile(std::string</span> <span class="pre">fileName)</span></code></p></td>
+<td><p>Loads a user-specified JSON file and overlays custom configuration on
+the database loaded by <code class="docutils literal notranslate"><span class="pre">ParseDatabase()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GetDeviceInfoList()</span></code></p></td>
+<td><p>Returns a list of available camera devices and transports.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GetCameraConfigNames()</span></code></p></td>
+<td><p>Returns a list of available camera configuration names.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GetSensorSystemConfig()</span></code></p></td>
+<td><p>Gets a full <code class="docutils literal notranslate"><span class="pre">SensorSystemConfig</span></code> by camera configuration name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GetModuleConfig()</span></code></p></td>
+<td><p>Gets one <code class="docutils literal notranslate"><span class="pre">ModuleConfig</span></code> by module name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GetTransportSettings()</span></code></p></td>
+<td><p>Gets one transport settings object by transport name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GetVersion()</span></code></p></td>
+<td><p>Returns the query interface version.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ApplyMask()</span></code></p></td>
+<td><p>Enables or disables links in a <code class="docutils literal notranslate"><span class="pre">SensorSystemConfig</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For a detailed API list, refer to <code class="docutils literal notranslate"><span class="pre">NvSIPLCameraQuery.hpp</span></code> and the sample code in the SIPL framework.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Migration from JetPack 7.1:</strong> <code class="docutils literal notranslate"><span class="pre">INvSIPLCameraQuery::ParseDatabase()</span></code> must be called
+<em>before</em> <code class="docutils literal notranslate"><span class="pre">ParseJsonFile()</span></code>. In JetPack 7.1 these two calls were mutually
+exclusive. In JetPack 7.2, <code class="docutils literal notranslate"><span class="pre">ParseDatabase()</span></code> populates the built-in
+sensor/module/transport database from <code class="docutils literal notranslate"><span class="pre">/usr/lib/nvsipl_drv/libnvsipl_qry_*.so</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">ParseJsonFile()</span></code> overlays custom IP, MAC, or other configuration on
+top of that database. Applications that previously called only
+<code class="docutils literal notranslate"><span class="pre">ParseJsonFile()</span></code> will fail on JetPack 7.2—update your initialization
+sequence to call <code class="docutils literal notranslate"><span class="pre">ParseDatabase()</span></code> first.</p>
+</div>
+</section>
+<section id="gmsl-camera-development">
+<h2>GMSL Camera Development<a class="headerlink" href="#gmsl-camera-development" title="Link to this heading">#</a></h2>
+<section id="json-file-categories">
+<span id="sipl-json-query-gmsl-file-categories"></span><h3>JSON File Categories<a class="headerlink" href="#json-file-categories" title="Link to this heading">#</a></h3>
+<p>GMSL configuration is split across four independent JSON file categories. Each file category
+is loaded from a different search path at runtime. Keeping them separate lets you update
+platform topology files independently from sensor or module vendor files.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 30.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File Category</p></th>
+<th class="head"><p>Example Path</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Platform transport settings</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">camera_system_config/transport_settings_&lt;platform&gt;.json</span></code></p></td>
+<td><p>Describes the deserializer, power drivers, CSI port, PHY mode, and I2C bus for each
+camera port on a specific board.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sensor system config</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">camera_system_config/&lt;module&gt;/...</span></code></p></td>
+<td><p>Pairs platform configs with camera module names. Contains <code class="docutils literal notranslate"><span class="pre">cameraConfigs</span></code> entries
+that map link indices and sensor IDs to module names.</p></td>
+</tr>
+<tr class="row-even"><td><p>Camera module config</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;sensor_family&gt;/&lt;module&gt;_module.json</span></code></p></td>
+<td><p>Describes one camera module: its serializer name, sensors, and optional EEPROMs with
+their I2C addresses and image parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Component database</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;sensor_family&gt;/&lt;sensor&gt;.json</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;module&gt;_serializer.json</span></code>, etc.</p></td>
+<td><p>Sensor, serializer, deserializer, and EEPROM component records with I2C addresses,
+virtual channel parameters, and capability flags.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All four categories contribute to a single logical database. SIPL Query merges them at
+runtime by name-matching (for example, the <code class="docutils literal notranslate"><span class="pre">&quot;deserializer&quot;</span></code> field in a platform config
+must match a <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> in the component database).</p>
+</section>
+<section id="platform-transport-settings">
+<h3>Platform Transport Settings<a class="headerlink" href="#platform-transport-settings" title="Link to this heading">#</a></h3>
+<p>The platform transport settings file describes the physical camera ports on a specific board.
+It is loaded from <code class="docutils literal notranslate"><span class="pre">camera_system_config/transport_settings_&lt;platform&gt;.json</span></code>.</p>
+<p>Top-level structure:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="s">&quot;platformTransportSettings&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="s">&quot;name&quot;</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;jetson-thor&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s">&quot;description&quot;</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;Thor - Jetson AGX Devkit (Thor)&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s">&quot;boardIdPrefix&quot;</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;p3960&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="s">&quot;enableMasks&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;0x1111&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;0x1111&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;0x1111&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;0x1111&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;0x1111&quot;</span><span class="p">],</span>
+<span class="w">            </span><span class="s">&quot;transportSettings&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Each entry in <code class="docutils literal notranslate"><span class="pre">transportSettings</span></code> describes one deserializer:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;transportSettings_jetson-thor_AB&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GMSL&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GMSL transport settings for CSI-AB (Thor)&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;csiPort&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;csi-ab&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;phyMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dphy&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;deserInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Max96724GmslDeserializer&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x27&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;powerControlInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;deserializerInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TegraDeserPowerDriver&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;gpioPinIndex&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">&quot;moduleInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MAX20087&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x29&quot;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;i2cDevice&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;desI2CPort&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;groupInitProg&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Transport settings fields:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Unique name for this transport entry. Referenced by sensor system config
+<code class="docutils literal notranslate"><span class="pre">cameraConfigs</span></code> entries.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Must be <code class="docutils literal notranslate"><span class="pre">&quot;GMSL&quot;</span></code> for GMSL transports.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">csiPort</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>CSI port on the SoC. Valid values: <code class="docutils literal notranslate"><span class="pre">&quot;csi-a&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;csi-b&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;csi-ab&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;csi-c&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;csi-d&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;csi-cd&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;csi-e&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;csi-f&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;csi-ef&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;csi-g&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;csi-h&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;csi-gh&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">phyMode</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>PHY mode: <code class="docutils literal notranslate"><span class="pre">&quot;dphy&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;cphy&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deserInfo.name</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Must match the <code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code> exported by the deserializer UDDF driver library.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deserInfo.i2cAddress</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>I2C address of the deserializer chip (hexadecimal string).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">powerControlInfo.deserializerInfo.name</span></code></p></td>
+<td><p>No</p></td>
+<td><p>Must match the <code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code> of the deserializer power driver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">powerControlInfo.deserializerInfo.gpioPinIndex</span></code></p></td>
+<td><p>No</p></td>
+<td><p>GPIO pin index for direct GPIO power control. Omit to use I/O expander mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">powerControlInfo.moduleInfo.name</span></code></p></td>
+<td><p>No</p></td>
+<td><p>Must match the <code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code> of the module power driver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">powerControlInfo.moduleInfo.i2cAddress</span></code></p></td>
+<td><p>No</p></td>
+<td><p>I2C address of the module power control device.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">i2cDevice</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>SoC I2C bus number used to communicate with the deserializer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">desI2CPort</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Deserializer-side I2C port number.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">groupInitProg</span></code></p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> enables group (broadcast) initialization programming. Defaults to
+<code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Platform-level fields:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Unique platform name. Used to select the correct transport settings at runtime.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">boardIdPrefix</span></code></p></td>
+<td><p>Board ID prefix string that SIPL uses to auto-detect the platform.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enableMasks</span></code></p></td>
+<td><p>Array of hex strings, one per transport settings entry, controlling which links
+are enabled by default (bit 0 = link 0).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sensor-system-config">
+<h3>Sensor System Config<a class="headerlink" href="#sensor-system-config" title="Link to this heading">#</a></h3>
+<p>Sensor system config files pair a platform topology with a set of camera modules. They are
+loaded from <code class="docutils literal notranslate"><span class="pre">camera_system_config/&lt;module&gt;/</span></code>.</p>
+<p>A sensor system config file may contain a <code class="docutils literal notranslate"><span class="pre">cameraConfigs</span></code> array (module-level, used by
+SIPL directly) or a <code class="docutils literal notranslate"><span class="pre">cameraConfigs</span></code> array (platform-level, used when multiple
+deserializers are configured together).</p>
+<section id="cameraconfigs-module-level">
+<h4>cameraConfigs (module-level)<a class="headerlink" href="#cameraconfigs-module-level" title="Link to this heading">#</a></h4>
+<p>Each entry in <code class="docutils literal notranslate"><span class="pre">cameraConfigs</span></code> describes a single camera module connected to a single
+deserializer link.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;cameraConfigs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;C2SIM728S3RU3030ND1&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;GMSL&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Conti IMX728 RGGB - 30 FOV Non-heater module&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;serInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MAX96717F&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x40&quot;</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">&quot;linkMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;LINK_MODE_GMSL2_6GBPS&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;fsyncMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;external&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;mipiSettings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">&quot;dphyRate&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1300000</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;phyMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dphy&quot;</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">&quot;sensorInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">                </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IMX728&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sony IMX728 RGGB Sensor&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x1A&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;numContext&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;virtualChannels&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">&quot;cfa&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rggb&quot;</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;embeddedTopLines&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;embeddedBottomLines&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;inputFormat&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;raw12&quot;</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;width&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3840</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;height&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2160</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;fps&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;isEmbeddedDataTypeEnabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">]</span>
+<span class="w">            </span><span class="p">}]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Fields:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Unique camera config name. Referenced from application code.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Must be <code class="docutils literal notranslate"><span class="pre">&quot;GMSL&quot;</span></code> for GMSL cameras.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">serInfo.name</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Must match a serializer name in the component database.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">serInfo.i2cAddress</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Serializer physical I2C address (hexadecimal string).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">linkMode</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>GMSL link mode. One of: <code class="docutils literal notranslate"><span class="pre">&quot;LINK_MODE_NONE&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;LINK_MODE_GMSL1&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;LINK_MODE_GMSL2_6GBPS&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;LINK_MODE_GMSL2_3GBPS&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;LINK_MODE_GMSL3&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;LINK_MODE_GMSL3_GMSL2&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fsyncMode</span></code></p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;external&quot;</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">&quot;osc_manual&quot;</span></code>. On the HAWK AR0234
+module <code class="docutils literal notranslate"><span class="pre">&quot;external&quot;</span></code> is the only supported value as of JP 7.2;
+JP 7.1 configurations that set <code class="docutils literal notranslate"><span class="pre">&quot;osc_manual&quot;</span></code> for HAWK AR0234 must
+be updated to <code class="docutils literal notranslate"><span class="pre">&quot;external&quot;</span></code>. Other GMSL modules (for example,
+IMX623, IMX728) continue to accept either value.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mipiSettings.dphyRate</span></code></p></td>
+<td><p>Conditional</p></td>
+<td><p>DPHY rate in kHz. Required when <code class="docutils literal notranslate"><span class="pre">phyMode</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;dphy&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mipiSettings.phyMode</span></code></p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;dphy&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;cphy&quot;</span></code>. Overrides the transport settings PHY mode for
+this specific module.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sensorInfo</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Array of sensor info objects (one per sensor on the module). Must match sensor
+records in the component database by <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Sensor info fields (within <code class="docutils literal notranslate"><span class="pre">sensorInfo</span></code>):</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Sensor name. Must match the <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> in the sensor component database file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i2cAddress</span></code></p></td>
+<td><p>Physical I2C address of the sensor.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">numContext</span></code></p></td>
+<td><p>Number of sensor contexts (exposure groups).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">virtualChannels</span></code></p></td>
+<td><p>Array of virtual channel descriptors (see <a class="reference internal" href="#virtual-channel-fields">Virtual Channel Fields</a> below).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="virtual-channel-fields">
+<h4>Virtual Channel Fields<a class="headerlink" href="#virtual-channel-fields" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cfa</span></code></p></td>
+<td><p>Color filter array pattern: <code class="docutils literal notranslate"><span class="pre">&quot;rggb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;rccb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gbrg&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bggr&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;rccc&quot;</span></code>, etc.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inputFormat</span></code></p></td>
+<td><p>Pixel format: <code class="docutils literal notranslate"><span class="pre">&quot;raw8&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;raw10&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;raw10tp&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;raw12&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;raw12rj&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;raw12tp&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;raw16&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">width</span></code> / <code class="docutils literal notranslate"><span class="pre">height</span></code></p></td>
+<td><p>Active pixel resolution.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fps</span></code></p></td>
+<td><p>Frame rate.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">embeddedTopLines</span></code></p></td>
+<td><p>Number of embedded data lines at the top of the frame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">embeddedBottomLines</span></code></p></td>
+<td><p>Number of embedded data lines at the bottom of the frame.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isEmbeddedDataTypeEnabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> if embedded data uses a dedicated CSI data type (DT).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="cameraconfigs-platform-level">
+<h4>cameraConfigs (platform-level)<a class="headerlink" href="#cameraconfigs-platform-level" title="Link to this heading">#</a></h4>
+<p>A <code class="docutils literal notranslate"><span class="pre">cameraConfigs</span></code> array describes an entire multi-deserializer camera topology. Each
+entry assigns camera modules to deserializer links across one or more <code class="docutils literal notranslate"><span class="pre">deviceBlocks</span></code>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;cameraConfigs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;C2SIM623S2RU1195NB20_CPHY_x4&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IMX623 RGGB module in 4 lane CPHY mode&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;enableMasks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;0x1111&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;0x1111&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;0x1111&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;0x1111&quot;</span><span class="p">],</span>
+<span class="w">            </span><span class="nt">&quot;deviceBlocks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">&quot;passiveMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;csiPort&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;csi-ab&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;phyMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;cphy&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;homogenousModules&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;groupInitProg&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;deserializer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MAX96712_Fusa_nv&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;cameraModules&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="nt">&quot;linkIndex&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">&quot;simulatorMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;C2SIM623S2RU1195NB20&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">&quot;serializers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="p">{</span>
+<span class="w">                                    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MAX96717F&quot;</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">&quot;gpioSerToDes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;5&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;3&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;3&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;3&quot;</span><span class="p">]</span>
+<span class="w">                                </span><span class="p">}</span>
+<span class="w">                            </span><span class="p">],</span>
+<span class="w">                            </span><span class="nt">&quot;sensors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="p">{</span>
+<span class="w">                                    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IMX623&quot;</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">&quot;isAuthEnabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">                                </span><span class="p">}</span>
+<span class="w">                            </span><span class="p">]</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">]</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Device block fields:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 20.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">csiPort</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>CSI port for this device block (same values as transport settings).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">phyMode</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;dphy&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;cphy&quot;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deserializer</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Deserializer name. Must match a <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> in the component database.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">homogenousModules</span></code></p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> if all camera modules on this deserializer are identical.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">groupInitProg</span></code></p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> enables group initialization programming.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">passiveMode</span></code></p></td>
+<td><p>No</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> for passive (pass-through) mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cameraModules</span></code></p></td>
+<td><p>Yes</p></td>
+<td><p>Array of camera module assignments.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Camera module assignment fields:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">linkIndex</span></code></p></td>
+<td><p>Zero-based GMSL link index on the deserializer (0–3).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Module name. Must match a <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> in the camera module config file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">simulatorMode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> for simulator (TPG) mode without a physical camera.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">serializers</span></code></p></td>
+<td><p>Optional array. Overrides the serializer specified in the module config. Each
+entry may include <code class="docutils literal notranslate"><span class="pre">gpioSerToDes</span></code>, an array of GPIO forwarding pin IDs.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sensors</span></code></p></td>
+<td><p>Array of sensor assignments. <code class="docutils literal notranslate"><span class="pre">id</span></code> is the globally unique sensor index (must
+be unique across all device blocks). <code class="docutils literal notranslate"><span class="pre">isAuthEnabled</span></code> enables hardware
+authentication. <code class="docutils literal notranslate"><span class="pre">isTPGEnabled</span></code> enables the serializer TPG.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Sensor <code class="docutils literal notranslate"><span class="pre">id</span></code> values must be unique and sequential within a platform config. Even when
+multiple deserializers are present, no two sensors may share the same <code class="docutils literal notranslate"><span class="pre">id</span></code>.</p>
+</div>
+</section>
+</section>
+<section id="component-database-files">
+<h3>Component Database Files<a class="headerlink" href="#component-database-files" title="Link to this heading">#</a></h3>
+<p>Component database records define reusable sensors, serializers, deserializers,
+and modules. In JetPack 7.2, the built-in records are loaded from query libraries in
+<code class="docutils literal notranslate"><span class="pre">/usr/lib/nvsipl_drv/libnvsipl_qry_*.so</span></code>. A JSON file passed to
+<code class="docutils literal notranslate"><span class="pre">ParseJsonFile()</span></code> overlays custom configuration on top of that database.</p>
+<section id="sensor-component-file">
+<h4>Sensor Component File<a class="headerlink" href="#sensor-component-file" title="Link to this heading">#</a></h4>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;imageSensors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IMX623&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sony IMX623 Sensor&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x1A&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;virtualChannels&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">&quot;cfa&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rggb&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;embeddedTopLines&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;embeddedBottomLines&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">22</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;inputFormat&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;raw12rj&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;width&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1936</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;height&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1552</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;fps&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;isEmbeddedDataTypeEnabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">&quot;isTriggerModeEnabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;isTPGEnabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;useCDIv2API&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Sensor fields:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Sensor name. Must match the <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> field in camera module and camera system
+config files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">i2cAddress</span></code></p></td>
+<td><p>Default I2C address. Can be overridden per module.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">virtualChannels</span></code></p></td>
+<td><p>Default virtual channel parameters. Can be overridden in platform configs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">isTriggerModeEnabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> if the sensor supports external trigger mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sensorGroup</span></code></p></td>
+<td><p>Sensors with the same non-zero value are grouped into one logical stereo
+camera.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">deviceIndex</span></code></p></td>
+<td><p>Index of the sensor within a multi-sensor module. Use <code class="docutils literal notranslate"><span class="pre">0</span></code> for the
+primary/left sensor and <code class="docutils literal notranslate"><span class="pre">1</span></code> for the secondary/right sensor in stereo
+pairs.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">isTPGEnabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> if the sensor supports TPG.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">useCDIv2API</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> if the sensor driver uses the CDI v2 API.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="serializer-component-file">
+<h4>Serializer Component File<a class="headerlink" href="#serializer-component-file" title="Link to this heading">#</a></h4>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;serializers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MAX96717F&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Maxim MAX96717F GMSL2 Serializer&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x40&quot;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="deserializer-component-file">
+<h4>Deserializer Component File<a class="headerlink" href="#deserializer-component-file" title="Link to this heading">#</a></h4>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;deserializers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MAX96712_Fusa_nv&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Maxim MAX96712 GMSL2 Deserializer (NVIDIA FuSa driver)&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x29&quot;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> field in the deserializer component file is the identifier used in the
+<code class="docutils literal notranslate"><span class="pre">&quot;deserializer&quot;</span></code> field of platform configs. It is distinct from the UDDF driver name
+in <code class="docutils literal notranslate"><span class="pre">deserInfo.name</span></code> in the transport settings (which must match the <code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code>
+exported by the UDDF shared library). The component database name identifies the hardware
+device; the transport settings name identifies the software driver.</p>
+</section>
+<section id="camera-module-config-file">
+<h4>Camera Module Config File<a class="headerlink" href="#camera-module-config-file" title="Link to this heading">#</a></h4>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;cameraModules&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;C2SIM623S2RU1195NB20&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Sony IMX623 RGGB module - MAX96717F serializer&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;serializer&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MAX96717F&quot;</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">&quot;sensors&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;IMX623&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x1A&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;virtualChannels&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                        </span><span class="p">{</span>
+<span class="w">                            </span><span class="nt">&quot;cfa&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;rggb&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">&quot;inputFormat&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;raw12rj&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">&quot;width&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">&quot;height&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1536</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">]</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">&quot;eeproms&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;M24C32&quot;</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x50&quot;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Module config fields:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Module name. Must match the <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> field in platform configs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">serializer.name</span></code></p></td>
+<td><p>Default serializer for this module. Can be overridden per platform config.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sensors</span></code></p></td>
+<td><p>Array of sensor records. <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> must match a sensor component database entry.
+Fields here override the component database defaults.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eeproms</span></code></p></td>
+<td><p>Optional array of EEPROM records. Each entry has a <code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> (must match an
+EEPROM component record) and an <code class="docutils literal notranslate"><span class="pre">&quot;i2cAddress&quot;</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="name-matching-rules">
+<h3>Name Matching Rules<a class="headerlink" href="#name-matching-rules" title="Link to this heading">#</a></h3>
+<p>The SIPL query subsystem matches entries across files by string comparison. The following
+table summarizes all name relationships:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>JSON field</p></th>
+<th class="head"><p>Must match</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transportSettings.deserInfo.name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code> exported by the deserializer UDDF driver library</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">powerControlInfo.deserializerInfo.name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code> exported by the deserializer power UDDF driver library</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">powerControlInfo.moduleInfo.name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code> exported by the module power UDDF driver library</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cameraConfigs.serInfo.name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> in the serializer component database file</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cameraConfigs.sensorInfo[].name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;name&quot;</span></code> in the sensor component database file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cameraConfigs.moduleDriverName</span></code></p></td>
+<td><p>Optional alias to another module driver and NITO. Use this when a
+platform configuration should reuse an existing module driver without
+duplicating the driver-side definition.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All comparisons are case-sensitive.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">deserInfo.name</span></code> in transport settings is the UDDF driver name (which must match
+<code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code> in the shared library). The <code class="docutils literal notranslate"><span class="pre">deserializer</span></code> field in
+<code class="docutils literal notranslate"><span class="pre">deviceBlocks</span></code> is the hardware component name (which must match the deserializer
+component database). These are two separate concepts and can differ even when referring
+to the same chip (for example, when the hardware is <code class="docutils literal notranslate"><span class="pre">&quot;MAX96712_Fusa_nv&quot;</span></code> and the driver is
+<code class="docutils literal notranslate"><span class="pre">&quot;Max96712GmslDeserializer&quot;</span></code>).</p>
+</div>
+</section>
+<section id="best-practices">
+<h3>Best Practices<a class="headerlink" href="#best-practices" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>One responsibility per file:</strong> Keep transport settings, platform configs, module
+configs, and component databases in separate files. This makes it easy to share module
+configs across different platforms.</p></li>
+<li><p><strong>Sequential sensor IDs:</strong> Sensor <code class="docutils literal notranslate"><span class="pre">id</span></code> values must be unique across the entire platform
+config, even across different device blocks. Use non-overlapping ranges (for example,
+0–3 for the first deserializer, 4–7 for the second).</p></li>
+<li><p><strong>Minimal overrides:</strong> Override virtual channel parameters in platform configs only when
+they differ from the component database defaults, such as for TPG mode.</p></li>
+<li><p><strong>Name consistency:</strong> Use a consistent naming convention such as
+<code class="docutils literal notranslate"><span class="pre">&lt;Vendor&gt;&lt;PartNumber&gt;&lt;FOV&gt;&lt;Options&gt;</span></code> for module and camera config names to make the
+database self-documenting.</p></li>
+<li><p><strong>Validation:</strong> Use SIPL Query’s startup logs to diagnose name-matching failures. A
+driver that fails to load produces a log message containing the unresolved name.</p></li>
+</ul>
+</section>
+<section id="troubleshooting">
+<h3>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Likely cause</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SIPL fails to find a driver at startup</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">deserInfo.name</span></code> or <code class="docutils literal notranslate"><span class="pre">sensorInfo.name</span></code> does not match the <code class="docutils literal notranslate"><span class="pre">DriverInfo.name</span></code>
+exported by the driver library. Check for case differences or typos.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Link does not achieve lock</p></td>
+<td><p>Mismatch between <code class="docutils literal notranslate"><span class="pre">linkMode</span></code> in the JSON and the physical cable or serializer
+speed. Verify that the serializer supports the configured GMSL version and data rate.</p></td>
+</tr>
+<tr class="row-even"><td><p>Sensor not probed after serdes init</p></td>
+<td><p>Verify that the sensor I2C address in the module config matches the physical address
+after virtual address translation. Check that <code class="docutils literal notranslate"><span class="pre">SerInit()</span></code> correctly programs the
+address translation table.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Embedded data lines missing</p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">isEmbeddedDataTypeEnabled</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code> and verify <code class="docutils literal notranslate"><span class="pre">embeddedTopLines</span></code> /
+<code class="docutils literal notranslate"><span class="pre">embeddedBottomLines</span></code> match the sensor data sheet.</p></td>
+</tr>
+<tr class="row-even"><td><p>Wrong image format at ISP output</p></td>
+<td><p>Verify <code class="docutils literal notranslate"><span class="pre">inputFormat</span></code> and <code class="docutils literal notranslate"><span class="pre">cfa</span></code> match the sensor output. <code class="docutils literal notranslate"><span class="pre">raw12rj</span></code> is
+right-justified 12-bit packing; <code class="docutils literal notranslate"><span class="pre">raw12</span></code> is left-justified.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="coe-camera-development">
+<h2>CoE Camera Development<a class="headerlink" href="#coe-camera-development" title="Link to this heading">#</a></h2>
+<p>This guide explains how to write SIPL Query JSON files for Camera over Ethernet (CoE) camera development on NVIDIA platforms.</p>
+<p>It covers the structure, key fields, annotated examples, and best practices for creating valid and effective configuration files.</p>
+<section id="how-to-develop-your-own-query-database-json-file">
+<h3>How to Develop Your Own Query Database JSON File<a class="headerlink" href="#how-to-develop-your-own-query-database-json-file" title="Link to this heading">#</a></h3>
+<p>To create a custom query database JSON file for your CoE camera system:</p>
+<ol class="arabic">
+<li><p><strong>Define Camera Configurations</strong></p>
+<ul class="simple">
+<li><p>Each entry in the <code class="docutils literal notranslate"><span class="pre">cameraConfigs</span></code> array describes a camera module.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">type</span></code> to <code class="docutils literal notranslate"><span class="pre">CoE</span></code> for CoE cameras.</p></li>
+<li><p>Specify a unique <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">mac_address</span></code>, <code class="docutils literal notranslate"><span class="pre">ip_address</span></code>, <code class="docutils literal notranslate"><span class="pre">hsb_id</span></code>, and <code class="docutils literal notranslate"><span class="pre">sensorInfo</span></code> (ID) for each camera.</p></li>
+</ul>
+<p>Example from <code class="docutils literal notranslate"><span class="pre">vb1940_config.json</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;cameraConfigs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;VB1940_Camera&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CoE&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;VB1940 Camera 1 Configuration - 2560x1984 30FPS Mode&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;platform&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Vb1940&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;platformConfig&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Thor_VB1940&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;mipiSettings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">&quot;lanes&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;lpBypassMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;tClkSettle&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;mipiClockRate&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">570000</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;tHsSettle&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;lanePolarity&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                </span><span class="nt">&quot;laneSwizzle&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;LANE_SWIZZLE_A0A1B0B1&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;dphyRate&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1140</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;cphyRate&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1140</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;phyMode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;dphy&quot;</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">&quot;sensorInfo&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;VB1940&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;id&quot;</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;VB1940 Eagle Sensor for CoE (Sensor 2)&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;i2cAddress&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0x10&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;virtualChannels&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">&quot;cfa&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;gbrg&quot;</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;embeddedTopLines&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;embeddedBottomLines&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;inputFormat&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;raw10tp&quot;</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;width&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2560</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;height&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1984</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;fps&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">&quot;isEmbeddedDataTypeEnabled&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">],</span>
+<span class="w">                </span><span class="nt">&quot;sensorGroup&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">&quot;deviceIndex&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">&quot;isEEPROMSupported&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;sensor&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;VB1940&quot;</span><span class="p">},</span>
+<span class="w">            </span><span class="nt">&quot;cryptoConfigName&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;JETSON_AGX_JEDHA_DEVKIT_VB1940&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;mac_address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;8c:1f:64:6d:70:03&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;ip_address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;192.168.1.2&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;hsb_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;id&quot;:</span> <span class="pre">0</span></code>, under <code class="docutils literal notranslate"><span class="pre">sensorInfo</span></code>, is the sensor index, which should be unique and sequential for each sensor, even when multiple HSBs are connected to the Jetson platform.</p>
+<p>JetPack 7.2 no longer accepts <code class="docutils literal notranslate"><span class="pre">cameraConfigs[].CoECamera.isStereo</span></code>. Stereo
+CoE configs use <code class="docutils literal notranslate"><span class="pre">sensorInfo.sensorGroup</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> together with
+<code class="docutils literal notranslate"><span class="pre">transportSettings[].sync_sensors</span></code>. Use the shipped
+<code class="docutils literal notranslate"><span class="pre">VB1940_Stereo</span></code> config as the reference stereo layout.</p>
+</div>
+</li>
+<li><p><strong>Define Transport Settings</strong></p>
+<ul class="simple">
+<li><p>Each entry in the <code class="docutils literal notranslate"><span class="pre">transportSettings</span></code> array describes a transport (network interface).</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">type</span></code> to <code class="docutils literal notranslate"><span class="pre">CoE</span></code> and specify <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">compatible_name</span></code>, <code class="docutils literal notranslate"><span class="pre">if_name</span></code>, <code class="docutils literal notranslate"><span class="pre">ip_address</span></code>, <code class="docutils literal notranslate"><span class="pre">vlan_enable</span></code>, and <code class="docutils literal notranslate"><span class="pre">hsb_id</span></code>.</p></li>
+</ul>
+<p>Example from <code class="docutils literal notranslate"><span class="pre">vb1940_config.json</span></code>:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;transportSettings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;VB1940_Camera&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;compatible_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;HsbTransport&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;CoE&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Transport settings for VB1940 camera&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;if_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;mgbe0_0&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;ip_address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;192.168.1.2&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;vlan_enable&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;hsb_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">&quot;sync_sensors&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Validate Your JSON</strong></p>
+<ul class="simple">
+<li><p>Ensure all required fields are present and correctly formatted.</p></li>
+<li><p>Use SIPL Query’s validation output and logs to catch errors.</p></li>
+</ul>
+</li>
+<li><p><strong>Iterate and Test</strong></p>
+<ul class="simple">
+<li><p>Modify and test your JSON files as you develop your camera solution.</p></li>
+<li><p>Use the SIPL Query API to verify that your cameras and transports are discovered and configured as expected.</p></li>
+<li><p>After testing the JSON file, you can use the unified <code class="docutils literal notranslate"><span class="pre">nvsipl_camera</span></code>
+application to test the camera streaming use cases.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="key-fields-and-best-practices">
+<h3>Key Fields and Best Practices<a class="headerlink" href="#key-fields-and-best-practices" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="id2">
+<caption><span class="caption-text">Important Fields for CoE Cameras</span><a class="headerlink" href="#id2" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>Unique identifier for the camera or transport.</p></td>
+<td><p>“VB1940_Camera”</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<td><p>Must be “CoE” for CoE cameras.</p></td>
+<td><p>“CoE”</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mac_address</span></code></p></td>
+<td><p>MAC address of the HSB device (format: XX:XX:XX:XX:XX:XX).</p></td>
+<td><p>“8c:1f:64:6d:70:03”</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ip_address</span></code></p></td>
+<td><p>IP address of the HSB device (dotted decimal).</p></td>
+<td><p>“192.168.1.2”</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hsb_id</span></code></p></td>
+<td><p>HSB identifier for multi-HSB systems.</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">if_name</span></code></p></td>
+<td><p>Network interface name on the host.</p></td>
+<td><p>“eth0”</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vlan_enable</span></code></p></td>
+<td><p>Enable VLAN tagging (true/false).</p></td>
+<td><p>false</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mipiSettings</span></code></p></td>
+<td><p>MIPI interface configuration (such as lanes and clock rate).</p></td>
+<td><p>{“lanes”: 4, …}</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sync_sensors</span></code></p></td>
+<td><p>Enable HSB VSYNC for stereo CoE configurations.</p></td>
+<td><p>true</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="best-practices-and-tips">
+<h3>Best Practices and Tips<a class="headerlink" href="#best-practices-and-tips" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>IP Address:</strong> Assign a unique static IP address to each HSB device. Avoid conflicts with other devices on the network.</p></li>
+<li><p><strong>MAC Address:</strong> Use the correct MAC address for each HSB. This must match the hardware.</p></li>
+<li><p><strong>Device Addressing:</strong> If using multiple HSBs, ensure each camera and transport has a unique <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">hsb_id</span></code>.</p></li>
+<li><p><strong>Network Interface:</strong> Set <code class="docutils literal notranslate"><span class="pre">if_name</span></code> to the correct Ethernet interface on your L4T system (such as <code class="docutils literal notranslate"><span class="pre">eth0</span></code>).</p></li>
+<li><p><strong>VLAN:</strong> Enable <code class="docutils literal notranslate"><span class="pre">vlan_enable</span></code> only if your network requires VLAN tagging.</p></li>
+<li><p><strong>MIPI Settings:</strong> Match these settings to your camera hardware’s capabilities and requirements.</p></li>
+<li><p><strong>Stereo CoE:</strong> Use the shipped <code class="docutils literal notranslate"><span class="pre">VB1940_Stereo</span></code> configuration as a template.
+Assign both sensors the same non-zero <code class="docutils literal notranslate"><span class="pre">sensorGroup</span></code>, use distinct
+<code class="docutils literal notranslate"><span class="pre">deviceIndex</span></code> values, and set <code class="docutils literal notranslate"><span class="pre">sync_sensors</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p></li>
+<li><p><strong>Validation:</strong> Use SIPL Query’s validation output to catch errors before deployment.</p></li>
+<li><p><strong>Comments:</strong> JSON does not support comments. Use descriptive <code class="docutils literal notranslate"><span class="pre">description</span></code> fields for clarity.</p></li>
+</ul>
+</section>
+<section id="validation-and-troubleshooting">
+<h3>Validation and Troubleshooting<a class="headerlink" href="#validation-and-troubleshooting" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>SIPL Query reports errors for missing or invalid fields at runtime.</p></li>
+<li><p>If your configuration fails to load, check logs for detailed error messages.</p></li>
+<li><p>For validation, testing, and querying, refer to the SIPL Query APIs in
+<code class="docutils literal notranslate"><span class="pre">sipl/include/query/include/NvSIPLCameraQuery.hpp</span></code>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="SIPL-Migration.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">JetPack 7.2 SIPL Migration Guide</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="SIPL-App-Development-Guide.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">SIPL Camera Application Developer Guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-sipl-query">What Is SIPL Query?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sipl-query-api-overview">SIPL Query API Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gmsl-camera-development">GMSL Camera Development</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#json-file-categories">JSON File Categories</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-transport-settings">Platform Transport Settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sensor-system-config">Sensor System Config</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cameraconfigs-module-level">cameraConfigs (module-level)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#virtual-channel-fields">Virtual Channel Fields</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#cameraconfigs-platform-level">cameraConfigs (platform-level)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#component-database-files">Component Database Files</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#sensor-component-file">Sensor Component File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#serializer-component-file">Serializer Component File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#deserializer-component-file">Deserializer Component File</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#camera-module-config-file">Camera Module Config File</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#name-matching-rules">Name Matching Rules</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices">Best Practices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coe-camera-development">CoE Camera Development</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-develop-your-own-query-database-json-file">How to Develop Your Own Query Database JSON File</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-fields-and-best-practices">Key Fields and Best Practices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices-and-tips">Best Practices and Tips</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#validation-and-troubleshooting">Validation and Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

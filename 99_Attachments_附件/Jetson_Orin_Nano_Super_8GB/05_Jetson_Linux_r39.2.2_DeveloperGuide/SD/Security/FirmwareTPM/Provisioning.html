@@ -1,0 +1,1432 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>fTPM Provisioning &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../../_static/modal-table.js"></script>
+    <script src="../../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-YbM1pG3wWnzhyYN49g5fPnen+2CKEFaZfopkkwSpNtY=" src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <script src="../../../_static/mermaid-init.js?v=d222787b"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/Security/FirmwareTPM/Provisioning';</script>
+    <script src="../../../_static/version-patch.js?v=3e13fdd2"></script>
+    <script>initMermaid();</script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Production Workflow" href="ProductionWorkflow.html" />
+    <link rel="prev" title="fTPM Boot Flow" href="BootFlow.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../CameraDevelopment.html">Camera Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../CameraDevelopment/CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPLFramework.html">SIPL Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../Security.html">Security</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../FirmwareTPM.html">Firmware TPM</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../Security.html" class="nav-link">Security</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../FirmwareTPM.html" class="nav-link">Firmware TPM</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">fTPM Provisioning</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="ftpm-provisioning">
+<h1>fTPM Provisioning<a class="headerlink" href="#ftpm-provisioning" title="Link to this heading">#</a></h1>
+<p>A fundamental difference exists between a DTPM and fTPM. A DTPM or TPM chip has been provisioned by the TPM vendor or manufacturer with the Endorsement Key (EK) certificate, which serves as the TPM identification for attestation. Without this certificate, trust between the TPM user and services that rely on TPM cannot be established.</p>
+<p>To create a trustworthy fTPM entity on different devices, you must provision it with a per-device unique ID and EK certificate during the device manufacturing process.</p>
+<p>fTPM provisioning involves three main steps:</p>
+<ol class="arabic simple">
+<li><p><strong>Initialization:</strong> The fTPM TA is initialized by the Trusted OS (OP-TEE) during the early secure boot stage.</p></li>
+<li><p><strong>Configuration:</strong> The fTPM is configured with settings such as Endorsement Primary Seed (EPS), EK certificate, owner password, and other parameters.</p></li>
+<li><p><strong>Key generation:</strong> The fTPM generates a unique EK and storage root key (SRK) to secure sensitive data.</p></li>
+</ol>
+<p>Two provisioning methods are available:</p>
+<ul class="simple">
+<li><p><strong>Offline provisioning:</strong> The fTPM provisioning process is designed so the <span class="html">Jetson™</span> device works with the fTPM manufacturer Certificate Authority (CA) server. The fTPM manufacturer must pre-generate the EK certificates and encode them into the Encrypted Keyblob (EKB). The encoding must be completed during the device manufacturing process. When the device boots, run the provisioning tool to query the EK certificates from EKB and store them in the fTPM non-volatile (NV) memory.</p></li>
+<li><p><strong>Online provisioning:</strong> The online process relies on a three-way handshake protocol between the CA and the device to validate device identity, sign the EK Certificate Signing Request (CSR), and issue the EK certificate.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In this release, only the offline provisioning method is supported. Online provisioning will be introduced in a future release.</p>
+</div>
+<section id="preparation-before-provisioning-offline-method">
+<span id="firmware-tpm-preparation-before-ftpm-provisioning"></span><h2>Preparation Before Provisioning (Offline Method)<a class="headerlink" href="#preparation-before-provisioning-offline-method" title="Link to this heading">#</a></h2>
+<section id="prerequisites-of-the-ftpm-vendor">
+<h3>Prerequisites of the fTPM Vendor<a class="headerlink" href="#prerequisites-of-the-ftpm-vendor" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>The fTPM vendor can be an ODM/OEM who manufactures a Jetson-based device and enables fTPM, or an end-customer who deploys the product and enables fTPM. Typically, the fTPM vendor</p>
+<ul class="simple">
+<li><p>Is the Original Design Manufacturer (ODM) of the fTPM provisioning support, with a role identical to the DTPM vendor or manufacturer.</p></li>
+<li><p>Should be a third-party service provider with expertise in fTPM production (assuming the Jetson device builder prefers a third-party service to sign and issue fTPM EK certificates).</p></li>
+<li><p>Must set up a secure environment for the fTPM provisioning process.</p></li>
+<li><p>Must have a CA server acknowledged by the popular cloud service providers with which devices are designed to be enrolled.</p></li>
+<li><p>Must meet the requirements for preparing and generating materials for fusing the devices and keeping them secure.</p></li>
+<li><p>Should support multiple Original Equipment Manufacturers (OEMs), maintaining and isolating the materials for different OEMs.</p></li>
+</ul>
+</li>
+<li><p>Requirements for material preparation and generation:</p>
+<ul>
+<li><p>Per-device <code class="docutils literal notranslate"><span class="pre">KDK0</span></code>, <code class="docutils literal notranslate"><span class="pre">Device_SN</span></code>, Silicon_ID, and Silicon_ID public key generation.</p>
+<ul class="simple">
+<li><p>Run the <code class="docutils literal notranslate"><span class="pre">kdk_gen.py</span></code> KDK Gen tool:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">KDK0</span></code> is a secret per-device unique 256-bit random value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SN</span></code> is a per-device unique serial number.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OEM_ID</span></code> is an ID for a specific OEM.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Device_SN</span></code> is the concatenation of <code class="docutils literal notranslate"><span class="pre">OEM_ID</span></code> and <code class="docutils literal notranslate"><span class="pre">SN</span></code> (both in big-endian form).</p></li>
+</ul>
+</li>
+<li><p>The public key of Silicon_ID.</p>
+<ul>
+<li><p>This public key can be used by the fTPM provisioning tool to verify materials signed by the Silicon_ID private key.</p></li>
+<li><p>The public key is generated by Silicon_ID:</p>
+<ul>
+<li><p>Silicon_ID is <code class="docutils literal notranslate"><span class="pre">KDF(key=KDK0,</span> <span class="pre">Device_SN)</span></code>.</p></li>
+<li><p>The asymmetric key pair of Silicon_ID is <code class="docutils literal notranslate"><span class="pre">ECC_P256_key_gen(seed=Silicon_ID)</span></code>.</p></li>
+<li><p>The private key should be dropped immediately.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The KDK0 should be discarded after the corresponding fuseblob, the EK, and the EK-associated certificate are generated. Not keeping it in storage avoids potential leaks.</p>
+</div>
+</li>
+<li><p>Per-device fuseblob generation.</p>
+<ul class="simple">
+<li><p>Run the FSKP tool (<code class="docutils literal notranslate"><span class="pre">fskp_fuseburn.py</span></code>).</p></li>
+<li><p>Refer to the <a class="reference internal" href="ProductionWorkflow.html#sd-security-firmwaretpm-productionworkflow-fuseconfigurationtemplates"><span class="std std-ref">Fuse Configuration Templates</span></a> section.</p></li>
+</ul>
+</li>
+<li><p>Per-device fTPM EKB generation using the <code class="docutils literal notranslate"><span class="pre">odm_ekb_gen.py</span></code> ODM EKB Gen tool. The fTPM EKB properties are as follows:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Device_SN</span></code></p></li>
+<li><p>EPS seed: A 256-bit random number for the EPS derivation process.</p></li>
+<li><p>EK certificates (RSA and EC): The tool generates the EK CSR and sends it to the CA server. The certificate is issued by the CA after signing the EK CSR.</p></li>
+</ul>
+</li>
+<li><p>Database generated by the fTPM manufacturer:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">${Device_SN}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$(Silicon_ID_PUB_KEY)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">${EPS_Seed}</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">${EK_Cert}</span></code></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<figure class="align-center" id="id1">
+<img alt="Diagram of vendor prerequisites for fTPM provisioning" src="../../../_images/fTPM_provisioning_preparation_work.svg" />
+<figcaption>
+<p><span class="caption-text">Vendor Prerequisites for fTPM Provisioning</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="signing-the-ek-csrs">
+<h3>Signing the EK CSRs<a class="headerlink" href="#signing-the-ek-csrs" title="Link to this heading">#</a></h3>
+<p>After the per-device EK CSR is generated, the fTPM manufacturer CA signs it and returns the EK certificate. The EK should support two algorithms: RSA and EC. During preparation, the fTPM vendor should prepare two EK CSRs and store both certificates.</p>
+<p>The file name format is <code class="docutils literal notranslate"><span class="pre">ek_${CERT_TYPE}_${KEY_TYPE}-${OEM_ID}-${SN}.der</span></code>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CERT_TYPE</span></code>: <code class="docutils literal notranslate"><span class="pre">csr</span></code> or <code class="docutils literal notranslate"><span class="pre">cert</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KEY_TYPE</span></code>: <code class="docutils literal notranslate"><span class="pre">rsa</span></code> or <code class="docutils literal notranslate"><span class="pre">ec</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OEM_ID</span></code> and <code class="docutils literal notranslate"><span class="pre">SN</span></code>: same as defined earlier.</p></li>
+</ul>
+<figure class="align-center" id="id2">
+<img alt="Diagram of EK CSR signing process" src="../../../_images/fTPM_provisioning_signing_ek_csr.svg" />
+<figcaption>
+<p><span class="caption-text">Signing the EK CSRs</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<section id="ek-csr-customization">
+<h4>EK CSR Customization<a class="headerlink" href="#ek-csr-customization" title="Link to this heading">#</a></h4>
+<p>The EK Certificate layout should conform to the <a class="reference external" href="https://trustedcomputinggroup.org/wp-content/uploads/TCG_IWG_EKCredentialProfile_v2p3_r2_pub.pdf#page=23">TCG EK Credential Profile</a> specification. To customize the EK CSR subject fields and key types, edit the <code class="docutils literal notranslate"><span class="pre">ek_csr</span></code> and <code class="docutils literal notranslate"><span class="pre">tpm_attributes</span></code> sections in the configuration file (<code class="docutils literal notranslate"><span class="pre">conf/ftpm_provisioning.yaml</span></code>) or modify <code class="docutils literal notranslate"><span class="pre">lib/ftpm_ek_csr.py</span></code> for structural changes to the CSR.</p>
+<p>The following is the default layout of the EK CSR with EC key type:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Certificate Request:
+    Data:
+        Version: 1 (0x0)
+        Subject: C = US, O = ftpm corp, CN = 0000-0000000000000000_ftpm-ek-cert
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:45:41:66:45:ef:5e:fb:fd:a0:50:50:14:95:30:
+                    0c:05:d2:97:71:d5:41:25:86:91:8d:52:ac:e7:f1:
+                    60:0a:8e:b8:92:b7:29:e1:e8:20:cc:84:02:ab:bf:
+                    24:57:db:2c:00:12:69:15:a3:cc:49:d9:69:06:35:
+                    83:c3:77:62:56
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        Attributes:
+            Requested Extensions:
+                X509v3 Key Usage: critical
+                    Digital Signature, Key Agreement
+                X509v3 Basic Constraints: critical
+                    CA:FALSE
+                X509v3 Subject Alternative Name:
+                    DirName:/2.23.133.2.1=id:4D534654/2.23.133.2.2=SSE fTPM/2.23.133.2.3=id:20180710
+    Signature Algorithm: ecdsa-with-SHA256
+    Signature Value:
+        30:44:02:20:6f:40:a6:0a:d2:84:8d:45:26:2c:14:4a:be:59:
+        7a:30:3c:7f:1e:92:70:25:10:40:00:f2:72:2a:89:0b:0c:ba:
+        02:20:61:68:58:8a:21:2a:c4:8d:0b:d7:8d:76:c2:d4:c0:ee:
+        50:61:c1:1e:dd:a0:6b:3c:cc:f6:24:77:62:38:75:53
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field Name</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Subject</p></td>
+<td><p>Must assign a unique common name (CN). The default format of CN is <code class="docutils literal notranslate"><span class="pre">${OEM_ID}-${SN}_${FTPM_VENDOR_DEFINED_STR}</span></code>.
+Organization Name (O): The fTPM manufacturer name.
+Country Name (C): Country name.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Key Usage</p></td>
+<td><p>Follow the specification to define key usage according to the EK type.</p></td>
+</tr>
+<tr class="row-even"><td><p>Basic Constraints</p></td>
+<td><p>Must be critical and set the CA property to FALSE.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Subject Alternative Name</p></td>
+<td><p>This field contains the values of TPM Manufacturer, TPM Model, and TPM Version.
+You must update this field according to the <a class="reference external" href="https://trustedcomputinggroup.org/resource/vendor-id-registry/">TCG TPM Vendor ID Registry</a>
+and rebuild the fTPM TA after updating <code class="docutils literal notranslate"><span class="pre">optee_ftpm/platform/VendorInfo.c</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="using-ftpm-manufacturer-ca">
+<h4>Using fTPM Manufacturer CA<a class="headerlink" href="#using-ftpm-manufacturer-ca" title="Link to this heading">#</a></h4>
+<p>The provisioning tools use a pluggable CA backend defined by the <code class="docutils literal notranslate"><span class="pre">CAInterface</span></code> abstract class in <code class="docutils literal notranslate"><span class="pre">optee/samples/ftpm-helper/host/tool/lib/ca_signing.py</span></code>. The built-in <code class="docutils literal notranslate"><span class="pre">SimulatorCA</span></code> implementation generates a self-signed Root CA (EC P-256) and Intermediate CA (RSA-2048) chain for development and testing. For production, subclass <code class="docutils literal notranslate"><span class="pre">CAInterface</span></code> and implement the following methods to connect to your HSM-backed or remote CA server:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">initialize(output_path)</span></code>: Initialize the CA and generate or load the CA chain.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sign_ek_csr(ek_csr_der,</span> <span class="pre">ek_type,</span> <span class="pre">device_sn)</span></code>: Sign an EK CSR and return the path to the DER-encoded certificate.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sign_sid_csr(sid_csr_der,</span> <span class="pre">device_sn)</span></code>: Sign a Silicon ID CSR and return the path to the DER-encoded certificate.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verify_cert_chain(cert_der_file)</span></code>: Verify that a certificate chains back to the CA root.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_ca_cert_pem()</span></code>: Return the issuing (intermediate) CA certificate in PEM format.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">get_root_cert_pem()</span></code>: Return the root CA certificate in PEM format.</p></li>
+</ul>
+<p>To use your production CA for EK certificate signing, instantiate your custom CA class in place of <code class="docutils literal notranslate"><span class="pre">SimulatorCA</span></code> in <code class="docutils literal notranslate"><span class="pre">odm_ekb_gen.py</span></code>.</p>
+<p>The following is the reference layout of the fTPM EK certificate:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            75:88:3f:e9:34:86:fb:d3:6c:fc:b2:92:23:84:c1:02:c3:8d:92:5e
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: O = fTPM CA Sim C01, OU = fTPM Manufacturer CA Sim I01, CN = fTPM Sim Intermediate CA, C = US
+        Validity
+            Not Before: Jun  1 00:00:00 2023 GMT
+            Not After : Dec 31 23:59:59 2033 GMT
+        Subject: C = US, O = ftpm corp, CN = 0000-0000000000000000_ftpm-ek-cert
+        Subject Public Key Info:
+            Public Key Algorithm: id-ecPublicKey
+                Public-Key: (256 bit)
+                pub:
+                    04:45:41:66:45:ef:5e:fb:fd:a0:50:50:14:95:30:
+                    0c:05:d2:97:71:d5:41:25:86:91:8d:52:ac:e7:f1:
+                    60:0a:8e:b8:92:b7:29:e1:e8:20:cc:84:02:ab:bf:
+                    24:57:db:2c:00:12:69:15:a3:cc:49:d9:69:06:35:
+                    83:c3:77:62:56
+                ASN1 OID: prime256v1
+                NIST CURVE: P-256
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature, Key Agreement
+            X509v3 Basic Constraints: critical
+                CA:FALSE
+            X509v3 Subject Alternative Name:
+                DirName:/2.23.133.2.1=id:4D534654/2.23.133.2.2=SSE fTPM/2.23.133.2.3=id:20180710
+            X509v3 Authority Key Identifier:
+                9E:8C:19:9A:4D:20:6B:75:D5:87:64:86:8F:5D:96:89:7B:F1:B8:65
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        1c:0c:00:84:ec:fa:c8:29:3d:62:5c:1e:34:26:85:cf:3f:64:
+        41:a7:b4:0c:86:67:f6:04:a3:32:69:4d:79:b2:ed:c9:d9:0f:
+        b4:79:71:76:92:5e:8d:dc:d0:4f:43:bb:ef:d9:f4:aa:ab:36:
+        98:7d:bd:a6:ce:e7:9b:a6:8b:53:ee:7b:95:d9:10:9d:b8:02:
+        e6:62:58:55:b9:38:32:9c:57:7c:2d:0d:87:0f:b7:e2:11:3b:
+        64:ae:47:29:ca:b9:cc:b0:1c:a1:54:4c:75:4f:17:eb:aa:8c:
+        40:eb:31:71:a6:e8:52:ad:dd:9b:4b:f0:f7:a6:7a:27:6f:80:
+        e1:04:86:8b:38:e9:3f:f7:c8:a4:a8:b6:ee:38:5b:8d:c0:33:
+        73:10:94:92:63:25:8e:f4:ae:93:4b:d2:4a:9a:50:88:cc:ae:
+        47:8c:ad:f9:41:b2:a7:9d:d5:85:4a:9e:1b:70:a7:99:c2:e9:
+        10:b7:74:1a:df:b2:8b:c7:6f:a8:9e:37:d4:65:9f:70:ec:eb:
+        3d:4c:48:90:7c:73:1c:fb:cc:c1:c3:29:3c:39:7d:cd:9a:68:
+        29:43:47:7b:c3:8c:0f:22:1a:fb:38:23:d1:cc:1e:78:f0:ed:
+        e4:92:51:14:ec:d4:87:34:3f:2f:c9:df:b3:39:81:7e:af:9e:
+        34:74:b4:0f
+</pre></div>
+</div>
+</section>
+</section>
+<section id="generating-per-device-ekb">
+<h3>Generating Per-Device EKB<a class="headerlink" href="#generating-per-device-ekb" title="Link to this heading">#</a></h3>
+<p>The offline provision method creates a per-device EKB image with the device’s fTPM properties:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Device_SN</span></code></p></li>
+<li><p>EPS seed</p></li>
+<li><p>Two EK certificates (RSA and EC).</p></li>
+</ul>
+<p>The ODM EKB Gen Tool encodes the fTPM properties into the EKB image and saves the output as an unencrypted binary file with <code class="docutils literal notranslate"><span class="pre">OEM_ID</span></code> and <code class="docutils literal notranslate"><span class="pre">SN</span></code> as the filename index.</p>
+<figure class="align-center" id="id3">
+<img alt="Diagram of per-device EKB generation process" src="../../../_images/fTPM_provisioning_gen_per_device_ekb.svg" />
+<figcaption>
+<p><span class="caption-text">Generating Per-Device EKB</span><a class="headerlink" href="#id3" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The EKB also contains keys defined by the device manufacturer (OEM), such as the UEFI payloads encryption key, the UEFI variable authentication key, and the disk encryption key (called <em>user keys</em> in general). After the per-device fTPM EKB (called fTPM_EKB) is generated in plain binary form by the fTPM manufacturer (by running <code class="docutils literal notranslate"><span class="pre">odm_ekb_gen.py</span></code>), the fTPM_EKB is sent to the device manufacturer so that user keys can be added by running <code class="docutils literal notranslate"><span class="pre">oem_ekb_gen.py</span></code>.</p>
+<p>The final EKB that contains the fTPM_EKB and user keys is encrypted and signed by the <a class="reference internal" href="../OpTee/Ekb.html#sd-security-optee-ekb-terminology"><span class="std std-ref">EKB fuse key</span></a>. The EKB fuse key is owned by the device manufacturer and is burned through OEM_fuseblob.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <a class="reference internal" href="#sd-security-firmwaretpm-ftpmproductionflow"><span class="std std-ref">fTPM Production Flow</span></a> section provides more information about fuseblob generation and burning using the FSKP tool.</p>
+</div>
+</section>
+</section>
+<section id="key-derivation-process">
+<span id="sd-security-firmwaretpm-keyderivationprocess"></span><h2>Key Derivation Process<a class="headerlink" href="#key-derivation-process" title="Link to this heading">#</a></h2>
+<p>This section lists the prerequisites for using Jetson Secure Boot loaders. The fTPM provisioning process relies on Secure Boot support on the Jetson platform. The Secure Boot function constructs Hardware Root of Trust (HROT), Root of Trust for Reporting (RTR), and Root of Trust for Measurement (RTM), which are needed for device attestation in the fTPM provisioning process.</p>
+<p>The Trusted Computing Base (TCB) of the Jetson platform consists of the security-relevant components loaded during the Secure Boot chain.</p>
+<figure class="align-center" id="id4">
+<img alt="Diagram of key derivation process" src="../../../_images/fTPM_provisioning_key_derivation.svg" />
+<figcaption>
+<p><span class="caption-text">Key Derivation Process</span><a class="headerlink" href="#id4" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The roles in the Secure Boot chain are as follows:</p>
+<ul class="simple">
+<li><p>The hardware and ROM are the HROT of Secure Boot and also the RTR and RTM of the device.</p></li>
+<li><p>Fuse</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">KDK0</span></code>: A secure fuse slot on Jetson, used to derive <code class="docutils literal notranslate"><span class="pre">Silicon_ID</span></code>.</p></li>
+</ul>
+</li>
+<li><p>ROM (includes the ROM and ROM extension code)</p>
+<ul>
+<li><p>PSCROM and BootROM are static, fixed code stored in ROM.</p></li>
+<li><p>PSCBL and MB1 are ROM extension code that execute the bottom half of the initial boot.</p></li>
+</ul>
+</li>
+<li><p>First Mutable Code (FMC)</p>
+<ul>
+<li><p>FMC includes the ROM extension code and the bootloader.</p></li>
+<li><p>MB2 is the bootloader that handles the construction of components for fTPM provisioning support.</p></li>
+</ul>
+</li>
+<li><p>Firmware</p>
+<ul>
+<li><p>The trusted firmware includes ARM Trusted Firmware (ATF), Hafnium, OP-TEE OS with fTPM, and fTPM helper TAs.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="silicon-id-provisioning-flow-in-secure-boot">
+<span id="sd-security-firmwaretpm-siliconidprovisioningflow"></span><h2>Silicon ID Provisioning Flow in Secure Boot<a class="headerlink" href="#silicon-id-provisioning-flow-in-secure-boot" title="Link to this heading">#</a></h2>
+<p>The Silicon ID provisioning flow operates along the TCBs in the Secure Boot chain, spanning three layers:</p>
+<ul class="simple">
+<li><p>Hardware and ROM (PSCROM, BootROM, PSCBL, and MB1).</p></li>
+<li><p>FMC (MB2).</p></li>
+<li><p>Firmware (TOS).</p></li>
+</ul>
+<p>The purpose of this flow is to generate a Silicon ID and fTPM seed. The security mechanism uses the TZ-SE (hardware Security Engine in the TrustZone), with a keyslot not accessible by the CPU. The fTPM seed is passed to OP-TEE using encrypted TZ memory and is used to derive the EPS during fTPM provisioning.</p>
+<p>The Silicon ID generation flow is as follows:</p>
+<ul class="simple">
+<li><p>In the PSCBL layer:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Silicon_ID</span></code> is <code class="docutils literal notranslate"><span class="pre">KDF(key=KDK0,</span> <span class="pre">Device_SN)</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Device_SN</span></code> is a unique number that comprises an <code class="docutils literal notranslate"><span class="pre">OEM_ID</span></code> and a unique <code class="docutils literal notranslate"><span class="pre">SN</span></code>.</p></li>
+</ul>
+</li>
+<li><p>In the MB2 layer:</p>
+<ul>
+<li><p>The fTPM seed is <code class="docutils literal notranslate"><span class="pre">KDF(key=Silicon_ID,</span> <span class="pre">constant</span> <span class="pre">str1)</span></code>.</p></li>
+<li><p>The Silicon ID key seed is <code class="docutils literal notranslate"><span class="pre">KDF(key=Silicon_ID,</span> <span class="pre">constant</span> <span class="pre">str2)</span></code>.</p></li>
+<li><p>The Silicon ID key pair is <code class="docutils literal notranslate"><span class="pre">f(ECC,</span> <span class="pre">NIST</span> <span class="pre">P256)(seed=Silicon</span> <span class="pre">ID</span> <span class="pre">Key</span> <span class="pre">Seed)</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="eps-derivation-flow-in-the-op-tee-os-layer">
+<h2>EPS Derivation Flow in the OP-TEE OS Layer<a class="headerlink" href="#eps-derivation-flow-in-the-op-tee-os-layer" title="Link to this heading">#</a></h2>
+<p>The Endorsement Primary Seed (EPS) is the root of trust for the fTPM entity and is tied to the EK, which can be used to attest the TPM identity and the keys generated by the TPM. The EPS is derived from the TOS layer of TCB in the Jetson device. The fTPM helper PTA in the OP-TEE OS implements the EPS derivation process by using the fTPM seed from the bootloader and the fTPM property <code class="docutils literal notranslate"><span class="pre">EPS_Seed</span></code> in the EKB.</p>
+<p>The EPS is injected into an fTPM TA during the TA’s first startup and is stored in NV memory.</p>
+<p>In the fTPM helper PTA layer, the EPS derivation flow is as follows:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Device_SN</span></code> is <code class="docutils literal notranslate"><span class="pre">fuse_read(ODMID,</span> <span class="pre">ODM_INFO)</span></code>.</p></li>
+<li><p>The fTPM root seed is <code class="docutils literal notranslate"><span class="pre">KDF(key=fTPM_Seed,</span> <span class="pre">constant</span> <span class="pre">str)</span></code>.</p></li>
+<li><p>The EPS is <code class="docutils literal notranslate"><span class="pre">KDF(key=fTPM_Root_Seed,</span> <span class="pre">info=Device_SN,</span> <span class="pre">salt=EPS_Seed)</span></code>.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The EPS seed is a random number generated by <code class="docutils literal notranslate"><span class="pre">odm_ekb_gen.py</span></code> and stored in EKB.</p>
+</div>
+</section>
+<section id="ftpm-production-flow">
+<span id="sd-security-firmwaretpm-ftpmproductionflow"></span><h2>fTPM Production Flow<a class="headerlink" href="#ftpm-production-flow" title="Link to this heading">#</a></h2>
+<p>The fTPM production flow provisions an EK certificate by the fTPM manufacturer who owns the CA and fTPM manufacturing server and is qualified to issue the certificate. The process must occur in a secure environment during the fTPM manufacturing process.</p>
+<p>The requirements of the fTPM manufacturer server are as follows:</p>
+<ul class="simple">
+<li><p>The server must be a secure environment with Hardware Secure Module (HSM) support.</p></li>
+<li><p>The server is responsible for generating the materials for fTPM production.</p></li>
+</ul>
+<p>The requirements of the fTPM manufacturer CA are as follows:</p>
+<ul class="simple">
+<li><p>The CA <em>must</em> verify fTPM residency of a key before signing a certificate. This can be done by verifying the signature of the EK CSR.</p></li>
+<li><p>The CA <em>should</em> support a standard certificate transport protocol that provides protection from replay attacks and provides confidentiality and integrity.</p></li>
+</ul>
+<figure class="align-center" id="id5">
+<img alt="Diagram of fTPM production flow" src="../../../_images/fTPM_provisioning_production_flow.svg" />
+<figcaption>
+<p><span class="caption-text">The fTPM Production Flow</span><a class="headerlink" href="#id5" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The ODM and OEM are described as separate roles to illustrate the architectural tolerance of the design—the system supports a clean split of keys, fuseblobs, and binary blobs across two organizations. In the common case, a single entity plays both roles and can execute the ODM and OEM steps in the same environment. Refer to <a class="reference internal" href="#sd-security-firmwaretpm-ftpmproductionflow-sameentity"><span class="std std-ref">fTPM Production Flow When ODM and OEM Are the Same Entity</span></a>.</p>
+</div>
+<p>The diagram shows the fTPM production flow. The following are the roles:</p>
+<ul class="simple">
+<li><p>The fTPM design manufacturer (aka ODM):</p>
+<ul>
+<li><p>Owns the fTPM manufacturer server and the fTPM manufacturer CA.</p></li>
+<li><p>Delivers the fTPM packages to OEM.</p></li>
+</ul>
+</li>
+<li><p>The OEM manufacturer:</p>
+<ul>
+<li><p>Owns the OEM-defined fuse keys.</p></li>
+<li><p>Owns the user-defined keys in EKB.</p></li>
+<li><p>Owns the OS bootloader (such as UEFI) and UEFI payloads (such as L4TLauncher).</p></li>
+<li><p>Owns <a class="reference internal" href="../SecureBoot/PlatformVendorKey.html#sd-security-secureboot-platformvendorkey"><span class="std std-ref">platform vendor (PV) keys</span></a> that encrypt and sign the UEFI image.</p></li>
+<li><p>Generates the packages for production.</p></li>
+</ul>
+</li>
+<li><p>The OEM manufacturer factory assembles, fuses, and flashes the devices.</p></li>
+</ul>
+<p>The production flow steps are as follows:</p>
+<ol class="arabic simple">
+<li><p><strong>ODM Fuseblob Generation:</strong> Keys and materials (KDK0, SN, PKC, SBK) owned by ODM are generated. Run the KDK Gen Tool (<code class="docutils literal notranslate"><span class="pre">kdk_gen.py</span></code>) to generate <code class="docutils literal notranslate"><span class="pre">ODM_KDK_db</span></code>; then run the fuse burn tool (<code class="docutils literal notranslate"><span class="pre">fskp_fuseburn.py</span></code>) with <code class="docutils literal notranslate"><span class="pre">ODM_KDK_db</span></code> and the PKC/SBK keys. The fuseblob database contains files like <code class="docutils literal notranslate"><span class="pre">odm_fuseblob-${Device_SN}.bin</span></code>. Refer to <a class="reference internal" href="ProductionWorkflow.html#sd-security-firmwaretpm-productionworkflow-fuseconfigurationtemplates"><span class="std std-ref">Fuse Configuration Templates</span></a>.</p></li>
+<li><p><strong>OEM Fuseblob Generation:</strong> OEM-owned fuse keys are generated. Run <code class="docutils literal notranslate"><span class="pre">fskp_fuseburn.py</span></code> with the OEM fuse configuration XML file. Refer to <a class="reference internal" href="ProductionWorkflow.html#sd-security-firmwaretpm-productionworkflow-fuseconfigurationtemplates"><span class="std std-ref">Fuse Configuration Templates</span></a>.</p></li>
+<li><p><strong>ODM EKB Generation Phase 1:</strong> The EPS seed and EK certificates are generated using the fTPM Gen CSR tool. The EK CSRs are signed by the CA. Run <code class="docutils literal notranslate"><span class="pre">odm_ekb_gen.py</span></code> with <code class="docutils literal notranslate"><span class="pre">ODM_KDK_db</span></code> to generate <code class="docutils literal notranslate"><span class="pre">EKB_ftpm_db</span></code>. Send to OEM.</p></li>
+<li><p><strong>OEM EKB Generation:</strong> User-defined keys are added. Run <code class="docutils literal notranslate"><span class="pre">oem_ekb_gen.py</span></code> to merge <code class="docutils literal notranslate"><span class="pre">EKB_ftpm_db</span></code> and user-defined keys, encrypted with the OEM fuse key, to produce <code class="docutils literal notranslate"><span class="pre">EKB_final_db</span></code>. Send to ODM for signing with the PKC key.</p></li>
+<li><p><strong>ODM EKB Generation Phase 2:</strong> Receive and store the <code class="docutils literal notranslate"><span class="pre">EKB_final_db</span></code>.</p></li>
+<li><p><strong>ODM Packages Generation:</strong> Generate the QSPI image, sign and encrypt <code class="docutils literal notranslate"><span class="pre">EKB_final_db</span></code>, and produce per-OEM packages (<code class="docutils literal notranslate"><span class="pre">ODM_fuseblob_db</span></code>, QSPI image, and <code class="docutils literal notranslate"><span class="pre">EKB_db.signed</span></code>). Send to OEM.</p></li>
+</ol>
+<blockquote>
+<div><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">ODM_fuseblob_db</span></code> contains a list of encrypted and signed fuseblobs. <code class="docutils literal notranslate"><span class="pre">EKB_db.signed</span></code> contains a list of PKC- and SBK-signed/encrypted EKBs. There is a one-to-one mapping between <code class="docutils literal notranslate"><span class="pre">odm_fuseblob-&lt;OEM_ID&gt;-&lt;SN&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">ekb-&lt;OEM_ID&gt;-&lt;SN&gt;</span></code>.</p>
+</div>
+</div></blockquote>
+<ol class="arabic simple">
+<li><p><strong>OEM Packages Generation:</strong> Generate the complete QSPI and mass-storage images. Deliver to the factory.</p></li>
+<li><p><strong>OEM Factory:</strong> Burn the OEM fuseblob and the per-device ODM fuseblob. Flash the QSPI, mass-storage, and per-device EKB images.</p></li>
+</ol>
+<section id="ftpm-production-flow-when-odm-and-oem-are-the-same-entity">
+<span id="sd-security-firmwaretpm-ftpmproductionflow-sameentity"></span><h3>fTPM Production Flow When ODM and OEM Are the Same Entity<a class="headerlink" href="#ftpm-production-flow-when-odm-and-oem-are-the-same-entity" title="Link to this heading">#</a></h3>
+<p>In the common case, a single entity plays both ODM and OEM roles—handling fTPM functional design, EK certificate signing, device image signing, and device manufacturing. The separate ODM and OEM steps detailed earlier collapse into a single workflow run in one environment, and the UEFI PV key feature can be skipped. (The PKC key used to sign low-level firmware is also used to sign the UEFI image.) For the step-by-step procedure, refer to <a class="reference internal" href="ProductionWorkflow.html#sd-security-firmwaretpm-productionworkflow"><span class="std std-ref">Production Workflow</span></a>.</p>
+</section>
+</section>
+<section id="software-architecture-for-ftpm-provisioning">
+<h2>Software Architecture for fTPM Provisioning<a class="headerlink" href="#software-architecture-for-ftpm-provisioning" title="Link to this heading">#</a></h2>
+<figure class="align-center" id="id6">
+<img alt="Diagram of the software architecture for fTPM provisioning" src="../../../_images/fTPM_provisioning_sw_arch.svg" />
+<figcaption>
+<p><span class="caption-text">Software Architecture for fTPM Provisioning</span><a class="headerlink" href="#id6" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The software components are as follows:</p>
+<ul>
+<li><p><strong>fTPM provisioning script:</strong> Sample script that handles the fTPM provisioning process on the Jetson device.</p>
+<ul class="simple">
+<li><p>Queries the EK certificates from the EKB.</p></li>
+<li><p>Stores the EK certificate in fTPM NV memory.</p></li>
+<li><p>Takes ownership of the fTPM.</p></li>
+<li><p>Creates EK with the default EK handles.</p></li>
+</ul>
+<p>The provisioning process needs to be activated only once.</p>
+<p>This script should be bundled with the fTPM support package provided by the fTPM design manufacturer (ODM).</p>
+</li>
+<li><p><strong>fTPM helper TA/CA and PTA:</strong> Applications designed for fTPM provisioning support.</p>
+<ul class="simple">
+<li><p>fTPM helper TA: Provides interfaces to support the fTPM helper CA, helping to query SN and EK certificates.</p></li>
+<li><p>fTPM helper CA: Provides the command-line interface (CLI) for the script to query EK certificates from the EKB.</p></li>
+<li><p>fTPM helper PTA: Gathers fTPM properties from MB2 and EKB, retrieves the Device SN from the fuse and verifies it matches the Device SN in the EKB, and executes the EPS derivation function.</p></li>
+</ul>
+</li>
+<li><p><strong>fTPM TA:</strong> Supports TPM 2.0 functionalities defined by TCG. The TPM 2.0 functions in the fTPM TA are a black box—no interface other than TCG-defined should access TPM internal functions. The fTPM TA gets the EPS from the fTPM helper PTA during the first startup and stores it in NV memory.</p></li>
+</ul>
+</section>
+<section id="ftpm-provisioning-and-activation-flow">
+<h2>fTPM Provisioning and Activation Flow<a class="headerlink" href="#ftpm-provisioning-and-activation-flow" title="Link to this heading">#</a></h2>
+<div data-mermaid="%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#76b900', 'actorBorder': '#5a8e00', 'actorTextColor': '#ffffff', 'actorFontSize': '14px', 'noteBkgColor': '#f8fcef', 'noteBorderColor': '#a3c65d', 'noteTextColor': '#1F2937', 'signalColor': '#334155', 'signalTextColor': '#334155', 'labelBoxBkgColor': '#eaf6d0', 'labelBoxBorderColor': '#76b900', 'labelTextColor': '#1F2937', 'loopTextColor': '#5a8e00', 'activationBkgColor': '#eaf6d0', 'activationBorderColor': '#76b900', 'sequenceNumberColor': '#ffffff'}}}%%
+sequenceDiagram
+    participant pscbl as PSCBL
+    participant mb2 as MB2
+    participant fhpta as fTPM-helper PTA
+    participant fta as fTPM TA
+    participant fhta as fTPM-helper TA
+    participant fhca as fTPM-helper CA
+    participant usrspace as User Space
+
+    box rgb(234,246,213) Secure Bootloaders
+        participant pscbl
+        participant mb2
+    end
+
+    box rgb(247,249,251) Secure World
+        participant fhpta
+        participant fhta
+        participant fta
+    end
+
+    box rgb(255,247,230) Normal World
+        participant fhca
+        participant usrspace
+    end
+
+    Note left of pscbl: Device Power On
+
+    critical
+        Note over pscbl: Silicon_ID Derivation
+        Note over pscbl: 1. Silicon_ID = KDF(KDK0, Device_SN)
+    end
+
+    critical
+        Note over mb2: fTPM_Seed Derivation
+        Note over mb2: 1. fTPM_Seed = KDF(Silicon_ID, const str1)
+        Note over mb2: 2. Generating the Silicon_ID key pair
+    end
+
+    critical
+        Note over mb2: fTPM MeasuredBoot Support
+        Note over mb2: 1. Packaging the MB2 and TOS event log&lt;br&gt;into tpm_event_log buffer.
+    end
+
+    mb2-&gt;&gt;fhpta: Delivering the OP-TEE DTB
+    Note over mb2,fhpta: The OP-TEE DTB includes:&lt;br&gt;1. fTPM_Seed&lt;br&gt;2. The tpm_event_log buffer
+
+    Note left of fhpta: OP-TEE OS Boots Up
+
+    critical
+        Note over fhpta: Launching the fTPM TA
+        fhpta-&gt;&gt;fta: Launching the fTPM TA
+    end
+
+    critical
+        Note over fta: fTPM Measured Boot Support
+        Note over fta: 1. Parsing the tpm_event_log buffer&lt;br&gt;2. Updating the MB2 and TOS event log into PCR0&lt;br&gt;via tpm2_pcrextend command
+    end
+
+    critical
+        Note over fhpta: Gathering the fTPM Data from OP-TEE DTB and EKB
+        Note over fhpta: The fTPM content in DTB:&lt;br&gt;1. fTPM_Seed
+        Note over fhpta: The fTPM content in EKB:&lt;br&gt;1. Device_SN&lt;br&gt;2. EPS Seed&lt;br&gt;3. EK Certificates
+    end
+
+    Note over usrspace: Kernel Boots Up To User Space
+    Note over usrspace: Starting up the fTPM TA&lt;br&gt;Inserting the fTPM Driver Module&lt;br&gt;(Running &quot;modprobe tpm_ftpm_tee&quot;)
+
+    usrspace-&gt;&gt;fta: Initializing the fTPM TA
+
+    critical
+        Note over fta: Initializing fTPM TA
+        Note over fta: Provisioning EPS&lt;br&gt;(Only needs to be done at 1st startup time for initial provisioning)&lt;br&gt;1. Invoking the EPS derivation function
+        fta-&gt;&gt;fhpta: Invoking the EPS derivation function
+        Note over fhpta: Processing the EPS derivation function&lt;br&gt;1. Device_SN = fuse_read(ODMID, ODMINFO)&lt;br&gt;2. fTPM Root Seed = KDF(key=fTPM_Seed, const str)&lt;br&gt;3. EPS = KDF(key=fTPM_Root_Seed, info=Device_SN, salt=EPS_Seed)
+        fhpta-&gt;&gt;fta: Returning EPS
+        Note over fta: 2. Storing EPS in fTPM NV memory
+    end
+
+    critical
+        Note over usrspace: fTPM EK Provisioning and Activation&lt;br&gt;(Running ftpm_device_provisioning.sh)
+        Note over usrspace: 1. Querying EK Certificates
+
+        usrspace -&gt;&gt;fhca: Querying EK Certificates
+        fhca-&gt;&gt;fhta: Querying EK Certificates
+        fhta-&gt;&gt;fhpta: Querying EK Certificates
+        fhpta-&gt;&gt;fhta: Returning EK Certificates
+        fhta-&gt;&gt;fhca: Returning EK Certificates
+        fhca-&gt;&gt;usrspace: Returning EK Certificates
+
+        Note over usrspace: 2. Taking the ownership of the fTPM&lt;br&gt;(Setting up the authentication value for the fTPM owner)
+
+        usrspace-&gt;&gt;fta: Sending tpm2_changeauth command
+
+        Note over usrspace: 3. Creating EK
+
+        usrspace-&gt;&gt;fta: Sending tpm2_createek command
+
+        Note over usrspace: 4. Validating the EK public keys
+
+        Note over usrspace: 5. Writing the EK certificates into fTPM NV memory
+
+        usrspace-&gt;&gt;fta: Sending tpm2_nvwrite command
+
+        Note over usrspace: fTPM has been provisioned and activated.
+    end"><div class="mermaid">
+            %%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#76b900', 'actorBorder': '#5a8e00', 'actorTextColor': '#ffffff', 'actorFontSize': '14px', 'noteBkgColor': '#f8fcef', 'noteBorderColor': '#a3c65d', 'noteTextColor': '#1F2937', 'signalColor': '#334155', 'signalTextColor': '#334155', 'labelBoxBkgColor': '#eaf6d0', 'labelBoxBorderColor': '#76b900', 'labelTextColor': '#1F2937', 'loopTextColor': '#5a8e00', 'activationBkgColor': '#eaf6d0', 'activationBorderColor': '#76b900', 'sequenceNumberColor': '#ffffff'}}}%%
+sequenceDiagram
+    participant pscbl as PSCBL
+    participant mb2 as MB2
+    participant fhpta as fTPM-helper PTA
+    participant fta as fTPM TA
+    participant fhta as fTPM-helper TA
+    participant fhca as fTPM-helper CA
+    participant usrspace as User Space
+
+    box rgb(234,246,213) Secure Bootloaders
+        participant pscbl
+        participant mb2
+    end
+
+    box rgb(247,249,251) Secure World
+        participant fhpta
+        participant fhta
+        participant fta
+    end
+
+    box rgb(255,247,230) Normal World
+        participant fhca
+        participant usrspace
+    end
+
+    Note left of pscbl: Device Power On
+
+    critical
+        Note over pscbl: Silicon_ID Derivation
+        Note over pscbl: 1. Silicon_ID = KDF(KDK0, Device_SN)
+    end
+
+    critical
+        Note over mb2: fTPM_Seed Derivation
+        Note over mb2: 1. fTPM_Seed = KDF(Silicon_ID, const str1)
+        Note over mb2: 2. Generating the Silicon_ID key pair
+    end
+
+    critical
+        Note over mb2: fTPM MeasuredBoot Support
+        Note over mb2: 1. Packaging the MB2 and TOS event log&lt;br&gt;into tpm_event_log buffer.
+    end
+
+    mb2-&gt;&gt;fhpta: Delivering the OP-TEE DTB
+    Note over mb2,fhpta: The OP-TEE DTB includes:&lt;br&gt;1. fTPM_Seed&lt;br&gt;2. The tpm_event_log buffer
+
+    Note left of fhpta: OP-TEE OS Boots Up
+
+    critical
+        Note over fhpta: Launching the fTPM TA
+        fhpta-&gt;&gt;fta: Launching the fTPM TA
+    end
+
+    critical
+        Note over fta: fTPM Measured Boot Support
+        Note over fta: 1. Parsing the tpm_event_log buffer&lt;br&gt;2. Updating the MB2 and TOS event log into PCR0&lt;br&gt;via tpm2_pcrextend command
+    end
+
+    critical
+        Note over fhpta: Gathering the fTPM Data from OP-TEE DTB and EKB
+        Note over fhpta: The fTPM content in DTB:&lt;br&gt;1. fTPM_Seed
+        Note over fhpta: The fTPM content in EKB:&lt;br&gt;1. Device_SN&lt;br&gt;2. EPS Seed&lt;br&gt;3. EK Certificates
+    end
+
+    Note over usrspace: Kernel Boots Up To User Space
+    Note over usrspace: Starting up the fTPM TA&lt;br&gt;Inserting the fTPM Driver Module&lt;br&gt;(Running &quot;modprobe tpm_ftpm_tee&quot;)
+
+    usrspace-&gt;&gt;fta: Initializing the fTPM TA
+
+    critical
+        Note over fta: Initializing fTPM TA
+        Note over fta: Provisioning EPS&lt;br&gt;(Only needs to be done at 1st startup time for initial provisioning)&lt;br&gt;1. Invoking the EPS derivation function
+        fta-&gt;&gt;fhpta: Invoking the EPS derivation function
+        Note over fhpta: Processing the EPS derivation function&lt;br&gt;1. Device_SN = fuse_read(ODMID, ODMINFO)&lt;br&gt;2. fTPM Root Seed = KDF(key=fTPM_Seed, const str)&lt;br&gt;3. EPS = KDF(key=fTPM_Root_Seed, info=Device_SN, salt=EPS_Seed)
+        fhpta-&gt;&gt;fta: Returning EPS
+        Note over fta: 2. Storing EPS in fTPM NV memory
+    end
+
+    critical
+        Note over usrspace: fTPM EK Provisioning and Activation&lt;br&gt;(Running ftpm_device_provisioning.sh)
+        Note over usrspace: 1. Querying EK Certificates
+
+        usrspace -&gt;&gt;fhca: Querying EK Certificates
+        fhca-&gt;&gt;fhta: Querying EK Certificates
+        fhta-&gt;&gt;fhpta: Querying EK Certificates
+        fhpta-&gt;&gt;fhta: Returning EK Certificates
+        fhta-&gt;&gt;fhca: Returning EK Certificates
+        fhca-&gt;&gt;usrspace: Returning EK Certificates
+
+        Note over usrspace: 2. Taking the ownership of the fTPM&lt;br&gt;(Setting up the authentication value for the fTPM owner)
+
+        usrspace-&gt;&gt;fta: Sending tpm2_changeauth command
+
+        Note over usrspace: 3. Creating EK
+
+        usrspace-&gt;&gt;fta: Sending tpm2_createek command
+
+        Note over usrspace: 4. Validating the EK public keys
+
+        Note over usrspace: 5. Writing the EK certificates into fTPM NV memory
+
+        usrspace-&gt;&gt;fta: Sending tpm2_nvwrite command
+
+        Note over usrspace: fTPM has been provisioned and activated.
+    end
+        </div></div></section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="BootFlow.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">fTPM Boot Flow</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="ProductionWorkflow.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Production Workflow</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preparation-before-provisioning-offline-method">Preparation Before Provisioning (Offline Method)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites-of-the-ftpm-vendor">Prerequisites of the fTPM Vendor</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#signing-the-ek-csrs">Signing the EK CSRs</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ek-csr-customization">EK CSR Customization</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#using-ftpm-manufacturer-ca">Using fTPM Manufacturer CA</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-per-device-ekb">Generating Per-Device EKB</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-derivation-process">Key Derivation Process</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#silicon-id-provisioning-flow-in-secure-boot">Silicon ID Provisioning Flow in Secure Boot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eps-derivation-flow-in-the-op-tee-os-layer">EPS Derivation Flow in the OP-TEE OS Layer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ftpm-production-flow">fTPM Production Flow</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ftpm-production-flow-when-odm-and-oem-are-the-same-entity">fTPM Production Flow When ODM and OEM Are the Same Entity</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#software-architecture-for-ftpm-provisioning">Software Architecture for fTPM Provisioning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ftpm-provisioning-and-activation-flow">fTPM Provisioning and Activation Flow</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

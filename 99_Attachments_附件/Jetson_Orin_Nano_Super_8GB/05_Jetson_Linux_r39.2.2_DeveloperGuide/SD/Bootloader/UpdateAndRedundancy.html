@@ -1,0 +1,1854 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Update and Redundancy &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../_static/modal-table.js"></script>
+    <script src="../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/Bootloader/UpdateAndRedundancy';</script>
+    <script src="../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Kernel" href="../Kernel.html" />
+    <link rel="prev" title="UEFI Adaptation" href="UEFI.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  <script >bazadebezolkohpepadr="91357736"</script><script type="text/javascript" src="https://docs.nvidia.com/akam/13/57202a6"  defer></script></head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../Bootloader.html">Bootloader</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../CameraDevelopment.html">Camera Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../CameraDevelopment/CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPLFramework.html">SIPL Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../Bootloader.html" class="nav-link">Bootloader</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Update and Redundancy</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="update-and-redundancy">
+<h1>Update and Redundancy<a class="headerlink" href="#update-and-redundancy" title="Link to this heading">#</a></h1>
+<p><span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson™</span> Linux supports Bootloader update and redundancy on all Jetson platforms.</p>
+<p>The Bootloader update process performs a safe Bootloader update and ensures
+that a workable Bootloader partition remains available during an
+update. It accomplishes this using <strong>A/B update</strong>, a feature that maintains
+two sets of Bootloader partitions, <strong>Slot A</strong> and <strong>Slot B</strong>, each of which is a
+complete set of the partitions that contain boot images.</p>
+<p>Bootloader redundancy is enabled by default.</p>
+<section id="a-b-slot-layout">
+<h2>A/B Slot Layout<a class="headerlink" href="#a-b-slot-layout" title="Link to this heading">#</a></h2>
+<p>The principle of shadow copying enables multiple placeholders. All of the
+placeholders but one hold backup copies. Each backup copy is a
+candidate to boot from. However, based on runtime decisions,
+the correct copy of the binary is loaded to continue with the boot
+process. These two shadow copies are commonly referred to as Slot A and
+Slot B. This two-slot implementation is as follows:</p>
+<figure class="align-default" style="width: 300px">
+<img alt="../../_images/SlotImplementationLayout.svg" src="../../_images/SlotImplementationLayout.svg" />
+</figure>
+<p>The diagram above shows the slot implementation in conceptual form.</p>
+</section>
+<section id="a-b-system-update">
+<h2>A/B System Update<a class="headerlink" href="#a-b-system-update" title="Link to this heading">#</a></h2>
+<section id="partition-selection">
+<h3>Partition Selection<a class="headerlink" href="#partition-selection" title="Link to this heading">#</a></h3>
+<p>A/B system updates use two sets of partitions (slots). Each slot has several attributes:</p>
+<ul class="simple">
+<li><p>The slot that the running system booted from is called the <strong>current slot</strong>.
+The other slot is called the <strong>unused slot</strong>. The system exchanges the roles of the current and unused slot in the course of an
+update, or when the software fails repeatedly during or immediately after a boot.</p></li>
+<li><p>The slot that the system will use the next time it boots is called the <strong>active slot</strong>. In “steady state” device the bootable slot is also the active slot. When the system is being updated it may be different.</p></li>
+<li><p>A slot’s <strong>status attribute</strong> indicates whether the slot contains a
+system from which the device should be able to boot. When the system
+is running the current slot is bootable; the unused slot may have an
+older, identical, or newer version of the system, and may or may not
+be bootable.</p></li>
+</ul>
+<p>The bootable slot is the slot whose <strong>status attribute</strong> is <code class="docutils literal notranslate"><span class="pre">normal</span></code>.</p>
+<p>If a bootable slot fails to boot, Bootloader sets its status attribute as <code class="docutils literal notranslate"><span class="pre">unbootable</span></code> and switches the roles of the current and unused slots.
+The formerly unused, now current, slot typically contains boot software that is one update old (if the device was just updated with nonfunctional software)
+or current (if the former current slot has suffered data corruption).</p>
+</section>
+</section>
+<section id="bootloader-implementation">
+<h2>Bootloader Implementation<a class="headerlink" href="#bootloader-implementation" title="Link to this heading">#</a></h2>
+<p>The A/B system uses the Scratch Register to store the slot status. It
+is used between the cpu-bootloader and early stage Bootloader. The early
+stage Bootloader runs the state machine to select the boot slot.</p>
+<section id="jetson-orin-implementation">
+<h3>Jetson Orin Implementation<a class="headerlink" href="#jetson-orin-implementation" title="Link to this heading">#</a></h3>
+<p>For Jetson Orin products, Bootloader handles the update failure cases as follows:</p>
+<figure class="align-default" style="width: 650px">
+<img alt="../../_images/UpdateFailure.svg" src="../../_images/UpdateFailure.svg" />
+</figure>
+<p>Here is the process flow:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson AGX Orin&trade;</span>, <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin&trade; NX</span>, and <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin&trade; Nano</span>:
+BootRom uses the BR-BCT to find the current slot for cold boot,
+and it uses the Scratch Register to find the current slot for warm boot. It marks the current slot status
+as <code class="docutils literal notranslate"><span class="pre">invalid</span></code> and caches the current slot number, 0 (slot A) or 1 (slot B), with the status flag in scratch
+register 109. This slot number will be used by MB1, MB2, UEFI, or later stage loaders. When control reaches
+cpu-bootloader, it restores the status flag to <code class="docutils literal notranslate"><span class="pre">valid</span></code> and saves to the scratch register 109.</p></li>
+</ul>
+</div></blockquote>
+<p>If BootRom does not find a current slot, the device enters NVIDIA recovery mode.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson AGX Orin&trade;</span>, <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin&trade; NX</span>, and <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin&trade; Nano</span>, the cpu-bootloader automatically updates the slot number in BR-BCT when the following conditions are met:</p>
+<ul class="simple">
+<li><p>The slot number in BR-BCT does not match the current slot number in the scratch register.</p></li>
+<li><p>The UEFI variable <code class="docutils literal notranslate"><span class="pre">AutoUpdateBrBct</span></code> is set to 1, and this value is configured by <code class="docutils literal notranslate"><span class="pre">L4TConfiguration.dts</span></code> in UEFI source.</p></li>
+</ul>
+</div>
+</section>
+<section id="jetson-thor-implementation">
+<h3>Jetson Thor Implementation<a class="headerlink" href="#jetson-thor-implementation" title="Link to this heading">#</a></h3>
+<p>For Jetson Thor products, Bootloader handles the update failure cases as follows:</p>
+<figure class="align-default" style="width: 650px">
+<img alt="../../_images/UpdateFailureThor.svg" src="../../_images/UpdateFailureThor.svg" />
+</figure>
+<p>The process flow for <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Thor&trade;</span> is as follows:</p>
+<blockquote>
+<div><p>BootRom uses the Scratch Register to find the current slot for both cold boot and warm boot.
+It marks the current slot status as invalid and caches the current slot number, 0 (slot A) or 1 (slot B),
+with the status flag in Scratch Register. This slot number will be used by MB1, MB2,UEFI, or later stage loaders.
+When control reaches cpu-bootloader, it restores the status flag to valid and saves to the Scratch Register.</p>
+</div></blockquote>
+<p>If BootRom does not find a current slot, the device enters NVIDIA recovery mode.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Thor&trade;</span>, the cpu-bootloader automatically switches boot chain after the <code class="docutils literal notranslate"><span class="pre">LastBootChainFailed</span></code> flag is set in the Scratch Register.</p>
+</div>
+</section>
+<section id="bootloader-scratch-register">
+<h3>Bootloader Scratch Register<a class="headerlink" href="#bootloader-scratch-register" title="Link to this heading">#</a></h3>
+<p>This section provides information about the Scratch register definition.</p>
+<section id="for-nvidia-r-jetson-agx-orin-tm-nvidia-r-jetson-orin-tm-nx-and-nvidia-r-jetson-orin-tm-nano">
+<h4>For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson AGX Orin&trade;</span>, <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin&trade; NX</span>, and <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin&trade; Nano</span><a class="headerlink" href="#for-nvidia-r-jetson-agx-orin-tm-nvidia-r-jetson-orin-tm-nx-and-nvidia-r-jetson-orin-tm-nano" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Scratch register 109 layout</p></th>
+</tr>
+<tr class="row-even"><th class="head"><p>Bits</p></th>
+<th class="head" colspan="2"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p>31-6</p></td>
+<td colspan="2"><p>Reserved</p></td>
+</tr>
+<tr class="row-even"><td><p>5-4</p></td>
+<td colspan="2"><p>Current slot number</p></td>
+</tr>
+<tr class="row-odd"><td><p>3-0</p></td>
+<td colspan="2"><p>Boot slot status flag</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>Where:</p>
+<ul>
+<li><p>The current slot number is <code class="docutils literal notranslate"><span class="pre">0</span></code> for slot A and <code class="docutils literal notranslate"><span class="pre">1</span></code> for slot B.</p></li>
+<li><p>The boot slot status flag uses bits to indicate the following slot statuses:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span></code>: valid</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code>: invalid</p></li>
+</ul>
+<p>For example, 0001b means slot A is invalid.</p>
+</li>
+</ul>
+</div></blockquote>
+</section>
+<section id="for-nvidia-r-jetson-thor-tm">
+<h4>For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Thor&trade;</span><a class="headerlink" href="#for-nvidia-r-jetson-thor-tm" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head" colspan="3"><p>Scratch Register layout</p></th>
+</tr>
+<tr class="row-even"><th class="head"><p>Bits</p></th>
+<th class="head" colspan="2"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-odd"><td><p>31-14</p></td>
+<td colspan="2"><p>Reserved</p></td>
+</tr>
+<tr class="row-even"><td><p>13</p></td>
+<td colspan="2"><p>Last boot failed flag</p></td>
+</tr>
+<tr class="row-odd"><td><p>12-11</p></td>
+<td colspan="2"><p>MB1 current slot number</p></td>
+</tr>
+<tr class="row-even"><td><p>10-7</p></td>
+<td colspan="2"><p>MB1 boot slot status flag</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td colspan="2"><p>Reserved</p></td>
+</tr>
+<tr class="row-even"><td><p>5-4</p></td>
+<td colspan="2"><p>BootRom current slot number</p></td>
+</tr>
+<tr class="row-odd"><td><p>3-0</p></td>
+<td colspan="2"><p>BootRom boot slot status flag</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><p>The BootRom current slot number is <code class="docutils literal notranslate"><span class="pre">0</span></code> for slot A and <code class="docutils literal notranslate"><span class="pre">1</span></code> for slot B.</p></li>
+<li><p>The MB1 current slot number is <code class="docutils literal notranslate"><span class="pre">0</span></code> for slot A and <code class="docutils literal notranslate"><span class="pre">1</span></code> for slot B</p></li>
+<li><p>The boot slot status flag for BootRom and MB1 uses bits to indicate the following slot statuses:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span></code>: Valid</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code>: Invalid</p></li>
+</ul>
+<p>For example, 0001b means that slot A is invalid.</p>
+</li>
+<li><p>The last boot failed flag uses the bit to indicate the following cases:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0</span></code>: last boot was successful.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code>: last boot failed.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="partition-settings">
+<h3>Partition Settings<a class="headerlink" href="#partition-settings" title="Link to this heading">#</a></h3>
+<p>The A/B partitions must use the following naming convention:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">A_mb1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B_mb1</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">A_mb2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B_mb2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">A_cpu-bootloader</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B_cpu-bootloader</span></code></p></li>
+<li><p>etc</p></li>
+</ul>
+<p>The name of the partition that is being loaded is derived as follows:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>partition_name = &quot;&lt;slot_value&gt;&quot;_&lt;base_name&gt;
+slot value = &quot;A&quot; for slot 0
+slot value = &quot;B&quot; for slot 1
+</pre></div>
+</div>
+</section>
+<section id="bootloader-version-in-qspi-flash">
+<h3>Bootloader Version in QSPI Flash<a class="headerlink" href="#bootloader-version-in-qspi-flash" title="Link to this heading">#</a></h3>
+<p>The bootloader version is stored in the <code class="docutils literal notranslate"><span class="pre">A_VER</span></code> and <code class="docutils literal notranslate"><span class="pre">B_VER</span></code> partitions, located in the QSPI flash. UEFI gets the version from these partitions and passes it to kernel.
+Run the following command in the kernel to read the bootloader version via the sysfs node of DMI:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cat /sys/class/dmi/id/bios_version
+</pre></div>
+</div>
+<p>The format of the output is <code class="docutils literal notranslate"><span class="pre">&lt;bsp_branch&gt;.&lt;bsp_major&gt;.&lt;bsp_minor&gt;-gcid-&lt;8-digit</span> <span class="pre">build</span> <span class="pre">number&gt;</span></code>. For example, the release <code class="docutils literal notranslate"><span class="pre">39.2.0</span></code> produces the following output:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cat /sys/class/dmi/id/bios_version
+39.2.0-gcid-45501086
+</pre></div>
+</div>
+<p>Another way to get the bootloader version is to read the <code class="docutils literal notranslate"><span class="pre">fw_version</span></code> of the ESRT table:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo cat /sys/firmware/efi/esrt/entries/entry0/fw_version
+</pre></div>
+</div>
+<p>The output value is a decimal number, so you need to convert it to a hexadecimal number in the <code class="docutils literal notranslate"><span class="pre">0xAABBCC</span></code> form where <code class="docutils literal notranslate"><span class="pre">0xAA</span></code> is the release branch, <code class="docutils literal notranslate"><span class="pre">0xBB</span></code> is the major version,
+and <code class="docutils literal notranslate"><span class="pre">0xCC</span></code> is the minor version. For example, the release <code class="docutils literal notranslate"><span class="pre">39.2.0</span></code> is stored as follows:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>2556416 = 0x270200 =&gt; [0x27].[0x02].[0x00] =&gt; 39.2.0
+</pre></div>
+</div>
+</section>
+</section>
+<section id="update-bootloader">
+<h2>Update Bootloader<a class="headerlink" href="#update-bootloader" title="Link to this heading">#</a></h2>
+<p>The bootloader is updated by UEFI Capsule update. Refer to <a class="reference external" href="#manually-trigger-the-capsule-update">Manually Trigger the Capsule Update</a> for more information.</p>
+</section>
+<section id="bootloader-tools">
+<h2>Bootloader Tools<a class="headerlink" href="#bootloader-tools" title="Link to this heading">#</a></h2>
+<p>NVIDIA provides tools for ease of use in the Bootloader update process.</p>
+<section id="boot-control">
+<h3>Boot Control<a class="headerlink" href="#boot-control" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">nvbootctrl</span></code> is intended to be used for debugging, so it can be used to dump the slot information. You can also use it to set the active slot,
+which forces the boot slot to change for the next boot.</p>
+<p>To display the command usage, run the following command with no parameters:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo nvbootctrl
+</pre></div>
+</div>
+<p>For more information, refer to <a class="reference external" href="#manually-modifying-boot-slots">Manually Modifying Boot Slots</a>.</p>
+</section>
+<section id="bootloader-update-payload-generator">
+<h3>Bootloader Update Payload Generator<a class="headerlink" href="#bootloader-update-payload-generator" title="Link to this heading">#</a></h3>
+<p>The Bootloader Update Payload (BUP) is the payload that is packed into the Capsule payload. The BUP is generated by the
+<code class="docutils literal notranslate"><span class="pre">build_l4t_bup.sh</span></code> host tool, which is kept with <code class="docutils literal notranslate"><span class="pre">flash.sh</span></code> in the Linux for Jetson Board Support Package (BSP).</p>
+<p>This section describes procedures for generating a multi-spec BUP or a single-spec BUP.</p>
+<p>A <strong>multi-spec</strong> BUP includes firmware binaries and BCT images for each supported Jetson device. When you run the updater, it uses the appropriate binary of each type for the device you are updating.</p>
+<p>A <strong>single-spec</strong> BUP includes firmware binaries and BCT images for just one type of device. It is appropriate if you are updating just one type of Jetson device.</p>
+<ul class="simple">
+<li><p>To generate a multi-spec BUP or a single-spec BUP, refer to <a class="reference external" href="#generating-the-bootloader-update-payload-bup">Generating the Bootloader Update Payload (BUP)</a>.</p></li>
+</ul>
+<p>The multi-spec procedure stores a BUP at each of these locations for the
+respective group of processors. The single-spec procedure stores a BUP
+at just one location for the appropriate type of processor.</p>
+</section>
+</section>
+<section id="manually-modifying-boot-slots">
+<h2>Manually Modifying Boot Slots<a class="headerlink" href="#manually-modifying-boot-slots" title="Link to this heading">#</a></h2>
+<p>NVIDIA provides the <code class="docutils literal notranslate"><span class="pre">nvbootctrl</span></code> tool for testing and development purposes. However, you may wish to switch boot slots manually from user space.</p>
+<section id="to-manually-modify-the-boot-slots">
+<h3>To manually modify the boot slots<a class="headerlink" href="#to-manually-modify-the-boot-slots" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Run the following command to switch to superuser mode:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo su
+</pre></div>
+</div>
+</li>
+<li><p>Run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># nvbootctrl &lt;command&gt;
+</pre></div>
+</div>
+<p>Where <code class="docutils literal notranslate"><span class="pre">&lt;command&gt;</span></code> is one of the values in the following table:</p>
+</li>
+</ol>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>get-number-slots</p></td>
+<td><p>Prints the number of slots.</p></td>
+</tr>
+<tr class="row-odd"><td><p>get-current-slot</p></td>
+<td><p>Prints the currently running slot.</p></td>
+</tr>
+<tr class="row-even"><td><p>dump-slots-info</p></td>
+<td><p>Prints information about the slots.</p></td>
+</tr>
+<tr class="row-odd"><td><p>set-active-boot-slot &lt;slot&gt;</p></td>
+<td><p>At the next boot, loads and executes <code class="docutils literal notranslate"><span class="pre">&lt;slot&gt;</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>verify</p></td>
+<td><p>Verifies the bootloader and the rootfs boot.</p></td>
+</tr>
+<tr class="row-odd"><td><p>is-rootfs-ab-enabled</p></td>
+<td><dl class="simple">
+<dt>Rootfs only, return:</dt><dd><ul class="simple">
+<li><p>0: Rootfs A/B is disabled.</p></li>
+<li><p>1: Rootfs A/B is enabled and current rootfs slot is A.</p></li>
+<li><p>2: Rootfs A/B is enabled and current rootfs slot is B.</p></li>
+</ul>
+</dd>
+</dl>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;slot&gt;</span></code> is the zero-based slot number.</p></li>
+<li><p>The default setting for both slot 0 and slot 1 is “bootable”.</p></li>
+</ul>
+</div>
+</section>
+<section id="to-show-the-current-boot-slot">
+<h3>To show the current boot slot<a class="headerlink" href="#to-show-the-current-boot-slot" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>Run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># nvbootctrl get-current-slot
+</pre></div>
+</div>
+</li>
+</ul>
+<p>The command displays a single digit, 0 (slot A) or 1 (slot B).</p>
+</section>
+<section id="to-show-the-slot-status">
+<h3>To show the slot status<a class="headerlink" href="#to-show-the-slot-status" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>Run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># nvbootctrl dump-slots-info
+</pre></div>
+</div>
+<p>The command displays the status of both slots:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Current version: 39.2.0
+Capsule update status: 0
+Current bootloader slot: A
+Active bootloader slot: A
+num_slots: 2
+slot: 0,             status: normal
+slot: 1,             status: normal
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="sample-boot-log">
+<h2>Sample Boot Log<a class="headerlink" href="#sample-boot-log" title="Link to this heading">#</a></h2>
+<p>The boot slot is selected by BootRom, and MB1 and MB2 use the slot number. The message displayed from MB1 is available from an MB1 debug build
+that has messages enabled. Messages from MB2 are always available.</p>
+<section id="id1">
+<h3>For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson AGX Orin&trade;</span>, <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin&trade; NX</span>, and <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin&trade; Nano</span><a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>The following sample log shows that slot 1 (slot B) is selected as the boot slot:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[0000.062] I&gt; MB1 (version: 1.4.0.1-t234-54845784-08e631ca)
+[0000.067] I&gt; t234-A01-1-Silicon (0x12347) Prod
+[0000.071] I&gt; Boot-mode : Coldboot
+[0000.075] I&gt; Entry timestamp: 0x00000000
+[0000.078] I&gt; last_boot_error: 0x0
+[0000.081] I&gt; BR-BCT: preprod_dev_sign: 0
+[0000.085] I&gt; rst_source: 0xb, rst_level: 0x1
+[0000.089] I&gt; Task: SE error check
+[0000.092] I&gt; Task: Bootchain select WAR set
+[0000.097] I&gt; Task: Enable SLCG
+[0000.099] I&gt; Task: CRC check
+[0000.102] I&gt; Task: Initialize MB2 params
+[0000.107] I&gt; MB2-params @ 0x40060000
+ . . .
+ . . .
+[0000.321] I&gt; Loading MEMBCT
+[0000.323] I&gt; Slot: 1
+[0000.325] I&gt; Binary[0] block-66816 (partition size: 0x40000)
+[0000.331] I&gt; Binary name: MEM-BCT-0
+ . . .
+ . . .
+I&gt; MB2 (version: 0.0.0.0-t234-54845784-2db4d185)
+I&gt; t234-A01-1-Silicon (0x12347)
+I&gt; Boot-mode : Coldboot
+I&gt; Emulation:
+I&gt; Entry timestamp: 0x001e49d5
+I&gt; Regular heap: [base:0x40040000, size:0x10000]
+ . . .
+ . . .
+I&gt; Partition name: B_spe-fw
+I&gt; Size of partition: 589824
+I&gt; Binary@ device:3/0 block-118016 (partition size: 0x90000), name: B_spe-fw
+I&gt; strt_pg_num(118016) num_of_pgs(16) read_buf(0x40066650)
+I&gt; strt_pg_num(118032) num_of_pgs(512) read_buf(0x272e00000)
+ . . .
+ . . .
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h3>For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Thor&trade;</span><a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>The following sample log shows that slot 1 (slot B) is selected as the boot slot:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[0000.091] I&gt; MB1 (version: 0.23.0.0-t264-75019003-744baa0a)
+[0000.091] C&gt; Boot-mode : Coldboot
+[0000.092] C&gt; MB1 last_boot_error: 0x0
+[0000.092] I&gt; Entry timestamp: 0x00012a81
+[0000.094] C&gt; rst_source: 0x1a, rst_level: 0x1
+[0000.098] I&gt; BR-BCT: preprod_dev_sign: 0
+[0000.102] I&gt; Socket mask: 0x1
+[0000.105] I&gt; Socket id: 0
+[0000.107] I&gt; Chip supports UFS HS mode
+[0000.111] I&gt; BR last_boot_error0: 0x0
+[0000.114] I&gt; BR last_boot_error1: 0x0
+[0000.118] I&gt; BR last_boot_error2: 0x0
+[0000.121] I&gt; NVBCT is initialized
+ . . .
+ . . .
+[0000.367] I&gt; Loading MEMBCT
+[0000.370] I&gt; Slot: 1
+[0000.372] I&gt; Binary[6] block-66304 (partition size: 0x60000)
+[0000.377] I&gt; Binary name: MEM-BCT-6
+ . . .
+ . . .
+[0001.904] I&gt; MB2 (version: 0.0.0.0-t264-75019003-08f5c3f3-28Jul25-130647+0000)
+[0001.904] I&gt; t264-A01-2-Silicon (0x12647)
+[0001.904] I&gt; Boot-mode : Coldboot
+[0001.904] I&gt; Emulation:
+[0001.907] I&gt; Entry timestamp: 0x001cb769
+ . . .
+ . . .
+[0002.917] I&gt; Partition name: B_adsp0-fw
+[0002.917] I&gt; Size of partition: 524288
+[0002.917] I&gt; Binary@ device:3/0 block-98816 (partition size: 0x80000), name: B_adsp0-fw
+[0002.923] I&gt; Ratchet: [B_adsp0-fw]: sw (BCH): 0, hw (BCT): 0
+ . . .
+ . . .
+</pre></div>
+</div>
+</section>
+</section>
+<section id="generating-the-bootloader-update-payload-bup">
+<h2>Generating the Bootloader Update Payload (BUP)<a class="headerlink" href="#generating-the-bootloader-update-payload-bup" title="Link to this heading">#</a></h2>
+<p>A Bootloader Update Payload (BUP) is used to implement Bootloader
+update. It contains firmware binaries of each type needed to update a
+Jetson device.</p>
+<p>This section describes the procedure for generating a single-spec BUP,
+which contains just one binary of each type and can be used to update
+just one Jetson device configuration.</p>
+<p>There is also a procedure for generating a multi-spec BUP, which
+includes multiple firmware binaries and BCT images of each type, and can
+be used to update any supported type of Jetson device. When you run the
+updater, it uses the appropriate binary of each type for the device you
+are updating. For more information, refer to <a class="reference internal" href="#sd-bootloader-updateandredundancy-generatingmultispecbup"><span class="std std-ref">Generating a Multi-Spec BUP</span></a>.</p>
+<p>Before you generate BUPs, set the <code class="docutils literal notranslate"><span class="pre">ToT_BSP</span></code> environment variable to point to the complete path name of the BSPs for the current release (the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/</span></code> directory)
+in which <code class="docutils literal notranslate"><span class="pre">flash.sh</span></code> is stored.</p>
+<section id="generating-a-single-spec-bup">
+<span id="sd-bootloader-updateandredundancy-generatingsinglespecbup"></span><h3>Generating a Single-Spec BUP<a class="headerlink" href="#generating-a-single-spec-bup" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>To create a BUP image that will be stored in a file for a carrier board that is not connected to the host system:</p>
+<ul>
+<li><p>For a Jetson AGX Orin carrier board with the indicated values of <code class="docutils literal notranslate"><span class="pre">FAB</span></code>, <code class="docutils literal notranslate"><span class="pre">BOARDID</span></code>, <code class="docutils literal notranslate"><span class="pre">FUSELEVEL</span></code>, <code class="docutils literal notranslate"><span class="pre">BOARDSKU</span></code>, and <code class="docutils literal notranslate"><span class="pre">CHIP_SKU</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ sudo FAB=000 BOARDID=3701 FUSELEVEL=fuselevel_production BOARDSKU=0000 CHIP_SKU=&quot;00:00:00:D0&quot; ./build_l4t_bup.sh jetson-agx-orin-devkit mmcblk0p1
+</pre></div>
+</div>
+</li>
+<li><p>For a Jetson Orin NX carrier board with the indicated values of <code class="docutils literal notranslate"><span class="pre">FAB</span></code>, <code class="docutils literal notranslate"><span class="pre">BOARDID</span></code>, <code class="docutils literal notranslate"><span class="pre">FUSELEVEL</span></code>, <code class="docutils literal notranslate"><span class="pre">BOARDSKU</span></code>, and <code class="docutils literal notranslate"><span class="pre">CHIP_SKU</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ sudo FAB=000 BOARDID=3767 FUSELEVEL=fuselevel_production BOARDSKU=0000 CHIP_SKU=&quot;00:00:00:D3&quot; ./build_l4t_bup.sh jetson-orin-nano-devkit mmcblk0p1
+</pre></div>
+</div>
+</li>
+<li><p>For a Jetson AGX Thor Developer Kit with the indicated values of <code class="docutils literal notranslate"><span class="pre">FAB</span></code>, <code class="docutils literal notranslate"><span class="pre">BOARDID</span></code>, <code class="docutils literal notranslate"><span class="pre">FUSELEVEL</span></code>, <code class="docutils literal notranslate"><span class="pre">BOARDSKU</span></code>, and <code class="docutils literal notranslate"><span class="pre">CHIP_SKU</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ sudo FAB=000 BOARDID=3834 FUSELEVEL=fuselevel_production BOARDSKU=0008 CHIP_SKU=&quot;00:00:00:A0&quot; ./build_l4t_bup.sh jetson-agx-thor-devkit internal
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>To create a BUP image for a board that is connected to the host system:</p>
+<ol class="arabic">
+<li><p>Place the target board into <a class="reference internal" href="../../IN/QuickStart.html#in-quickstart-toflashjetsondeveloperkitoperatingsoftware-forcerecoverymode"><span class="std std-ref">Force Recovery Mode</span></a>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ sudo ./build_l4t_bup.sh &lt;device&gt; &lt;mmcblk0p1|internal&gt;
+</pre></div>
+</div>
+</li>
+</ol>
+<blockquote>
+<div><p>Where &lt;device&gt; is:</p>
+<ul class="simple">
+<li><p>For the Jetson AGX Orin: <code class="docutils literal notranslate"><span class="pre">jetson-agx-orin-devkit</span></code></p></li>
+<li><p>For the Jetson Orin NX series and the Orin Nano series: <code class="docutils literal notranslate"><span class="pre">jetson-orin-nano-devkit</span></code></p></li>
+<li><p>For the Jetson AGX Thor Developer Kit: <code class="docutils literal notranslate"><span class="pre">jetson-agx-thor-devkit</span></code></p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>To create the PKC signed BUP image for a carrier board connected to the host system:</p>
+<ol class="arabic">
+<li><p>Place the target board into <a class="reference internal" href="../../IN/QuickStart.html#in-quickstart-toflashjetsondeveloperkitoperatingsoftware-forcerecoverymode"><span class="std std-ref">Force Recovery Mode</span></a>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ sudo ./build_l4t_bup.sh -u &lt;pkc_key_file&gt; -v &lt;sbk_key_file&gt; &lt;device&gt; &lt;mmcblk0p1|internal&gt;
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;pkc_key_file&gt;</span></code> is the RSA private key file for your board. It must be in the <code class="docutils literal notranslate"><span class="pre">${ToT_BSP}/bootloader</span></code> directory, or you must specify its absolute pathname.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;sbk_key_file&gt;</span></code> is the Secure Boot Key (SBK) key file for your board. It must be in the <code class="docutils literal notranslate"><span class="pre">${ToT_BSP}/bootloader</span></code> directory, or you must specify its absolute pathname. This option must used with PKC key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;device&gt;</span></code> is:</p>
+<ul>
+<li><p>For the Jetson AGX Orin series: <code class="docutils literal notranslate"><span class="pre">jetson-agx-orin-devkit</span></code></p></li>
+<li><p>For the Jetson Orin NX series and the Orin Nano series: <code class="docutils literal notranslate"><span class="pre">jetson-orin-nano-devkit</span></code></p></li>
+<li><p>For the Jetson AGX Thor Developer Kit: <code class="docutils literal notranslate"><span class="pre">jetson-agx-thor-devkit</span></code></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="generating-a-specified-partition-bup">
+<span id="sd-bootloader-updateandredundancy-generatingspecifiedpartitionbup"></span><h3>Generating a Specified Partition BUP<a class="headerlink" href="#generating-a-specified-partition-bup" title="Link to this heading">#</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>UEFI support for one partition image update is disabled in the default UEFI build. To enable this feature, complete the instructions in
+<a class="reference external" href="https://github.com/NVIDIA/edk2-nvidia/wiki/CapsuleUpdate#single-image-capsule-update">Single Image Capsule Update</a>. To rebuild UEFI, refer to
+<a class="reference external" href="https://github.com/NVIDIA/edk2-nvidia/wiki/Build">Building UEFI for NVIDIA Jetson</a>.</p>
+</div>
+<p>To create a specified partition BUP image for a carrier board connected to the host system:</p>
+<ol class="arabic">
+<li><p>Place the target board into <a class="reference internal" href="../../IN/QuickStart.html#in-quickstart-toflashjetsondeveloperkitoperatingsoftware-forcerecoverymode"><span class="std std-ref">Force Recovery Mode</span></a>.</p></li>
+<li><p>Run the following commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ sudo ./build_l4t_bup.sh --single-image-bup &lt;partition_name&gt; &lt;device&gt; &lt;mmcblk0p1|internal&gt;
+</pre></div>
+</div>
+</li>
+</ol>
+<blockquote>
+<div><p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;partition_name&gt;</span></code> is the partition name specified in flash.cfg.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;device&gt;</span></code> is:</p>
+<ul>
+<li><p>For the Jetson AGX Orin series: <code class="docutils literal notranslate"><span class="pre">jetson-agx-orin-devkit</span></code></p></li>
+<li><p>For the Jetson Orin NX series and the Orin Nano series: <code class="docutils literal notranslate"><span class="pre">jetson-orin-nano-devkit</span></code></p></li>
+<li><p>For the Jetson AGX Thor Developer Kit: <code class="docutils literal notranslate"><span class="pre">jetson-agx-thor-devkit</span></code></p></li>
+</ul>
+</li>
+</ul>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The generated BUP payload name is <code class="docutils literal notranslate"><span class="pre">&lt;partition_name&gt;_only_payload</span></code>.</p>
+</div>
+<p>The following example generates a partition BUP image of <code class="docutils literal notranslate"><span class="pre">A_xusb-fw</span></code> for the Jetson AGX Thor Developer Kit:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ sudo ./build_l4t_bup.sh --single-image-bup A_xusb-fw jetson-agx-thor-devkit internal
+</pre></div>
+</div>
+</section>
+<section id="generating-a-multi-spec-bup">
+<span id="sd-bootloader-updateandredundancy-generatingmultispecbup"></span><h3>Generating a Multi-Spec BUP<a class="headerlink" href="#generating-a-multi-spec-bup" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>Run the following commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ sudo [ROOTFS_AB=1] ./l4t_generate_soc_bup.sh [-u &lt;pkc_key_file&gt;] [ -v &lt;sbk_key_file&gt; ] [-b &lt;board&gt;] [-p &lt;option&gt;] [-f &lt;boardspec file&gt;] [-e &lt;boardspec entry&gt;] [-d] &lt;target_soc&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ROOTFS_AB=1</span></code> creates a capsule payload with root file system redundancy (“rootfs redundancy”) enabled.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;pkc_key_file&gt;</span></code> is the RSA private key file for your Jetson carrier board. If it is a relative pathname, it is interpreted relative to the <code class="docutils literal notranslate"><span class="pre">${ToT_BSP}/bootloader/</span></code> directory.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;sbk_key_file&gt;</span></code> is the SBK key file for your board. It must be in the <code class="docutils literal notranslate"><span class="pre">${ToT_BSP}/bootloader</span></code> directory, or you must specify its absolute pathname. This option must used with PKC key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;board&gt;</span></code> specifies one particular board for corresponding target_soc.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;options&gt;</span></code> is a string of command line options to be passed to <code class="docutils literal notranslate"><span class="pre">flash.sh</span></code> to generate the BUP. If the string contains whitespace characters, it must be enclosed in quotes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;boardspec</span> <span class="pre">file&gt;</span></code> specifies a user-provided board spec file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;boardspec</span> <span class="pre">entry&gt;</span></code> specifies a board spec entry in a user provided board spec file, such as “t23x_agx_bl_spec” in “jetson_board_spec.cfg”.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-d</span></code> causes the script to run in debug mode, which keeps all boot firmware blob images in <code class="docutils literal notranslate"><span class="pre">bootloader/signed</span></code> and <code class="docutils literal notranslate"><span class="pre">bootloader/multi-signed</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;target_soc&gt;</span></code> is:</p>
+<ul>
+<li><p>For the Jetson AGX Orin series, the Orin NX series, and the Orin Nano series: <code class="docutils literal notranslate"><span class="pre">t23x</span></code></p></li>
+<li><p>For the Jetson Thor series: <code class="docutils literal notranslate"><span class="pre">t26x</span></code></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Duplicated BUP entry is not allowed when customizing the BUP entries in the board spec files.</p>
+</div>
+</section>
+<section id="location-of-generated-bup-files">
+<h3>Location of Generated BUP Files<a class="headerlink" href="#location-of-generated-bup-files" title="Link to this heading">#</a></h3>
+<p>Both procedures store the generated BUP(s) in the director(ies):</p>
+<ul class="simple">
+<li><p>For the Jetson AGX Orin series, the Orin NX series, and the Orin Nano series: <code class="docutils literal notranslate"><span class="pre">${ToT_BSP}/bootloader/payloads_t23x</span></code></p></li>
+<li><p>For the Jetson Thor series: <code class="docutils literal notranslate"><span class="pre">${ToT_BSP}/bootloader/payloads_t26x</span></code></p></li>
+</ul>
+</section>
+<section id="to-customize-the-bup">
+<span id="sd-bootloader-updateandredundancy-tocustomizethebup"></span><h3>To Customize the BUP<a class="headerlink" href="#to-customize-the-bup" title="Link to this heading">#</a></h3>
+<p>Currently, the UEFI Capsule update supports an optional update for a pre-defined list of partitions, and this optional update is completed
+by packing or unpacking these images into the UEFI Capsule. Users can change the <code class="docutils literal notranslate"><span class="pre">SKIP</span></code> field settings between
+“0” and “1” for an image in the <code class="docutils literal notranslate"><span class="pre">t23x_bl_table</span></code> or <code class="docutils literal notranslate"><span class="pre">t26x_bl_table</span></code> in the <code class="docutils literal notranslate"><span class="pre">bootloader/l4t_bup_gen.func</span></code> file, which is in the <code class="docutils literal notranslate"><span class="pre">${ToT_BSP}/Linux_for_Tegra/</span></code>
+directory. This way, the corresponding image will be packed (or unpacked) into BUP and then into the UEFI Capsule.</p>
+<p>For example, Add the <code class="docutils literal notranslate"><span class="pre">ist-config</span></code> into BUP:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&#39;A_ist-config     1            1              0                0&#39;
+</pre></div>
+</div>
+<p>Unpack the <code class="docutils literal notranslate"><span class="pre">ist-config</span></code> to BUP:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&#39;A_ist-config     1            1              0                1&#39;
+</pre></div>
+</div>
+<p>The list of images that support optional update:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>eks</p></li>
+<li><p>fsi-fw</p></li>
+<li><p>ist-bpmp</p></li>
+<li><p>ist-config</p></li>
+<li><p>ist-ucode</p></li>
+<li><p>tsec-fw</p></li>
+<li><p>xusb-fw</p></li>
+</ul>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Update the EKB image for the <code class="docutils literal notranslate"><span class="pre">eks</span></code> partition <strong>only</strong> when user keys are added or removed.
+The <code class="docutils literal notranslate"><span class="pre">eks</span></code> partitions on both chains <em>must</em> be updated to ensure that the user keys are synced.</p>
+</div>
+</section>
+</section>
+<section id="generating-the-capsule-update-payload">
+<span id="sd-bootloader-updateandredundancy-generatingthecapsuleupdatepayload"></span><h2>Generating the Capsule Update Payload<a class="headerlink" href="#generating-the-capsule-update-payload" title="Link to this heading">#</a></h2>
+<p>Currently, a Capsule update payload is used to implement the Bootloader update.</p>
+<p>A multi-spec Capsule payload contains multiple firmware binaries and BCT images of each type. The payload can be used to update any supported Jetson device.
+When you start the update, UEFI uses the appropriate binary of each type for the device you are updating.</p>
+<p>A single-spec Capsule payload contains one set of firmware binaries and BCT images. The payload can only be used to update one specific device.</p>
+<p>Before you generate Capsule update payloads, set the <code class="docutils literal notranslate"><span class="pre">ToT_BSP</span></code> environment variable to point to the complete path name of the BSPs for the current release (the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/</span></code> directory)
+in which <code class="docutils literal notranslate"><span class="pre">flash.sh</span></code> is stored.</p>
+<section id="generating-a-capsule-payload">
+<span id="sd-bootloader-updateandredundancy-generatingcapsulepayload"></span><h3>Generating a Capsule Payload<a class="headerlink" href="#generating-a-capsule-payload" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>Generate a BUP:</p>
+<ul class="simple">
+<li><p>To generate a multi-spec BUP, refer to <a class="reference internal" href="#sd-bootloader-updateandredundancy-generatingmultispecbup"><span class="std std-ref">Generating a Multi-Spec BUP</span></a>.</p></li>
+<li><p>To generate a single-spec BUP, refer to <a class="reference internal" href="#sd-bootloader-updateandredundancy-generatingsinglespecbup"><span class="std std-ref">Generating a Single-Spec BUP</span></a>.</p></li>
+</ul>
+</li>
+<li><p>Run the following commands to generate a Capsule payload:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ ./generate_capsule/l4t_generate_soc_capsule.sh [-o &lt;output file&gt; [-i &lt;input file&gt;] [ --signer-private-cert &lt;signer private cert&gt; ] [ --other-public-cert &lt;other public cert&gt; ] [ --trusted-public-cert &lt;trusted public cert&gt; ] &lt;target_soc&gt;
+</pre></div>
+</div>
+<p>Where:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;output</span> <span class="pre">file&gt;</span></code> is the path and file name of the output Capsule image.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;input</span> <span class="pre">file&gt;</span></code> is the path and file name of the input BUP payload.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;signer</span> <span class="pre">private</span> <span class="pre">cert&gt;</span></code> specifies the OpenSSL signer private certificate filename. (By default, the public TestCert.pem is used.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;other</span> <span class="pre">public</span> <span class="pre">cert&gt;</span></code> specifies OpenSSL other public certificate filename. (By default, the public TestSub.pub.pem is used.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;trusted</span> <span class="pre">public</span> <span class="pre">cert&gt;</span></code> specifies OpenSSL trusted public certificate filename. (By default, the public TestRoot.pub.pem by default.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;target_soc&gt;</span></code> is:</p>
+<ul>
+<li><p>For the Jetson AGX Orin series, the Orin NX series, and the Orin Nano series: <code class="docutils literal notranslate"><span class="pre">t234</span></code></p></li>
+<li><p>For the Jetson Thor series: <code class="docutils literal notranslate"><span class="pre">t264</span></code></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>For production, you must create or specify your own certificates to replace the test certificates, which include <code class="docutils literal notranslate"><span class="pre">signer</span> <span class="pre">private</span> <span class="pre">cert</span></code>,
+<code class="docutils literal notranslate"><span class="pre">other</span> <span class="pre">public</span> <span class="pre">cert</span></code>, and <code class="docutils literal notranslate"><span class="pre">trusted</span> <span class="pre">public</span> <span class="pre">cert</span></code>. Without specifying your own certificates, UEFI Capsule update security is highly vulnerable.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When specifying your own certificates, you must also rebuild UEFI with these certificates. The certificates are located in the
+<code class="docutils literal notranslate"><span class="pre">edk2/BaseTools/Source/Python/Pkcs7Sign/</span></code> directory of the UEFI source. Please refer to the <code class="docutils literal notranslate"><span class="pre">edk2/BaseTools/Source/Python/Pkcs7Sign/Readme.md</span></code>
+for generating and replacing the certificates.</p>
+</div>
+<p>Here are the examples to generate multi-spec Capsule payloads for t23x:</p>
+<ul>
+<li><p>Generate a multi-spec, Capsule payload for the AGX Orin series:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+
+# For AGX Orin:
+$ sudo ./l4t_generate_soc_bup.sh -e t23x_agx_bl_spec t23x
+
+# For AGX Orin Industrial:
+$ sudo ./l4t_generate_soc_bup.sh -e t23x_agx_ind_bl_spec t23x
+
+$ ./generate_capsule/l4t_generate_soc_capsule.sh -i bootloader/payloads_t23x/bl_only_payload -o ./TEGRA_BL.Cap t234
+</pre></div>
+</div>
+</li>
+<li><p>Generate a multi-spec, Capsule payload for the Orin NX series and the Orin Nano series:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ sudo ./l4t_generate_soc_bup.sh -e t23x_3767_bl_spec t23x
+$ ./generate_capsule/l4t_generate_soc_capsule.sh -i bootloader/payloads_t23x/bl_only_payload -o ./TEGRA_BL.Cap t234
+</pre></div>
+</div>
+</li>
+</ul>
+<p>Here are the examples to generate multi-spec Capsule payloads for t26x:</p>
+<ul>
+<li><p>Generate a multi-spec, Capsule payload for the Jetson Thor series:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+
+# For Jetson Thor:
+$ sudo ./l4t_generate_soc_bup.sh -e t26x_3834_bl_spec t26x
+
+$ ./generate_capsule/l4t_generate_soc_capsule.sh -i bootloader/payloads_t26x/bl_only_payload -o ./TEGRA_BL.Cap t264
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="use-the-fwupdtool-to-trigger-the-capsule-update">
+<h3>Use the <code class="docutils literal notranslate"><span class="pre">fwupdtool</span></code> to Trigger the Capsule Update<a class="headerlink" href="#use-the-fwupdtool-to-trigger-the-capsule-update" title="Link to this heading">#</a></h3>
+<p>To trigger the Capsule update with <code class="docutils literal notranslate"><span class="pre">fwupdtool</span></code>, run the following commands on the target:</p>
+<ol class="arabic">
+<li><p>Copy the generated Capsule payload to the target file system. For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ scp user@&lt;payload_host_ip&gt;:${ToT_BSP}/TEGRA_BL.Cap /opt/ota_package/
+</pre></div>
+</div>
+</li>
+<li><p>Initialize the <code class="docutils literal notranslate"><span class="pre">OsIndications</span></code> UEFI variable:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd /sys/firmware/efi/efivars/
+$ printf &quot;\x07\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00&quot; &gt; /tmp/var_tmp.bin
+$ sudo dd if=/tmp/var_tmp.bin of=OsIndications-8be4df61-93ca-11d2-aa0d-00e098032b8c bs=12;sync
+</pre></div>
+</div>
+</li>
+<li><p>Get the <code class="docutils literal notranslate"><span class="pre">Device</span> <span class="pre">ID</span></code> of the <code class="docutils literal notranslate"><span class="pre">System</span> <span class="pre">Firmware</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ fwupdmgr get-devices
+</pre></div>
+</div>
+</li>
+<li><p>Trigger the Capsule update. Afterward, choose <code class="docutils literal notranslate"><span class="pre">y</span></code> to reboot and finish the update:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo fwupdtool install-blob &lt;payload file&gt; &lt;Device ID&gt;
+</pre></div>
+</div>
+<p>Where &lt;payload file&gt; is the file path of Capsule payload. &lt;Device ID&gt; is obtained in step 3.</p>
+<p>The following example triggers Capsule update for Jetson Thor:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo fwupdtool install-blob /opt/ota_package/TEGRA_BL.Cap a45df35ac0e948ee180fe216a5f703f32dda163f
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">fwupdtool</span></code> does not support single partition image Capsule updates.</p>
+</div>
+</section>
+<section id="use-the-helper-script-to-trigger-the-capsule-update">
+<span id="sd-bootloader-updateandredundancy-usethehelperscripttotriggerthecapsuleupdate"></span><h3>Use the Helper Script to Trigger the Capsule Update<a class="headerlink" href="#use-the-helper-script-to-trigger-the-capsule-update" title="Link to this heading">#</a></h3>
+<p>To trigger the Capsule update:</p>
+<ol class="arabic">
+<li><p>Copy the generated Capsule payload to the target file system.</p></li>
+<li><p>Run the following command to trigger Capsule update:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ nv_bootloader_capsule_updater.sh [-h|--help] -q &lt;input file&gt;
+</pre></div>
+</div>
+<p>Where &lt;input file&gt; is the file path of Capsule payload.</p>
+<p>The following example triggers Capsule update for Jetson Thor:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ nv_bootloader_capsule_updater.sh -q /opt/ota_package/t26x/TEGRA_BL_3834_agx.Cap
+</pre></div>
+</div>
+</li>
+<li><p>Reboot the target system for updates to take effect.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The helper script does not support single partition image Capsule updates.</p>
+</div>
+</section>
+<section id="manually-trigger-the-capsule-update">
+<span id="sd-bootloader-updateandredundancy-manuallytriggerthecapsuleupdate"></span><h3>Manually Trigger the Capsule Update<a class="headerlink" href="#manually-trigger-the-capsule-update" title="Link to this heading">#</a></h3>
+<p>The UEFI updates the non-current slot Bootloader when a Capsule update is triggered. The device boots from the updated non-current slot after the Capsule update has finished.</p>
+<ol class="arabic">
+<li><p>Copy the generated Capsule payload to the <code class="docutils literal notranslate"><span class="pre">EFI/UpdateCapsule</span></code> directory in the <code class="docutils literal notranslate"><span class="pre">esp</span></code> partition of the active boot media.
+For more information, refer to <a class="reference internal" href="#sd-bootloader-updateandredundancy-generatingcapsulepayload"><span class="std std-ref">Generating a Capsule Payload</span></a>.</p>
+<ul class="simple">
+<li><p>For a device that is booted from <strong>eMMC</strong>, copy the payload to the <code class="docutils literal notranslate"><span class="pre">esp</span></code> partition on eMMC.</p></li>
+<li><p>For a device that is booted from <strong>NVMe</strong>, copy the payload to the <code class="docutils literal notranslate"><span class="pre">esp</span></code> partition on NVMe.</p></li>
+</ul>
+</li>
+<li><p>Set the bit2 of the <code class="docutils literal notranslate"><span class="pre">OsIndications</span></code> UEFI variable:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd /sys/firmware/efi/efivars/
+$ printf &quot;\x07\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00&quot; &gt; /tmp/var_tmp.bin
+$ sudo dd if=/tmp/var_tmp.bin of=OsIndications-8be4df61-93ca-11d2-aa0d-00e098032b8c bs=12;sync
+</pre></div>
+</div>
+</li>
+<li><p>Reboot the Jetson device. UEFI will use the Capsule payload to update the non-current slot Bootloader.</p></li>
+<li><p>To check the <code class="docutils literal notranslate"><span class="pre">Capsule</span> <span class="pre">update</span> <span class="pre">status</span></code>, run the <code class="docutils literal notranslate"><span class="pre">nvbootctrl</span></code> command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo nvbootctrl dump-slots-info
+</pre></div>
+</div>
+</li>
+</ol>
+<p>The output value of <code class="docutils literal notranslate"><span class="pre">Capsule</span> <span class="pre">update</span> <span class="pre">status</span></code> can be following:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>0 - No Capsule update
+1 - Capsule update successfully
+2 - Capsule install successfully but boot new firmware failed
+3 - Capsule install failed
+</pre></div>
+</div>
+</section>
+<section id="manually-sync-bootloader-a-b-slots-with-the-capsule-update">
+<h3>Manually Sync Bootloader A/B Slots with the Capsule Update<a class="headerlink" href="#manually-sync-bootloader-a-b-slots-with-the-capsule-update" title="Link to this heading">#</a></h3>
+<p>Bootloader A/B slots can be synced by applying the Capsule update on a non-current slot.</p>
+<p>If the UEFI Capsule was previously successfully updated, the current slot boots up with the image from the Capsule. To update the
+non-current slot through Capsule Update, users must complete the steps below.</p>
+<p>If the UEFI Capsule was not previously successfully updated, to ensure that  slots A and B are updated with the same image, users
+must complete the following steps twice. For example, if the current slot is A, when you complete the following steps the first time,
+slot B is updated. After the devices boot up from slot B, when users complete the steps again, slot A will be updated with the Capsule.
+The device will now boot up from slot A.</p>
+<ol class="arabic simple">
+<li><p>Copy the Capsule payload that was used in step 1 in <a class="reference external" href="#manually-trigger-the-capsule-update">Manually Trigger the Capsule Update</a> to the
+<code class="docutils literal notranslate"><span class="pre">EFI/UpdateCapsule</span></code> directory in the <code class="docutils literal notranslate"><span class="pre">esp</span></code> partition of the active boot media.</p></li>
+<li><p>Set the bit2 of the <code class="docutils literal notranslate"><span class="pre">OsIndications</span></code> UEFI variable.</p></li>
+<li><p>Reboot the Jetson device. UEFI uses the Capsule payload to update the non-current slot Bootloader.</p></li>
+<li><p>To check the Capsule update status and current slot, run the <code class="docutils literal notranslate"><span class="pre">nvbootctrl</span></code> command. The Capsule update status is success.</p></li>
+</ol>
+</section>
+<section id="manually-triggering-the-single-partition-image-capsule-update">
+<h3>Manually Triggering the Single Partition Image Capsule Update<a class="headerlink" href="#manually-triggering-the-single-partition-image-capsule-update" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Generate a specified partition BUP image. For more information, refer to <a class="reference internal" href="#sd-bootloader-updateandredundancy-generatingspecifiedpartitionbup"><span class="std std-ref">Generating a Specified Partition BUP</span></a>.</p></li>
+<li><p>Generate a Capsule payload from the specified partition BUP image. For more information, refer to <a class="reference internal" href="#sd-bootloader-updateandredundancy-generatingcapsulepayload"><span class="std std-ref">Generating a Capsule Payload</span></a>.</p>
+<p>The following example generates a Capsule payload of <code class="docutils literal notranslate"><span class="pre">A_xusb-fw</span></code> for t26x:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd ${ToT_BSP}
+$ ./generate_capsule/l4t_generate_soc_capsule.sh -i bootloader/payloads_t26x/A_xusb-fw_only_payload -o ./TEGRA_BL.Cap t264
+</pre></div>
+</div>
+</li>
+<li><p>Customize the UEFI to enable the single image Capsule update. Refer to the <a class="reference external" href="https://github.com/NVIDIA/edk2-nvidia/blob/main/Silicon/NVIDIA/Library/FmpDeviceLib/CapsuleUpdateJetson.md#single-image-capsule-update">Single Image Capsule Update</a>
+for more information.</p></li>
+<li><p>Copy the generated Capsule payload in step 2 to the <code class="docutils literal notranslate"><span class="pre">EFI/UpdateCapsule</span></code> directory in the <code class="docutils literal notranslate"><span class="pre">esp</span></code> partition of the active boot media.
+Refer to the step 1 in <a class="reference external" href="#manually-triggering-the-capsule-update">Manually Triggering the Capsule Update</a> for more information.</p></li>
+<li><p>Trigger the single partition image Capsule update. Refer to the <a class="reference external" href="https://github.com/NVIDIA/edk2-nvidia/blob/main/Silicon/NVIDIA/Library/FmpDeviceLib/CapsuleUpdateJetson.md#single-image-capsule-update">Single Image Capsule Update</a>
+for more information.</p>
+<p>Users need to set the <code class="docutils literal notranslate"><span class="pre">FmpCapsuleSinglePartitionChain</span></code> and <code class="docutils literal notranslate"><span class="pre">OsIndications</span></code> variables.</p>
+<ul class="simple">
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">FmpCapsuleSinglePartitionChain</span></code> with the desired boot chain to be updated (0: slot A, 1: slot B).</p></li>
+<li><p>Set the bit2 of the <code class="docutils literal notranslate"><span class="pre">OsIndications</span></code>. Refer to the step 2 in <a class="reference external" href="#manually-triggering-the-capsule-update">Manually Triggering the Capsule Update</a>
+for more information.</p></li>
+</ul>
+<p>The following example triggers <code class="docutils literal notranslate"><span class="pre">A_xusb-fw</span></code> single-image Capsule update to slot B on t26x, current slot is A. Refer to
+<a class="reference external" href="#manually-modifying-boot-slots">Manually Modifying Boot Slots</a> for the command that shows current slot:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd /sys/firmware/efi/efivars/
+$ printf &quot;\x07\x00\x00\x00\x01&quot; &gt; /tmp/var_tmp.bin
+# In case to update chain A, the setting is:
+# $ printf &quot;\x07\x00\x00\x00\x00&quot; &gt; /tmp/var_tmp.bin
+$ sudo dd if=/tmp/var_tmp.bin of=FmpCapsuleSinglePartitionChain-781e084c-a330-417c-b678-38e696380cb9 bs=5;sync
+
+$ printf &quot;\x07\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00&quot; &gt; /tmp/var_tmp.bin
+$ sudo dd if=/tmp/var_tmp.bin of=OsIndications-8be4df61-93ca-11d2-aa0d-00e098032b8c bs=12;sync
+</pre></div>
+</div>
+</li>
+<li><p>Reboot the Jetson device. UEFI will use the single image Capsule payload to update the specified partition.</p></li>
+<li><p>To verify the single partition image Capsule update status, check the value of the <code class="docutils literal notranslate"><span class="pre">/sys/firmware/efi/esrt/entries/entry0/last_attempt_status</span></code> file after system boots up.
+0 means that the verification was successful. For other values, check the error code:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo cat /sys/firmware/efi/esrt/entries/entry0/last_attempt_status
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When single partition image Capsule update is complete, the <code class="docutils literal notranslate"><span class="pre">Capsule</span> <span class="pre">update</span> <span class="pre">status</span></code> in the output of <code class="docutils literal notranslate"><span class="pre">nvbootctrl</span></code> command is not reliable.</p>
+</div>
+</section>
+</section>
+<section id="linux-vendor-firmware-service-lvfs-support">
+<h2>Linux Vendor Firmware Service (LVFS) Support<a class="headerlink" href="#linux-vendor-firmware-service-lvfs-support" title="Link to this heading">#</a></h2>
+<p>The <a class="reference external" href="https://fwupd.org/">Linux Vendor Firmware Service</a> (LVFS) is a secure portal that allows hardware vendors to upload firmware updates.
+This site is used by all major Linux distributions to provide metadata for clients such as <code class="docutils literal notranslate"><span class="pre">fwupdmgr</span></code> and GNOME Software.</p>
+<p>Jetson devices support LVFS, although you must first complete the following steps:</p>
+<ol class="arabic simple">
+<li><p>Use the provided <code class="docutils literal notranslate"><span class="pre">metainfo.xml</span></code> file as a base and their capsule payload (<code class="docutils literal notranslate"><span class="pre">.cap</span></code>) to create a cabinet archive file (<code class="docutils literal notranslate"><span class="pre">.cab</span></code>).</p></li>
+<li><p>Upload the cabinet file to the LVFS website.</p></li>
+<li><p>Connect a Jetson device to the Internet.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">fwupd</span></code> daemon downloads the metadata from the LVFS server.</p></li>
+<li><p>Execute <code class="docutils literal notranslate"><span class="pre">fwupdmgr</span></code> or start the GUI to get the update details and trigger the updates.</p></li>
+</ol>
+<p>The following sections provide more information about using LVFS.</p>
+<section id="lvfs-account-prerequisite">
+<h3>LVFS Account Prerequisite<a class="headerlink" href="#lvfs-account-prerequisite" title="Link to this heading">#</a></h3>
+<p>To upload firmware to LVFS, you must first get an account. Follow the steps provided in <a class="reference external" href="https://lvfs.readthedocs.io/en/latest/apply.html#getting-an-account">Getting an Account</a> on the LVFS website.</p>
+<p>Use the following two tickets as references when applying for an account:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://gitlab.com/fwupd/lvfs-website/-/issues/888">Ticket 888</a></p></li>
+<li><p><a class="reference external" href="https://gitlab.com/fwupd/lvfs-website/-/issues/934">Ticket 934</a></p></li>
+</ul>
+<p>The vendor manager is set when creating an LVFS account. In the future, the vendor manager can create new LVFS accounts.</p>
+<p>A vendor is created initially as untrusted, which means no users can promote firmware to testing or stable. You can still do embargo testing.</p>
+<p>For more information, reach out to LVFS administrators and read the <a class="reference external" href="https://lvfs.readthedocs.io/en/latest/intro.html">LVFS documentation</a>.</p>
+</section>
+<section id="lvfs-metainfo-files">
+<h3>LVFS MetaInfo Files<a class="headerlink" href="#lvfs-metainfo-files" title="Link to this heading">#</a></h3>
+<p>To describe a device and its firmware, the OEM or ODM adds a <code class="docutils literal notranslate"><span class="pre">.metainfo.xml</span></code> file to the firmware archive.
+Metadata in the file is in XML format and uses a subset of the <a class="reference external" href="https://www.freedesktop.org/software/appstream/docs/sect-Quickstart-Addons.html">AppStream component specification</a>.</p>
+<p>The following is an example <code class="docutils literal notranslate"><span class="pre">metainfo.xml</span></code> file for the Jetson AGX Thor developer kit:</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<span class="nt">&lt;component</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;firmware&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;id&gt;</span>com.nvidia.jetson.thor.firmware<span class="nt">&lt;/id&gt;</span>
+<span class="w">  </span><span class="nt">&lt;name&gt;</span>Jetson<span class="w"> </span>Thor<span class="w"> </span>Firmware<span class="nt">&lt;/name&gt;</span>
+<span class="w">  </span><span class="nt">&lt;summary&gt;</span>Firmware<span class="w"> </span>Update<span class="w"> </span>for<span class="w"> </span>the<span class="w"> </span>System<span class="w"> </span>Firmware<span class="nt">&lt;/summary&gt;</span>
+<span class="w">  </span><span class="nt">&lt;description&gt;</span>
+<span class="w">    </span><span class="nt">&lt;p&gt;</span>This<span class="w"> </span>update<span class="w"> </span>improves<span class="w"> </span>the<span class="w"> </span>performance<span class="w"> </span>and<span class="w"> </span>stability<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>device.<span class="nt">&lt;/p&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/description&gt;</span>
+<span class="w">  </span><span class="nt">&lt;developer_name&gt;</span>L4T<span class="nt">&lt;/developer_name&gt;</span>
+<span class="w">  </span><span class="nt">&lt;project_license&gt;</span>Proprietary<span class="nt">&lt;/project_license&gt;</span>
+<span class="w">  </span><span class="nt">&lt;url</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;homepage&quot;</span><span class="nt">&gt;</span>https://developer.nvidia.com<span class="nt">&lt;/url&gt;</span>
+<span class="w">  </span><span class="nt">&lt;metadata_license&gt;</span>CC0-1.0<span class="nt">&lt;/metadata_license&gt;</span>
+<span class="w">  </span><span class="nt">&lt;provides&gt;</span>
+<span class="w">    </span><span class="nt">&lt;firmware</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;flashed&quot;</span><span class="nt">&gt;</span>3c834404-d2d7-4912-8c1c-6e850b5f2824<span class="nt">&lt;/firmware&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/provides&gt;</span>
+<span class="w">  </span><span class="nt">&lt;releases&gt;</span>
+<span class="w">    </span><span class="nt">&lt;release</span><span class="w"> </span><span class="na">urgency=</span><span class="s">&quot;high&quot;</span><span class="w"> </span><span class="na">version=</span><span class="s">&quot;2491136&quot;</span><span class="w"> </span><span class="na">date=</span><span class="s">&quot;2025-08-25&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;description&gt;</span>
+<span class="w">        </span><span class="nt">&lt;p&gt;</span>
+<span class="w">         </span>Support<span class="w"> </span>for<span class="w"> </span>new<span class="w"> </span>reference<span class="w"> </span>power<span class="w"> </span>modes.
+<span class="w">         </span>CVE<span class="w"> </span>and<span class="w"> </span>minor<span class="w"> </span>bug<span class="w"> </span>fixes.
+<span class="w">        </span><span class="nt">&lt;/p&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/description&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/release&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/releases&gt;</span>
+<span class="w">  </span><span class="nt">&lt;requires&gt;</span>
+<span class="w">    </span><span class="nt">&lt;id</span><span class="w"> </span><span class="na">compare=</span><span class="s">&quot;ge&quot;</span><span class="w"> </span><span class="na">version=</span><span class="s">&quot;1.1.3&quot;</span><span class="nt">&gt;</span>org.freedesktop.fwupd<span class="nt">&lt;/id&gt;</span>
+<span class="w">    </span><span class="nt">&lt;hardware&gt;</span>316ce853-58fe-52e8-bb91-c350a68e85b8<span class="nt">&lt;/hardware&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/requires&gt;</span>
+<span class="w">  </span><span class="nt">&lt;custom&gt;</span>
+<span class="w">    </span><span class="nt">&lt;value</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;LVFS::UpdateProtocol&quot;</span><span class="nt">&gt;</span>org.uefi.capsule<span class="nt">&lt;/value&gt;</span>
+<span class="w">    </span><span class="nt">&lt;value</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;LVFS::DeviceIntegrity&quot;</span><span class="nt">&gt;</span>signed<span class="nt">&lt;/value&gt;</span>
+<span class="w">    </span><span class="nt">&lt;value</span><span class="w"> </span><span class="na">key=</span><span class="s">&quot;LVFS::VersionFormat&quot;</span><span class="nt">&gt;</span>dell-bios<span class="nt">&lt;/value&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/custom&gt;</span>
+<span class="w">  </span><span class="nt">&lt;categories&gt;</span>
+<span class="w">    </span><span class="nt">&lt;category&gt;</span>X-Device<span class="nt">&lt;/category&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/categories&gt;</span>
+<span class="nt">&lt;/component&gt;</span>
+</pre></div>
+</div>
+<p>You can customize the <code class="docutils literal notranslate"><span class="pre">metainfo.xml</span></code> file based on the example file. For more information, refer to the LVFS <a class="reference external" href="https://lvfs.readthedocs.io/en/latest/metainfo.html">Metadata</a> documentation.</p>
+</section>
+<section id="generate-a-cabinet-archive">
+<h3>Generate a Cabinet Archive<a class="headerlink" href="#generate-a-cabinet-archive" title="Link to this heading">#</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the <code class="docutils literal notranslate"><span class="pre">gcab</span></code> package is not installed, install it by using the command <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt-get</span> <span class="pre">install</span> <span class="pre">gcab</span></code>.</p>
+</div>
+<p>To generate a cabinet archive (<code class="docutils literal notranslate"><span class="pre">.cab</span></code>) file using the <code class="docutils literal notranslate"><span class="pre">metainfo.xml</span></code> file, run the following commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># Generate capsule payload:
+$ cd ${ToT_BSP}
+$ sudo ./l4t_generate_soc_bup.sh -e t26x_3834_bl_spec t26x
+$ ./generate_capsule/l4t_generate_soc_capsule.sh -i bootloader/payloads_t26x/bl_only_payload -o ./firmware.bin t264
+
+# Generate cabinet archive:
+$ gcab -c -v Jetson_thor.cab &lt;your_path&gt;/firmware.metainfo.xml firmware.bin
+</pre></div>
+</div>
+<p>The cabinet archive file is generated in the current directory.</p>
+</section>
+<section id="upload-the-archive-file-to-lvfs">
+<h3>Upload the Archive file to LVFS<a class="headerlink" href="#upload-the-archive-file-to-lvfs" title="Link to this heading">#</a></h3>
+<p>If your user account has the appropriate permissions, upload the cabinet file for the capsule test and move it to the Embargo remote.</p>
+<figure class="align-default" style="width: 750px">
+<img alt="The Upload New page of the LVFS website, showing the Upload Firmware section with the Embargoed option selected." src="../../_images/UploadLvfsEmbargo.png" />
+</figure>
+<p>The stage of the uploaded cabinet file should be <strong>Embargo</strong>, as shown in the following image:</p>
+<figure class="align-default" style="width: 600px">
+<img alt="The four stages (Private, Embargo, Testing, and Stable) shown on the LVFS website, with Embargo selected." src="../../_images/CurrentInEmbargoRemote.png" />
+</figure>
+</section>
+<section id="embargo-testing">
+<h3>Embargo Testing<a class="headerlink" href="#embargo-testing" title="Link to this heading">#</a></h3>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Vendors should conduct only embargo testing at this stage and must not make the cabinet file public.</p>
+</div>
+<p>To do embargo testing, follow these steps:</p>
+<ol class="arabic">
+<li><p>From the LVFS meta page, download the <code class="docutils literal notranslate"><span class="pre">&lt;VENDOR_NAME&gt;-embargo.conf</span></code> file:</p>
+<figure class="align-default" style="width: 750px">
+<img alt="The LVFS meta page, showing the NVIDIA Embargo section." src="../../_images/DownloadEmbargoConfig.png" />
+</figure>
+<p>The following is an example <code class="docutils literal notranslate"><span class="pre">nvidia-embargo.conf</span></code> file:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="k">[fwupd Remote]</span>
+<span class="na">Enabled</span><span class="o">=</span><span class="s">true</span>
+<span class="na">Title</span><span class="o">=</span><span class="s">Embargoed for NVIDIA</span>
+<span class="na">RefreshInterval</span><span class="o">=</span><span class="s">3600</span>
+<span class="na">MetadataURI</span><span class="o">=</span><span class="s">https://fwupd.org/downloads/firmware-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.xml.gz</span>
+<span class="na">ReportURI</span><span class="o">=</span><span class="s">https://fwupd.org/lvfs/firmware/report</span>
+<span class="na">OrderBefore</span><span class="o">=</span><span class="s">lvfs,fwupd</span>
+<span class="c1"># ↓ MODIFY ↓ Specify the e-mail address you use to log into LVFS</span>
+<span class="na">Username</span><span class="o">=</span>
+<span class="c1"># ↓ MODIFY ↓ Specify a USER TOKEN from https://fwupd.org/lvfs/profile</span>
+<span class="na">Password</span><span class="o">=</span>
+</pre></div>
+</div>
+</li>
+<li><p>Update the credentials (username and token) in the <code class="docutils literal notranslate"><span class="pre">&lt;VENDOR_NAME&gt;-embargo.conf</span></code> file.</p></li>
+<li><p>Follow the instructions in <a class="reference external" href="https://lvfs.readthedocs.io/en/latest/testing.html#end-to-end-testing">End-to-End testing</a>. Copy the <code class="docutils literal notranslate"><span class="pre">&lt;VENDOR_NAME&gt;-embargo.conf</span></code> file to <code class="docutils literal notranslate"><span class="pre">/etc/fwupd/remotes.d/</span></code>.</p></li>
+<li><p>Update the firmware on the Jetson device by running the following commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>fwupdmgr<span class="w"> </span>enable-remote<span class="w"> </span><span class="si">${</span><span class="nv">VENDOR_NAME</span><span class="si">}</span>-embargo<span class="w"> </span>-y
+$<span class="w"> </span>fwupdmgr<span class="w"> </span>refresh<span class="w"> </span>--force
+$<span class="w"> </span>fwupdmgr<span class="w"> </span>get-updates<span class="w"> </span>--force
+$<span class="w"> </span>fwupdmgr<span class="w"> </span>update
+</pre></div>
+</div>
+</li>
+</ol>
+<p>Reboot the Jetson device. After boot up, upload the existing report:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>fwupdmgr<span class="w"> </span>report-history
+</pre></div>
+</div>
+</section>
+<section id="testing-and-stable-remote">
+<h3>Testing and Stable Remote<a class="headerlink" href="#testing-and-stable-remote" title="Link to this heading">#</a></h3>
+<p>After at least five successful reports, contact the LVFS administrators for access to the trusted domain to continue with Testing and Stable remote configuration.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Move stable firmware to Testing and Stable <em>only</em> after completing an end-to-end test with the Embargo remote.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="UEFI.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">UEFI Adaptation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../Kernel.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Kernel</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-b-slot-layout">A/B Slot Layout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-b-system-update">A/B System Update</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#partition-selection">Partition Selection</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bootloader-implementation">Bootloader Implementation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jetson-orin-implementation">Jetson Orin Implementation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jetson-thor-implementation">Jetson Thor Implementation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bootloader-scratch-register">Bootloader Scratch Register</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#for-nvidia-r-jetson-agx-orin-tm-nvidia-r-jetson-orin-tm-nx-and-nvidia-r-jetson-orin-tm-nano">For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson AGX Orin™</span>, <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin™ NX</span>, and <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin™ Nano</span></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#for-nvidia-r-jetson-thor-tm">For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Thor™</span></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#partition-settings">Partition Settings</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bootloader-version-in-qspi-flash">Bootloader Version in QSPI Flash</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#update-bootloader">Update Bootloader</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bootloader-tools">Bootloader Tools</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boot-control">Boot Control</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bootloader-update-payload-generator">Bootloader Update Payload Generator</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#manually-modifying-boot-slots">Manually Modifying Boot Slots</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#to-manually-modify-the-boot-slots">To manually modify the boot slots</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#to-show-the-current-boot-slot">To show the current boot slot</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#to-show-the-slot-status">To show the slot status</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sample-boot-log">Sample Boot Log</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson AGX Orin™</span>, <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin™ NX</span>, and <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Orin™ Nano</span></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">For <span class="html">NVIDIA<sup><small>®</small></sup></span> <span class="html">Jetson Thor™</span></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-the-bootloader-update-payload-bup">Generating the Bootloader Update Payload (BUP)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-a-single-spec-bup">Generating a Single-Spec BUP</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-a-specified-partition-bup">Generating a Specified Partition BUP</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-a-multi-spec-bup">Generating a Multi-Spec BUP</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#location-of-generated-bup-files">Location of Generated BUP Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#to-customize-the-bup">To Customize the BUP</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-the-capsule-update-payload">Generating the Capsule Update Payload</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-a-capsule-payload">Generating a Capsule Payload</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-fwupdtool-to-trigger-the-capsule-update">Use the <code class="docutils literal notranslate"><span class="pre">fwupdtool</span></code> to Trigger the Capsule Update</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-the-helper-script-to-trigger-the-capsule-update">Use the Helper Script to Trigger the Capsule Update</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#manually-trigger-the-capsule-update">Manually Trigger the Capsule Update</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#manually-sync-bootloader-a-b-slots-with-the-capsule-update">Manually Sync Bootloader A/B Slots with the Capsule Update</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#manually-triggering-the-single-partition-image-capsule-update">Manually Triggering the Single Partition Image Capsule Update</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linux-vendor-firmware-service-lvfs-support">Linux Vendor Firmware Service (LVFS) Support</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lvfs-account-prerequisite">LVFS Account Prerequisite</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lvfs-metainfo-files">LVFS MetaInfo Files</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generate-a-cabinet-archive">Generate a Cabinet Archive</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#upload-the-archive-file-to-lvfs">Upload the Archive file to LVFS</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#embargo-testing">Embargo Testing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#testing-and-stable-remote">Testing and Stable Remote</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  <noscript><img src="https://docs.nvidia.com/akam/13/pixel_57202a6?a=dD03NWFlNmJkZDI0NDg4NGRkZTNmMTliODlkMmJmMjM5MTY1YTAyYTJkJmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+</html>

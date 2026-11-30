@@ -1,0 +1,1195 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>EKB: Encrypted Key Blob &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../../_static/modal-table.js"></script>
+    <script src="../../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/Security/OpTee/Ekb';</script>
+    <script src="../../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Sample Applications" href="SampleApplications.html" />
+    <link rel="prev" title="Trusted Application and Client Application Development" href="TaCaDevelopment.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../CameraDevelopment.html">Camera Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../CameraDevelopment/CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPLFramework.html">SIPL Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../Security.html">Security</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../Security.html" class="nav-link">Security</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../OpTee.html" class="nav-link">OP-TEE: Open Portable Trusted Execution Environment</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">EKB: Encrypted Key Blob</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="ekb-encrypted-key-blob">
+<span id="sd-security-optee-ekb-overview"></span><span id="optee-ekb-encrypted-key-blob"></span><h1>EKB: Encrypted Key Blob<a class="headerlink" href="#ekb-encrypted-key-blob" title="Link to this heading">#</a></h1>
+<p>Different security functions often need different types of keys to encrypt, decrypt, authenticate, and verify data. These keys are usually confidential and sensitive, and compromising them would have serious consequences. As a complement to fuses, the Encrypted Key Blob (EKB) provides additional storage for security keys and data. Its usage is completely defined by the user, making it flexible and scalable.</p>
+<p>The EKB is encrypted by the EKB Encryption Key (<code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code>) and authenticated by the EKB Authentication Key (<code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code>), both of which are derived from a hardware-backed key (<code class="docutils literal notranslate"><span class="pre">EKB</span> <span class="pre">Fuse</span> <span class="pre">Key</span></code>). The EKB content is visible in plaintext only to the secure world. Although the EKB is designed to store user keys, you can also use it to save any sensitive data.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The EKB can be updated only through OTA, not at runtime.</p>
+</div>
+<p>An EKB binary is often named <code class="docutils literal notranslate"><span class="pre">eks_&lt;version&gt;.img</span></code>, which is the filename of the EKB binary flashed to the EKS partition by default. For example, the EKB binary for the Jetson Orin series is <code class="docutils literal notranslate"><span class="pre">eks_t234.img</span></code> and for the Jetson Thor series is <code class="docutils literal notranslate"><span class="pre">eks_t264.img</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Currently, the version of <code class="docutils literal notranslate"><span class="pre">eks_t234.img</span></code> is V2.0; the version of <code class="docutils literal notranslate"><span class="pre">eks_t264.img</span></code> is V2.1.</p>
+</div>
+<section id="terminology">
+<span id="sd-security-optee-ekb-terminology"></span><h2>Terminology<a class="headerlink" href="#terminology" title="Link to this heading">#</a></h2>
+<p>This section defines terms used throughout the EKB documentation. For the key derivation formulas that produce these keys, see <a class="reference internal" href="#sd-security-optee-ekb-keyhierarchy"><span class="std std-ref">Key Hierarchy and Derivation</span></a>.</p>
+<section id="ekb-fuse-key">
+<h3>EKB Fuse Key<a class="headerlink" href="#ekb-fuse-key" title="Link to this heading">#</a></h3>
+<p>An AES key that is burned into a fuse. This key is not visible to software.</p>
+<p>For the Jetson Orin series, OP-TEE uses the EKB fuse key during boot through the SE to derive <code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code>. The EKB fuse key has 256 bits and can be burned into the <code class="docutils literal notranslate"><span class="pre">OEM_K1</span></code> fuse or the <code class="docutils literal notranslate"><span class="pre">OEM_K2</span></code> fuse. We recommend that you use the <code class="docutils literal notranslate"><span class="pre">OEM_K1</span></code> fuse as the EKB fuse key.</p>
+<p>For the Jetson Thor series, <code class="docutils literal notranslate"><span class="pre">PSC-BL1</span></code> uses the EKB fuse key during early boot through the PSC SE to derive <code class="docutils literal notranslate"><span class="pre">TZ_RK</span></code>. The EKB fuse key has 256 bits and is burned into the <code class="docutils literal notranslate"><span class="pre">PSC_OEM_KDK1</span></code> fuse.</p>
+</section>
+<section id="key-distribution-system-kds">
+<h3>Key Distribution System (KDS)<a class="headerlink" href="#key-distribution-system-kds" title="Link to this heading">#</a></h3>
+<p>On the Jetson Thor series, KDS provides a secure and fast way to transfer keys across multiple endpoints in chip without exposing them to software.</p>
+<p>During the early boot, <code class="docutils literal notranslate"><span class="pre">PSC-BL1</span></code> derives the TZ root key from the EKB fuse key and moves it to KDS. OP-TEE or MB2 can then move the key from KDS to the SE keyslot to derive the usage root keys from the keyslots.</p>
+</section>
+<section id="keyslot">
+<h3>Keyslot<a class="headerlink" href="#keyslot" title="Link to this heading">#</a></h3>
+<p>A secure storage area in the Jetson Security Engine (SE) that protects secure keys from unauthorized reading and writing.</p>
+<p>For the Jetson AGX Orin series, the Jetson Orin NX series, and the Jetson Orin Nano series, during the early boot <code class="docutils literal notranslate"><span class="pre">PSC-BL1</span></code> loads the secure keys from fuse storage to the keyslots so that OP-TEE can later use the SE to derive the keys from the keyslots.</p>
+</section>
+<section id="tz-root-key-tz-rk">
+<h3>TZ Root Key (TZ_RK)<a class="headerlink" href="#tz-root-key-tz-rk" title="Link to this heading">#</a></h3>
+<p>The TZ root key is a 256-bit AES key that is derived from the <code class="docutils literal notranslate"><span class="pre">PSC_OEM_KDK1</span></code> fuse (Jetson Thor series only).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">TZ_RK</span></code> is the root key of many usage root keys, such as <code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code> and <code class="docutils literal notranslate"><span class="pre">HUK_RK</span></code>. Do <em>not</em> use this key directly; use it to derive usage root keys, then use the derived usage root keys to derive usage keys to encrypt and authenticate data.</p>
+</div>
+</section>
+<section id="ekb-root-key-ekb-rk">
+<h3>EKB Root Key (EKB_RK)<a class="headerlink" href="#ekb-root-key-ekb-rk" title="Link to this heading">#</a></h3>
+<p>The EKB root key is derived from the EKB fuse key.</p>
+<ul class="simple">
+<li><p>For the Jetson Orin series, <code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code> is a 128-bit AES key derived from <code class="docutils literal notranslate"><span class="pre">OEM_K1</span></code> or <code class="docutils literal notranslate"><span class="pre">OEM_K2</span></code>.</p></li>
+<li><p>For the Jetson Thor series, <code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code> is a 256-bit AES key derived from <code class="docutils literal notranslate"><span class="pre">TZ_RK</span></code>.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Do <em>not</em> use this key directly; use it to derive keys, then use the derived keys to encrypt and authenticate data.</p>
+</div>
+</section>
+<section id="ekb-encryption-key-ekb-ek">
+<h3>EKB Encryption Key (EKB_EK)<a class="headerlink" href="#ekb-encryption-key-ekb-ek" title="Link to this heading">#</a></h3>
+<p>The EKB encryption key encrypts and decrypts the EKB. <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> is a 128-bit (Jetson Orin series) or 256-bit (Jetson Thor series) AES key derived from <code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code>.</p>
+</section>
+<section id="ekb-authentication-key-ekb-ak">
+<h3>EKB Authentication Key (EKB_AK)<a class="headerlink" href="#ekb-authentication-key-ekb-ak" title="Link to this heading">#</a></h3>
+<p>The EKB authentication key authenticates EKB content. <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> is a 128-bit (Jetson Orin series) or 256-bit (Jetson Thor series) AES key derived from <code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We strongly recommend that you use the same KDF as OP-TEE to generate different keys for different purposes. For example, use <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> to encrypt and decrypt EKB content and use <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> to authenticate EKB content.</p>
+</div>
+</section>
+<section id="se">
+<h3>SE<a class="headerlink" href="#se" title="Link to this heading">#</a></h3>
+<p>SE is an abbreviation of the Jetson Security Engine.</p>
+</section>
+<section id="mb2">
+<h3>MB2<a class="headerlink" href="#mb2" title="Link to this heading">#</a></h3>
+<p>MB2 is the bootloader stage that passes the EKB to OP-TEE. The boot flow executes MB2 before OP-TEE is initialized.</p>
+</section>
+</section>
+<section id="key-hierarchy-and-derivation">
+<span id="sd-security-optee-ekb-keyhierarchy"></span><h2>Key Hierarchy and Derivation<a class="headerlink" href="#key-hierarchy-and-derivation" title="Link to this heading">#</a></h2>
+<p>This section defines the key derivation functions (KDFs) that produce <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> and <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> from the EKB fuse key. The procedures in <a class="reference internal" href="#sd-security-optee-ekb-ekbgeneration"><span class="std std-ref">EKB Generation</span></a> and <a class="reference internal" href="#sd-security-optee-ekb-extraction"><span class="std std-ref">EKB Extraction</span></a> both reference these formulas.</p>
+<section id="jetson-orin-series">
+<h3>Jetson Orin Series<a class="headerlink" href="#jetson-orin-series" title="Link to this heading">#</a></h3>
+<p>Pseudocode for the NIST-SP-800-108 AES-CMAC algorithm:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>NIST-SP-800-108(KI, KO, L, context_string, label_string) {
+    uint8_t count = 0x01;
+    for (count=0x01; count&lt;=L/128; count++) {
+        AES-128-CMAC(key=KI, count || label_string || 0x00 || context_string || BE32(L), output=&amp;KO[count*128]);
+    }
+}
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">KI</span></code> is a 128-bit input key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KO</span></code> is an output key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">L</span></code> is a multiple of 128, the bit length of KO.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">context_string</span></code> and <code class="docutils literal notranslate"><span class="pre">label_string</span></code> have the values shown in the next table.</p></li>
+</ul>
+<p>The following are the derivation parameters required to derive <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> and <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> from <code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parent key</p></th>
+<th class="head"><p>Derived Key</p></th>
+<th class="head"><p>context_string</p></th>
+<th class="head"><p>label_string</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code></p></td>
+<td><p>“ekb”</p></td>
+<td><p>“encryption”</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code></p></td>
+<td><p>“ekb”</p></td>
+<td><p>“authentication”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="jetson-thor-series">
+<h3>Jetson Thor Series<a class="headerlink" href="#jetson-thor-series" title="Link to this heading">#</a></h3>
+<p>Pseudocode for the NIST-SP-800-108 HMAC-SHA256 algorithm:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>NIST-SP-800-108(KI, KO, L, context_string, label_string) {
+    uint32_t count = 0x00000001;
+    for (count=0x01; count&lt;=L/256; count++) {
+        HMAC-SHA256(key=KI, BE32(count) || label_string || 0x00 || context_string || BE32(L), output=&amp;KO[count*256]);
+    }
+}
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">KI</span></code> is a 256-bit input key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KO</span></code> is an output key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">L</span></code> is a multiple of 128, the bit length of KO.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">context_string</span></code> and <code class="docutils literal notranslate"><span class="pre">label_string</span></code> have the values shown in the next table.</p></li>
+</ul>
+<p>The following are the derivation parameters required to derive <code class="docutils literal notranslate"><span class="pre">STATIC_RT_KDK1</span></code>, <code class="docutils literal notranslate"><span class="pre">TZ_RK</span></code>, <code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code>, <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code>, and <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> from <code class="docutils literal notranslate"><span class="pre">PSC_OEM_KDK1</span></code>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parent key</p></th>
+<th class="head"><p>Derived Key</p></th>
+<th class="head"><p>label_string</p></th>
+<th class="head"><p>context_string</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PSC_OEM_KDK1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STATIC_RT_KDK1</span></code></p></td>
+<td><p>“STATIC_RT”</p></td>
+<td><p>0x00</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">STATIC_RT_KDK1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TZ_RK</span></code></p></td>
+<td><p>“STATIC_RT_TZ”</p></td>
+<td><p>0x00</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TZ_RK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code></p></td>
+<td><p>“ekb”</p></td>
+<td><p>“root”</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code></p></td>
+<td><p>“ekb”</p></td>
+<td><p>“encryption”</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code></p></td>
+<td><p>“ekb”</p></td>
+<td><p>“authentication”</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The following diagram illustrates the key hierarchy:</p>
+<figure class="align-default" style="width: 640px">
+<img alt="TZ key hierarchy" src="../../../_images/TZKeyHierarchy.svg" />
+</figure>
+</section>
+</section>
+<section id="ekb-format">
+<span id="sd-security-optee-ekb-format"></span><h2>EKB Format<a class="headerlink" href="#ekb-format" title="Link to this heading">#</a></h2>
+<p>The EKB format is designed to be as generic as possible, giving you full control of the actual key blob structure. The following is the EKB layout:</p>
+<figure class="align-default" style="width: 640px">
+<img alt="EKB format" src="../../../_images/EkbLayout.svg" />
+</figure>
+<section id="ekb-header">
+<h3>EKB Header<a class="headerlink" href="#ekb-header" title="Link to this heading">#</a></h3>
+<p>The EKB header contains <code class="docutils literal notranslate"><span class="pre">Header</span></code> (which includes <code class="docutils literal notranslate"><span class="pre">EKB_size</span></code>, <code class="docutils literal notranslate"><span class="pre">Magic</span></code>, <code class="docutils literal notranslate"><span class="pre">Major</span></code>, and <code class="docutils literal notranslate"><span class="pre">Minor</span></code>), <code class="docutils literal notranslate"><span class="pre">FV</span></code> (Jetson Orin series only) or <code class="docutils literal notranslate"><span class="pre">Reserved</span></code> (Jetson Thor series only), and <code class="docutils literal notranslate"><span class="pre">MAC</span></code>. The EKB header is consumed and parsed by OP-TEE. It must match the following layout:</p>
+<figure class="align-default" style="width: 640px">
+<img alt="EKB header" src="../../../_images/EkbHeader.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">EKB_size</span></code> is the length of the EKB binary starting from the <code class="docutils literal notranslate"><span class="pre">Magic</span></code> field. <code class="docutils literal notranslate"><span class="pre">EKB_size</span></code> is four bytes long, in little endian format. Its value must be 4 less than the length of the EKB binary in bytes.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Magic</span></code> is eight bytes long, and must contain the exact string <code class="docutils literal notranslate"><span class="pre">&quot;NVEKBP\0\0&quot;</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Major</span></code> is two bytes long and contains the current major version, which is 2.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Minor</span></code> is two bytes long and contains the current minor version, which is 0 for the Jetson Orin series or 1 for the Jetson Thor series.</p>
+<p><code class="docutils literal notranslate"><span class="pre">FV</span></code> is a fixed vector that has a fixed 16-byte value. For the Jetson Orin series, it is also used for the <code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code> key derivation. It can be generated with a random number generator. We recommend using <code class="docutils literal notranslate"><span class="pre">/dev/random</span></code> or <code class="docutils literal notranslate"><span class="pre">/dev/urandom</span></code>. The following command generates a 16-byte random number and saves it in hexadecimal form:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl rand -rand /dev/urandom -hex 16 &gt; fv_hex_file
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Reserved</span></code> is a reserved field in EKB version 2.1 (Jetson Thor series only).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>EKB version</p></th>
+<th class="head"><p>FV</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1.0</p></td>
+<td><p>A hardcoded 16-byte value.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2.0</p></td>
+<td><p>A random generated 16-byte value.</p></td>
+</tr>
+<tr class="row-even"><td><p>2.1</p></td>
+<td><p>A reserved field.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MAC</span></code> is a message authentication code, used to authenticate the data from content header to the end. It is generated by the AES-CMAC algorithm using <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code>.</p>
+</section>
+<section id="ekb-content-header">
+<h3>EKB Content Header<a class="headerlink" href="#ekb-content-header" title="Link to this heading">#</a></h3>
+<p>The EKB content header contains <code class="docutils literal notranslate"><span class="pre">Content_header</span></code> (this data includes <code class="docutils literal notranslate"><span class="pre">Content_size</span></code>, <code class="docutils literal notranslate"><span class="pre">Content_magic</span></code>, and <code class="docutils literal notranslate"><span class="pre">Reserved</span></code>) and <code class="docutils literal notranslate"><span class="pre">IV</span></code>. The EKB content header information is parsed by OP-TEE. It must match the following layout:</p>
+<figure class="align-default" style="width: 640px">
+<img alt="EKB content header" src="../../../_images/EkbContentHeader.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">Content_size</span></code> is the length of the encrypted EKB key data starting after the <code class="docutils literal notranslate"><span class="pre">IV</span></code> field. <code class="docutils literal notranslate"><span class="pre">Content_Size</span></code> is four bytes long and is in little endian format.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Content_magic</span></code> is four bytes long and must contain the exact string <code class="docutils literal notranslate"><span class="pre">&quot;EEKB&quot;</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Reserved</span></code> is an 8-byte field reserved for future use. Its default value is zero.</p>
+<p><code class="docutils literal notranslate"><span class="pre">IV</span></code> is 16 bytes long and is used to encrypt and decrypt the EKB key data with <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code>. IV can be generated with a random number generator. We recommend using <code class="docutils literal notranslate"><span class="pre">/dev/random</span></code> or <code class="docutils literal notranslate"><span class="pre">/dev/urandom</span></code>. The following command generates a 16-byte random number and saves it in hexadecimal form:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl rand -rand /dev/urandom -hex 16 &gt; iv_hex_file
+</pre></div>
+</div>
+</section>
+<section id="ekb-key-format">
+<h3>EKB Key Format<a class="headerlink" href="#ekb-key-format" title="Link to this heading">#</a></h3>
+<p>The EKB content can contain any number of keys or similar data and is ended by an <code class="docutils literal notranslate"><span class="pre">End_tag1</span></code> (0000) and an <code class="docutils literal notranslate"><span class="pre">End_tag2</span></code> (0000). The EKB content format is as follows:</p>
+<figure class="align-default" style="width: 640px">
+<img alt="EKB key format" src="../../../_images/EkbKeyFormat.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">Key_tag</span></code> is the type of data stored in the EKB. <code class="docutils literal notranslate"><span class="pre">Key_tag</span></code> is four bytes long and is in little endian format.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Key_len</span></code> is four bytes long and indicates the length of the data that follows.</p>
+<p><code class="docutils literal notranslate"><span class="pre">Key</span></code> is the data content of the tag. The data content length is indicated by <code class="docutils literal notranslate"><span class="pre">Key_len</span></code>.</p>
+<p>You can add additional keys or data to the EKB by adding key or data that conform to the EKB key format (<code class="docutils literal notranslate"><span class="pre">Key_tag</span></code>, <code class="docutils literal notranslate"><span class="pre">Key_len</span></code>, <code class="docutils literal notranslate"><span class="pre">Key</span></code>) and extending the script (see <a class="reference internal" href="#sd-security-optee-ekb-toolforekbgeneration"><span class="std std-ref">Tool for EKB Generation</span></a>) to support additional keys.</p>
+</section>
+</section>
+<section id="ekb-binary-size-restrictions">
+<h2>EKB Binary Size Restrictions<a class="headerlink" href="#ekb-binary-size-restrictions" title="Link to this heading">#</a></h2>
+<p>For security reasons, an EKB binary must be at least 1024 bytes long, and it must not exceed the EKS partition size. If the size of an EKB binary is not in this range, flashing fails.</p>
+<p>If you have very little EKB content, the EKB generation tool pads the EKB binary to a length of at least 1024 bytes. The <code class="docutils literal notranslate"><span class="pre">jetson-user-key</span></code> PTA in OP-TEE decrypts the entire binary and then discards the padding.</p>
+</section>
+<section id="ekb-generation">
+<span id="sd-security-optee-ekb-ekbgeneration"></span><h2>EKB Generation<a class="headerlink" href="#ekb-generation" title="Link to this heading">#</a></h2>
+<p>The sample EKB layout is intended to help you design a sufficiently secure mechanism to protect private data in the EKB. It stores user-defined keys in the EKB. As shown in <a class="reference internal" href="#sd-security-optee-ekb-format"><span class="std std-ref">EKB Format</span></a>, you can extend EKB content, for example, by adding EKB keys in the EKB key format for multiple keys.</p>
+<p>NVIDIA recommends that you use the EKB layout described in <a class="reference internal" href="#sd-security-optee-ekb-format"><span class="std std-ref">EKB Format</span></a>. However, you can always replace it with a customized layout.</p>
+<p>The EKB generation process is as follows:</p>
+<ol class="arabic">
+<li><p>Define a format for the EKB content and generate the EKB content in plaintext.</p></li>
+<li><p>Generate a symmetric key as an EKB fuse key. For both the Jetson Orin series and the Jetson Thor series, the key size is 256 bits.</p></li>
+<li><p>Burn the EKB fuse key into the device’s fuse.</p>
+<ul class="simple">
+<li><p>For the Jetson Orin series, the fuse is <code class="docutils literal notranslate"><span class="pre">OEM_K1</span></code> or <code class="docutils literal notranslate"><span class="pre">OEM_K2</span></code>. We recommend using <code class="docutils literal notranslate"><span class="pre">OEM_K1</span></code>.</p></li>
+<li><p>For the Jetson Thor series, the fuse is <code class="docutils literal notranslate"><span class="pre">PSC_OEM_KDK1</span></code>.</p></li>
+</ul>
+<p>For more information about the fuses, see the <a class="reference external" href="https://developer.nvidia.com/embedded/downloads#?search=fuse%20specification">Fuse Specification Application Note</a> for your Jetson device.</p>
+</li>
+<li><p>Generate a random FV and save it to the <code class="docutils literal notranslate"><span class="pre">FV</span></code> field in the EKB header (Jetson Orin series only).</p></li>
+<li><p>Derive <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> and <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code>.</p>
+<ul>
+<li><p>For the Jetson Orin series, first compute <code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code> using AES ECB encryption:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">EKB_RK</span></code> = AES-128-ECB(<code class="docutils literal notranslate"><span class="pre">FV</span></code>, EKB fuse key)</p>
+</div></blockquote>
+</li>
+<li><p>Then derive <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> and <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> according to the formulas in <a class="reference internal" href="#sd-security-optee-ekb-keyhierarchy"><span class="std std-ref">Key Hierarchy and Derivation</span></a>.</p></li>
+</ul>
+</li>
+<li><p>Generate a random IV and save it in the <code class="docutils literal notranslate"><span class="pre">IV</span></code> field of the EKB content header. Encrypt <code class="docutils literal notranslate"><span class="pre">Content</span> <span class="pre">(plaintext)</span></code> with <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> and <code class="docutils literal notranslate"><span class="pre">IV</span></code>:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">Content</span> <span class="pre">(ciphertext)</span></code> = AES-CBC(<code class="docutils literal notranslate"><span class="pre">IV</span></code>, <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code>, <code class="docutils literal notranslate"><span class="pre">Content</span> <span class="pre">(plaintext)</span></code>)</p>
+</div></blockquote>
+</li>
+<li><p>Concatenate <code class="docutils literal notranslate"><span class="pre">Content_header</span></code>, <code class="docutils literal notranslate"><span class="pre">IV</span></code>, and <code class="docutils literal notranslate"><span class="pre">Content</span> <span class="pre">(ciphertext)</span></code>:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">EKB_content</span></code> = <code class="docutils literal notranslate"><span class="pre">Content_header</span></code> + <code class="docutils literal notranslate"><span class="pre">IV</span></code> + <code class="docutils literal notranslate"><span class="pre">Content</span> <span class="pre">(ciphertext)</span></code></p>
+</div></blockquote>
+</li>
+<li><p>Calculate the MAC of <code class="docutils literal notranslate"><span class="pre">EKB_content</span></code> with <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> and save it to the <code class="docutils literal notranslate"><span class="pre">MAC</span></code> field of <code class="docutils literal notranslate"><span class="pre">EKB_header</span></code>:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">MAC</span></code> = AES-CMAC(key = <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code>, <code class="docutils literal notranslate"><span class="pre">EKB_content</span></code>)</p>
+</div></blockquote>
+</li>
+<li><p>Concatenate <code class="docutils literal notranslate"><span class="pre">EKB_header</span></code> and <code class="docutils literal notranslate"><span class="pre">EKB_content</span></code> as described in <a class="reference internal" href="#sd-security-optee-ekb-format"><span class="std std-ref">EKB Format</span></a>. The resulting file is a fully generated EKB binary:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">EKB</span></code> = <code class="docutils literal notranslate"><span class="pre">EKB_header</span></code> + <code class="docutils literal notranslate"><span class="pre">EKB_content</span></code></p>
+</div></blockquote>
+</li>
+<li><p>Flash the EKB binary to the Jetson device’s EKS partition.</p></li>
+</ol>
+<p>The following flow diagram illustrates the EKB generation process for the Jetson Orin series:</p>
+<figure class="align-default" style="width: 640px">
+<img alt="Orin EKB generation" src="../../../_images/OrinEkbGeneration.svg" />
+</figure>
+<p>The following flow diagram illustrates the EKB generation process for the Jetson Thor series:</p>
+<figure class="align-default" style="width: 640px">
+<img alt="Thor EKB generation" src="../../../_images/ThorEkbGeneration.svg" />
+</figure>
+<section id="tool-for-ekb-generation">
+<span id="sd-security-optee-ekb-toolforekbgeneration"></span><h3>Tool for EKB Generation<a class="headerlink" href="#tool-for-ekb-generation" title="Link to this heading">#</a></h3>
+<p>Before you generate the EKB with your own EKB fuse key, ensure that the key is burned into the corresponding fuse.</p>
+<p>You can generate user-defined keys separately by running the <code class="docutils literal notranslate"><span class="pre">openssl</span></code> tool from the command line and store them in different files.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The current JetPack release supports EKB version 2.0 for the Jetson Orin series and EKB version 2.1 for the Jetson Thor series. The extraction in the <code class="docutils literal notranslate"><span class="pre">jetson-user-key</span></code> PTA for the Jetson Orin series is backward compatible; it still supports EKB version 1. The extraction in the <code class="docutils literal notranslate"><span class="pre">jetson-user-key</span></code> PTA for the Jetson Thor series is <em>not</em> backward compatible because the EKB fuse key has changed.</p>
+</div>
+<p>The following example shows how to run the EKB generation tool for the Jetson Orin series and Jetson Thor series:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ python3 gen_ekb.py -chip t234 \
+                     -oem_k1_key &lt;oem_k1.key&gt; \
+                     -in_sym_key &lt;sym_t234.key&gt; \
+                     -in_sym_key2 &lt;sym2_t234.key&gt; \
+                     -in_auth_key &lt;auth_t234.key&gt; \
+                     -in_hw_key &lt;hwkey_t234.key&gt; \
+                     -out &lt;eks_t234.img&gt;
+
+$ python3 gen_ekb.py -chip t264 \
+                     -oem_kdk1_key &lt;oem_kdk1.key&gt; \
+                     -in_sym_key &lt;sym_t264.key&gt; \
+                     -in_sym_key2 &lt;sym2_t264.key&gt; \
+                     -in_auth_key &lt;auth_t264.key&gt; \
+                     -in_hw_key &lt;hwkey_t264.key&gt; \
+                     -out &lt;eks_t264.img&gt;
+</pre></div>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;oem_k1.key&gt;</span></code> is the key that is stored in the <code class="docutils literal notranslate"><span class="pre">OEM_K1</span></code> fuse (Jetson Orin series only).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;oem_kdk1.key&gt;</span></code> is the key that is stored in the <code class="docutils literal notranslate"><span class="pre">PSC_OEM_KDK1</span></code> fuse (Jetson Thor series only).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;sym_t234.key&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;sym_t264.key&gt;</span></code> are the UEFI payload encryption keys.</p>
+<p>In the current L4T reference implementation, this is the UEFI payload encryption key provided by the <code class="docutils literal notranslate"><span class="pre">--uefi-enc</span></code> option in the flash command. (For more information, refer to <a class="reference internal" href="../SecureBoot/UefiPayloadEncryption.html#sd-security-secureboot-uefipayloadencryption-preparetheuserencryptionkey"><span class="std std-ref">Prepare the User Key</span></a> in the topic <a class="reference internal" href="../SecureBoot.html#sd-security-secureboot"><span class="std std-ref">Secure Boot</span></a>.)</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The UEFI payload encryption is currently not supported in the Jetson AGX Thor series.</p>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;sym2_t234.key&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;sym2_t264.key&gt;</span></code> are the disk encryption keys.</p>
+<p>The disk encryption key is the source key for generation of the LUKS key in the disk-encryption reference implementation.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;auth_t234.key&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;auth_t264.key&gt;</span></code> are the UEFI variable authentication keys.</p>
+<p>In the current L4T reference implementation, this is the <a class="reference internal" href="../SecureBoot/UefiVariableProtection.html#sd-security-secureboot-uefivariableprotection"><span class="std std-ref">UEFI Variable Protection</span></a> key. The authentication key is saved in the EKB and used by OP-TEE.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;hwkey_t234.key&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;hwkey_t264.key&gt;</span></code> are the sample keys for <code class="docutils literal notranslate"><span class="pre">hwkey-agent</span></code>.</p>
+<p>This example uses the key for data encryption and decryption.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;eks_t234.img&gt;</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;eks_t264.img&gt;</span></code> is the respective output image file, intended to be flashed into the EKS partition of the device.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul>
+<li><p>For both the Jetson Orin series and the Jetson Thor series, you can copy and substitute <code class="docutils literal notranslate"><span class="pre">&lt;Linux_for_Tegra&gt;/bootloader/eks_&lt;version&gt;.img</span></code> with the EKS image you create. As described in <a class="reference internal" href="#sd-security-optee-ekb-ekbgeneration"><span class="std std-ref">EKB Generation</span></a>, the EKS image is encrypted and signed by the <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> and <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> keys derived from the EKB fuse key (<code class="docutils literal notranslate"><span class="pre">OEM_K1</span></code> for the Jetson Orin series and <code class="docutils literal notranslate"><span class="pre">PSC_OEM_KDK1</span></code> for the Jetson Thor series).</p>
+<p>To test the EKS feature on a board where the EKB fuse key has not been burned, OP-TEE uses a pre-defined hard-coded key instead of a fuse key. However, after the <code class="docutils literal notranslate"><span class="pre">OemKeyValid</span></code> bit of the <code class="docutils literal notranslate"><span class="pre">BootSecurityInfo</span></code> fuse or the <code class="docutils literal notranslate"><span class="pre">SecurityMode</span></code> fuse is burned (ensure that the fuse key is burned before the <code class="docutils literal notranslate"><span class="pre">SecurityMode</span></code> fuse is burned), the EKS image must be created with <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> as the signing key and <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> as the encryption key. Refer to <code class="docutils literal notranslate"><span class="pre">example.sh</span></code>, which is the script in the OP-TEE source package that generates the default EKS image with the test key.</p>
+</li>
+<li><p>To update the EKS image in the EKS partitions with Capsule update, refer to <a class="reference internal" href="../../Bootloader/UpdateAndRedundancy.html#sd-bootloader-updateandredundancy-tocustomizethebup"><span class="std std-ref">To Customize the BUP</span></a>.</p></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="ekb-extraction">
+<span id="sd-security-optee-ekb-extraction"></span><h2>EKB Extraction<a class="headerlink" href="#ekb-extraction" title="Link to this heading">#</a></h2>
+<p>EKB extraction is the reverse of EKB generation. During boot, the <code class="docutils literal notranslate"><span class="pre">jetson-user-key</span></code> PTA in OP-TEE (see <a class="reference internal" href="SampleApplications.html#sd-security-optee-sampleapps-jetsonuserkeypta"><span class="std std-ref">Jetson User Key PTA</span></a>) performs the following steps:</p>
+<ol class="arabic">
+<li><p>PSC prepares <code class="docutils literal notranslate"><span class="pre">TZ_RK</span></code> (Jetson Thor series only) or <code class="docutils literal notranslate"><span class="pre">OEM_K1</span></code> (Jetson Orin series only) for OP-TEE.</p></li>
+<li><p>Derive <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> and <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> according to the formulas in <a class="reference internal" href="#sd-security-optee-ekb-keyhierarchy"><span class="std std-ref">Key Hierarchy and Derivation</span></a>.</p></li>
+<li><p>Authenticate <code class="docutils literal notranslate"><span class="pre">EKB_content</span></code> with <code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code> and the <code class="docutils literal notranslate"><span class="pre">MAC</span></code> stored in the EKS image:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">MAC</span></code> = AES-CMAC(<code class="docutils literal notranslate"><span class="pre">EKB_AK</span></code>, <code class="docutils literal notranslate"><span class="pre">EKB_content</span></code>)</p>
+</div></blockquote>
+</li>
+<li><p>If authentication succeeds, decrypt <code class="docutils literal notranslate"><span class="pre">EKB_content</span></code> with <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code> and <code class="docutils literal notranslate"><span class="pre">IV</span></code> from <code class="docutils literal notranslate"><span class="pre">EKB_content_header</span></code> to obtain plaintext:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">Content</span> <span class="pre">(plaintext)</span></code> = AES-CBC(<code class="docutils literal notranslate"><span class="pre">IV</span></code>, <code class="docutils literal notranslate"><span class="pre">EKB_EK</span></code>, <code class="docutils literal notranslate"><span class="pre">Content</span> <span class="pre">(ciphertext)</span></code>)</p>
+</div></blockquote>
+</li>
+<li><p>Extract user keys in EKB key format from <code class="docutils literal notranslate"><span class="pre">Content</span> <span class="pre">(plaintext)</span></code>, store the keys in a linked list, and use them as needed within the PTA.</p></li>
+</ol>
+<p>The following flow diagram illustrates the EKB extraction process for the Jetson Thor series:</p>
+<figure class="align-default" style="width: 640px">
+<img alt="Thor EKB extraction" src="../../../_images/ThorEkbExtraction.svg" />
+</figure>
+<p>The following flow diagram illustrates the EKB extraction process for the Jetson Orin series:</p>
+<figure class="align-default" style="width: 640px">
+<img alt="Orin EKB extraction" src="../../../_images/OrinEkbExtraction.svg" />
+</figure>
+<section id="ekb-extraction-sample">
+<h3>EKB Extraction Sample<a class="headerlink" href="#ekb-extraction-sample" title="Link to this heading">#</a></h3>
+<p>For an example of how to perform EKB extraction, see the source code of the <code class="docutils literal notranslate"><span class="pre">jetson-user-key</span></code> PTA in OP-TEE.</p>
+</section>
+</section>
+<section id="se-keyslot-clearing">
+<span id="sd-security-optee-ekb-sekeyslotclearing"></span><h2>SE Keyslot Clearing<a class="headerlink" href="#se-keyslot-clearing" title="Link to this heading">#</a></h2>
+<p>The fuse keys are loaded into keyslots during an early boot stage before OP-TEE runs. Because software cannot read them back from the keyslots, a TA can only derive the keys from the keyslots through the SE. After the EKB fuse key in the keyslot has been used, it no longer needs to persist in the keyslot. To prevent a component from using this key after the device boots, we <em>strongly</em> recommend that you wipe the key from the keyslot.</p>
+<p>The person who uses the EKB fuse key is responsible for clearing the key. You can clear the keyslot by calling the <code class="docutils literal notranslate"><span class="pre">tegra_se_clear_aes_keyslots()</span></code> function provided by the <code class="docutils literal notranslate"><span class="pre">SE</span></code> driver.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="TaCaDevelopment.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Trusted Application and Client Application Development</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="SampleApplications.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Sample Applications</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#terminology">Terminology</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-fuse-key">EKB Fuse Key</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#key-distribution-system-kds">Key Distribution System (KDS)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#keyslot">Keyslot</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tz-root-key-tz-rk">TZ Root Key (TZ_RK)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-root-key-ekb-rk">EKB Root Key (EKB_RK)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-encryption-key-ekb-ek">EKB Encryption Key (EKB_EK)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-authentication-key-ekb-ak">EKB Authentication Key (EKB_AK)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#se">SE</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mb2">MB2</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-hierarchy-and-derivation">Key Hierarchy and Derivation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jetson-orin-series">Jetson Orin Series</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#jetson-thor-series">Jetson Thor Series</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-format">EKB Format</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-header">EKB Header</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-content-header">EKB Content Header</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-key-format">EKB Key Format</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-binary-size-restrictions">EKB Binary Size Restrictions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-generation">EKB Generation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tool-for-ekb-generation">Tool for EKB Generation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-extraction">EKB Extraction</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ekb-extraction-sample">EKB Extraction Sample</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#se-keyslot-clearing">SE Keyslot Clearing</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

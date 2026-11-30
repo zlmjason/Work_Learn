@@ -1,0 +1,3 @@
+base=https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/
+images=47 saved=46 failed=1 bytes=34955250
+EXC _images/Jetson_Docker-Setup.svg ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))

@@ -1,0 +1,1280 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Using HSL in UDDF &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../../../../../_static/modal-table.js"></script>
+    <script src="../../../../../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../../../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/uddf_drivers/hsl_toolchain';</script>
+    <script src="../../../../../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../../../../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" />
+    <link rel="next" title="GMSL" href="gmsl.html" />
+    <link rel="prev" title="Discovery and Enumeration" href="discovery.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../../CameraDevelopment.html">Camera Development</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../SIPLFramework.html">SIPL Framework</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="../UDDF.html">UDDF</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4 current active"><a class="reference internal" href="Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../../CameraDevelopment.html" class="nav-link">Camera Development</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../../SIPLFramework.html" class="nav-link">SIPL Framework</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../UDDF.html" class="nav-link">UDDF</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="Guide-to-Writing-UDDF-Drivers.html" class="nav-link">Guide to Writing UDDF Drivers</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Using HSL in UDDF</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="using-hsl-in-uddf">
+<h1>Using HSL in UDDF<a class="headerlink" href="#using-hsl-in-uddf" title="Link to this heading">#</a></h1>
+<section id="hsl-overview">
+<h2>HSL Overview<a class="headerlink" href="#hsl-overview" title="Link to this heading">#</a></h2>
+<p>Hardware Sequence Language (HSL) is a simple language for specifying I2C and GPIO hardware accesses. HSL has no conditionals, no arithmetic, and no control flow—it encodes a flat list of hardware operations that the framework executes in order. The standard source language for HSL is <a class="reference internal" href="../pyhsl/PyHSL.html"><span class="doc">PyHSL</span></a>, a Python DSL that compiles to HSL bytecode.</p>
+<p>Drivers use HSL in two ways:</p>
+<ul class="simple">
+<li><p><strong>Static HSL:</strong> Sequences are authored in PyHSL and compiled ahead of time. The resulting bytecode is embedded into C++ headers as compile-time constants and submitted directly to hardware.</p></li>
+<li><p><strong>Dynamic HSL:</strong> Sequences are built at runtime through the <code class="docutils literal notranslate"><span class="pre">II2CBuilder</span></code> and <code class="docutils literal notranslate"><span class="pre">IGPIOBuilder</span></code> interfaces. The framework converts the builder output into HSL bytecode behind the scenes.</p></li>
+</ul>
+<p>Both models submit through the same <code class="docutils literal notranslate"><span class="pre">IHardwareAccess::SubmitSequence()</span></code> entry point. The following diagram shows how both paths converge:</p>
+<img alt="UDDF PDK - HSL Submission" src="../../../../../../_images/UDDF_PDK_-_HSL_Submission.drawio.png" />
+</section>
+<section id="static-hsl">
+<h2>Static HSL<a class="headerlink" href="#static-hsl" title="Link to this heading">#</a></h2>
+<p>UDDF drivers are encouraged to use static HSL sequences wherever possible. Instead of building I2C commands at runtime, you author HSL in PyHSL source files (<code class="docutils literal notranslate"><span class="pre">.py</span></code>). When the driver is compiled, the HSL source is compiled too. The resulting bytecode is transformed into a C++ header containing <code class="docutils literal notranslate"><span class="pre">HSLStaticSequence</span></code> objects that the driver passes directly to <code class="docutils literal notranslate"><span class="pre">IHardwareAccess::SubmitSequence()</span></code>.</p>
+<p>The workflow:</p>
+<ol class="arabic simple">
+<li><p>Author sequences in PyHSL.</p></li>
+<li><p>The build system compiles the <code class="docutils literal notranslate"><span class="pre">.py</span></code> files into <code class="docutils literal notranslate"><span class="pre">.hslc</span></code> bytecode and then into C++ headers.</p></li>
+<li><p>Include the generated header in your driver and submit sequences by name.</p></li>
+</ol>
+<p>A generated header looks like this:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Generated by the HSL toolchain</span>
+<span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">uddf</span><span class="o">::</span><span class="n">cdi</span><span class="o">::</span><span class="n">HSLStaticSequence</span><span class="o">&lt;</span><span class="mi">134U</span><span class="o">&gt;</span><span class="w"> </span><span class="n">init_device</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="kt">uint8_t</span><span class="p">,</span><span class="w"> </span><span class="mi">134U</span><span class="o">&gt;</span><span class="p">{</span><span class="w"> </span><span class="mh">0x0c</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="s">&quot;init_device&quot;</span>
+<span class="p">};</span>
+
+<span class="c1">// Usage in driver code</span>
+<span class="n">context</span><span class="p">.</span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">hsl</span><span class="o">::</span><span class="n">init_device</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The following example shows a serializer driver that checks for hardware presence by reading device and revision ID registers into a memory block. The PyHSL file defines the device, the memory layout, and the sequence:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ser</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="mh">0x40</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">&#39;serializer&#39;</span><span class="p">)</span>
+
+<span class="n">id_layout</span> <span class="o">=</span> <span class="n">MemoryLayout</span><span class="p">(</span><span class="s1">&#39;SerializerIdData&#39;</span><span class="p">)</span>
+<span class="n">id_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;deviceId&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">id_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;revisionId&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">id_block</span> <span class="o">=</span> <span class="n">MemoryBlock</span><span class="p">(</span><span class="n">id_layout</span><span class="p">,</span> <span class="s1">&#39;ser_id_block&#39;</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;read_device_ids&#39;</span><span class="p">):</span>
+    <span class="n">seq</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s1">&#39;Read serializer device and revision IDs&#39;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">ser</span><span class="p">:</span>
+        <span class="n">readToMemory</span><span class="p">(</span><span class="n">DEVICE_ID_REG</span><span class="p">,</span> <span class="n">id_block</span><span class="o">.</span><span class="n">deviceId</span><span class="p">)</span>
+        <span class="n">readToMemory</span><span class="p">(</span><span class="n">REVISION_ID_REG</span><span class="p">,</span> <span class="n">id_block</span><span class="o">.</span><span class="n">revisionId</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The driver includes the generated header and submits the sequence. Because this sequence reads data into a memory block, the driver uses <code class="docutils literal notranslate"><span class="pre">GetErrorState()</span></code> to verify the read succeeded before using the data (refer to <a class="reference internal" href="#querying-the-error-state"><span class="std std-ref">Querying the Error State</span></a>):</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hsl</span><span class="o">::</span><span class="n">SerializerIdData</span><span class="w"> </span><span class="n">idData</span><span class="p">{};</span>
+<span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">hsl</span><span class="o">::</span><span class="n">read_device_ids</span><span class="p">,</span><span class="w"> </span><span class="n">idData</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">GetErrorState</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">UDDF_LOG_INFO</span><span class="p">(</span><span class="n">driverServices</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Serializer: device=0x%02X revision=0x%02X&quot;</span><span class="p">,</span>
+<span class="w">              </span><span class="n">idData</span><span class="p">.</span><span class="n">deviceId</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">idData</span><span class="p">.</span><span class="n">revisionId</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</pre></div>
+</div>
+<img alt="UDDF PDK - Static HSL Workflow" src="../../../../../../_images/UDDF_PDK_-_Static_HSL_Workflow.drawio.png" />
+<section id="writing-generic-hsl-files-and-address-retargeting">
+<h3>Writing Generic HSL Files and Address Retargeting<a class="headerlink" href="#writing-generic-hsl-files-and-address-retargeting" title="Link to this heading">#</a></h3>
+<p>Many devices support multiple I2C addresses selectable through hardware: address pins, GPIO straps, or OTP configuration. A deserializer datasheet might list <code class="docutils literal notranslate"><span class="pre">0x29</span></code>, <code class="docutils literal notranslate"><span class="pre">0x2B</span></code>, <code class="docutils literal notranslate"><span class="pre">0x4B</span></code>, and <code class="docutils literal notranslate"><span class="pre">0x6B</span></code> as valid addresses depending on the board’s address pin wiring. A power load switch might sit at <code class="docutils literal notranslate"><span class="pre">0x28</span></code> on one board and <code class="docutils literal notranslate"><span class="pre">0x2A</span></code> on another. The same driver needs to work with all of them.</p>
+<p>PyHSL sequences are compiled once with a fixed canonical address, and the framework retargets them to the actual runtime address automatically. Without this, you would need separate compiled sequences for every address variant.</p>
+<p><strong>PyHSL side.</strong> Author the <code class="docutils literal notranslate"><span class="pre">I2CDevice</span></code> with the canonical address. Nothing special is required in the <code class="docutils literal notranslate"><span class="pre">.py</span></code> file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">deser</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="mh">0x29</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">&#39;deserializer&#39;</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;init_deserializer&#39;</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">deser</span><span class="p">:</span>
+        <span class="n">write</span><span class="p">(</span><span class="mh">0x0010</span><span class="p">,</span> <span class="mh">0x03</span><span class="p">)</span>
+        <span class="n">write</span><span class="p">(</span><span class="mh">0x0330</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>C++ side.</strong> In <code class="docutils literal notranslate"><span class="pre">ConfigureDriver()</span></code>, populate the <code class="docutils literal notranslate"><span class="pre">DeviceTableEntry</span></code> with both <code class="docutils literal notranslate"><span class="pre">i2cAddress</span></code> (the real runtime address on this board) and <code class="docutils literal notranslate"><span class="pre">hslI2cAddress</span></code> (the canonical address used when compiling PyHSL). When <code class="docutils literal notranslate"><span class="pre">hslI2cAddress</span></code> is present and differs from <code class="docutils literal notranslate"><span class="pre">i2cAddress</span></code>, the HAL rewrites the static HSL bytecode before submission:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">bool</span><span class="w"> </span><span class="nf">ConfigureDriver</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">DeserializerContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DeviceTable</span><span class="o">&amp;</span><span class="w"> </span><span class="n">deviceTable</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">deviceTable</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">uddf</span><span class="o">::</span><span class="n">ddi</span><span class="o">::</span><span class="n">DeviceTableEntry</span><span class="p">{</span>
+<span class="w">        </span><span class="p">.</span><span class="n">i2cAddress</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">basicConfig</span><span class="p">.</span><span class="n">i2cAddress</span><span class="p">,</span><span class="w">  </span><span class="c1">// runtime: 0x2B</span>
+<span class="w">        </span><span class="p">.</span><span class="n">offsetWidth</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">dataWidth</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">flags</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">hslI2cAddress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x29</span><span class="p">,</span><span class="w">  </span><span class="c1">// canonical address used in PyHSL</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>When to skip.</strong> If the compile-time and runtime addresses are the same (the common case), omit <code class="docutils literal notranslate"><span class="pre">hslI2cAddress</span></code>. It defaults to <code class="docutils literal notranslate"><span class="pre">i2cAddress</span></code> and no rewriting occurs.</p>
+<p>This mechanism works for all driver types, not just GMSL. Refer to <a class="reference internal" href="gmsl.html"><span class="doc">GMSL</span></a> for how address retargeting interacts with GMSL virtual address translation.</p>
+</section>
+</section>
+<section id="dynamic-hsl">
+<h2>Dynamic HSL<a class="headerlink" href="#dynamic-hsl" title="Link to this heading">#</a></h2>
+<p>When register values or the set of operations depend on runtime conditions, you build sequences dynamically through the <code class="docutils literal notranslate"><span class="pre">II2CBuilder</span></code> interface.</p>
+<p>The workflow:</p>
+<ol class="arabic simple">
+<li><p>Request an <code class="docutils literal notranslate"><span class="pre">IHSLDynamicSequence</span></code> object from <code class="docutils literal notranslate"><span class="pre">IHardwareAccess::GetDynamicSequence()</span></code>.</p></li>
+<li><p>Retrieve an <code class="docutils literal notranslate"><span class="pre">II2CBuilder</span></code> for a specific I2C device address and enqueue commands.</p></li>
+<li><p>Submit the sequence through <code class="docutils literal notranslate"><span class="pre">IHardwareAccess::SubmitSequence()</span></code>. The framework converts the builder output to HSL bytecode and sends it to hardware.</p></li>
+</ol>
+<p>After submission, the sequence object is no longer valid. Call <code class="docutils literal notranslate"><span class="pre">GetDynamicSequence()</span></code> again to begin a new sequence.</p>
+<p>The following example shows an EEPROM driver that dynamically reads a block of calibration data into a caller-provided memory buffer. The driver does not know the read offset until runtime because it depends on the module configuration:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">GetDynamicSequence</span><span class="p">(</span>
+<span class="w">    </span><span class="cm">/* memoryBlockView */</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">calibBuffer</span><span class="p">,</span><span class="w"> </span><span class="n">calibSize</span><span class="w"> </span><span class="p">});</span>
+
+<span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">eeprom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="p">.</span><span class="n">i2cBuilder</span><span class="p">(</span><span class="n">eepromAddress</span><span class="p">);</span>
+<span class="n">eeprom</span><span class="o">-&gt;</span><span class="n">readToMemory</span><span class="p">(</span><span class="n">calibOffset</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">calibSize</span><span class="p">);</span>
+
+<span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">sequence</span><span class="p">);</span>
+<span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="memory-i-o">
+<h2>Memory I/O<a class="headerlink" href="#memory-i-o" title="Link to this heading">#</a></h2>
+<p>Static HSL sequences normally use hardcoded register values, but many real scenarios require runtime-calculated data. HSL memory I/O bridges this gap by letting a static sequence reference fields in a driver-provided memory block.</p>
+<p><strong>PyHSL side.</strong> Define a <code class="docutils literal notranslate"><span class="pre">MemoryLayout</span></code> with named fields and a <code class="docutils literal notranslate"><span class="pre">MemoryBlock</span></code> instance. Use <code class="docutils literal notranslate"><span class="pre">writeFromMemory</span></code> and <code class="docutils literal notranslate"><span class="pre">readToMemory</span></code> in your sequences:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sensor</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="mh">0x36</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">&#39;sensor&#39;</span><span class="p">)</span>
+
+<span class="n">exposure_layout</span> <span class="o">=</span> <span class="n">MemoryLayout</span><span class="p">(</span><span class="s1">&#39;ExposureGainData&#39;</span><span class="p">)</span>
+<span class="n">exposure_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;exposureHigh&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">exposure_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;exposureLow&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">exposure_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;analogGain&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">exposure_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;digitalGain&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">exposure_block</span> <span class="o">=</span> <span class="n">MemoryBlock</span><span class="p">(</span><span class="n">exposure_layout</span><span class="p">,</span> <span class="s1">&#39;exposure_block&#39;</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;set_exposure_gain&#39;</span><span class="p">):</span>
+    <span class="n">seq</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s1">&#39;Program per-frame exposure and gain&#39;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">sensor</span><span class="p">:</span>
+        <span class="n">writeFromMemory</span><span class="p">(</span><span class="mh">0x3500</span><span class="p">,</span> <span class="n">exposure_block</span><span class="o">.</span><span class="n">exposureHigh</span><span class="p">)</span>
+        <span class="n">writeFromMemory</span><span class="p">(</span><span class="mh">0x3501</span><span class="p">,</span> <span class="n">exposure_block</span><span class="o">.</span><span class="n">exposureLow</span><span class="p">)</span>
+        <span class="n">writeFromMemory</span><span class="p">(</span><span class="mh">0x3508</span><span class="p">,</span> <span class="n">exposure_block</span><span class="o">.</span><span class="n">analogGain</span><span class="p">)</span>
+        <span class="n">writeFromMemory</span><span class="p">(</span><span class="mh">0x350A</span><span class="p">,</span> <span class="n">exposure_block</span><span class="o">.</span><span class="n">digitalGain</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>C++ side.</strong> The HSL toolchain generates an <code class="docutils literal notranslate"><span class="pre">ExposureGainData</span></code> struct that mirrors the layout. Each generated struct embeds a <code class="docutils literal notranslate"><span class="pre">memory_block_tag</span></code> that the framework resolves automatically. The driver populates the struct and passes it directly to <code class="docutils literal notranslate"><span class="pre">SubmitSequence()</span></code>:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hsl</span><span class="o">::</span><span class="n">ExposureGainData</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">exposureHigh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">uint8_t</span><span class="o">&gt;</span><span class="p">((</span><span class="n">exposureLines</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0xFF</span><span class="p">)</span><span class="w"> </span><span class="p">}},</span>
+<span class="w">    </span><span class="p">.</span><span class="n">exposureLow</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">uint8_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">exposureLines</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0xFF</span><span class="p">)</span><span class="w"> </span><span class="p">}},</span>
+<span class="w">    </span><span class="p">.</span><span class="n">analogGain</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">uint8_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">analogGainCode</span><span class="p">)</span><span class="w"> </span><span class="p">}},</span>
+<span class="w">    </span><span class="p">.</span><span class="n">digitalGain</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">uint8_t</span><span class="o">&gt;</span><span class="p">(</span><span class="n">digitalGainCode</span><span class="p">)</span><span class="w"> </span><span class="p">}},</span>
+<span class="p">};</span>
+
+<span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">hsl</span><span class="o">::</span><span class="n">set_exposure_gain</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>This pattern separates what to program (PyHSL) from which values to use (C++ driver logic). It is particularly useful for per-frame sensor updates where the sequence structure is fixed but the register values change every frame.</p>
+</section>
+<section id="combining-dynamic-and-static-hsl">
+<h2>Combining Dynamic and Static HSL<a class="headerlink" href="#combining-dynamic-and-static-hsl" title="Link to this heading">#</a></h2>
+<p>Both submission models can be combined freely, even within a single entrypoint. A common pattern is to use static sequences for the bulk of initialization and finish with a short dynamic sequence for values that are only known at runtime.</p>
+<p>The following example shows a sensor <code class="docutils literal notranslate"><span class="pre">Init</span></code> entrypoint that runs precompiled register tables and then sets a virtual channel ID dynamically:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Run static initialization sequences</span>
+<span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">hsl</span><span class="o">::</span><span class="n">sensor_power_on</span><span class="p">);</span>
+<span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">hsl</span><span class="o">::</span><span class="n">sensor_mode_config</span><span class="p">);</span>
+
+<span class="c1">// Set the virtual channel ID, which is only known at runtime</span>
+<span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">vcSequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">GetDynamicSequence</span><span class="p">();</span>
+<span class="n">vcSequence</span><span class="p">.</span><span class="n">i2cBuilder</span><span class="p">(</span><span class="n">sensorAddress</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">write</span><span class="p">(</span><span class="n">VC_ID_REG</span><span class="p">,</span><span class="w"> </span><span class="n">virtualChannelId</span><span class="p">);</span>
+<span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">vcSequence</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The only constraint is that static HSL sequences are read-only. You cannot modify a static sequence after compilation; use a dynamic sequence or memory I/O for any runtime-variable parts.</p>
+</section>
+<section id="gpio-operations">
+<h2>GPIO Operations<a class="headerlink" href="#gpio-operations" title="Link to this heading">#</a></h2>
+<p>HSL supports GPIO pin control through the <code class="docutils literal notranslate"><span class="pre">IGPIOBuilder</span></code> interface, which is structurally similar to <code class="docutils literal notranslate"><span class="pre">II2CBuilder</span></code> but operates on GPIO pins instead of I2C registers. You retrieve a GPIO builder from the dynamic sequence by calling <code class="docutils literal notranslate"><span class="pre">gpioBuilder(address)</span></code> with the platform-specific GPIO address.</p>
+<p><code class="docutils literal notranslate"><span class="pre">IGPIOBuilder</span></code> provides three operations:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">write(level)</span></code> — Drive a pin to <code class="docutils literal notranslate"><span class="pre">GPIOLevel::HIGH</span></code> or <code class="docutils literal notranslate"><span class="pre">GPIOLevel::LOW</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">readVerify(expectedLevel)</span></code> — Read a pin and verify its level.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">poll(expectedLevel,</span> <span class="pre">interval,</span> <span class="pre">retries)</span></code> — Repeatedly read a pin until it reaches the expected level.</p></li>
+</ul>
+<p>GPIO pins must be declared in the <code class="docutils literal notranslate"><span class="pre">GpioPinTable</span></code> during <code class="docutils literal notranslate"><span class="pre">ConfigureDriver()</span></code>, just as I2C devices are declared in the <code class="docutils literal notranslate"><span class="pre">DeviceTable</span></code>.</p>
+<p>The following example shows a power driver toggling a module power-enable pin:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">bool</span><span class="w"> </span><span class="nf">PowerOn</span><span class="p">(</span><span class="n">IHardwareAccess</span><span class="o">*</span><span class="w"> </span><span class="n">hwAccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">GetDynamicSequence</span><span class="p">();</span>
+<span class="w">    </span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">gpio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="p">.</span><span class="n">gpioBuilder</span><span class="p">(</span><span class="n">powerEnablePin</span><span class="p">);</span>
+<span class="w">    </span><span class="n">gpio</span><span class="o">-&gt;</span><span class="n">write</span><span class="p">(</span><span class="n">GPIOLevel</span><span class="o">::</span><span class="n">HIGH</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">sequence</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="nf">PowerOff</span><span class="p">(</span><span class="n">IHardwareAccess</span><span class="o">*</span><span class="w"> </span><span class="n">hwAccess</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">GetDynamicSequence</span><span class="p">();</span>
+<span class="w">    </span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">gpio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sequence</span><span class="p">.</span><span class="n">gpioBuilder</span><span class="p">(</span><span class="n">powerEnablePin</span><span class="p">);</span>
+<span class="w">    </span><span class="n">gpio</span><span class="o">-&gt;</span><span class="n">write</span><span class="p">(</span><span class="n">GPIOLevel</span><span class="o">::</span><span class="n">LOW</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">sequence</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="debugging-hsl-sequences">
+<h2>Debugging HSL Sequences<a class="headerlink" href="#debugging-hsl-sequences" title="Link to this heading">#</a></h2>
+<p>When an HSL sequence fails, the framework logs a structured backtrace that pinpoints the exact operation that failed and shows what preceded it.</p>
+<section id="reading-hsl-backtraces">
+<h3>Reading HSL Backtraces<a class="headerlink" href="#reading-hsl-backtraces" title="Link to this heading">#</a></h3>
+<p>The following is a real backtrace from a deserializer driver that failed to enable a GMSL link:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[Deser_3]  +===================[ HSL FAILURE ]=========================+
+[Deser_3]
+[Deser_3]    Sequence: &quot;enable_link_B&quot; (operation 4/7)
+[Deser_3]
+[Deser_3]    History:
+[Deser_3]      ✓ Op 1: [Note] &quot;Enable link B&quot;
+[Deser_3]      ✓ Op 2: WriteMasked 0x29 @ 0x0005 = 0x0000 (mask 0x0080)
+[Deser_3]      ✓ Op 3: WriteMasked 0x29 @ 0x0006 = 0x0002 (mask 0x0002)
+[Deser_3]      ✗ Op 4: Poll 0x29 @ 0x000A until 0x0008 (mask 0x0008, interval 10000us, retries 50)
+[Deser_3]          ╰─&gt; HSL_I2C_ERROR_POLL_TIMEOUT: expected 0x0008, read 0x0000
+[Deser_3]
+[Deser_3]    3 operations not executed
+[Deser_3]
+[Deser_3]  +===========================================================+
+</pre></div>
+</div>
+<p>Each part of the backtrace conveys specific information:</p>
+<ul class="simple">
+<li><p><strong>Sequence name and operation index.</strong> <code class="docutils literal notranslate"><span class="pre">&quot;enable_link_B&quot;</span> <span class="pre">(operation</span> <span class="pre">4/7)</span></code> identifies the sequence and indicates that the fourth of seven operations caused the failure.</p></li>
+<li><p><strong>History.</strong> Each completed operation is marked with a checkmark (<code class="docutils literal notranslate"><span class="pre">✓</span></code>). The failed operation is marked with a cross (<code class="docutils literal notranslate"><span class="pre">✗</span></code>). You can trace exactly what the hardware executed before the failure.</p></li>
+<li><p><strong>Error type and values.</strong> <code class="docutils literal notranslate"><span class="pre">HSL_I2C_ERROR_POLL_TIMEOUT:</span> <span class="pre">expected</span> <span class="pre">0x0008,</span> <span class="pre">read</span> <span class="pre">0x0000</span></code> tells you that the poll timed out because register <code class="docutils literal notranslate"><span class="pre">0x000A</span></code> on device <code class="docutils literal notranslate"><span class="pre">0x29</span></code> never produced the expected bit pattern.</p></li>
+<li><p><strong>Remaining operations.</strong> <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">operations</span> <span class="pre">not</span> <span class="pre">executed</span></code> indicates how many operations in the sequence were skipped after the failure. The framework stops execution on the first error.</p></li>
+<li><p><strong>Instance prefix.</strong> <code class="docutils literal notranslate"><span class="pre">[Deser_3]</span></code> identifies which driver instance produced the log. This is essential when multiple instances of the same driver are running.</p></li>
+</ul>
+</section>
+<section id="where-to-find-the-logs">
+<h3>Where to Find the Logs<a class="headerlink" href="#where-to-find-the-logs" title="Link to this heading">#</a></h3>
+<p>HSL backtraces are emitted through the system logger:</p>
+<ul class="simple">
+<li><p><strong>QNX</strong> — Use <code class="docutils literal notranslate"><span class="pre">slog2info</span></code> to view the logs. You can filter by buffer name to isolate UDDF output.</p></li>
+<li><p><strong>Linux</strong> — Check <code class="docutils literal notranslate"><span class="pre">syslog</span></code> or use <code class="docutils literal notranslate"><span class="pre">journalctl</span></code>. The output appears in the standard kernel or system log.</p></li>
+</ul>
+<p>The driver instance prefix (for example, <code class="docutils literal notranslate"><span class="pre">[Deser_3]</span></code>) helps you filter output when multiple camera modules are active simultaneously.</p>
+</section>
+<section id="error-handling">
+<h3>Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">SubmitSequence()</span></code> returns <code class="docutils literal notranslate"><span class="pre">void</span></code>. <strong>Your driver does not need to check for or propagate HSL errors.</strong> The camera HAL catches and retains errors from every sequence submission automatically. If a sequence fails, the HAL logs a detailed backtrace (refer to <a class="reference internal" href="#reading-hsl-backtraces">Reading HSL Backtraces</a> above), skips all subsequent <code class="docutils literal notranslate"><span class="pre">SubmitSequence()</span></code> calls for the remainder of the entrypoint invocation, and marks the entrypoint as failed – regardless of what the driver returns.</p>
+<p>This means the typical driver code is simply:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">hsl</span><span class="o">::</span><span class="n">init_sequence</span><span class="p">);</span>
+<span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">hsl</span><span class="o">::</span><span class="n">config_sequence</span><span class="p">);</span>
+<span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>If the first submission fails, the second is silently skipped and the framework handles the rest.</p>
+<section id="querying-the-error-state">
+<span id="id1"></span><h4>Querying the Error State<a class="headerlink" href="#querying-the-error-state" title="Link to this heading">#</a></h4>
+<p>In some cases, the driver itself needs to know whether a submission succeeded. Common reasons include:</p>
+<ul class="simple">
+<li><p>The submission read data into a memory block (through <code class="docutils literal notranslate"><span class="pre">readToMemory</span></code>) and the driver must verify the read succeeded before using that data.</p></li>
+<li><p>The driver needs to take a different code path depending on whether an operation succeeded.</p></li>
+<li><p>The driver wants to log additional context that only it has.</p></li>
+</ul>
+<p>For these cases, <code class="docutils literal notranslate"><span class="pre">IHardwareAccess::GetErrorState()</span></code> returns the <code class="docutils literal notranslate"><span class="pre">HSLResult</span></code> from the first failed submission in the current entrypoint invocation (or a success result if nothing has failed). <code class="docutils literal notranslate"><span class="pre">HSLResult</span></code> converts to <code class="docutils literal notranslate"><span class="pre">bool</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code> on success).</p>
+<p>The following example reads device identification registers into a memory block and checks the result before using the data:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hsl</span><span class="o">::</span><span class="n">SerializerIdData</span><span class="w"> </span><span class="n">idData</span><span class="p">{};</span>
+<span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">SubmitSequence</span><span class="p">(</span><span class="n">hsl</span><span class="o">::</span><span class="n">read_device_ids</span><span class="p">,</span><span class="w"> </span><span class="n">idData</span><span class="p">);</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">GetErrorState</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">UDDF_LOG_ERROR</span><span class="p">(</span><span class="n">driverServices</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Failed to read serializer IDs&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">UDDF_LOG_INFO</span><span class="p">(</span><span class="n">driverServices</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Serializer: device=0x%02X revision=0x%02X&quot;</span><span class="p">,</span>
+<span class="w">              </span><span class="n">idData</span><span class="p">.</span><span class="n">deviceId</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">idData</span><span class="p">.</span><span class="n">revisionId</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">HSLResult</span></code> is a variant (defined in <code class="docutils literal notranslate"><span class="pre">uddf/cdi/HSLResult.hpp</span></code>) that holds one of four types:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">HSLResultSuccess</span></code> — No error occurred.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HSLResultI2CError</span></code> — An I2C operation failed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HSLResultGPIOError</span></code> — A GPIO operation failed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HSLResultFrameworkError</span></code> — The framework itself encountered an error (for example, an invalid blob or a memory bounds violation).</p></li>
+</ul>
+<p>When you need more detail about the failure:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">HSLResult</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hwAccess</span><span class="o">-&gt;</span><span class="n">GetErrorState</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">i2cErr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">asI2CError</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">UDDF_LOG_ERROR</span><span class="p">(</span><span class="n">driverServices</span><span class="p">,</span>
+<span class="w">            </span><span class="s">&quot;I2C error %s at address 0x%02X offset 0x%04X&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">i2cErr</span><span class="o">-&gt;</span><span class="n">typeName</span><span class="p">().</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">i2cErr</span><span class="o">-&gt;</span><span class="n">address</span><span class="p">,</span><span class="w"> </span><span class="n">i2cErr</span><span class="o">-&gt;</span><span class="n">offset</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The I2C error types that can appear in a backtrace are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NACK</span></code> — The device did not acknowledge.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BUS_TIMEOUT</span></code> — The I2C bus timed out.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ARBLOST</span></code> — Arbitration was lost (multi-master conflict).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">READ_VERIFY</span></code> — A <code class="docutils literal notranslate"><span class="pre">readVerify</span></code> operation returned an unexpected value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POLL_TIMEOUT</span></code> — A <code class="docutils literal notranslate"><span class="pre">poll</span></code> operation exhausted all retries without matching.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">READBACK</span></code> — Post-write readback verification failed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">INVALID_PARAM</span></code> — An invalid parameter was passed (for example, an unregistered I2C address).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">INTERNAL</span></code> — An internal driver error occurred.</p></li>
+</ul>
+</section>
+</section>
+<section id="annotations">
+<h3>Annotations<a class="headerlink" href="#annotations" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">[Note]</span></code> entry visible in the backtrace history (<code class="docutils literal notranslate"><span class="pre">Op</span> <span class="pre">1:</span> <span class="pre">[Note]</span> <span class="pre">&quot;Enable</span> <span class="pre">link</span> <span class="pre">B&quot;</span></code>) comes from a PyHSL <code class="docutils literal notranslate"><span class="pre">seq.annotate('...')</span></code> call. Annotations produce no hardware operations; they exist solely to label sections of a sequence so that backtraces and logs are easier to read.</p>
+<p>Add annotations at the start of logical sections within your sequences:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;init_sensor&#39;</span><span class="p">):</span>
+    <span class="n">seq</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s1">&#39;Reset sensor&#39;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">sensor</span><span class="p">:</span>
+        <span class="n">write</span><span class="p">(</span><span class="n">RESET_REG</span><span class="p">,</span> <span class="mh">0x01</span><span class="p">)</span>
+        <span class="n">poll</span><span class="p">(</span><span class="n">STATUS_REG</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">,</span> <span class="mh">0xFF</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+
+    <span class="n">seq</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s1">&#39;Configure output format&#39;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">sensor</span><span class="p">:</span>
+        <span class="n">write</span><span class="p">(</span><span class="n">FORMAT_REG</span><span class="p">,</span> <span class="mh">0x0A</span><span class="p">)</span>
+        <span class="n">write</span><span class="p">(</span><span class="n">LANE_REG</span><span class="p">,</span> <span class="mh">0x04</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>When a failure occurs, the most recent annotation tells you which logical section the failure belongs to, even if the failing operation is several steps removed from the annotation.</p>
+</section>
+</section>
+<section id="hsl-header-generation-drvhsl">
+<h2>HSL Header Generation (drvhsl)<a class="headerlink" href="#hsl-header-generation-drvhsl" title="Link to this heading">#</a></h2>
+<p>The HSL toolkit’s <code class="docutils literal notranslate"><span class="pre">drvhsl</span></code> tool converts compiled HSL bytecode files into C++ header files. While driver developers typically do not invoke this tool directly, it serves an essential role in making HSL bytecode accessible to your UDDF driver. The tool takes binary HSL container files (<code class="docutils literal notranslate"><span class="pre">.hslc</span></code>) and transforms them into ready-to-include C++ headers containing <code class="docutils literal notranslate"><span class="pre">HSLStaticSequence</span></code> objects with embedded bytecode as compile-time constants. This allows your driver to directly reference precompiled HSL sequences without needing runtime file I/O or dynamic memory allocation.</p>
+<p><code class="docutils literal notranslate"><span class="pre">drvhsl</span></code> handles the mechanical work of converting binary data to properly formatted C++ arrays, managing namespace organization, constant naming, and header guards. The included Makefile helper (<code class="docutils literal notranslate"><span class="pre">hsl_compile_rules.mk</span></code>) automatically invokes this tool, making static HSL sequences as straightforward to use as including any other header file.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>usage: drvhsl.py [-h] [-i source-file] [-d output-directory] [-b basename]
+                 [-p prefix] [-n namespace]
+                 [-l {debug,info,warning,error,critical}]
+
+Convert a .hslc file into C++ code to retrieve HSL bytecode blobs
+
+options:
+  -h, --help            show this help message and exit
+  -i source-file, --input source-file
+                        source .hslc file to process
+  -d output-directory, --directory output-directory
+                        output directory for generated files
+  -b basename, --basename basename
+                        basename for generated files (defaults to input filename)
+  -p prefix, --prefix prefix
+                        prefix for generated constants
+  -n namespace, --namespace namespace
+                        namespace for the generated code (e.g., &quot;mydriver::hsl&quot;)
+  -l {debug,info,warning,error,critical}, --loglevel {debug,info,warning,error,critical}
+                        Logging level
+</pre></div>
+</div>
+</section>
+<section id="hsl-makefile-integration">
+<h2>HSL Makefile Integration<a class="headerlink" href="#hsl-makefile-integration" title="Link to this heading">#</a></h2>
+<p>The HSL Makefile helper (<code class="docutils literal notranslate"><span class="pre">hsl_compile_rules.mk</span></code>) provides a streamlined way to compile PyHSL scripts into C++ header files and integrate them into your UDDF drivers. This file handles the compilation pipeline from HSL source files to generated C++ headers that you can directly include in your driver code.</p>
+<section id="prerequisites">
+<h3>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Python 3 and the HSL SDK package</p></li>
+<li><p>GNU Make</p></li>
+</ul>
+</section>
+<section id="configuring-the-hsl-module">
+<h3>Configuring the HSL Module<a class="headerlink" href="#configuring-the-hsl-module" title="Link to this heading">#</a></h3>
+<p>Set four required variables in your Makefile before including the helper. In the examples below, <code class="docutils literal notranslate"><span class="pre">PATH_TO_DRIVER</span></code> is the root of your driver project and <code class="docutils literal notranslate"><span class="pre">PATH_TO_HSL_SDK</span></code> is the root of the HSL SDK:</p>
+<div class="highlight-make notranslate"><div class="highlight"><pre><span></span><span class="nv">HSL_SOURCES</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span>cam123_hsl.py
+<span class="nv">HSL_SOURCE_DIR</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">$(</span>PATH_TO_DRIVER<span class="k">)</span>/drivers/gmsl
+<span class="nv">HSL_SCRIPT_DIR</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">$(</span>PATH_TO_HSL_SDK<span class="k">)</span>/pyhsl/src
+<span class="nv">HSL_OUTPUT_DIR</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">$(</span>PATH_TO_DRIVER<span class="k">)</span>/hsl_gen
+
+<span class="cp">include $(PATH_TO_HSL_SDK)/integrations/make/hsl_compile_rules.mk</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">HSL_SOURCES</span></code> lists the HSL Python source files (relative to <code class="docutils literal notranslate"><span class="pre">HSL_SOURCE_DIR</span></code>), <code class="docutils literal notranslate"><span class="pre">HSL_SCRIPT_DIR</span></code> points to the directory that contains <code class="docutils literal notranslate"><span class="pre">hslcompile.py</span></code> and <code class="docutils literal notranslate"><span class="pre">drvhsl.py</span></code>, and <code class="docutils literal notranslate"><span class="pre">HSL_OUTPUT_DIR</span></code> is where the generated headers are written.</p>
+</section>
+<section id="usage">
+<h3>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h3>
+<p>After the <code class="docutils literal notranslate"><span class="pre">include</span></code> directive, the helper exposes two output variables that you can reference in your own rules:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">HSL_GENERATED_HEADERS</span></code> — the list of generated <code class="docutils literal notranslate"><span class="pre">.hpp</span></code> files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HSL_GENERATED_HSLC_FILES</span></code> — the list of intermediate <code class="docutils literal notranslate"><span class="pre">.hslc</span></code> files.</p></li>
+</ul>
+<p>Declare a dependency on <code class="docutils literal notranslate"><span class="pre">$(HSL_GENERATED_HEADERS)</span></code> so that your driver objects rebuild whenever an HSL source changes:</p>
+<div class="highlight-make notranslate"><div class="highlight"><pre><span></span><span class="nf">$(DRIVER_OBJS)</span><span class="o">:</span><span class="w"> </span><span class="k">$(</span><span class="nv">HSL_GENERATED_HEADERS</span><span class="k">)</span>
+</pre></div>
+</div>
+<p>You can also invoke <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">hsl_generate</span></code> to run the HSL compilation step in isolation.</p>
+<section id="example">
+<h4>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h4>
+<p>The following snippet shows a minimal Makefile for a camera driver that compiles two HSL sources and links the driver into a shared library:</p>
+<div class="highlight-make notranslate"><div class="highlight"><pre><span></span><span class="nv">HSL_SOURCES</span><span class="w">    </span><span class="o">:=</span><span class="w"> </span>SensorSequences.py<span class="w"> </span>SerializerSequences.py
+<span class="nv">HSL_SOURCE_DIR</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">$(</span>PATH_TO_DRIVER<span class="k">)</span>/drivers/gmsl
+<span class="nv">HSL_SCRIPT_DIR</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">$(</span>PATH_TO_HSL_SDK<span class="k">)</span>/pyhsl/src
+<span class="nv">HSL_OUTPUT_DIR</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">$(</span>PATH_TO_DRIVER<span class="k">)</span>/hsl_gen
+<span class="nv">HSL_NAMESPACE</span><span class="w">  </span><span class="o">:=</span><span class="w"> </span>my_driver::hsl
+
+<span class="cp">include $(PATH_TO_HSL_SDK)/integrations/make/hsl_compile_rules.mk</span>
+
+<span class="nv">CPPFLAGS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>-I<span class="k">$(</span>HSL_OUTPUT_DIR<span class="k">)</span>
+
+<span class="nv">DRIVER_SRCS</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span>drivers/gmsl/SensorDriver.cpp
+<span class="nv">DRIVER_OBJS</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">$(</span>DRIVER_SRCS:.cpp<span class="o">=</span>.o<span class="k">)</span>
+
+<span class="nf">$(DRIVER_OBJS)</span><span class="o">:</span><span class="w"> </span><span class="k">$(</span><span class="nv">HSL_GENERATED_HEADERS</span><span class="k">)</span>
+
+<span class="nf">%.o</span><span class="o">:</span><span class="w"> </span>%.<span class="n">cpp</span>
+<span class="w">     </span><span class="k">$(</span>CXX<span class="k">)</span><span class="w"> </span><span class="k">$(</span>CPPFLAGS<span class="k">)</span><span class="w"> </span><span class="k">$(</span>CXXFLAGS<span class="k">)</span><span class="w"> </span>-fPIC<span class="w"> </span>-c<span class="w"> </span>-o<span class="w"> </span><span class="nv">$@</span><span class="w"> </span>$&lt;
+
+<span class="nf">libmy_driver.so</span><span class="o">:</span><span class="w"> </span><span class="k">$(</span><span class="nv">DRIVER_OBJS</span><span class="k">)</span>
+<span class="w">     </span><span class="k">$(</span>CXX<span class="k">)</span><span class="w"> </span>-shared<span class="w"> </span><span class="k">$(</span>LDFLAGS<span class="k">)</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">$@</span><span class="w"> </span>$^<span class="w"> </span><span class="k">$(</span>LDLIBS<span class="k">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="configuration-variables">
+<h3>Configuration Variables<a class="headerlink" href="#configuration-variables" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Required</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HSL_SOURCES</span></code></p></td>
+<td><p>List</p></td>
+<td><p>Yes</p></td>
+<td><p>HSL Python source files to compile, relative to <code class="docutils literal notranslate"><span class="pre">HSL_SOURCE_DIR</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HSL_SOURCE_DIR</span></code></p></td>
+<td><p>Path</p></td>
+<td><p>Yes</p></td>
+<td><p>Absolute path to the directory that contains the HSL source files.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HSL_SCRIPT_DIR</span></code></p></td>
+<td><p>Path</p></td>
+<td><p>Yes</p></td>
+<td><p>Absolute path to the directory that contains <code class="docutils literal notranslate"><span class="pre">hslcompile.py</span></code> and <code class="docutils literal notranslate"><span class="pre">drvhsl.py</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HSL_OUTPUT_DIR</span></code></p></td>
+<td><p>Path</p></td>
+<td><p>Yes</p></td>
+<td><p>Absolute path to the directory for generated output files.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HSL_CONFIG_PARAMS</span></code></p></td>
+<td><p>List</p></td>
+<td><p>No</p></td>
+<td><p>Configuration parameters passed as <code class="docutils literal notranslate"><span class="pre">-D</span></code> defines to <code class="docutils literal notranslate"><span class="pre">hslcompile.py</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HSL_NAMESPACE</span></code></p></td>
+<td><p>String</p></td>
+<td><p>No</p></td>
+<td><p>C++ namespace for generated headers.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HSL_CONSTANT_PREFIX</span></code></p></td>
+<td><p>String</p></td>
+<td><p>No</p></td>
+<td><p>Prefix for generated constants.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HSL_DEPENDENCIES</span></code></p></td>
+<td><p>List</p></td>
+<td><p>No</p></td>
+<td><p>Additional files (relative to <code class="docutils literal notranslate"><span class="pre">HSL_SOURCE_DIR</span></code>) that trigger recompilation when changed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HSL_OUTPUT_NAME.&lt;src&gt;</span></code></p></td>
+<td><p>String</p></td>
+<td><p>No</p></td>
+<td><p>Override the generated header basename for a specific source file.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="generated-files">
+<h3>Generated Files<a class="headerlink" href="#generated-files" title="Link to this heading">#</a></h3>
+<p>For each HSL source file, the following files are generated:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;basename&gt;.hslc</span></code> — Compiled HSL bytecode (intermediate)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;basename&gt;.hpp</span></code> — C++ header with sequence definitions</p></li>
+</ul>
+<p>To use the compiled output in your driver, include <code class="docutils literal notranslate"><span class="pre">&lt;basename&gt;.hpp</span></code>.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="discovery.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Discovery and Enumeration</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="gmsl.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">GMSL</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hsl-overview">HSL Overview</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#static-hsl">Static HSL</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-generic-hsl-files-and-address-retargeting">Writing Generic HSL Files and Address Retargeting</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamic-hsl">Dynamic HSL</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-i-o">Memory I/O</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#combining-dynamic-and-static-hsl">Combining Dynamic and Static HSL</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gpio-operations">GPIO Operations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debugging-hsl-sequences">Debugging HSL Sequences</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-hsl-backtraces">Reading HSL Backtraces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-find-the-logs">Where to Find the Logs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#error-handling">Error Handling</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#querying-the-error-state">Querying the Error State</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#annotations">Annotations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hsl-header-generation-drvhsl">HSL Header Generation (drvhsl)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hsl-makefile-integration">HSL Makefile Integration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites">Prerequisites</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-the-hsl-module">Configuring the HSL Module</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">Usage</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-variables">Configuration Variables</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generated-files">Generated Files</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

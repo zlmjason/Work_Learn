@@ -1,0 +1,1413 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Advanced Flashing Features &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../_static/modal-table.js"></script>
+    <script src="../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/FlashingSupport/AdvancedFlashing';</script>
+    <script src="../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="OOBE: First Boot After Flashing" href="OOBE.html" />
+    <link rel="prev" title="Basic Flashing" href="BasicFlashing.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  <script >bazadebezolkohpepadr="91357736"</script><script type="text/javascript" src="https://docs.nvidia.com/akam/13/57202a6"  defer></script></head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../FlashingSupport.html">Flashing Support</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../CameraDevelopment.html">Camera Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../CameraDevelopment/CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPLFramework.html">SIPL Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../FlashingSupport.html" class="nav-link">Flashing Support</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Advanced Flashing Features</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="advanced-flashing-features">
+<h1>Advanced Flashing Features<a class="headerlink" href="#advanced-flashing-features" title="Link to this heading">#</a></h1>
+<section id="flashing-both-qspi-and-mass-storage-with-initrd-flashing-utility">
+<span id="sd-flashingsupport-advancedflashing-flashingbothqspiandmassstorage"></span><h2>Flashing Both QSPI and Mass Storage with initrd Flashing Utility<a class="headerlink" href="#flashing-both-qspi-and-mass-storage-with-initrd-flashing-utility" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">l4t_initrd_flash.sh</span></code> to flash a Jetson device. You can flash with initrd (initial RAM disk) to both internal media and external media connected to a Jetson device. The procedure uses initrd and USB device mode.</p>
+<p>You can find tools and instructions for flashing with initrd in the directory <code class="docutils literal notranslate"><span class="pre">/Linux_for_Tegra/tools/kernel_flash/</span></code>. For more detailed information, see <code class="docutils literal notranslate"><span class="pre">README_initrd_flash.txt</span></code> in the same directory.</p>
+<p><code class="docutils literal notranslate"><span class="pre">README_initrd_flash.txt</span></code> contains examples of several workflows that flash with initrd:</p>
+<ul class="simple">
+<li><p>Flashing internal storage devices</p></li>
+<li><p>Flashing external storage devices such as NVMe SSD and USB drives</p></li>
+<li><p>Enabling A/B rootfs on external storage devices</p></li>
+<li><p>Enabling disk encryption on external storage devices</p></li>
+<li><p>Flashing individual partitions</p></li>
+<li><p>Flashing fused Jetson devices</p></li>
+<li><p>Flashing a Massflash blob to normal and fused Jetson devices</p></li>
+<li><p>Generating separate images for external and internal storage devices, then flashing the combined images</p></li>
+</ul>
+<section id="basic-flashing-script-usage">
+<span id="sd-flashingsupport-advancedflashing-basicflashingscriptusage"></span><h3>Basic Flashing Script Usage<a class="headerlink" href="#basic-flashing-script-usage" title="Link to this heading">#</a></h3>
+<p>Display the current usage information for <code class="docutils literal notranslate"><span class="pre">l4t_initrd_flash.sh</span></code> by running <code class="docutils literal notranslate"><span class="pre">l4t_initrd_flash.sh</span> <span class="pre">-h</span></code>, using the script included in the release. The syntax is as follows:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh [&lt;options&gt;] &lt;board&gt; &lt;rootdev&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">options</span></code> is one or more command-line options. No options are required. For more information, see <a class="reference internal" href="ReferenceManual.html#sd-flashingsupport-flashingscriptusage"><span class="std std-ref">Flashing Script Usage (l4t_initrd_flash.sh)</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;board&gt;</span></code> specifies the configuration to be applied to the device to be flashed. Values are listed in the <a class="reference internal" href="../../IN/QuickStart.html#in-quickstart-jetsonmodulesandconfigurations"><span class="std std-ref">Jetson Modules and Configurations</span></a> table.
+<code class="docutils literal notranslate"><span class="pre">l4t_initrd_flash.sh</span></code> gets the configuration from a configuration file named <code class="docutils literal notranslate"><span class="pre">&lt;board&gt;.conf</span></code>.
+<code class="docutils literal notranslate"><span class="pre">&lt;board&gt;.conf</span></code> specifies the location of a partition layout file which specifies what storage devices are flashed on the Jetson target.
+For more detailed explanation of <code class="docutils literal notranslate"><span class="pre">&lt;board&gt;.conf</span></code>, see <a class="reference internal" href="#sd-flashingsupport-advancedflashing-generatingaflashimageandflashinglater"><span class="std std-ref">Generating a Flash Image and Flashing Later</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;rootdev&gt;</span></code> specifies the type of device to be used as the root file system. For most use cases, you should use the value <code class="docutils literal notranslate"><span class="pre">internal</span></code> to specify a local storage device (NVMe SSD or UFS) as the root file system.</p></li>
+</ul>
+</section>
+<section id="basic-flashing-procedures">
+<h3>Basic Flashing Procedures<a class="headerlink" href="#basic-flashing-procedures" title="Link to this heading">#</a></h3>
+<p>This section describes common procedures for flashing one or more target devices.</p>
+<section id="installing-the-flash-requirements">
+<h4>Installing the Flash Requirements<a class="headerlink" href="#installing-the-flash-requirements" title="Link to this heading">#</a></h4>
+<ul>
+<li><p>Run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo tools/l4t_flash_prerequisites.sh
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="flashing-the-target-device">
+<h4>Flashing the Target Device<a class="headerlink" href="#flashing-the-target-device" title="Link to this heading">#</a></h4>
+<ol class="arabic">
+<li><p>Put the target device into Force Recovery Mode.</p>
+<ol class="arabic simple">
+<li><p>Power on the carrier board and hold down the RECOVERY button.</p></li>
+<li><p>Press the RESET button.</p></li>
+</ol>
+</li>
+<li><p>Run the <code class="docutils literal notranslate"><span class="pre">tools/kernel_flash/l4t_initrd_flash.sh</span></code> script that is in the top-level directory of BSP for this release. The command line must specify the target board (for example, <code class="docutils literal notranslate"><span class="pre">jetson-agx-thor-devkit</span></code>) and the root device:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh &lt;board&gt; &lt;rootdev&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;board&gt;</span></code> specifies the configuration of the target device, as described by the <a class="reference internal" href="../../IN/QuickStart.html#in-quickstart-jetsonmodulesandconfigurations"><span class="std std-ref">Jetson Modules and Configurations</span></a> table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;rootdev&gt;</span></code> specifies the device on which the root file system is located, as described in <a class="reference internal" href="#sd-flashingsupport-advancedflashing-basicflashingscriptusage"><span class="std std-ref">Basic Flashing Script Usage</span></a>.</p></li>
+</ul>
+<p>For example, run the script like this:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh &lt;board&gt; internal
+</pre></div>
+</div>
+</li>
+<li><p>After flashing completes, the Jetson Thor device boots to an initrd prompt instead of booting automatically into Linux. To boot into the Linux prompt, reset the device by performing one of the following actions:</p>
+<ul>
+<li><p>On the host, run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ ./tools/board_automation/boardctl -t thor-jetson-devkit reset
+</pre></div>
+</div>
+</li>
+<li><p>On the carrier board, press the RESET button.</p></li>
+</ul>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Jetson Orin device reboots automatically once flashing completes.</p>
+</div>
+</section>
+</section>
+<section id="common-initrd-flashing-examples">
+<h3>Common Initrd Flashing Examples<a class="headerlink" href="#common-initrd-flashing-examples" title="Link to this heading">#</a></h3>
+<p>You can flash Jetson devices for different storage and root file system configurations by using the following commands:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The following examples apply to both Jetson Orin and Jetson Thor devices.
+Use the command that matches your device.</p>
+</div>
+<ul>
+<li><p>Flashing for the default case:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh jetson-agx-thor-devkit internal
+$ sudo ./l4t_initrd_flash.sh jetson-agx-orin-devkit internal
+$ sudo ./l4t_initrd_flash.sh jetson-orin-nano-devkit internal
+</pre></div>
+</div>
+</li>
+<li><p>Flashing with rootfs A/B enabled:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ROOTFS_AB=1 ./l4t_initrd_flash.sh jetson-agx-thor-devkit internal
+$ sudo ROOTFS_AB=1 ./l4t_initrd_flash.sh jetson-agx-orin-devkit internal
+$ sudo ROOTFS_AB=1 ./l4t_initrd_flash.sh jetson-orin-nano-devkit internal
+</pre></div>
+</div>
+</li>
+<li><p>Flashing with disk encryption enabled:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ROOTFS_ENC=1 ./l4t_initrd_flash.sh -i ./ekb.key jetson-agx-thor-devkit internal
+$ sudo ROOTFS_ENC=1 ./l4t_initrd_flash.sh -i ./ekb.key jetson-agx-orin-devkit internal
+$ sudo ROOTFS_ENC=1 ./l4t_initrd_flash.sh -i ./ekb.key jetson-orin-nano-devkit internal
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">-i</span> <span class="pre">./ekb.key</span></code> option specifies the disk encryption key. Refer to <em>How to Create an Encrypted Rootfs on the Host</em> in <a class="reference internal" href="../Security/DiskEncryption.html#sd-security-diskencryption"><span class="std std-ref">Disk Encryption</span></a>.</p>
+</div>
+</li>
+<li><p>Flashing with both rootfs A/B and disk encryption enabled:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ROOTFS_AB=1 ROOTFS_ENC=1 ./l4t_initrd_flash.sh -i ./ekb.key jetson-agx-thor-devkit internal
+$ sudo ROOTFS_AB=1 ROOTFS_ENC=1 ./l4t_initrd_flash.sh -i ./ekb.key jetson-agx-orin-devkit internal
+$ sudo ROOTFS_AB=1 ROOTFS_ENC=1 ./l4t_initrd_flash.sh -i ./ekb.key jetson-orin-nano-devkit internal
+</pre></div>
+</div>
+</li>
+</ul>
+<p>For flashing commands for other Jetson devices, refer to <a class="reference internal" href="../../IN/QuickStart.html#in-quickstart-toflashjetsondeveloperkitoperatingsoftware"><span class="std std-ref">Flash Jetson Developer Kits</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>By default, the board configuration and the partition layout support external media with a storage capacity of at least 234 GB for Jetson Thor devices or 57 GB for Jetson Orin devices. To accommodate external media that have different storage capacities, see the <code class="docutils literal notranslate"><span class="pre">-T</span></code> option of the <code class="docutils literal notranslate"><span class="pre">EXTOPTIONS</span></code> environment variable in <a class="reference internal" href="ReferenceManual.html#sd-flashingsupport-flashingscriptusage"><span class="std std-ref">Flashing Script Usage (l4t_initrd_flash.sh)</span></a>.</p>
+</div>
+</section>
+</section>
+<section id="generating-a-flash-image-and-flashing-later">
+<span id="sd-flashingsupport-advancedflashing-generatingaflashimageandflashinglater"></span><h2>Generating a Flash Image and Flashing Later<a class="headerlink" href="#generating-a-flash-image-and-flashing-later" title="Link to this heading">#</a></h2>
+<p>The board configuration file (<code class="docutils literal notranslate"><span class="pre">&lt;board&gt;.conf</span></code>) is a bash script that defines several bash variables. These variables specify the Boot Configuration Table (BCT), Device Tree Blob (DTB), kernel, configuration files, firmware, and partition layout to be used by <code class="docutils literal notranslate"><span class="pre">l4t_initrd_flash.sh</span></code>.</p>
+<p>The board configuration file specifies partition configuration files that describe the storage devices that are flashed by the flashing tool and the partition layouts on those storage devices. It uses the following variables:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">EMMC_CFG</span></code>: Specifies the partition configuration file that describes both the internal storage device and the partition layout for the internal storage device. This variable is required.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EXTERNAL_PT_LAYOUT</span></code>: Specifies the default partition configuration file that describes only the partition layout for the external storage device. The external storage device to be flashed is specified in the <code class="docutils literal notranslate"><span class="pre">EXTERNAL_DEVICE</span></code> variable or the <code class="docutils literal notranslate"><span class="pre">--external-device</span></code> option. This variable is optional; you can provide the information by using the <code class="docutils literal notranslate"><span class="pre">-c</span></code> option instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EXTERNAL_DEVICE</span></code>: Specifies the default external storage device to be flashed for the <code class="docutils literal notranslate"><span class="pre">EXTERNAL_PT_LAYOUT</span></code> variable. This variable is optional.</p></li>
+</ul>
+<p>For more information about the format of the partition configuration file, see <a class="reference internal" href="../../AR/BootArchitecture/PartitionConfiguration.html#ar-bootarchitecture-partitionconfiguration"><span class="std std-ref">Partition Configuration</span></a>.</p>
+<section id="generating-a-flash-image-with-a-device-connected">
+<h3>Generating a Flash Image with a Device Connected<a class="headerlink" href="#generating-a-flash-image-with-a-device-connected" title="Link to this heading">#</a></h3>
+<p>Typically, NVIDIA-provided board configurations rely on values retrieved from EEPROM and the chip to define these bash variables. To generate a flash image for later flashing:</p>
+<ol class="arabic">
+<li><p>Place the Jetson target into recovery mode.</p></li>
+<li><p>Use this command to retrieve the EEPROM and chip information from the board, and to subsequently generate a flash image:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh --no-flash &lt;board&gt; internal
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="generating-a-flash-image-without-a-device-connected-offline-mode">
+<span id="sd-flashingsupport-advancedflashing-generatingaflashimagewithoutadeviceconnected"></span><h3>Generating a Flash Image Without a Device Connected (Offline Mode)<a class="headerlink" href="#generating-a-flash-image-without-a-device-connected-offline-mode" title="Link to this heading">#</a></h3>
+<p>When the Jetson target in recovery mode is unavailable, you can still generate a flash image by using EEPROM and chip values obtained manually through environment variables. For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo BOARDSKU=0000 FAB=500 BOARDREV=500 CHIP_SKU=D0 RAMCODE_ID=0 FUSELEVEL=fuselevel_production ./l4t_initrd_flash.sh --no-flash jetson-agx-thor-devkit internal
+</pre></div>
+</div>
+<p>Such information is usually available on the Jetson target specification sheet. Alternatively, refer to <a class="reference internal" href="#sd-flashingsupport-advancedflashing-getboardspecificationandfuseinformation"><span class="std std-ref">Getting Board Specification and Fuse Information</span></a> to get the board specification variables if you have physical access to the Jetson target.</p>
+</section>
+<section id="flashing-the-pre-generated-images">
+<h3>Flashing the Pre-generated Images<a class="headerlink" href="#flashing-the-pre-generated-images" title="Link to this heading">#</a></h3>
+<p>After generating the flash image, you can proceed with flashing at a later time using this command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh --flash-only &lt;board&gt; internal
+</pre></div>
+</div>
+</section>
+</section>
+<section id="flashing-multiple-jetson-devices-for-mass-production">
+<span id="sd-flashingsupport-advancedflashing-massproduction"></span><h2>Flashing Multiple Jetson Devices for Mass Production<a class="headerlink" href="#flashing-multiple-jetson-devices-for-mass-production" title="Link to this heading">#</a></h2>
+<p>NVIDIA provides tools and instructions to efficiently flash Jetson devices in a factory environment.
+The following two sections introduce two solutions: flashing multiple Jetson Devices from a host machine directly or using backup and restoring.
+You can choose either of them.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Using backup and restoring to flash multiple Jetson devices requires at least one Jetson device has been flashed.</p>
+</div>
+<section id="flashing-multiple-jetson-devices-from-the-host-machine">
+<h3>Flashing Multiple Jetson Devices From the Host Machine<a class="headerlink" href="#flashing-multiple-jetson-devices-from-the-host-machine" title="Link to this heading">#</a></h3>
+<p>To flash to multiple Jetson devices with this tool, generate the <code class="docutils literal notranslate"><span class="pre">massflash</span></code> package using the <code class="docutils literal notranslate"><span class="pre">--no-flash</span></code> and <code class="docutils literal notranslate"><span class="pre">--massflash</span> <span class="pre">&lt;x&gt;</span></code> options, where <code class="docutils literal notranslate"><span class="pre">&lt;x&gt;</span></code> is the highest possible number of devices that will be concurrently flashed.</p>
+<p>Both online mode and offline mode are supported. In the following example, the offline mode is used to create a flashing environment that can concurrently flash five devices:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo BOARDID=&lt;boardid&gt; FAB=&lt;fab&gt; BOARDSKU=&lt;boardsku&gt; BOARDREV=&lt;boardrev&gt; CHIP_SKU=&quot;00:00:00:xx&quot;  ./l4t_initrd_flash.sh --no-flash --massflash 5 &lt;board&gt; internal
+</pre></div>
+</div>
+<p>Refer to <a class="reference internal" href="#sd-flashingsupport-advancedflashing-generatingaflashimagewithoutadeviceconnected"><span class="std std-ref">Generating a Flash Image Without a Device Connected (Offline Mode)</span></a> for how to get the board information.</p>
+<ol class="arabic">
+<li><p>Connect the five Jetson devices to the flashing hosts.</p></li>
+<li><p>Ensure that the devices have the same hardware revision.</p></li>
+<li><p>Place all connected Jetson devices into RCM mode.</p></li>
+<li><p>Run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh --flash-only --massflash 5 &lt;board&gt; internal
+# Optionally add --showlogs to show all logs
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The actual number of connected devices can be less than the maximum number of devices the package can support.</p>
+</div>
+<p>When you use this tool, remember the following tips:</p>
+<ul>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">ionice</span></code> to make the flash process the highest I/O priority in the system:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ionice -c 1 -n 0 ./l4t_initrd_flash.sh --flash-only --massflash 5 &lt;board&gt; internal
+</pre></div>
+</div>
+</li>
+<li><p>If mass flashing with UEFI secure boot enabled, refer to Workflow 8 in <code class="docutils literal notranslate"><span class="pre">&lt;Linux_for_Tegra&gt;/tools/kernel_flash/README_initrd_flash.txt</span></code>. For example, to mass flash with UEFI payload encryption:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh --flash-only --massflash 5 --uefi-keys uefi_keys.conf --uefi-enc uefi_payload_encryption.key &lt;board&gt; internal
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="backing-up-and-restoring-multiple-jetson-devices">
+<h3>Backing Up and Restoring Multiple Jetson Devices<a class="headerlink" href="#backing-up-and-restoring-multiple-jetson-devices" title="Link to this heading">#</a></h3>
+<p>NVIDIA provides tools for creating a backup image of a Jetson device and restoring the device from a backup image.</p>
+<p>The tools for backing up and restoring a Jetson device are in this directory in the BSP:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>/Linux_for_Tegra/tools/backup-restore/
+</pre></div>
+</div>
+<p>Instructions for backing up and restoring one device or multiple devices are in the file <code class="docutils literal notranslate"><span class="pre">README_backup_restore.txt</span></code> in the same directory.</p>
+<p>The time it takes to back up or restore a partition depends on the size of the partition.</p>
+</section>
+</section>
+<section id="flashing-a-specific-partition">
+<h2>Flashing a Specific Partition<a class="headerlink" href="#flashing-a-specific-partition" title="Link to this heading">#</a></h2>
+<p>You can flash a specific partition instead of flashing the whole device by using the command-line option <code class="docutils literal notranslate"><span class="pre">-k</span></code>.</p>
+<ul>
+<li><p>Prepare the workspace with necessary files (only once):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh --no-flash &lt;board&gt; &lt;rootdev&gt;
+</pre></div>
+</div>
+</li>
+<li><p>Enter the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh -k &lt;partition_name&gt; &lt;board&gt; &lt;rootdev&gt;
+</pre></div>
+</div>
+<p>In this command,</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;partition_name&gt;</span></code> is the name of the partition to be flashed. Possible values depend on the target device. For specific filenames, see the table of <a class="reference internal" href="../../AR/BootArchitecture/PartitionConfiguration.html#ar-bootarchitecture-partitionconfiguration-partitionconfigurationfiles-table"><span class="std std-ref">Partition Configuration Files</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;board&gt;</span></code> is the configuration of the target device as specified in the <a class="reference internal" href="../../IN/QuickStart.html#in-quickstart-jetsonmodulesandconfigurations"><span class="std std-ref">Jetson Modules and Configurations</span></a> table.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;rootdev&gt;</span></code> specifies the device on which the root file system is located, as described in <a class="reference internal" href="#sd-flashingsupport-advancedflashing-basicflashingscriptusage"><span class="std std-ref">Basic Flashing Script Usage</span></a>.</p></li>
+</ul>
+</li>
+</ul>
+<section id="examples">
+<h3>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h3>
+<p>Prepare the workspace with necessary files:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh --no-flash jetson-agx-thor-devkit internal
+</pre></div>
+</div>
+<p>To flash A_MB1_BCT on a Jetson Thor device using a predefined list of configuration files:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh -k A_MB1_BCT jetson-agx-thor-devkit internal
+</pre></div>
+</div>
+<p>To flash only QSPI on a Jetson Thor device:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh --qspi-only jetson-agx-thor-devkit internal
+</pre></div>
+</div>
+<p>To flash only NVMe SSD:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh --external-only --external-device nvme0n1 -c tools/kernel_flash/flash_l4t_t264_nvme.xml &lt;board&gt; &lt;rootdev&gt;
+</pre></div>
+</div>
+<p>To flash APP partition in the NVMe:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh --external-only -k APP --external-device nvme0n1 -c tools/kernel_flash/flash_l4t_t264_nvme.xml &lt;board&gt; &lt;rootdev&gt;
+</pre></div>
+</div>
+</section>
+</section>
+<section id="configuring-a-nfs-based-mass-storage">
+<h2>Configuring a NFS-based Mass Storage<a class="headerlink" href="#configuring-a-nfs-based-mass-storage" title="Link to this heading">#</a></h2>
+<section id="flashing-for-a-network-file-system-as-a-root-file-system">
+<h3>Flashing for a Network File System as a Root File System<a class="headerlink" href="#flashing-for-a-network-file-system-as-a-root-file-system" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p>Put the device into recovery mode: Power the carrier board on, press
+and hold the RECOVERY button, and then press the RESET button.</p></li>
+<li><p>Enter the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo EXTOPTIONS=&quot;-N &lt;ip_addr&gt;:&lt;root_path&gt;&quot; ./l4t_initrd_flash.sh --external-device &lt;storage-device&gt; -c &lt;external-board-config&gt; -p &quot;-N &lt;ip_addr&gt;:&lt;root_path&gt;&quot; &lt;board&gt; eth0
+</pre></div>
+</div>
+<p>In this command,</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;storage-device&gt;</span></code> is the external storage device that is attached to the Jetson device. For example, <code class="docutils literal notranslate"><span class="pre">--external-device</span> <span class="pre">nvme0n1p1</span></code> specifies an NVMe SSD attached to the Jetson device.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;external-board-config&gt;</span></code> is the external board configuration file for the storage device attached to the Jetson device. For example, <code class="docutils literal notranslate"><span class="pre">-c</span> <span class="pre">tools/kernel_flash/flash_l4t_t264_nvme.xml</span></code> is the file for an NVMe SSD attached to Jetson Thor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;ip_addr&gt;</span></code> is the IP address of the host system.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;root_path&gt;</span></code> is the path to the NFS root file system.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;board&gt;</span></code> is the configuration of the target device
+as specified in the <em>Jetson Modules and Configurations</em> table in <a class="reference internal" href="../../IN/QuickStart.html#in-quickstart"><span class="std std-ref">Quick Start</span></a>.</p></li>
+</ul>
+<p>The command flashes Bootloader and a file system image with a <code class="docutils literal notranslate"><span class="pre">/boot</span></code> directory only to use the network file system at <code class="docutils literal notranslate"><span class="pre">&lt;ip_addr&gt;:/&lt;root_path&gt;</span></code> as the root file system at boot time.</p>
+</li>
+</ol>
+</section>
+<section id="booting-from-a-network-file-system-as-a-root-file-system">
+<h3>Booting From a Network File System as a Root File System<a class="headerlink" href="#booting-from-a-network-file-system-as-a-root-file-system" title="Link to this heading">#</a></h3>
+<p>This section assumes that users understand how to set up their network and the configuration requirements.</p>
+<p>The UEFI bootloader on Jetson can boot from a PXE Boot Server without using a special flashing configuration.</p>
+<p>The PXE Boot Server comprises the following components:</p>
+<ul class="simple">
+<li><p>DHCP server: provides the IP address information and the location of the initial application (NBP).</p></li>
+<li><p>TFTP server: hosts the NBP and other initial files (kernel, grub.cfg, initrd, and so on).</p></li>
+<li><p>NFS server: exposes the root file system for the boot.</p></li>
+</ul>
+<p>The DHCP should be configured to point to the NBP program. Here is a sample configuration for the <code class="docutils literal notranslate"><span class="pre">isc-dhcp</span></code> server. You need to modify the following configuration based on your network configuration and usage):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>subnet 192.168.0.0 netmask 255.255.255.0 {
+        range 192.168.0.11 192.168.0.20;
+        option routers 192.168.0.1;
+
+        # Required for PXE Boot
+        class &quot;pxeclients&quot; {
+                match if substring (option vendor-class-identifier, 0, 9) = &quot;PXEClient&quot;;
+                        filename &quot;efi/grubnetaa64.efi.signed&quot;;
+                        # TFTP Server IP address
+                        next-server 192.168.0.1;
+                        option root-path &quot;/tftp/&quot;;
+        }
+}
+
+host mytegra {
+  hardware ethernet 48:B0:2D:B1:48:25;
+  fixed-address 192.168.0.10;
+}
+</pre></div>
+</div>
+<p>The kernel and initrd can be taken from the board support package directory as <code class="docutils literal notranslate"><span class="pre">Image</span></code> and <code class="docutils literal notranslate"><span class="pre">initrd</span></code>, and are placed in the directory to which <code class="docutils literal notranslate"><span class="pre">grub.cfg</span></code> points.</p>
+<p>For example, the following GRUB config pulls kernel/initrd from root of TFTP and boots from NFS location <code class="docutils literal notranslate"><span class="pre">192.168.42.1:/volume1/nfs_root</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>set timeout_style=menu
+set timeout=5
+
+menuentry &quot;Jetson&quot; {
+      linux /Image root=/dev/nfs rw netdevwait ip=:::::eth0:on nfsroot=192.168.42.1:/volume1/nfs_root fbcon=map:0 net.ifnames=0  console=ttyTCU0,115200 firmware_class.path=/etc/firmware fbcon=map:0 net.ifnames=0
+      initrd /initrd
+}
+</pre></div>
+</div>
+<p>The TFTP server configuration using <code class="docutils literal notranslate"><span class="pre">tftpd-hpa</span></code> on an Ubuntu machine:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># /etc/default/tftpd-hpa
+
+TFTP_USERNAME=&quot;&lt;vrlhostname&gt;&quot;
+TFTP_DIRECTORY=&quot;/tftp&quot;
+TFTP_ADDRESS=&quot;:69&quot;
+TFTP_OPTIONS=&quot;--secure&quot;
+</pre></div>
+</div>
+<p>The kernel, the initrd, and the GRUB bootloader need to be present at these locations:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>/tftp/efi/grubnetaa64.efi.signed
+/tftp/Image
+/tftp/initrd
+</pre></div>
+</div>
+<p>The NFS server <code class="docutils literal notranslate"><span class="pre">/etc/exports</span></code> configuration file on the NFS host with IP 192.168.42.1:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># /etc/exports
+/volume1/nfs_root *(async,rw,no_root_squash,no_all_squash,no_subtree_check,insecure,anonuid=1000,anongid=1000)&quot;
+</pre></div>
+</div>
+<p>The root file system should be exported using an NFS server. After you finish configuring:</p>
+<ol class="arabic simple">
+<li><p>Reboot the Jetson device.</p></li>
+<li><p>Press Esc during boot time to access the UEFI boot menu.</p></li>
+<li><p>Select the PXEv4 boot option of the network device from which you want to boot.</p></li>
+</ol>
+</section>
+</section>
+<section id="bringing-up-the-jetson-module-for-the-initrd-flash-tool">
+<h2>Bringing Up the Jetson Module for the initrd Flash Tool<a class="headerlink" href="#bringing-up-the-jetson-module-for-the-initrd-flash-tool" title="Link to this heading">#</a></h2>
+<p>The initrd flash tool is validated to work with NVIDIA developer kits. For this tool to work on your custom carrier board with Jetson modules, ensure that a USB device mode has been enabled for your custom carrier board.</p>
+<p>Often you need to customize the BSP. In some cases, customization might cause the BSP to fail to initrd flash the device. For these cases, initrd flash supports a separation of flashing environment and the content that is flashed:</p>
+<ol class="arabic">
+<li><p>Create a new board configuration file that exposes the USB device mode for your custom carrier board, such as <code class="docutils literal notranslate"><span class="pre">board_config_for_flashing.conf</span></code>. This is a board configuration file that is the same as the original board configuration file but with modifications to enable USB device mode. For example:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#jetson-agx-thor-devkit.conf
+...
+DTB_FILE=&quot;tegra264-p4071-0000+p3834-0008-nv.dtb&quot;;
+...
+
+#board_config_for_flashing.conf
+...
+DTB_FILE=&quot;tegra264-p4071-0000+p3834-0008-nv-with-modifications-to-enable-usb-device-mode.dtb&quot;;
+...
+</pre></div>
+</div>
+</li>
+<li><p>Add the following line to your main board configuration file:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>FLASHING_CONFIG_FILE=board_config_for_flashing.cfg
+# Additionally you can provide your own boot image for the flashing kernel. For example:
+# _FLASHING_KERNEL=&quot;${LDK_DIR}/unified_flash/tools/flashtools/flashing_kernel/initramfs/t264/boot_flashing.img&quot;
+</pre></div>
+</div>
+</li>
+<li><p>Run the initrd flash command. The unified flash tool generates the flashing environment using <code class="docutils literal notranslate"><span class="pre">board_config_for_flashing.cfg</span></code> and the content for flashing using your main board configuration file.</p></li>
+</ol>
+</section>
+<section id="disable-bash-shell-launch-for-production-devices">
+<h2>Disable Bash Shell Launch for Production Devices<a class="headerlink" href="#disable-bash-shell-launch-for-production-devices" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">initrd</span></code> file located in the root filesystem (<code class="docutils literal notranslate"><span class="pre">/boot/initrd</span></code>) is configured by default to launch a root bash shell. However, enabling this feature can lead to security vulnerabilities if any failures occur. Therefore, we strongly recommend disabling the bash shell launch for production devices.</p>
+<ol class="arabic">
+<li><p>In the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/rootfs/etc/nv-update-initrd/list.d/disable_initrd_bash</span></code> file, uncomment the following line:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>#/etc/.disable_initrd_bash:/etc/.disable_initrd_bash
+</pre></div>
+</div>
+</li>
+<li><p>Regenerate <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/rootfs/boot/initrd</span></code> on the host machine by using the script <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/tools/l4t_update_initrd.sh</span></code>. For example, run the following commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd Linux_for_Tegra
+$ sudo ./tools/l4t_update_initrd.sh
+</pre></div>
+</div>
+</li>
+<li><p>Push the updated file to the device. Because <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/rootfs/boot/initrd</span></code> is used for RCM boot and recovery image generation, the bash shell will not be launched during RCM boot or when booting with a recovery image.</p></li>
+</ol>
+</section>
+<section id="cloning-rootfs-with-initrd">
+<h2>Cloning rootfs with initrd<a class="headerlink" href="#cloning-rootfs-with-initrd" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p>Put the Jetson device in Recovery Mode.</p></li>
+<li><p>Enter these commands on the host:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd Linux_for_Tegra
+$ sudo ./l4t_initrd_flash.sh --boot-rootfs --initrd &lt;board-name&gt; &lt;rootdev&gt;
+</pre></div>
+</div>
+<p>In the preceding command,</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;board-name&gt;</span></code> is the value of the environment variable <code class="docutils literal notranslate"><span class="pre">BOARD</span></code> for the target device. See <a class="reference internal" href="../../IN/QuickStart.html#in-quickstart-jetsonmodulesandconfigurations"><span class="std std-ref">Jetson Modules and Configurations</span></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;rootdev&gt;</span></code> specifies the device on which the root file system is located, as described in <a class="reference internal" href="#sd-flashingsupport-advancedflashing-basicflashingscriptusage"><span class="std std-ref">Basic Flashing Script Usage</span></a>.</p></li>
+</ul>
+</li>
+<li><p>Enter bash shell on the Jetson device.</p></li>
+<li><p>Plug a USB drive into the Jetson device and clone the rootfs partition as an exact copy of <code class="docutils literal notranslate"><span class="pre">system.img.raw</span></code> into this USB drive by running the following commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ mount /dev/sda1 /mnt
+$ dd if=&lt;rootfs partition&gt; of=/mnt/system.img.raw
+$ sync
+$ umount /mnt
+</pre></div>
+</div>
+<p>The value <code class="docutils literal notranslate"><span class="pre">/dev/sda1</span></code> specifies the plugged-in USB drive. The <code class="docutils literal notranslate"><span class="pre">&lt;rootfs</span> <span class="pre">partition&gt;</span></code> might be <code class="docutils literal notranslate"><span class="pre">/dev/mmcblk0p1</span></code> for an eMMC device or <code class="docutils literal notranslate"><span class="pre">/dev/nvme0n1p1</span></code> for an NVMe device.</p>
+</li>
+<li><p>Unplug the USB drive from the Jetson device and plug it into the host machine.</p></li>
+<li><p>Copy the <code class="docutils literal notranslate"><span class="pre">system.img.raw</span></code> file from the USB drive to the host machine.</p></li>
+<li><p>Convert it to the <code class="docutils literal notranslate"><span class="pre">system.img</span></code> sparse image by running the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd Linux_for_Tegra
+$ ./bootloader/mksparse --fillpattern=0 system.img.raw system.img
+</pre></div>
+</div>
+</li>
+<li><p>Flash <code class="docutils literal notranslate"><span class="pre">system.img</span></code> to the target device:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo EXTOPTIONS=&quot;-r&quot; ./l4t_initrd_flash.sh &lt;board&gt; internal
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="eeprom-recovery">
+<h2>EEPROM Recovery<a class="headerlink" href="#eeprom-recovery" title="Link to this heading">#</a></h2>
+<p>After the board is flashed and boots up, to correct the EEPROM content, complete the following steps:</p>
+<ol class="arabic simple">
+<li><p>Use the Linux i2c-tools to correct corrupted EEPROM content.</p></li>
+<li><p>Dump the complete EEPROM content with i2c-tools.</p></li>
+<li><p>Calculate the CRC8 value based on the result from step 2.</p></li>
+<li><p>Write the CRC8 value to byte 255 in EEPROM.</p></li>
+</ol>
+<p>For more information about EEPROM content and calculating CRC8, refer to <a class="reference internal" href="../../HR/JetsonEepromLayout.html#hr-jetsoneepromlayout"><span class="std std-ref">Jetson EEPROM Layout</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This method should be used only for the CRC-8 checksum bit corruption in EEPROM. If your module has another faulty EEPROM or I2C, consider using RMA instead of this method.</p>
+</div>
+</section>
+<section id="rcm-booting">
+<h2>RCM Booting<a class="headerlink" href="#rcm-booting" title="Link to this heading">#</a></h2>
+<p>RCM booting boots the board with <code class="docutils literal notranslate"><span class="pre">l4t_initrd_flash.sh</span></code> without performing the flashing operations.
+It is commonly used in debugging scenarios.</p>
+<ol class="arabic">
+<li><p>Put the device into reset/recovery mode.</p>
+<ul class="simple">
+<li><p>Power on the carrier board and hold down the <strong>Recovery</strong> button.</p></li>
+<li><p>Press the <strong>Reset</strong> button.</p></li>
+</ul>
+</li>
+<li><p>Enter the command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./l4t_initrd_flash.sh --initrd &lt;board&gt; internal
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To generate the RCM boot image offline, add <code class="docutils literal notranslate"><span class="pre">--no-flash</span></code>. When you are ready to boot the target, use <code class="docutils literal notranslate"><span class="pre">--flash-only</span></code>.</p>
+</div>
+</section>
+<section id="enabling-agx-orin-orin-nx-and-orin-nano-in-usb3-recovery-mode">
+<h2>Enabling AGX Orin, Orin NX, and Orin Nano in USB3 Recovery Mode<a class="headerlink" href="#enabling-agx-orin-orin-nx-and-orin-nano-in-usb3-recovery-mode" title="Link to this heading">#</a></h2>
+<p>To enable Orin series devices in USB3 recovery mode, complete the following steps:</p>
+<ol class="arabic">
+<li><p>Download and set up the Factory Secure Key Provisioning tool.</p></li>
+<li><p>Place the device in recovery mode and connect to the host PC.</p></li>
+<li><p>On the host PC, navigate to the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra</span></code> folder.</p></li>
+<li><p>Create a Fuse configuration file called <code class="docutils literal notranslate"><span class="pre">usb3.xml</span></code> with the following content:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;genericfuse MagicId=&quot;0x45535546&quot; version=&quot;1.0.0&quot;&gt;
+&lt;fuse name=&quot;BootDevInfo&quot; size=&quot;4&quot; value=&quot;0x00000900&quot;/&gt;
+&lt;fuse name=&quot;SwReserved&quot; size=&quot;4&quot; value=&quot;0x00000080&quot;/&gt;
+&lt;/genericfuse&gt;
+</pre></div>
+</div>
+</li>
+<li><p>Run the following command to use the fuse configuration file:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># For Jetson Orin NX and Orin Nano series
+$ sudo ./fskp_fuseburn.py --board-spec orinnano-board-spec.txt -f usb3.xml -b -K -c 0x23 -B &lt;project_base_directory&gt;/Linux_for_Tegra/jetson-orin-nano-devkit.conf
+# For Jetson AGX Orin series
+$ sudo ./fskp_fuseburn.py --board-spec orin-agx-board-spec.txt -f usb3.xml -b -K -c 0x23 -B &lt;project_base_directory&gt;/Linux_for_Tegra/jetson-agx-orin-devkit.conf
+</pre></div>
+</div>
+</li>
+<li><p>Reset the device into recovery mode and run the <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">lsusb</span> <span class="pre">-t</span></code> command to confirm that the device is in USB3 mode.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This step is irreversible.</p>
+</div>
+<p>For more information about the fuse configuration file and <code class="docutils literal notranslate"><span class="pre">fskp_fuseburn.py</span></code>, refer to <em>Fuse Configuration File</em> in <a class="reference internal" href="../Security/SecureBoot.html#sd-security-secureboot"><span class="std std-ref">Secure Boot</span></a> and <em>Using the Fuse Burning Toolkit for T234</em> from the Jetson Download Center.</p>
+</section>
+<section id="retrieving-target-information-and-preparing-for-flashing">
+<h2>Retrieving Target Information and Preparing for Flashing<a class="headerlink" href="#retrieving-target-information-and-preparing-for-flashing" title="Link to this heading">#</a></h2>
+<section id="getting-board-specification-and-fuse-information">
+<span id="sd-flashingsupport-advancedflashing-getboardspecificationandfuseinformation"></span><h3>Getting Board Specification and Fuse Information<a class="headerlink" href="#getting-board-specification-and-fuse-information" title="Link to this heading">#</a></h3>
+<p>To collect the board specification variables needed for the offline-mode flashing command, use the <code class="docutils literal notranslate"><span class="pre">--read-info</span></code> option while the target is connected.
+This option reads and displays board, chip, fuse, and EEPROM information from the target device.</p>
+<ul class="simple">
+<li><p>For a connected Jetson AGX Thor Developer Kit in recovery mode, run:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>./flash.sh<span class="w"> </span>--read-info<span class="w"> </span>jetson-agx-thor-devkit<span class="w"> </span>internal
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>For a connected PKC- and SBK-fused AGX Orin Industrial board in recovery mode, run:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>./flash.sh<span class="w"> </span>--read-info<span class="w"> </span>-u<span class="w"> </span>&lt;pkc&gt;<span class="w"> </span>-v<span class="w"> </span>&lt;sbk&gt;<span class="w"> </span>jetson-agx-orin-devkit-industrial<span class="w"> </span>internal
+</pre></div>
+</div>
+<p>The following example shows the output for the Jetson AGX Orin Industrial board:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Board ID(3701) version(TS1) sku(0008) revision(D.0)
+Preset RAMCODE is 4
+Chip SKU(00:00:00:90) ramcode(4) fuselevel(fuselevel_production) board_FAB(TS1)
+ECID is 0xE9012344705DE284200000000A0102C0
+
+==== Fuse Info (bootloader/fuse_t234.bin) ====
+PublicKeyHash: ad2474627c14e3f7f4944a832bd15d0640938a3dc162f558692458f3d12f9453e11bea2ec75df3f83e8b29c47fc3d2483d528d3e94a5469c4ba1ec61f1584b23
+PkcPubkeyHash1: d87796fb510d79738f8509c98511be0bb79dcc17d204a2f0f0bea9680b91bd1273ee2ae7a8a6bdb8b95deb0f421e72404939ae20d12c82649712283027201f39
+PkcPubkeyHash2: 99a5b6eac64dfb29698cb684165529e5d8650c1aab0e18b677c5d5f0998af53f8a8a1f09ad1d79368bc500e57eb199e9108fc7b1499995d869b028fec3f367db
+BootSecurityInfo: 00002a09
+ArmJtagDisable: 00000001
+SecurityMode: 00000001
+:
+:
+
+==== EEPROM content (bootloader/cvm.bin) ====
+00000000: 02 00 fe 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000010: 00 00 00 0c 36 39 39 2d 31 33 38 33 34 2d 30 30  ....699-13834-00
+00000020: 30 38 2d 34 30 31 20 41 2e 33 00 00 00 00 00 00  08-401 A.3......
+:
+:
+</pre></div>
+</div>
+<p>The corresponding board specification variables for the <code class="docutils literal notranslate"><span class="pre">jetson-agx-orin-devkit-industrial</span></code> board are:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>BOARDID=3701
+FAB=TS1
+BOARDSKU=0008
+CHIP_SKU=00:00:00:90
+RAMCODE_ID=4
+</pre></div>
+</div>
+</section>
+<section id="generating-a-pre-signed-eeprom-reader">
+<h3>Generating a Pre-signed EEPROM Reader<a class="headerlink" href="#generating-a-pre-signed-eeprom-reader" title="Link to this heading">#</a></h3>
+<p>To read EEPROM securely on the factory floor without exposing the burned key, use the <code class="docutils literal notranslate"><span class="pre">--gen-read-eeprom</span></code> option to generate a pre-signed, encrypted blob in a secure environment.</p>
+<ul class="simple">
+<li><p>For a PKC- and SBK-fused Jetson AGX Thor Developer Kit, run:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>./flash.sh<span class="w"> </span>--gen-read-eeprom<span class="w"> </span>-u<span class="w"> </span>&lt;pkc_keylist&gt;<span class="w"> </span>-v<span class="w"> </span>&lt;sbk_keyfile&gt;<span class="w"> </span>jetson-agx-thor-devkit<span class="w"> </span>internal
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>For a PKC- and SBK-fused Jetson AGX Orin Industrial board, run:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>./flash.sh<span class="w"> </span>--gen-read-eeprom<span class="w"> </span>-u<span class="w"> </span>&lt;pkc_keyfile&gt;<span class="w"> </span>-v<span class="w"> </span>&lt;sbk_keyfile&gt;<span class="w"> </span>jetson-agx-orin-devkit-industrial<span class="w"> </span>internal
+</pre></div>
+</div>
+<p>The flash command generates a <code class="docutils literal notranslate"><span class="pre">read_eeprom.sh</span></code> command script, along with all the required encrypted and signed binaries, to read EEPROM content. The script does not require you to provide PKC and SBK keys.</p>
+<p>After you generate the preceding pre-signed EEPROM reader, put the target into recovery mode, and run the command for the target platform to read its EEPROM contents.</p>
+<ul class="simple">
+<li><p>For Jetson Thor:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>bootloader
+$<span class="w"> </span>sudo<span class="w"> </span>./read_eeprom.sh<span class="w"> </span>0x26
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>For Jetson Orin:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>bootloader
+$<span class="w"> </span>sudo<span class="w"> </span>./read_eeprom.sh<span class="w"> </span>0x23
+</pre></div>
+</div>
+</section>
+<section id="dynamically-selecting-the-mem-bct-for-flashing">
+<h3>Dynamically Selecting the MEM-BCT for Flashing<a class="headerlink" href="#dynamically-selecting-the-mem-bct-for-flashing" title="Link to this heading">#</a></h3>
+<p>When you use the <code class="docutils literal notranslate"><span class="pre">--read-ramcode</span></code> option in the following example command, the ramcode is retrieved from the connected target device, and the corresponding MEM-BCT is selected for RCM boot before flashing. Without this option, a fixed ramcode is applied from the <code class="docutils literal notranslate"><span class="pre">RAMCODE_ID</span></code> value defined either in the board configuration file or on the command line.
+The <code class="docutils literal notranslate"><span class="pre">--read-ramcode</span></code> option applies only to Orin. For Thor, the ramcode is read automatically during flashing.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>./l4t_initrd_flash.sh<span class="w"> </span>--read-ramcode<span class="w"> </span>-u<span class="w"> </span>&lt;pkc&gt;<span class="w"> </span>-v<span class="w"> </span>&lt;sbk&gt;<span class="w"> </span>jetson-agx-orin-devkit-industrial<span class="w"> </span>internal
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="BasicFlashing.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Basic Flashing</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="OOBE.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">OOBE: First Boot After Flashing</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flashing-both-qspi-and-mass-storage-with-initrd-flashing-utility">Flashing Both QSPI and Mass Storage with initrd Flashing Utility</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-flashing-script-usage">Basic Flashing Script Usage</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-flashing-procedures">Basic Flashing Procedures</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-the-flash-requirements">Installing the Flash Requirements</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flashing-the-target-device">Flashing the Target Device</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#common-initrd-flashing-examples">Common Initrd Flashing Examples</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-a-flash-image-and-flashing-later">Generating a Flash Image and Flashing Later</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-a-flash-image-with-a-device-connected">Generating a Flash Image with a Device Connected</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-a-flash-image-without-a-device-connected-offline-mode">Generating a Flash Image Without a Device Connected (Offline Mode)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flashing-the-pre-generated-images">Flashing the Pre-generated Images</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flashing-multiple-jetson-devices-for-mass-production">Flashing Multiple Jetson Devices for Mass Production</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flashing-multiple-jetson-devices-from-the-host-machine">Flashing Multiple Jetson Devices From the Host Machine</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#backing-up-and-restoring-multiple-jetson-devices">Backing Up and Restoring Multiple Jetson Devices</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flashing-a-specific-partition">Flashing a Specific Partition</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuring-a-nfs-based-mass-storage">Configuring a NFS-based Mass Storage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flashing-for-a-network-file-system-as-a-root-file-system">Flashing for a Network File System as a Root File System</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#booting-from-a-network-file-system-as-a-root-file-system">Booting From a Network File System as a Root File System</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bringing-up-the-jetson-module-for-the-initrd-flash-tool">Bringing Up the Jetson Module for the initrd Flash Tool</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#disable-bash-shell-launch-for-production-devices">Disable Bash Shell Launch for Production Devices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cloning-rootfs-with-initrd">Cloning rootfs with initrd</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#eeprom-recovery">EEPROM Recovery</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rcm-booting">RCM Booting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-agx-orin-orin-nx-and-orin-nano-in-usb3-recovery-mode">Enabling AGX Orin, Orin NX, and Orin Nano in USB3 Recovery Mode</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#retrieving-target-information-and-preparing-for-flashing">Retrieving Target Information and Preparing for Flashing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-board-specification-and-fuse-information">Getting Board Specification and Fuse Information</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#generating-a-pre-signed-eeprom-reader">Generating a Pre-signed EEPROM Reader</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dynamically-selecting-the-mem-bct-for-flashing">Dynamically Selecting the MEM-BCT for Flashing</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  <noscript><img src="https://docs.nvidia.com/akam/13/pixel_57202a6?a=dD03NWFlNmJkZDI0NDg4NGRkZTNmMTliODlkMmJmMjM5MTY1YTAyYTJkJmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+</html>

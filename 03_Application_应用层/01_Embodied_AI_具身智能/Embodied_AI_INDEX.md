@@ -92,9 +92,10 @@ Phase 0 需要先产出的清单：
 ## 关联笔记
 
 - [embodied-ai-tc3xx-ros2-roadmap.html](embodied-ai-tc3xx-ros2-roadmap.html) — 项目主文档（架构 + 路线）
-- FreeRTOS 路线：[FreeRTOS_00_总体学习与实践方案.md](../../../02_Middleware_中间件层/02_FreeRTOS/FreeRTOS_00_总体学习与实践方案.md)
-- TC397 实时侧基础：[TC3xx_Mem_RAM_INDEX.md](../../../01_Hardware_硬件层/02_Memory/01_RAM/TC3xx_Mem_RAM_INDEX.md)、[HW_Periph_Comm_QSPI_INDEX.md](../../../01_Hardware_硬件层/05_Peripherals/01_Communication/01_SPI/HW_Periph_Comm_QSPI_INDEX.md)
-- 异常处理（故障降级要用）：[AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md](../../../01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md)
+- **端侧平台资料**：[Jetson Orin Nano Super 8GB 资料清单](../../99_Attachments_附件/Jetson_Orin_Nano_Super_8GB/MANIFEST.md) — 官方 datasheet、载板规范、用户指南、L4T r36.5.2 / r39.2.2 开发者指南（2026-12-01 抓取）
+- FreeRTOS 路线：[FreeRTOS_00_总体学习与实践方案.md](../../02_Middleware_中间件层/02_FreeRTOS/FreeRTOS_00_总体学习与实践方案.md)
+- TC397 实时侧基础：[TC3xx_Mem_RAM_INDEX.md](../../01_Hardware_硬件层/02_Memory/01_RAM/TC3xx_Mem_RAM_INDEX.md)、[HW_Periph_Comm_QSPI_INDEX.md](../../01_Hardware_硬件层/05_Peripherals/01_Communication/01_SPI/HW_Periph_Comm_QSPI_INDEX.md)
+- 异常处理（故障降级要用）：[AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md](../../01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md)
 
 ## 待补充问题
 

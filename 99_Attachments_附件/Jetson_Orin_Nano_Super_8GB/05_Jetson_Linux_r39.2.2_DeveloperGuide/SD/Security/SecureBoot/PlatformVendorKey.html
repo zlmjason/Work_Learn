@@ -1,0 +1,1097 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>UEFI Platform Vendor Key Feature &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../../_static/modal-table.js"></script>
+    <script src="../../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/Security/SecureBoot/PlatformVendorKey';</script>
+    <script src="../../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Kernel Module Signing" href="KernelModuleSigning.html" />
+    <link rel="prev" title="UEFI Variable Protection" href="UefiVariableProtection.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../CameraDevelopment.html">Camera Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../CameraDevelopment/CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPLFramework.html">SIPL Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../CameraDevelopment/SIPLFramework/nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../Security.html">Security</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../SecureBoot.html">Secure Boot</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../Security.html" class="nav-link">Security</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../SecureBoot.html" class="nav-link">Secure Boot</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">UEFI Platform Vendor Key Feature</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="uefi-platform-vendor-key-feature">
+<h1>UEFI Platform Vendor Key Feature<a class="headerlink" href="#uefi-platform-vendor-key-feature" title="Link to this heading">#</a></h1>
+<p>The UEFI platform vendor (PV) key feature allows PVs to deploy UEFI that is signed and encrypted by PV-owned keys without involving the solution providers.</p>
+<dl class="simple">
+<dt>NVIDIA® Jetson™ devices use a PKC key to verify the signature of boot component during device boot:</dt><dd><ul class="simple">
+<li><p>The component at stage N verifies the components at stage N+1.</p></li>
+<li><p>The component at stage N+1 verifies the components at stage N+2, and so on.</p></li>
+</ul>
+</dd>
+</dl>
+<p>With this feature, the UEFI owner, or the PV, can use a PV’s private key to sign UEFI, and can also deliver the public key to the solution provider, who was the owner of the boot components before UEFI. The public key is now built into the component (MB2) that loads in UEFI during boot.</p>
+<p>During the secure boot process, the signature of the components before UEFI will be verified/authenticated by solution provider’s fused PKC.
+For UEFI, MB2 uses the built-in public key to verify PV authenticate key for key verification and signature authentication. As a result, the platform vendor, who does not own the fused PKC, can still independently sign and update the UEFI image.</p>
+<figure class="align-default" style="width: 650px">
+<img alt="Diagram showing how PV keys are used in Secure Boot" src="../../../_images/Chain_of_trust_and_key.jpg" />
+</figure>
+<p>In Jetson devices that use the T234 processor (NVIDIA® Jetson Orin™ NX series and NVIDIA® Jetson AGX Orin™ series) and T264 processor (NVIDIA® Jetson Thor series), the PV key sign/authenticate UEFI is supported when Secure Boot is enabled.</p>
+<section id="platform-vendor-key-sign-authenticate-uefi">
+<h2>Platform Vendor Key Sign/Authenticate UEFI<a class="headerlink" href="#platform-vendor-key-sign-authenticate-uefi" title="Link to this heading">#</a></h2>
+<p>This section describes how to use a tool to sign UEFI by the PV and to authenticate it by the solution provider.</p>
+<p>The PV can sign UEFI by the key it owns.
+Here is a high-level overview of the process:</p>
+<ol class="arabic simple">
+<li><p>The PV provides the PV authentication key file to the solution provider.</p></li>
+<li><p>The solution provider builds boot images with the PV authentication key that is built into MB2.</p></li>
+<li><p>The solution provider sends the results from step 2 to the PV.</p></li>
+<li><p>The PV creates the combined boot images and completes one of the following tasks:</p>
+<ul class="simple">
+<li><p>Sends the images to the factory floor to build the device.</p></li>
+<li><p>Sends the images to the OTA server for the update.</p></li>
+</ul>
+</li>
+</ol>
+<p>Before you enable the UEFI PV key sign/authenticate feature, the PV key scheme must match the PKC key scheme:</p>
+<ul class="simple">
+<li><p>For Jetson Orin, the PKC key scheme is configured in bits[2:0] of the <code class="docutils literal notranslate"><span class="pre">BootSecurityInfo</span></code> fuse. For an example, refer to <a class="reference internal" href="QuickStartOrin.html#jetson-orin-quickstart-preparing-fuse-config"><span class="std std-ref">Prepare the Fuse Configuration File</span></a>.</p></li>
+<li><p>For Jetson Thor, the PV key scheme must match the <code class="docutils literal notranslate"><span class="pre">mode</span></code> of the active PKC key in the PKC key list. For an example, refer to <a class="reference internal" href="FuseConfiguration.html#secure-boot-generate-pkc-key-list-jetson-thor"><span class="std std-ref">Generate a PKC Key List for Jetson Thor</span></a>.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>UEFI PV key signing supports RSA-3072, ECDSA-P256, and ECDSA-P521. XMSS is not supported.</p>
+</div>
+<section id="platform-vendor-procedure">
+<span id="secure-boot-pv-generate-key-pair-and-cert"></span><h3>Platform Vendor Procedure<a class="headerlink" href="#platform-vendor-procedure" title="Link to this heading">#</a></h3>
+<section id="jetson-agx-orin">
+<span id="secure-boot-platform-vendor-orin"></span><h4>Jetson AGX Orin<a class="headerlink" href="#jetson-agx-orin" title="Link to this heading">#</a></h4>
+<p>To generate the PV authentication key and sign UEFI:</p>
+<ol class="arabic">
+<li><p>Generate the PV key pair and call it <code class="docutils literal notranslate"><span class="pre">pv_priv.pem</span></code>:</p>
+<ul>
+<li><p>To generate an ECDSA P-256 key:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl ecparam -name prime256v1 -genkey -noout -out pv_priv.pem
+</pre></div>
+</div>
+</li>
+<li><p>To generate an ECDSA P-521 key:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl ecparam -name secp521r1 -genkey -noout -out pv_priv.pem
+</pre></div>
+</div>
+</li>
+<li><p>To generate an RSA-3K key:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl genrsa -out pv_priv.pem 3072
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Create a certificate signing request and call it <code class="docutils literal notranslate"><span class="pre">pub_key.csr</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl req -key pv_priv.pem -new -out pub_key.csr
+</pre></div>
+</div>
+</li>
+<li><p>Create a self-signed certificate and call it <code class="docutils literal notranslate"><span class="pre">pv_key.crt</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl x509 -signkey pv_priv.pem -in pub_key.csr -req -days 3650 -out pv_key.crt
+</pre></div>
+</div>
+</li>
+<li><p>Provide the <code class="docutils literal notranslate"><span class="pre">pv_key.crt</span></code> file to the solution provider.</p></li>
+<li><p>Get <code class="docutils literal notranslate"><span class="pre">bootloader.tar.gz</span></code> from the solution provider as described in the <a class="reference internal" href="#secure-boot-solution-provider-orin"><span class="std std-ref">solution provider procedure for Jetson AGX Orin</span></a>, place it in the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/</span></code> folder, and untar it:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ tar -xzvf bootloader.tar.gz
+</pre></div>
+</div>
+</li>
+<li><p>Gather the <code class="docutils literal notranslate"><span class="pre">BOARDID</span></code>, <code class="docutils literal notranslate"><span class="pre">FAB</span></code>, <code class="docutils literal notranslate"><span class="pre">BOARDSKU</span></code>, and <code class="docutils literal notranslate"><span class="pre">BOARDREV</span></code> environment information from the solution provider.</p></li>
+<li><p>Generate the signed UEFI image with the PV private key:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo BOARDID=&lt;board_id&gt; FAB=&lt;fab&gt; BOARDSKU=&lt;sku_number&gt; BOARDREV=&lt;reversion&gt; ./flash.sh --no-flash -u pv_priv.pem -k A_cpu-bootloader jetson-agx-orin-devkit internal
+</pre></div>
+</div>
+</li>
+<li><p>Flash the device with the following commands:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ boardctl -t topo recovery
+$ cd bootloader/
+$ sudo bash ./flashcmd.txt
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="jetson-agx-thor">
+<span id="secure-boot-platform-vendor-thor"></span><h4>Jetson AGX Thor<a class="headerlink" href="#jetson-agx-thor" title="Link to this heading">#</a></h4>
+<p>To generate the PV authentication key and sign UEFI:</p>
+<ol class="arabic">
+<li><p>Generate the PV key pair and call it <code class="docutils literal notranslate"><span class="pre">pv_priv.pem</span></code>:</p>
+<ul>
+<li><p>To generate an ECDSA P-256 key:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl ecparam -name prime256v1 -genkey -noout -out pv_priv.pem
+</pre></div>
+</div>
+</li>
+<li><p>To generate an ECDSA P-521 key:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl ecparam -name secp521r1 -genkey -noout -out pv_priv.pem
+</pre></div>
+</div>
+</li>
+<li><p>To generate an RSA-3K key:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl genrsa -out pv_priv.pem 3072
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+<li><p>Create a certificate signing request and call it <code class="docutils literal notranslate"><span class="pre">pub_key.csr</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl req -key pv_priv.pem -new -out pub_key.csr
+</pre></div>
+</div>
+</li>
+<li><p>Create a self-signed certificate and call it <code class="docutils literal notranslate"><span class="pre">pv_key.crt</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl x509 -signkey pv_priv.pem -in pub_key.csr -req -days 3650 -out pv_key.crt
+</pre></div>
+</div>
+</li>
+<li><p>Provide the <code class="docutils literal notranslate"><span class="pre">pv_key.crt</span></code> file to the solution provider.</p></li>
+<li><p>Gather the <code class="docutils literal notranslate"><span class="pre">BOARDID</span></code>, <code class="docutils literal notranslate"><span class="pre">FAB</span></code>, <code class="docutils literal notranslate"><span class="pre">BOARDSKU</span></code>, <code class="docutils literal notranslate"><span class="pre">BOARDREV</span></code>, <code class="docutils literal notranslate"><span class="pre">RAMCODE_ID</span></code>, and <code class="docutils literal notranslate"><span class="pre">CHIP_SKU</span></code> environment information from the solution provider.</p></li>
+<li><p>Generate the signed UEFI image with a PKC key list XML file such as <code class="docutils literal notranslate"><span class="pre">t264_pv_key_list.xml</span></code>. For the format of <code class="docutils literal notranslate"><span class="pre">t264_pv_key_list.xml</span></code>, refer to <a class="reference internal" href="FuseConfiguration.html#secure-boot-generate-pkc-key-list-jetson-thor"><span class="std std-ref">Generate a PKC Key List for Jetson Thor</span></a>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo UNIFIED_FLASH=0 BOARDID=&lt;board_id&gt; FAB=&lt;fab&gt; BOARDSKU=&lt;sku_number&gt; BOARDREV=&lt;reversion&gt; RAMCODE_ID=&lt;ramcode_id&gt; CHIP_SKU=&lt;chip_sku&gt; ./tools/kernel_flash/l4t_initrd_flash.sh --no-flash -u t264_pv_key_list.xml -k A_cpu-bootloader jetson-agx-thor-devkit internal
+</pre></div>
+</div>
+</li>
+<li><p>Back up the generated UEFI image <code class="docutils literal notranslate"><span class="pre">bootloader/uefi_t26x_general_with_dtb_aligned_blob_w_bin_sigheader.bin.signed</span></code> for later use.</p></li>
+<li><p>Get the package that contains <code class="docutils literal notranslate"><span class="pre">output/</span></code> and <code class="docutils literal notranslate"><span class="pre">unified_flash/</span></code> from the solution provider as described in the <a class="reference internal" href="#secure-boot-solution-provider-thor"><span class="std std-ref">solution provider procedure for Jetson AGX Thor</span></a>, place it in the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/</span></code> folder, and untar it.</p></li>
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">unified_flash/out/bsp_images/flash_workspace/flash-images/uefi_t26x_general_with_dtb_aligned_blob_w_bin_sigheader.bin.signed</span></code> with the backed-up UEFI image <code class="docutils literal notranslate"><span class="pre">uefi_t26x_general_with_dtb_aligned_blob_w_bin_sigheader.bin.signed</span></code>.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">md5sum</span></code> to obtain the MD5 value of the updated UEFI image, and update the MD5 field for the UEFI image entry in <code class="docutils literal notranslate"><span class="pre">output/FileToFlash.txt</span></code>.</p></li>
+<li><p>Flash the device:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo UNIFIED_FLASH=1 ./l4t_initrd_flash.sh --flash-only
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+</section>
+<section id="solution-provider-procedure">
+<h3>Solution Provider Procedure<a class="headerlink" href="#solution-provider-procedure" title="Link to this heading">#</a></h3>
+<section id="secure-boot-solution-provider-orin">
+<span id="id1"></span><h4>Jetson AGX Orin<a class="headerlink" href="#secure-boot-solution-provider-orin" title="Link to this heading">#</a></h4>
+<p>After the solution provider receives the PV authentication key, to enable the PV sign/authenticate UEFI feature, complete the following steps:</p>
+<ol class="arabic">
+<li><p>Place the <code class="docutils literal notranslate"><span class="pre">pv_key.crt</span></code> file in the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/</span></code> folder.</p></li>
+<li><p>Generate the signed boot images with the board-fused PKC key file (<code class="docutils literal notranslate"><span class="pre">pkc.pem</span></code>) and the PV key certificate (<code class="docutils literal notranslate"><span class="pre">pv_key.crt</span></code>):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo BOARDID=&lt;board_id&gt; FAB=&lt;fab&gt; BOARDSKU=&lt;sku_number&gt; BOARDREV=&lt;reversion&gt; ./flash.sh --no-flash -u pkc.pem --pv-crt pv_key.crt jetson-agx-orin-devkit internal
+</pre></div>
+</div>
+</li>
+<li><p>Package the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/bootloader/</span></code> folder:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ tar -czvf bootloader.tar.gz ./bootloader
+</pre></div>
+</div>
+</li>
+<li><p>Send the <code class="docutils literal notranslate"><span class="pre">bootloader.tar.gz</span></code> file to the PV.</p></li>
+</ol>
+</section>
+<section id="secure-boot-solution-provider-thor">
+<span id="id2"></span><h4>Jetson AGX Thor<a class="headerlink" href="#secure-boot-solution-provider-thor" title="Link to this heading">#</a></h4>
+<p>After the solution provider receives the PV authentication key, to enable the PV sign/authenticate UEFI feature, complete the following steps:</p>
+<ol class="arabic">
+<li><p>Place the <code class="docutils literal notranslate"><span class="pre">pv_key.crt</span></code> file in the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/</span></code> folder.</p></li>
+<li><p>Generate the signed boot images with a PKC key list XML file such as <code class="docutils literal notranslate"><span class="pre">t264_key_list.xml</span></code> and the PV key certificate (<code class="docutils literal notranslate"><span class="pre">pv_key.crt</span></code>). For the format of <code class="docutils literal notranslate"><span class="pre">t264_key_list.xml</span></code>, refer to <a class="reference internal" href="FuseConfiguration.html#secure-boot-generate-pkc-key-list-jetson-thor"><span class="std std-ref">Generate a PKC Key List for Jetson Thor</span></a>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo BOARDID=&lt;board_id&gt; FAB=&lt;fab&gt; BOARDSKU=&lt;sku_number&gt; BOARDREV=&lt;reversion&gt; RAMCODE_ID=&lt;ramcode_id&gt; CHIP_SKU=&lt;chip_sku&gt; ./l4t_initrd_flash.sh --no-flash -u t264_key_list.xml --pv-crt &lt;pv_crt&gt; jetson-agx-thor-devkit internal
+</pre></div>
+</div>
+</li>
+<li><p>Package <code class="docutils literal notranslate"><span class="pre">output/</span></code> and <code class="docutils literal notranslate"><span class="pre">unified_flash/</span></code> and send them to the platform vendor.</p></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="pv-key-encrypt-decrypt-uefi-only-for-jetson-orin-series">
+<h2>PV Key Encrypt/Decrypt UEFI (Only for Jetson Orin Series)<a class="headerlink" href="#pv-key-encrypt-decrypt-uefi-only-for-jetson-orin-series" title="Link to this heading">#</a></h2>
+<p>This section describes how to use the tool to encrypt UEFI by using a key owned by the PV and to decrypt it by the solution provider at MB2.</p>
+<p>The mechanism is that the key encrypts UEFI is the PV-owned encryption key instead of the default SBK key.
+The PV will encrypt UEFI with its owned PV encryption key in one of the following ways:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The PV provides a fuse blob so that the PV encryption key can be burned into the fuse.</p></li>
+<li><p>The PV provides the PV encryption key to the solution provider who can then inject the key into MB2 by using the tool.</p></li>
+</ul>
+</div></blockquote>
+<p>Before enabling the UEFI PV key encrypt/decrypt feature, the SBK key and the encryption mode fuse must be burned.
+Refer to <a class="reference internal" href="#fuse-handling"><span class="std std-ref">Fuse handling</span></a> for more information.</p>
+</section>
+<section id="fuse-solution">
+<h2>Fuse Solution<a class="headerlink" href="#fuse-solution" title="Link to this heading">#</a></h2>
+<p>To provide a higher level of protection to the PV encryption key, the PV can burn the PV encryption key into the OEM_K2 fuse.
+Now, MB2 can decrypt PV encrypted UEFI by using OEM_K2 through Security Engine without knowing the actual key, and here are the decryption steps:</p>
+<ol class="arabic simple">
+<li><p>The PV generates a fuse blob, which includes the PV encryption key, and that will be burned into OEM_K2 fuse.</p></li>
+<li><p>The PV encrypts the UEFI image with the PV encryption key.</p></li>
+<li><p>The solution provider generates its own fuse blob that includes the SBK key fuse and the encryption mode enable fuse.</p></li>
+<li><p>The solution provider builds the boot images with the SBK key.</p></li>
+<li><p>The solution provider sends the results from steps 3 and 4 to the PV.</p></li>
+<li><p>The PV generates UEFI image, combines the boot images generated by the solution provider and the encrypted UEFI image generated by PV, and completes one of the following tasks:</p></li>
+</ol>
+<blockquote>
+<div><ul class="simple">
+<li><p>Sends the images to the factory floor to build the device.</p></li>
+<li><p>Sends the images to the OTA server for the OTA update.</p></li>
+</ul>
+</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To increase security level, the PV encryption key in this procedure is used to derive a final key for UEFI image encryption and decryption.</p>
+</div>
+<section id="id3">
+<h3>Platform Vendor Procedure<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>This procedure generates the PV encryption key, generates the signing PV key, and encrypts and signs UEFI:</p>
+<ol class="arabic">
+<li><p>Generate the AES-256 key and call it <code class="docutils literal notranslate"><span class="pre">pv_enc.key</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ openssl rand -hex 32 &gt; pv_enc.key
+</pre></div>
+</div>
+</li>
+<li><p>Manually reformat <code class="docutils literal notranslate"><span class="pre">pv_enc.key</span></code> into eight 32-bit words big-endian hexadecimal.</p>
+<p>For example, original content of <code class="docutils literal notranslate"><span class="pre">pv_enc.key</span></code> is <code class="docutils literal notranslate"><span class="pre">112233445566778899aabbccddeeff00ffeeddccbbaa99887766554433221100</span></code>, and after the reformat, it changes to <code class="docutils literal notranslate"><span class="pre">0x11223344</span> <span class="pre">0x55667788</span> <span class="pre">0x99aabbcc</span> <span class="pre">0xddeeff00</span> <span class="pre">0xffeeddcc</span> <span class="pre">0xbbaa9988</span> <span class="pre">0x77665544</span> <span class="pre">0x33221100</span></code>.</p>
+</li>
+<li><p>Generate the PV private key and its certificate.</p>
+<p>Follow the same key generation steps as described in <a class="reference internal" href="#secure-boot-pv-generate-key-pair-and-cert"><span class="std std-ref">Platform Vendor Procedure</span></a> (steps 1-4).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If the PV signing key and its certificates have been previously generated, you can skip this step.</p>
+</div>
+</li>
+<li><p>Get <code class="docutils literal notranslate"><span class="pre">bootloader.tar.gz</span></code> from the solution provider, place it in the Linux_for_Tegra/, and untar it:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ tar -xzvf bootloader.tar.gz
+</pre></div>
+</div>
+</li>
+<li><p>Gather the BOARDID, FAB, BOARDSKU, and BOARDREV environment information from the solution provider.</p></li>
+<li><p>Generate the signed and encrypted UEFI image with the PV private key (<code class="docutils literal notranslate"><span class="pre">pv_priv.pem</span></code>) and the PV encryption key (<code class="docutils literal notranslate"><span class="pre">pv_enc.key</span></code>):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo BOARDID=&lt;board_id&gt; FAB=&lt;fab&gt; BOARDSKU=&lt;sku_number&gt; BOARDREV=&lt;reversion&gt; ./flash.sh --no-flash -u pv_priv.pem --pv-enc pv_enc.key -k A_cpu-bootloader jetson-agx-orin-devkit internal
+</pre></div>
+</div>
+</li>
+<li><p>Get the fuse blob from the solution provider and provide the solution provider’s fuse blob and the PV’s fuse blob to the factory to burn fuses.</p></li>
+<li><p>Burn the fuse.</p></li>
+<li><p>Run the following commands to flash the device:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ boardctl -t topo recovery
+$ cd bootloader/
+$ sudo bash ./flashcmd.txt
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="id4">
+<h3>Solution Provider Procedure<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>After the solution provider receives the PV authentication key, complete the following steps:</p>
+<ol class="arabic">
+<li><p>Place the <code class="docutils literal notranslate"><span class="pre">pv_key.crt</span></code> file in the same folder as the flash.sh script.</p></li>
+<li><p>Generate the signed and encrypted boot images by using the PKC key (<code class="docutils literal notranslate"><span class="pre">pkc.pem</span></code>), the SBK key, and the PV authentication key certificate (<code class="docutils literal notranslate"><span class="pre">pv_key.crt</span></code>):</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo BOARDID=&lt;board_id&gt; FAB=&lt;fab&gt; BOARDSKU=&lt;sku_number&gt; BOARDREV=&lt;reversion&gt; ./flash.sh --no-flash -u pkc.pem -v &lt;sbk.key&gt; --pv-crt pv_key.crt jetson-agx-orin-devkit internal
+</pre></div>
+</div>
+</li>
+<li><p>Package the Linux_for_Tegra/bootloader/ folder:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ tar -czvf bootloader.tar.gz ./bootloader
+</pre></div>
+</div>
+</li>
+<li><p>Send the <code class="docutils literal notranslate"><span class="pre">bootloader.tar.gz</span></code> file to the PV.</p></li>
+</ol>
+</section>
+<section id="fuse-handling">
+<span id="id5"></span><h3>Fuse handling<a class="headerlink" href="#fuse-handling" title="Link to this heading">#</a></h3>
+<p>Before you execute the above flashing command, the device fuses must be burned with the fuse blobs that are provided by the PV and the solution provider.</p>
+<ol class="arabic">
+<li><p>Here is an example of a fuse blob (1) provided by the PV:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;genericfuse MagicId=&quot;0x45535546&quot; version=&quot;1.0.0&quot;&gt;
+    &lt;fuse name=&quot;PscOdmStatic&quot; size=&quot;4&quot; value=&quot;0x00000060&quot;/&gt;
+    &lt;fuse name=&quot;OemK2&quot; size=&quot;32&quot; value=&quot;0x112233445566778899aabbccddeeff00ffeeddccbbaa99887766554433221100&quot;/&gt;
+&lt;/genericfuse&gt;
+</pre></div>
+</div>
+</li>
+<li><p>Here is an example of a fuse blob (2) provided by the solution provider:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;genericfuse MagicId=&quot;0x45535546&quot; version=&quot;1.0.0&quot;&gt;
+    &lt;fuse name=&quot;PscOdmStatic&quot; size=&quot;4&quot; value=&quot;0x00000060&quot;/&gt;
+    &lt;fuse name=&quot;OemK1&quot; size=&quot;32&quot; value=&quot;0xf3bedbff9cea44c05b08124e8242a71ec1871d55ef4841eb4e59a56b5f88fb2b&quot;/&gt;
+    &lt;fuse name=&quot;PublicKeyHash&quot; size=&quot;64&quot; value=&quot;0xdc6632e495c7976659a94668a98d6ba7e22a2d9438a555ec64c0c1cc59e533067bfe64f454c1f30c63ad7627fb0cfa2f556aff45818254387016745ccf713081&quot;/&gt;
+    &lt;fuse name=&quot;SecureBootKey&quot; size=&quot;32&quot; value=&quot;0x123456789abcdef0fedcba987654321023456789abcdef01edcba9876543210f&quot;/&gt;
+    &lt;fuse name=&quot;BootSecurityInfo&quot; size=&quot;4&quot; value=&quot;0x209&quot;/&gt;
+    &lt;fuse name=&quot;SecurityMode&quot; size=&quot;4&quot; value=&quot;0x1&quot;/&gt;
+&lt;/genericfuse&gt;
+</pre></div>
+</div>
+</li>
+</ol>
+<p>You must <strong>ensure</strong> that in the fuse burning sequence, the fuse blob 1 is burned first.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The fuses specified in the PV’s fuse blob and the fuses specified in solution provider cannot be overlapped.</p></li>
+<li><p>The fuse blob provided by the PV must be burned first because, after the “SecurityMode” that is specified in the solution provider’s fuse blob is burned, fuse burning except ODM fuses is blocked.</p></li>
+<li><p>The above fuse values in both PV and solution provider’s fuse blobs are for demonstrations only.</p></li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="UefiVariableProtection.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">UEFI Variable Protection</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="KernelModuleSigning.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Kernel Module Signing</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-vendor-key-sign-authenticate-uefi">Platform Vendor Key Sign/Authenticate UEFI</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#platform-vendor-procedure">Platform Vendor Procedure</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jetson-agx-orin">Jetson AGX Orin</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#jetson-agx-thor">Jetson AGX Thor</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#solution-provider-procedure">Solution Provider Procedure</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#secure-boot-solution-provider-orin">Jetson AGX Orin</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#secure-boot-solution-provider-thor">Jetson AGX Thor</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pv-key-encrypt-decrypt-uefi-only-for-jetson-orin-series">PV Key Encrypt/Decrypt UEFI (Only for Jetson Orin Series)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fuse-solution">Fuse Solution</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Platform Vendor Procedure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Solution Provider Procedure</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fuse-handling">Fuse handling</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

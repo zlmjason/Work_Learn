@@ -1,0 +1,1503 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../../_static/modal-table.js"></script>
+    <script src="../../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-YbM1pG3wWnzhyYN49g5fPnen+2CKEFaZfopkkwSpNtY=" src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+    <script src="../../../_static/mermaid-init.js?v=d222787b"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/CameraDevelopment/SIPLFramework/nvsiplsrc-Guide';</script>
+    <script src="../../../_static/version-patch.js?v=3e13fdd2"></script>
+    <script>initMermaid();</script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Security" href="../../Security.html" />
+    <link rel="prev" title="SIPL Stereo Pipeline" href="SIPL-for-L4T/SIPL-Stereo-Pipeline.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../CameraDevelopment.html">Camera Development</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="SIPLFramework.html">SIPL Framework</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../CameraDevelopment.html" class="nav-link">Camera Development</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="SIPLFramework.html" class="nav-link">SIPL Framework</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="nvsiplsrc-hands-on-guide-for-the-gstreamer-sipl-camera-source">
+<span id="nvsiplsrc-guide"></span><h1>nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source<a class="headerlink" href="#nvsiplsrc-hands-on-guide-for-the-gstreamer-sipl-camera-source" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">nvsiplsrc</span></code> is a multi-pad GStreamer source element that captures ISP-processed
+frames from Sensor Input Processing Library (SIPL) cameras and delivers them
+as NVMM (<code class="docutils literal notranslate"><span class="pre">video/x-raw(memory:NVMM)</span></code>, <code class="docutils literal notranslate"><span class="pre">NV12</span></code>) buffers to a standard GStreamer
+pipeline. It supports both Gigabit Multimedia Serial Link (GMSL) and
+Camera-over-Ethernet (CoE), as a camera system through a single unified code path.</p>
+<p>The element creates <em>one source pad per discovered sensor</em> (<code class="docutils literal notranslate"><span class="pre">src_0</span></code>, <code class="docutils literal notranslate"><span class="pre">src_1</span></code>,
+and so on), so a multi-sensor module (for example, a HAWK module with two AR0234 sensors)
+fans out to multiple independently timestamped and independently pushed pads that
+can be branched to preview, encode, or file sinks.</p>
+<section id="motivation">
+<h2>Motivation<a class="headerlink" href="#motivation" title="Link to this heading">#</a></h2>
+<p>SIPL delivers ISP output in NvSci buffers (<code class="docutils literal notranslate"><span class="pre">NvSciBufObj</span></code>), whereas the rest
+of the NVIDIA multimedia stack—<code class="docutils literal notranslate"><span class="pre">nvvidconv</span></code>, <code class="docutils literal notranslate"><span class="pre">nvv4l2h264enc</span></code>, <code class="docutils literal notranslate"><span class="pre">nv3dsink</span></code>, and
+other NVMM elements—operates on NvBufSurface (NvRM) memory. The central
+job of <code class="docutils literal notranslate"><span class="pre">nvsiplsrc</span></code> is therefore the NvSci-to-NvBufSurface interop: exposing
+SIPL camera output as standard NVMM buffers so that it can be consumed directly by the
+GStreamer multimedia pipeline. Understanding this interop (refer to
+<a class="reference internal" href="#nvsiplsrc-buffer-interop"><span class="std std-ref">Buffer and Interop API (NvSci ↔ NvBufSurface)</span></a>) is key to integrating the source with
+downstream components.</p>
+</section>
+<section id="goals">
+<h2>Goals<a class="headerlink" href="#goals" title="Link to this heading">#</a></h2>
+<p>This guide is intended to make you productive quickly. It covers the following topics:</p>
+<ul class="simple">
+<li><p>Installing and verifying the plug-in.</p></li>
+<li><p>Understanding the runtime architecture and the NvSci-to-NvBufSurface
+buffer/interop model.</p></li>
+<li><p>Running ready-to-use pipelines for common use cases (preview, YUV capture,
+and video encode).</p></li>
+</ul>
+</section>
+<section id="prerequisites-and-build">
+<h2>Prerequisites and Build<a class="headerlink" href="#prerequisites-and-build" title="Link to this heading">#</a></h2>
+<p>At a high level, the setup is four steps:</p>
+<ol class="arabic simple">
+<li><p>Install GStreamer-1.0 and its development packages.</p></li>
+<li><p>Install the accelerated (NVIDIA L4T) GStreamer plug-ins.</p></li>
+<li><p>Build and install the <code class="docutils literal notranslate"><span class="pre">nvsiplsrc</span></code> plug-in.</p></li>
+<li><p>Verify the plug-in is registered.</p></li>
+</ol>
+<p>Each step is detailed in the following sections.</p>
+<section id="install-gstreamer-1-0">
+<h3>Install GStreamer-1.0<a class="headerlink" href="#install-gstreamer-1-0" title="Link to this heading">#</a></h3>
+<p>Install the base GStreamer tooling and development headers on the target (refer to
+<a class="reference internal" href="../../Multimedia/AcceleratedGstreamer.html#sd-multimedia-acceleratedgstreamer"><span class="std std-ref">Accelerated GStreamer</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>gstreamer1.0-tools<span class="w"> </span>gstreamer1.0-alsa<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>gstreamer1.0-plugins-base<span class="w"> </span>gstreamer1.0-plugins-good<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>gstreamer1.0-plugins-bad<span class="w"> </span>gstreamer1.0-plugins-ugly<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>gstreamer1.0-libav
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>libgstreamer1.0-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libgstreamer-plugins-base1.0-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libgstreamer-plugins-good1.0-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>libgstreamer-plugins-bad1.0-dev
+</pre></div>
+</div>
+</section>
+<section id="install-the-accelerated-gstreamer-plug-ins">
+<h3>Install the Accelerated GStreamer Plug-ins<a class="headerlink" href="#install-the-accelerated-gstreamer-plug-ins" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>nvidia-l4t-gstreamer
+sudo<span class="w"> </span>ldconfig
+rm<span class="w"> </span>-rf<span class="w"> </span>~/.cache/gstreamer-1.0/
+</pre></div>
+</div>
+</section>
+<section id="build-and-install-nvsiplsrc">
+<h3>Build and Install nvsiplsrc<a class="headerlink" href="#build-and-install-nvsiplsrc" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>gst-nvsiplcamera
+make
+sudo<span class="w"> </span>make<span class="w"> </span>install<span class="w">       </span><span class="c1"># installs libgstnvsiplsrc.so to the GStreamer plug-in dir</span>
+<span class="c1"># or: DEST_DIR=&lt;dir&gt; make install</span>
+</pre></div>
+</div>
+<p>The plug-in installs to <code class="docutils literal notranslate"><span class="pre">/usr/lib/aarch64-linux-gnu/gstreamer-1.0</span></code>.</p>
+</section>
+<section id="verify-plug-in-registration">
+<h3>Verify Plug-in Registration<a class="headerlink" href="#verify-plug-in-registration" title="Link to this heading">#</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-inspect-1.0<span class="w"> </span>nvsiplsrc
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">gst-inspect-1.0</span></code> cannot find the plug-in, clear the registry cache
+(<code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-rf</span> <span class="pre">~/.cache/gstreamer-1.0</span></code>) and retry.</p>
+</div>
+</section>
+</section>
+<section id="element-properties">
+<h2>Element Properties<a class="headerlink" href="#element-properties" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 14.0%" />
+<col style="width: 12.0%" />
+<col style="width: 58.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">config-name</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p><strong>Required.</strong> Platform config name passed to <code class="docutils literal notranslate"><span class="pre">GetSensorSystemConfig</span></code>
+(such as <code class="docutils literal notranslate"><span class="pre">AR0234CS_HAWK_NON_STEREO</span></code>, <code class="docutils literal notranslate"><span class="pre">R0SIM728S3RU2120NB2</span></code>, or <code class="docutils literal notranslate"><span class="pre">VB1940</span></code>).
+If empty, the first available config is auto-detected.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">link-mask</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p><strong>Required for GMSL.</strong> Hex link-enable mask selecting active deserializer
+links (such as <code class="docutils literal notranslate"><span class="pre">1000</span></code>, <code class="docutils literal notranslate"><span class="pre">0100</span></code>, or <code class="docutils literal notranslate"><span class="pre">010</span></code>). Space- or comma-separated for multiple
+transports. Setting This property also enables bypass of sensor authentication.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">json-file</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code></p></td>
+<td><p>Optional path to a CoE/GMSL JSON config. Not needed when the config is in
+the SIPL database.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bl-output</span></code></p></td>
+<td><p>Boolean</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TRUE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">TRUE</span></code> = block-linear NVMM output; <code class="docutils literal notranslate"><span class="pre">FALSE</span></code> = pitch-linear.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num-surfaces</span></code></p></td>
+<td><p>uint (4–32)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">16</span></code></p></td>
+<td><p>Number of NVMM buffers allocated in the per-pad output pool.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">num-buffers</span></code></p></td>
+<td><p>int</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-1</span></code></p></td>
+<td><p>Frames to push per pad before sending EOS (<code class="docutils literal notranslate"><span class="pre">-1</span></code> = unlimited).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Discover the sensors and pads dynamically:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">GST_DEBUG</span><span class="o">=</span>nvsiplsrc:4<span class="w"> </span>gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>&lt;CFG&gt;<span class="w"> </span>link-mask<span class="o">=</span>&lt;MASK&gt;<span class="w"> </span>!<span class="w"> </span>fakesink
+<span class="c1"># Look for &quot;Creating pad src_&lt;i&gt; for sensor ... : WxH @ fps&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="architecture-and-call-flow">
+<h2>Architecture and Call Flow<a class="headerlink" href="#architecture-and-call-flow" title="Link to this heading">#</a></h2>
+<section id="high-level-design">
+<h3>High-Level Design<a class="headerlink" href="#high-level-design" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Multi-pad</strong> <code class="docutils literal notranslate"><span class="pre">GstElement</span></code> (not <code class="docutils literal notranslate"><span class="pre">GstBaseSrc</span></code>). Lifecycle is driven by
+<code class="docutils literal notranslate"><span class="pre">GstElement::change_state</span></code>.</p></li>
+<li><p><strong>SIPL is a singleton</strong>: A single <code class="docutils literal notranslate"><span class="pre">Init()</span></code> / <code class="docutils literal notranslate"><span class="pre">Start()</span></code> / <code class="docutils literal notranslate"><span class="pre">Stop()</span></code> covers all
+sensors.</p></li>
+<li><p><strong>Per-sensor isolation</strong>: Each pad owns its own NVMM buffer pool, a
+producer–consumer buffer queue, and a dedicated push thread. There is no
+cross-sensor mutable state.</p></li>
+<li><p><strong>Copy-and-release</strong>: Each ISP0 frame is VIC-transformed from the SIPL surface
+into a GStreamer-owned NVMM buffer. The SIPL buffer is released immediately
+afterward.</p></li>
+</ul>
+<p>The following diagram shows how the single SIPL instance fans out per-sensor ISP0
+frames into fully independent per-pad pipelines inside the element:</p>
+<div data-mermaid="flowchart LR
+    subgraph SIPL[&quot;SIPL — singleton (1× Init / Start / Stop)&quot;]
+        S0[&quot;Sensor 0 pipeline&lt;br/&gt;ISP0 + ICP + Event threads&quot;]
+        S1[&quot;Sensor 1 pipeline&lt;br/&gt;ISP0 + ICP + Event threads&quot;]
+    end
+
+    subgraph ELEM[&quot;nvsiplsrc GstElement&quot;]
+        direction LR
+        subgraph PAD0[&quot;Pad src_0&quot;]
+            CB0[&quot;frame callback 0&quot;]
+            P0[&quot;NVMM pool 0&quot;]
+            Q0[&quot;buffer queue 0&quot;]
+            T0[&quot;push thread 0&quot;]
+        end
+        subgraph PAD1[&quot;Pad src_1&quot;]
+            CB1[&quot;frame callback 1&quot;]
+            P1[&quot;NVMM pool 1&quot;]
+            Q1[&quot;buffer queue 1&quot;]
+            T1[&quot;push thread 1&quot;]
+        end
+    end
+
+    S0 --&gt;|ISP0 frame| CB0
+    S1 --&gt;|ISP0 frame| CB1
+    P0 -.acquire NVMM buf.-&gt; CB0
+    P1 -.acquire NVMM buf.-&gt; CB1
+    CB0 --&gt;|VIC copy + push| Q0 --&gt; T0 --&gt;|gst_pad_push| D0[&quot;downstream 0&lt;br/&gt;(sink / encoder)&quot;]
+    CB1 --&gt;|VIC copy + push| Q1 --&gt; T1 --&gt;|gst_pad_push| D1[&quot;downstream 1&lt;br/&gt;(sink / encoder)&quot;]"><div class="mermaid">
+            flowchart LR
+    subgraph SIPL[&quot;SIPL — singleton (1× Init / Start / Stop)&quot;]
+        S0[&quot;Sensor 0 pipeline&lt;br/&gt;ISP0 + ICP + Event threads&quot;]
+        S1[&quot;Sensor 1 pipeline&lt;br/&gt;ISP0 + ICP + Event threads&quot;]
+    end
+
+    subgraph ELEM[&quot;nvsiplsrc GstElement&quot;]
+        direction LR
+        subgraph PAD0[&quot;Pad src_0&quot;]
+            CB0[&quot;frame callback 0&quot;]
+            P0[&quot;NVMM pool 0&quot;]
+            Q0[&quot;buffer queue 0&quot;]
+            T0[&quot;push thread 0&quot;]
+        end
+        subgraph PAD1[&quot;Pad src_1&quot;]
+            CB1[&quot;frame callback 1&quot;]
+            P1[&quot;NVMM pool 1&quot;]
+            Q1[&quot;buffer queue 1&quot;]
+            T1[&quot;push thread 1&quot;]
+        end
+    end
+
+    S0 --&gt;|ISP0 frame| CB0
+    S1 --&gt;|ISP0 frame| CB1
+    P0 -.acquire NVMM buf.-&gt; CB0
+    P1 -.acquire NVMM buf.-&gt; CB1
+    CB0 --&gt;|VIC copy + push| Q0 --&gt; T0 --&gt;|gst_pad_push| D0[&quot;downstream 0&lt;br/&gt;(sink / encoder)&quot;]
+    CB1 --&gt;|VIC copy + push| Q1 --&gt; T1 --&gt;|gst_pad_push| D1[&quot;downstream 1&lt;br/&gt;(sink / encoder)&quot;]
+        </div></div></section>
+<section id="per-frame-data-flow-steady-state">
+<h3>Per-Frame Data Flow (Steady State)<a class="headerlink" href="#per-frame-data-flow-steady-state" title="Link to this heading">#</a></h3>
+<div data-mermaid="sequenceDiagram
+    participant HW as Sensor + ISP
+    participant ISP0 as SIPL ISP0 thread (per sensor)
+    participant CB as nvsipl_sensor_frame_callback
+    participant VIC as VIC (NvBufSurfTransform)
+    participant Q as Pad buffer queue
+    participant PT as Pad push thread
+    participant DS as Downstream
+
+    HW-&gt;&gt;ISP0: isp0CompletionQueue-&gt;Get(pBuffer)
+    ISP0-&gt;&gt;ISP0: Wait EOF NvSciSync fence
+    ISP0-&gt;&gt;ISP0: Match NvSciBufObj → interop buffer
+    ISP0-&gt;&gt;CB: readyFrameCallback(NvSiplFrame)
+    CB-&gt;&gt;CB: pool acquire NVMM buffer
+    CB-&gt;&gt;VIC: NvBufSurfTransform(SIPL surf → NVMM surf)
+    VIC--&gt;&gt;CB: NV12 NVMM copy
+    CB-&gt;&gt;Q: queue_push(NvSiplMMBufferInfo)
+    ISP0-&gt;&gt;ISP0: ReleaseFrame() (SIPL buffer returned)
+    PT-&gt;&gt;Q: queue_pop (2s timeout)
+    PT-&gt;&gt;PT: set PTS / duration / auxdata
+    PT-&gt;&gt;DS: gst_pad_push(buf)"><div class="mermaid">
+            sequenceDiagram
+    participant HW as Sensor + ISP
+    participant ISP0 as SIPL ISP0 thread (per sensor)
+    participant CB as nvsipl_sensor_frame_callback
+    participant VIC as VIC (NvBufSurfTransform)
+    participant Q as Pad buffer queue
+    participant PT as Pad push thread
+    participant DS as Downstream
+
+    HW-&gt;&gt;ISP0: isp0CompletionQueue-&gt;Get(pBuffer)
+    ISP0-&gt;&gt;ISP0: Wait EOF NvSciSync fence
+    ISP0-&gt;&gt;ISP0: Match NvSciBufObj → interop buffer
+    ISP0-&gt;&gt;CB: readyFrameCallback(NvSiplFrame)
+    CB-&gt;&gt;CB: pool acquire NVMM buffer
+    CB-&gt;&gt;VIC: NvBufSurfTransform(SIPL surf → NVMM surf)
+    VIC--&gt;&gt;CB: NV12 NVMM copy
+    CB-&gt;&gt;Q: queue_push(NvSiplMMBufferInfo)
+    ISP0-&gt;&gt;ISP0: ReleaseFrame() (SIPL buffer returned)
+    PT-&gt;&gt;Q: queue_pop (2s timeout)
+    PT-&gt;&gt;PT: set PTS / duration / auxdata
+    PT-&gt;&gt;DS: gst_pad_push(buf)
+        </div></div></section>
+</section>
+<section id="buffer-and-interop-api-nvsci-nvbufsurface">
+<span id="nvsiplsrc-buffer-interop"></span><h2>Buffer and Interop API (NvSci ↔ NvBufSurface)<a class="headerlink" href="#buffer-and-interop-api-nvsci-nvbufsurface" title="Link to this heading">#</a></h2>
+<p>This is the most important part to understand for anyone extending the element.
+There are <a class="reference internal" href="#nvsiplsrc-buffer-interop-domains"><span class="std std-ref">two distinct buffer domains</span></a>, a <a class="reference internal" href="#nvsiplsrc-buffer-interop-bridge"><span class="std std-ref">zero-copy interop bridge</span></a> between the domains, and <a class="reference internal" href="#nvsiplsrc-buffer-interop-per-frame-copy"><span class="std std-ref">one explicit copy per frame</span></a>.</p>
+<section id="the-two-buffer-domains">
+<span id="nvsiplsrc-buffer-interop-domains"></span><h3>The Two Buffer Domains<a class="headerlink" href="#the-two-buffer-domains" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+<col style="width: 28.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Domain</p></th>
+<th class="head"><p>Producer</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>SIPL / NvSci</strong></p></td>
+<td><p>SIPL ISP0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NvSciBufObj</span></code></p></td>
+<td><p>ISP writes processed frames here.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GStreamer / NvRM</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nvsiplsrc</span></code> pool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">NvBufSurface</span></code> (dmabuf fd)</p></td>
+<td><p>The NVMM buffers pushed downstream.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The SIPL ISP0 output is allocated as an <code class="docutils literal notranslate"><span class="pre">NvSciBufObj</span></code>. The downstream GStreamer
+elements (<code class="docutils literal notranslate"><span class="pre">nvvidconv</span></code>, <code class="docutils literal notranslate"><span class="pre">nvv4l2h264enc</span></code>, <code class="docutils literal notranslate"><span class="pre">nv3dsink</span></code>, …) understand only
+<code class="docutils literal notranslate"><span class="pre">NvBufSurface</span></code>-backed NVMM memory. The bridge between them is the NvSci-to-NvRM
+interop.</p>
+</section>
+<section id="interop-bridge-nvmmnvscibuftonvbufsurface">
+<span id="nvsiplsrc-buffer-interop-bridge"></span><h3>Interop Bridge: NvmmNvSciBufToNvBufSurface<a class="headerlink" href="#interop-bridge-nvmmnvscibuftonvbufsurface" title="Link to this heading">#</a></h3>
+<p>The core interop call is as follows:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">NvmmNvSciBufToNvBufSurface</span><span class="p">(</span><span class="n">NvSciBufObj</span><span class="w"> </span><span class="n">bufObj</span><span class="p">,</span><span class="w"> </span><span class="n">NvBufSurface</span><span class="w"> </span><span class="o">**</span><span class="n">nvbuf_surf</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>It wraps an existing <code class="docutils literal notranslate"><span class="pre">NvSciBufObj</span></code> in an <code class="docutils literal notranslate"><span class="pre">NvBufSurface</span></code> view that <em>shares the
+same underlying memory</em>—no pixel copy. For this to be valid, the <code class="docutils literal notranslate"><span class="pre">NvSciBufObj</span></code>
+must have been allocated with attributes that satisfy <em>both</em> SIPL and
+NvBufSurface. That reconciliation is the key setup step.</p>
+<section id="attribute-reconciliation-setup-once-per-sensor">
+<span id="nvsiplsrc-buffer-interop-attribute-reconciliation"></span><h4>Attribute Reconciliation (Setup, Once Per Sensor)<a class="headerlink" href="#attribute-reconciliation-setup-once-per-sensor" title="Link to this heading">#</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">SetupBufferAttributes()</span></code> builds a single reconciled attribute list from two
+sources and allocates buffers against it:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SetNvSciBufAttributes(bl_output)          SetNvBufNvSciBufAttributes(&amp;nvbufAttr, sipl)
+(YUV420, 8bpc, REC709_ER, BL/PL,          (reads SIPL surf keys, maps NvSci→NvBuf
+CPU access + cache)                       color format, NvmmImageFillNvSciBufAttrList)
+          │                                                   │
+          ▼                                                   ▼
+GetImageAttributes(sensorId, ISP0)  ──►  siplAttrList    nvbufAttrList
+                                               │              │
+                                               └──────┬───────┘
+                                                      │
+                                                      ▼
+                                        NvSciBufAttrListReconcile()
+                                                      │
+                                                      ▼
+                                        sp.bufAttrList (reconciled)
+                                                      │
+                                                      ▼
+                            NvSciBufObjAlloc(sp.bufAttrList, &amp;bufObj)   [x N buffers]
+                                                      │
+                                                      ▼
+                            NvmmNvSciBufToNvBufSurface(bufObj, &amp;nvbuf_surf)
+                                                      │
+                                                      ▼
+                     interop buffer = { NvSciBufObj, NvBufSurface, dmabuf fd }
+</pre></div>
+</div>
+<p>Key helper functions (in <code class="docutils literal notranslate"><span class="pre">NvNvSciBufHelper.cpp</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SetNvSciBufAttributes(&amp;attrList,</span> <span class="pre">bl_output)</span></code>: Sets the SIPL-side image
+attributes—<code class="docutils literal notranslate"><span class="pre">NvSciBufType_Image</span></code>, ReadWrite, CPU access + cache, YUV,
+semi-planar 420, 8 BPC, <code class="docutils literal notranslate"><span class="pre">REC709_ER</span></code>, and layout (block-linear when
+<code class="docutils literal notranslate"><span class="pre">bl-output=true</span></code>; otherwise, pitch-linear).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SetNvBufNvSciBufAttributes(&amp;attrList,</span> <span class="pre">coeAttrList)</span></code>: Reads the SIPL
+surface keys back (width/height base, sample type, color std, memory layout, BPC,
+layout), maps the NvSci color info to an <code class="docutils literal notranslate"><span class="pre">NvBufSurfaceColorFormat</span></code>
+(<code class="docutils literal notranslate"><span class="pre">MapNvSciToNvBufColorFormat</span></code>, currently <code class="docutils literal notranslate"><span class="pre">NV12_709_ER</span></code> / <code class="docutils literal notranslate"><span class="pre">YUV420_709_ER</span></code>), and then
+calls <code class="docutils literal notranslate"><span class="pre">NvmmImageFillNvSciBufAttrList()</span></code> to add NvBufSurface-required attributes.</p></li>
+<li><p>Reconciling both lists guarantees a single allocation is simultaneously a valid
+SIPL ISP0 target <em>and</em> a valid <code class="docutils literal notranslate"><span class="pre">NvBufSurface</span></code>.</p></li>
+</ul>
+<p>The registration side then makes SIPL write into the following buffers:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">NvSciBufObjAlloc</span><span class="p">(</span><span class="n">sp</span><span class="p">.</span><span class="n">bufAttrList</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">bufObj</span><span class="p">);</span><span class="w">                 </span><span class="c1">// allocate NvSci buffer</span>
+<span class="n">NvmmNvSciBufToNvBufSurface</span><span class="p">(</span><span class="n">bufObj</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">interop</span><span class="p">.</span><span class="n">nvbuf_surf</span><span class="p">);</span><span class="w">   </span><span class="c1">// NvSci → NvRM view (zero-copy)</span>
+<span class="n">m_upCamera</span><span class="o">-&gt;</span><span class="n">RegisterImages</span><span class="p">(</span><span class="n">sensorId</span><span class="p">,</span><span class="w"> </span><span class="n">ISP0</span><span class="p">,</span><span class="w"> </span><span class="n">sp</span><span class="p">.</span><span class="n">bufObjects</span><span class="p">);</span><span class="w"> </span><span class="c1">// SIPL renders here</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="eof-synchronization-nvscisync">
+<span id="nvsiplsrc-buffer-interop-eof-synchronization"></span><h3>EOF Synchronization (NvSciSync)<a class="headerlink" href="#eof-synchronization-nvscisync" title="Link to this heading">#</a></h3>
+<p>SIPL signals ISP completion through an EOF fence, not a blocking call. Per sensor,
+<code class="docutils literal notranslate"><span class="pre">SetupSyncObjects()</span></code> does the following:</p>
+<ol class="arabic simple">
+<li><p>Creates a CPU waiter attribute list and a SIPL signaler attribute list
+(<code class="docutils literal notranslate"><span class="pre">FillNvSciSyncAttrList(...,</span> <span class="pre">ISP0,</span> <span class="pre">SIPL_SIGNALER)</span></code>).</p></li>
+<li><p>Reconciles the lists and allocates an <code class="docutils literal notranslate"><span class="pre">NvSciSyncObj</span></code> object.</p></li>
+<li><p>Registers the <code class="docutils literal notranslate"><span class="pre">NvSciSyncObj</span></code> object with <code class="docutils literal notranslate"><span class="pre">RegisterNvSciSyncObj(sensorId,</span> <span class="pre">ISP0,</span> <span class="pre">NVSIPL_EOFSYNCOBJ)</span></code>.</p></li>
+</ol>
+<p>At runtime, <code class="docutils literal notranslate"><span class="pre">ProcessISP0Frame()</span></code> calls <code class="docutils literal notranslate"><span class="pre">GetEOFNvSciSyncFence()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">NvSciSyncFenceWait()</span></code> <em>before</em> touching the frame. This sequence guarantees that the ISP has
+finished writing before the CPU/VIC reads it.</p>
+</section>
+<section id="the-per-frame-copy-sipl-to-nvmm-and-release">
+<span id="nvsiplsrc-buffer-interop-per-frame-copy"></span><h3>The Per-Frame Copy (SIPL to NVMM) and Release<a class="headerlink" href="#the-per-frame-copy-sipl-to-nvmm-and-release" title="Link to this heading">#</a></h3>
+<p>Although the interop view is zero-copy, the element still performs <em>one explicit
+VIC copy per frame</em> so that the SIPL buffer can be recycled quickly and
+downstream owns an independent NVMM buffer:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// nvsipl_sensor_frame_callback()  [runs in SIPL ISP0 thread]</span>
+<span class="n">gst_buffer_pool_acquire_buffer</span><span class="p">(</span><span class="n">pad</span><span class="o">-&gt;</span><span class="n">pool</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">nvmm_gst_buffer</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span><span class="w"> </span><span class="c1">// NvBufSurface pool buffer</span>
+<span class="n">gst_memory_map</span><span class="p">(</span><span class="n">nvmm_mem</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">map_info</span><span class="p">,</span><span class="w"> </span><span class="n">GST_MAP_WRITE</span><span class="p">);</span>
+<span class="n">NvBufSurfTransform</span><span class="p">(</span><span class="n">nvbuf_siplsurf</span><span class="p">,</span><span class="w"> </span><span class="n">nvmm_nvbuf_surf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">transform_params</span><span class="p">);</span><span class="w"> </span><span class="c1">// VIC blit, copy</span>
+<span class="n">nvsipl_buffer_queue_push</span><span class="p">(</span><span class="n">pad</span><span class="o">-&gt;</span><span class="n">buffer_queue</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="cm">/*ms*/</span><span class="p">);</span>
+<span class="c1">// After callback returns, SIPL interface calls ReleaseFrame() → SIPL buffer recycled</span>
+</pre></div>
+</div>
+<p>The NVMM pool buffers themselves are allocated by the element’s custom allocator:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// gst_nvsipl_memory_allocator_alloc()</span>
+<span class="n">NvBufSurfaceAllocate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">nvbuf</span><span class="o">-&gt;</span><span class="n">surf</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">input_params</span><span class="p">);</span><span class="w"> </span><span class="c1">// NV12_709_ER, BL or PL</span>
+<span class="n">nvbuf</span><span class="o">-&gt;</span><span class="n">dmabuf_fd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nvbuf</span><span class="o">-&gt;</span><span class="n">surf</span><span class="o">-&gt;</span><span class="n">surfaceList</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">bufferDesc</span><span class="p">;</span>
+<span class="c1">// Downstream maps it back:</span>
+<span class="n">NvBufSurfaceFromFd</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="o">**</span><span class="p">)</span><span class="o">&amp;</span><span class="n">nvbuf_surf</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Why a copy at all?</strong> SIPL owns a small fixed pool of ICP buffers. Copying to
+a GStreamer-managed NVMM pool decouples downstream buffering (queues, encoder
+latency) from the ISP pipeline and lets SIPL recycle its buffers immediately,
+avoiding ISP stalls and frame drops. In the current plug-in design, this is also applicable for GMSL.</p>
+<p><strong>VIC throughput:</strong> <code class="docutils literal notranslate"><span class="pre">NvBufSurfTransform</span></code> uses the default global VIC
+session, whose internal mutex serializes concurrent blits across all sensor
+callback threads. This is safe. For many-sensor throughput, call
+<code class="docutils literal notranslate"><span class="pre">NvBufSurfTransformSetSessionParams()</span></code> once per callback thread to give each
+its own VIC handle.</p>
+</div>
+</section>
+<section id="buffer-api-quick-reference">
+<span id="nvsiplsrc-buffer-interop-quick-reference"></span><h3>Buffer API Quick Reference<a class="headerlink" href="#buffer-api-quick-reference" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 42.0%" />
+<col style="width: 14.0%" />
+<col style="width: 44.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>API</p></th>
+<th class="head"><p>Domain</p></th>
+<th class="head"><p>Role in <code class="docutils literal notranslate"><span class="pre">nvsiplsrc</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NvSciBufObjAlloc</span></code></p></td>
+<td><p>NvSci</p></td>
+<td><p>Allocate ISP0 output buffer from reconciled attributes.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NvSciBufAttrListReconcile</span></code></p></td>
+<td><p>NvSci</p></td>
+<td><p>Merge SIPL + NvBufSurface attribute requirements.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NvmmNvSciBufToNvBufSurface</span></code></p></td>
+<td><p>NvSci→NvRM</p></td>
+<td><p><strong>Zero-copy interop</strong>: NvSciBufObj → NvBufSurface view.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NvmmImageFillNvSciBufAttrList</span></code></p></td>
+<td><p>NvRM</p></td>
+<td><p>Add NvBufSurface attributes to an NvSci attribute list.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">RegisterImages</span></code></p></td>
+<td><p>SIPL</p></td>
+<td><p>Tell SIPL to render ISP0 into the NvSci buffers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GetEOFNvSciSyncFence</span></code> / <code class="docutils literal notranslate"><span class="pre">NvSciSyncFenceWait</span></code></p></td>
+<td><p>NvSciSync</p></td>
+<td><p>Wait for ISP completion before read.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NvBufSurfaceAllocate</span></code></p></td>
+<td><p>NvRM</p></td>
+<td><p>Allocate the downstream NVMM pool buffers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NvBufSurfTransform</span></code></p></td>
+<td><p>VIC</p></td>
+<td><p>Copy/convert SIPL surface → NVMM surface.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">NvBufSurfaceFromFd</span></code></p></td>
+<td><p>NvRM</p></td>
+<td><p>Map dmabuf fd back to <code class="docutils literal notranslate"><span class="pre">NvBufSurface</span></code> downstream.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="pipelines-by-use-case">
+<h2>Pipelines by Use Case<a class="headerlink" href="#pipelines-by-use-case" title="Link to this heading">#</a></h2>
+<p>The following pipelines cover the common use cases for AR0234 (HAWK), IMX728,
+and IMX623 GMSL sensors. Adjust the <code class="docutils literal notranslate"><span class="pre">config-name</span></code> and <code class="docutils literal notranslate"><span class="pre">link-mask</span></code> values to
+match the sensor and platform.</p>
+<section id="sensor-configuration-cheat-sheet">
+<h3>Sensor Configuration Cheat Sheet<a class="headerlink" href="#sensor-configuration-cheat-sheet" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 32.0%" />
+<col style="width: 16.0%" />
+<col style="width: 34.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Sensor</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">config-name</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">link-mask</span></code></p></th>
+<th class="head"><p>Pads</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AR0234 (HAWK)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AR0234CS_HAWK_NON_STEREO</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1000</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src_0</span></code>, <code class="docutils literal notranslate"><span class="pre">src_1</span></code> (dual)</p></td>
+</tr>
+<tr class="row-odd"><td><p>IMX728</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">R0SIM728S3RU2120NB2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0100</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src_0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>IMX623</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">R0SIM623S5RU1197NB3</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">010</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src_0</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="ar0234-hawk-dual-sensor-src-0-src-1">
+<h3>AR0234 / HAWK (Dual Sensor: src_0 + src_1)<a class="headerlink" href="#ar0234-hawk-dual-sensor-src-0-src-1" title="Link to this heading">#</a></h3>
+<p><strong>Fakesink (functional / throughput):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Timed run with per-buffer logging</span>
+timeout<span class="w"> </span><span class="m">5</span><span class="w"> </span>gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>AR0234CS_HAWK_NON_STEREO<span class="w"> </span>link-mask<span class="o">=</span><span class="m">1000</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_1<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>-v
+
+<span class="c1"># Plain</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>AR0234CS_HAWK_NON_STEREO<span class="w"> </span>link-mask<span class="o">=</span><span class="m">1000</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_1<span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+<p><strong>Preview (dual-tile on screen):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>AR0234CS_HAWK_NON_STEREO<span class="w"> </span>link-mask<span class="o">=</span><span class="m">1000</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span>nv3dsink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>window-x<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-y<span class="o">=</span><span class="m">0</span><span class="w">   </span>window-width<span class="o">=</span><span class="m">1920</span><span class="w"> </span>window-height<span class="o">=</span><span class="m">540</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_1<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span>nv3dsink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>window-x<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-y<span class="o">=</span><span class="m">540</span><span class="w"> </span>window-width<span class="o">=</span><span class="m">1920</span><span class="w"> </span>window-height<span class="o">=</span><span class="m">540</span><span class="w"> </span>-v
+
+<span class="c1"># Block-linear output variant</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>AR0234CS_HAWK_NON_STEREO<span class="w"> </span>link-mask<span class="o">=</span><span class="m">1000</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span>bl-output<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span>nv3dsink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>window-x<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-y<span class="o">=</span><span class="m">0</span><span class="w">   </span>window-width<span class="o">=</span><span class="m">1920</span><span class="w"> </span>window-height<span class="o">=</span><span class="m">540</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_1<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span>nv3dsink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>window-x<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-y<span class="o">=</span><span class="m">540</span><span class="w"> </span>window-width<span class="o">=</span><span class="m">1920</span><span class="w"> </span>window-height<span class="o">=</span><span class="m">540</span><span class="w"> </span>-v
+</pre></div>
+</div>
+<p><strong>YUV capture (I420 to file):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>timeout<span class="w"> </span><span class="m">3</span><span class="w"> </span>gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>AR0234CS_HAWK_NON_STEREO<span class="w"> </span>link-mask<span class="o">=</span><span class="m">1000</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span><span class="s2">&quot;video/x-raw, format=I420&quot;</span><span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_1.yuv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_1<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span><span class="s2">&quot;video/x-raw, format=I420&quot;</span><span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_2.yuv
+</pre></div>
+</div>
+<p><strong>Video capture (H.264 / H.265):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># H.264</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>AR0234CS_HAWK_NON_STEREO<span class="w"> </span>link-mask<span class="o">=</span><span class="m">1000</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h264enc<span class="w"> </span>!<span class="w"> </span>h264parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test-ar0234_h264-0.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_1<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h264enc<span class="w"> </span>!<span class="w"> </span>h264parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test-ar0234_h264-1.mp4
+
+<span class="c1"># H.265</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>AR0234CS_HAWK_NON_STEREO<span class="w"> </span>link-mask<span class="o">=</span><span class="m">1000</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h265enc<span class="w"> </span>!<span class="w"> </span>h265parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test-ar0234_h265-0.mkv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_1<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h265enc<span class="w"> </span>!<span class="w"> </span>h265parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test-ar0234_h265-1.mkv
+
+<span class="c1"># H.264, block-linear</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>AR0234CS_HAWK_NON_STEREO<span class="w"> </span>link-mask<span class="o">=</span><span class="m">1000</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span>bl-output<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h264enc<span class="w"> </span>!<span class="w"> </span>h264parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test-ar0234_h264-bl-0.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_1<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h264enc<span class="w"> </span>!<span class="w"> </span>h264parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test-ar0234_h264-bl-1.mp4
+
+<span class="c1"># H.265, block-linear</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>AR0234CS_HAWK_NON_STEREO<span class="w"> </span>link-mask<span class="o">=</span><span class="m">1000</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span>bl-output<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h265enc<span class="w"> </span>!<span class="w"> </span>h265parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test-ar0234_h265-0-bl.mkv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_1<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h265enc<span class="w"> </span>!<span class="w"> </span>h265parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test-ar0234_h265-1-bl.mkv
+</pre></div>
+</div>
+</section>
+<section id="imx728-single-sensor-src-0">
+<h3>IMX728 (Single Sensor: src_0)<a class="headerlink" href="#imx728-single-sensor-src-0" title="Link to this heading">#</a></h3>
+<p><strong>Fakesink:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>timeout<span class="w"> </span><span class="m">5</span><span class="w"> </span>gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM728S3RU2120NB2<span class="w"> </span>link-mask<span class="o">=</span><span class="m">0100</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>-v
+
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM728S3RU2120NB2<span class="w"> </span>link-mask<span class="o">=</span><span class="m">0100</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+<p><strong>Preview:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM728S3RU2120NB2<span class="w"> </span>link-mask<span class="o">=</span><span class="m">0100</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span>nv3dsink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>window-x<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-y<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-width<span class="o">=</span><span class="m">1920</span><span class="w"> </span>window-height<span class="o">=</span><span class="m">1080</span><span class="w"> </span>-v
+
+<span class="c1"># Block-linear</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM728S3RU2120NB2<span class="w"> </span>link-mask<span class="o">=</span><span class="m">0100</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span>bl-output<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span>nv3dsink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>window-x<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-y<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-width<span class="o">=</span><span class="m">1920</span><span class="w"> </span>window-height<span class="o">=</span><span class="m">1080</span><span class="w"> </span>-v
+</pre></div>
+</div>
+<p><strong>YUV capture:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>timeout<span class="w"> </span><span class="m">3</span><span class="w"> </span>gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM728S3RU2120NB2<span class="w"> </span>link-mask<span class="o">=</span><span class="m">0100</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span><span class="s2">&quot;video/x-raw, format=I420&quot;</span><span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_728.yuv<span class="w"> </span>-v
+</pre></div>
+</div>
+<p><strong>Video capture (H.264 / H.265, with block-linear variants):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># H.264</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM728S3RU2120NB2<span class="w"> </span>link-mask<span class="o">=</span><span class="m">0100</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h264enc<span class="w"> </span>!<span class="w"> </span>h264parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_728-h264.mp4<span class="w"> </span>-v
+
+<span class="c1"># H.265</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM728S3RU2120NB2<span class="w"> </span>link-mask<span class="o">=</span><span class="m">0100</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h265enc<span class="w"> </span>!<span class="w"> </span>h265parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_728-h265.mkv<span class="w"> </span>-v
+
+<span class="c1"># H.264, block-linear</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM728S3RU2120NB2<span class="w"> </span>link-mask<span class="o">=</span><span class="m">0100</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span>bl-output<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h264enc<span class="w"> </span>!<span class="w"> </span>h264parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_728-h264-bl.mp4<span class="w"> </span>-v
+
+<span class="c1"># H.265, block-linear</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM728S3RU2120NB2<span class="w"> </span>link-mask<span class="o">=</span><span class="m">0100</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span>bl-output<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h265enc<span class="w"> </span>!<span class="w"> </span>h265parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_728-h265-bl.mkv<span class="w"> </span>-v
+</pre></div>
+</div>
+</section>
+<section id="imx623-single-sensor-src-0">
+<h3>IMX623 (Single Sensor: src_0)<a class="headerlink" href="#imx623-single-sensor-src-0" title="Link to this heading">#</a></h3>
+<p><strong>Fakesink:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>timeout<span class="w"> </span><span class="m">5</span><span class="w"> </span>gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM623S5RU1197NB3<span class="w"> </span>link-mask<span class="o">=</span><span class="m">010</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>-v
+
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM623S5RU1197NB3<span class="w"> </span>link-mask<span class="o">=</span><span class="m">010</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+<p><strong>Preview:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM623S5RU1197NB3<span class="w"> </span>link-mask<span class="o">=</span><span class="m">010</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span>nv3dsink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>window-x<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-y<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-width<span class="o">=</span><span class="m">1920</span><span class="w"> </span>window-height<span class="o">=</span><span class="m">1080</span><span class="w"> </span>-v
+
+<span class="c1"># Block-linear</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM623S5RU1197NB3<span class="w"> </span>link-mask<span class="o">=</span><span class="m">010</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span>bl-output<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span>nv3dsink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>window-x<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-y<span class="o">=</span><span class="m">0</span><span class="w"> </span>window-width<span class="o">=</span><span class="m">1920</span><span class="w"> </span>window-height<span class="o">=</span><span class="m">1080</span><span class="w"> </span>-v
+</pre></div>
+</div>
+<p><strong>YUV capture:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>timeout<span class="w"> </span><span class="m">3</span><span class="w"> </span>gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM623S5RU1197NB3<span class="w"> </span>link-mask<span class="o">=</span><span class="m">010</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvvidconv<span class="w"> </span>!<span class="w"> </span><span class="s2">&quot;video/x-raw, format=I420&quot;</span><span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_623.yuv<span class="w"> </span>-v
+</pre></div>
+</div>
+<p><strong>Video capture (H.264 / H.265, with block-linear variants):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># H.264</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM623S5RU1197NB3<span class="w"> </span>link-mask<span class="o">=</span><span class="m">010</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h264enc<span class="w"> </span>!<span class="w"> </span>h264parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_imx623-h264.mp4<span class="w"> </span>-v
+
+<span class="c1"># H.265</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM623S5RU1197NB3<span class="w"> </span>link-mask<span class="o">=</span><span class="m">010</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h265enc<span class="w"> </span>!<span class="w"> </span>h265parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_imx623-h265.mkv<span class="w"> </span>-v
+
+<span class="c1"># H.264, block-linear</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM623S5RU1197NB3<span class="w"> </span>link-mask<span class="o">=</span><span class="m">010</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span>bl-output<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h264enc<span class="w"> </span>!<span class="w"> </span>h264parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_imx623-h264-bl.mp4<span class="w"> </span>-v
+
+<span class="c1"># H.265, block-linear</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>R0SIM623S5RU1197NB3<span class="w"> </span>link-mask<span class="o">=</span><span class="m">010</span><span class="w"> </span>num-buffers<span class="o">=</span><span class="m">100</span><span class="w"> </span>bl-output<span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">silent</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nvv4l2h265enc<span class="w"> </span>!<span class="w"> </span>h265parse<span class="w"> </span>!<span class="w"> </span>qtmux<span class="w"> </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>test_imx623-h265-bl.mkv<span class="w"> </span>-v
+</pre></div>
+</div>
+</section>
+<section id="coe-example-built-in-json-config">
+<h3>CoE Example (Built-in / JSON Config)<a class="headerlink" href="#coe-example-built-in-json-config" title="Link to this heading">#</a></h3>
+<p>For CoE cameras, <code class="docutils literal notranslate"><span class="pre">link-mask</span></code> is not required; select the config by name (and
+optionally a JSON file):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Single CoE sensor via database config</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>VB1940<span class="w"> </span>!<span class="w"> </span>fakesink
+
+<span class="c1"># Dual CoE sensors defined in one JSON (fans out to src_0 + src_1)</span>
+gst-launch-1.0<span class="w"> </span>nvsiplsrc<span class="w"> </span>config-name<span class="o">=</span>VB1940<span class="w"> </span>json-file<span class="o">=</span>vb1940_0.json<span class="w"> </span><span class="nv">name</span><span class="o">=</span>cam<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_0<span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nv3dsink<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cam.src_1<span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>nv3dsink
+</pre></div>
+</div>
+</section>
+</section>
+<section id="tips-and-troubleshooting">
+<h2>Tips and Troubleshooting<a class="headerlink" href="#tips-and-troubleshooting" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Playing a YUV dump:</strong> <code class="docutils literal notranslate"><span class="pre">test_*.yuv</span></code> is raw I420. To view it, supply the
+resolution; for example,
+<code class="docutils literal notranslate"><span class="pre">gst-launch-1.0</span> <span class="pre">filesrc</span> <span class="pre">location=test_728.yuv</span> <span class="pre">!</span> <span class="pre">videoparse</span> <span class="pre">format=i420</span> <span class="pre">width=W</span> <span class="pre">height=H</span> <span class="pre">!</span> <span class="pre">videoconvert</span> <span class="pre">!</span> <span class="pre">autovideosink</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">identity</span> <span class="pre">silent=false</span></code> prints per-buffer info (timestamps, offsets).
+Useful for confirming both pads of a dual-sensor module produce frames.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sync=false</span></code> on sinks avoids clock-based frame dropping for a live source;
+keep it for functional/throughput testing.</p></li>
+<li><p><strong>Pad names are dynamic</strong> (<code class="docutils literal notranslate"><span class="pre">GST_PAD_SOMETIMES</span></code>): They appear only after
+NULL→READY sensor discovery. Always reference them via <code class="docutils literal notranslate"><span class="pre">name=cam</span></code> +
+<code class="docutils literal notranslate"><span class="pre">cam.src_&lt;i&gt;</span></code> in <code class="docutils literal notranslate"><span class="pre">gst-launch</span></code>.</p></li>
+<li><p><strong>No frames or stalls:</strong> The push thread warns
+<code class="docutils literal notranslate"><span class="pre">src_&lt;i&gt;:</span> <span class="pre">no</span> <span class="pre">frames</span> <span class="pre">for</span> <span class="pre">5</span> <span class="pre">seconds</span></code>. Check <code class="docutils literal notranslate"><span class="pre">link-mask</span></code> and sensor power/cabling,
+and verify that <code class="docutils literal notranslate"><span class="pre">config-name</span></code> matches your platform.</p></li>
+<li><p><strong>Enable SIPL verbose trace</strong> (developer builds): Set the SIPL trace level to
+<code class="docutils literal notranslate"><span class="pre">LevelDebug</span></code> in <code class="docutils literal notranslate"><span class="pre">gst_nvsipl_change_state()</span></code> (NULL→READY), or run with
+<code class="docutils literal notranslate"><span class="pre">GST_DEBUG=nvsiplsrc:5</span></code>.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Sources: <code class="docutils literal notranslate"><span class="pre">gstnvsiplplugin.cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">NvSiplCameraInterface.{h,cpp}</span></code>,
+<code class="docutils literal notranslate"><span class="pre">NvNvSciBufHelper.cpp</span></code>, and <code class="docutils literal notranslate"><span class="pre">gstnvsipl_queue.cpp</span></code>.</p></li>
+<li><p>Related SIPL documentation: <a class="reference internal" href="Introduction-to-SIPL.html"><span class="doc">Introduction to SIPL</span></a>,
+<a class="reference internal" href="SIPL-for-L4T/SIPL-App-Development-Guide.html"><span class="doc">SIPL Camera Application Developer Guide</span></a>, and
+<a class="reference internal" href="../../Multimedia/AcceleratedGstreamer.html#sd-multimedia-acceleratedgstreamer"><span class="std std-ref">Accelerated GStreamer</span></a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="SIPL-for-L4T/SIPL-Stereo-Pipeline.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">SIPL Stereo Pipeline</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../../Security.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Security</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#goals">Goals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prerequisites-and-build">Prerequisites and Build</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-gstreamer-1-0">Install GStreamer-1.0</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-the-accelerated-gstreamer-plug-ins">Install the Accelerated GStreamer Plug-ins</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-and-install-nvsiplsrc">Build and Install nvsiplsrc</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-plug-in-registration">Verify Plug-in Registration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#element-properties">Element Properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#architecture-and-call-flow">Architecture and Call Flow</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#high-level-design">High-Level Design</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#per-frame-data-flow-steady-state">Per-Frame Data Flow (Steady State)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#buffer-and-interop-api-nvsci-nvbufsurface">Buffer and Interop API (NvSci ↔ NvBufSurface)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-two-buffer-domains">The Two Buffer Domains</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interop-bridge-nvmmnvscibuftonvbufsurface">Interop Bridge: NvmmNvSciBufToNvBufSurface</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#attribute-reconciliation-setup-once-per-sensor">Attribute Reconciliation (Setup, Once Per Sensor)</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#eof-synchronization-nvscisync">EOF Synchronization (NvSciSync)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-per-frame-copy-sipl-to-nvmm-and-release">The Per-Frame Copy (SIPL to NVMM) and Release</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#buffer-api-quick-reference">Buffer API Quick Reference</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipelines-by-use-case">Pipelines by Use Case</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sensor-configuration-cheat-sheet">Sensor Configuration Cheat Sheet</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ar0234-hawk-dual-sensor-src-0-src-1">AR0234 / HAWK (Dual Sensor: src_0 + src_1)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imx728-single-sensor-src-0">IMX728 (Single Sensor: src_0)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#imx623-single-sensor-src-0">IMX623 (Single Sensor: src_0)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coe-example-built-in-json-config">CoE Example (Built-in / JSON Config)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tips-and-troubleshooting">Tips and Troubleshooting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

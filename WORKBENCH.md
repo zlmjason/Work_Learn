@@ -47,7 +47,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 | RAM | A | §4.4 PROCONRAM 全字段 + §4.4.4 MBIST 联动 + §7.4 MTU 自测 | ARM 列；MTU 错误注入的实践记录 |
 | Core / Trap | A | TC3xx Trap 补诊断流程、FCD/FCU 与 9 个场景（已独立复核） | 补 NMI 告警映射和 PIE/DIE 位域 |
 | FreeRTOS | C | 路线 S0–S9 + SP 系列已定；port/CSA 两篇成稿 | 按 `FreeRTOS_01_学习TODO.md` 取下一支点 |
-| 具身智能 | C | INDEX 建立，硬件定稿 | Phase 0 硬件清单与接口边界 |
+| 具身智能 | C | INDEX 建立，硬件定稿；端侧平台官方资料已入库（约 30 MB） | Phase 0 硬件清单；先定 JetPack 6.x 还是 7.x |
 
 ## 挂起的问题
 

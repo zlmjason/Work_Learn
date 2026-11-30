@@ -1,0 +1,1167 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Basic Flashing &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../_static/modal-table.js"></script>
+    <script src="../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/FlashingSupport/BasicFlashing';</script>
+    <script src="../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Advanced Flashing Features" href="AdvancedFlashing.html" />
+    <link rel="prev" title="Flashing Support" href="../FlashingSupport.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  <script >bazadebezolkohpepadr="91357736"</script><script type="text/javascript" src="https://docs.nvidia.com/akam/13/57202a6"  defer></script></head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../FlashingSupport.html">Flashing Support</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../CameraDevelopment.html">Camera Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../CameraDevelopment/CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPLFramework.html">SIPL Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/UDDF.html">UDDF</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/pyhsl/PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/SIPL-for-L4T/SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../CameraDevelopment/SIPLFramework/nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../FlashingSupport.html" class="nav-link">Flashing Support</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Basic Flashing</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="basic-flashing">
+<h1>Basic Flashing<a class="headerlink" href="#basic-flashing" title="Link to this heading">#</a></h1>
+<section id="before-you-begin">
+<h2>Before You Begin<a class="headerlink" href="#before-you-begin" title="Link to this heading">#</a></h2>
+<p>The following directories must be present:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">bootloader</span></code>: Bootloader plus flashing tools, such as TegraFlash, CFG, and BCT.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kernel</span></code>: A kernel image <code class="docutils literal notranslate"><span class="pre">/Image</span></code>, DTB files, and kernel modules.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rootfs</span></code>: The root file system that you downloaded. This directory starts empty. You populate it with the sample file system.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nv_tegra</span></code>: User space binaries and sample applications.</p></li>
+</ul>
+<p>Additionally, before running these commands, you must use a USB cable to connect your host computer to the Jetson device’s recovery port.</p>
+<p>Initrd flash requires a high-quality USB-C or micro-USB cable. A low-quality cable might make the flashing process fail.</p>
+<p>To install the correct dependencies, run the following script:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo tools/l4t_flash_prerequisites.sh # For Debian-based Linux
+</pre></div>
+</div>
+</section>
+<section id="flashing-in-two-phases">
+<h2>Flashing in Two Phases<a class="headerlink" href="#flashing-in-two-phases" title="Link to this heading">#</a></h2>
+<p>Flashing a Jetson device can be performed in two phases:</p>
+<ol class="arabic simple">
+<li><p><strong>QSPI-only flashing phase</strong> writes the bootloader and UEFI firmware to the device’s QSPI-NOR flash memory. It does not write the operating system, but it is a prerequisite for the second phase, which relies on the QSPI bootloader to start the installer. Refer to <a class="reference internal" href="#qspi-only-flashing">QSPI-Only Flashing</a>.</p></li>
+<li><p><strong>Mass-storage flashing phase</strong> boots the installer and installs the operating system and root file system to the device’s main storage, such as eMMC, NVMe, or an SD card. You can perform this phase in either of two ways:</p>
+<ul class="simple">
+<li><p><strong>Install using USB:</strong> Write the installer ISO image to a USB drive and boot the device from it. This method does not require a network server. Refer to <a class="reference internal" href="#installing-from-an-iso-image-on-a-usb-drive">Installing from an ISO Image on a USB Drive</a>.</p></li>
+<li><p><strong>Install using HTTP:</strong> Boot the installer ISO image over the network using UEFI HTTPv4, without writing it to a USB drive. Refer to <a class="reference internal" href="#installing-from-an-iso-image-on-the-network">Installing from an ISO Image on the Network</a>.</p></li>
+</ul>
+</li>
+</ol>
+<section id="qspi-only-flashing">
+<h3>QSPI-Only Flashing<a class="headerlink" href="#qspi-only-flashing" title="Link to this heading">#</a></h3>
+<p>QSPI-only flashing is the first phase of the two-phase flashing process described in <a class="reference internal" href="#flashing-in-two-phases">Flashing in Two Phases</a>. It writes only the bootloader and UEFI firmware to the device’s QSPI-NOR flash memory; it does not write the operating system. It is a prerequisite for the ISO installation phase, which relies on the QSPI bootloader to start the installer.</p>
+<p>This phase has two steps: build the QSPI tarball on an x86-64 Linux build machine, and then flash the QSPI image to the device from the host.</p>
+<p>Prerequisites:</p>
+<ul class="simple">
+<li><p>An x86-64 Linux build machine.</p></li>
+<li><p>The NVIDIA sample root file system, or a root file system that you provide.</p></li>
+</ul>
+<p>A USB connection to the Jetson device is not required to build the QSPI tarball.</p>
+<section id="building-the-qspi-tarball">
+<h4>Building the QSPI Tarball<a class="headerlink" href="#building-the-qspi-tarball" title="Link to this heading">#</a></h4>
+<ol class="arabic">
+<li><p>Download and install the BSP package <code class="docutils literal notranslate"><span class="pre">Jetson_Linux_R39.2.2_aarch64.tbz2</span></code>.</p></li>
+<li><p>Install the NVIDIA sample file system to the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra/rootfs</span></code> directory.</p></li>
+<li><p>Go to the <code class="docutils literal notranslate"><span class="pre">Linux_for_Tegra</span></code> directory and generate the QSPI image in either online or offline mode.</p>
+<ul>
+<li><p>Online mode requires the board to be connected and in recovery mode:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./tools/qspi_flash/generate_qspi_for_flash.sh &lt;board-name&gt;
+</pre></div>
+</div>
+</li>
+<li><p>Offline mode does not require a connected board; specify the board identity with environment variables:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo BOARDID=&lt;BOARDID&gt; FAB=&lt;FAB&gt; BOARDSKU=&lt;BOARDSKU&gt; CHIP_SKU=&lt;CHIP_SKU&gt; ./tools/qspi_flash/generate_qspi_for_flash.sh &lt;board-name&gt;
+</pre></div>
+</div>
+<p>To find the values for <code class="docutils literal notranslate"><span class="pre">BOARDID</span></code>, <code class="docutils literal notranslate"><span class="pre">FAB</span></code>, <code class="docutils literal notranslate"><span class="pre">BOARDSKU</span></code>, and <code class="docutils literal notranslate"><span class="pre">CHIP_SKU</span></code>, refer to
+<a class="reference internal" href="AdvancedFlashing.html#sd-flashingsupport-advancedflashing-generatingaflashimagewithoutadeviceconnected"><span class="std std-ref">Generating a Flash Image Without a Device Connected (Offline Mode)</span></a>.</p>
+</li>
+</ul>
+<p>The script creates the tarball in the following location:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>generic_release_aarch64/Linux_for_Tegra/host_tegraflash_R39.2.2.tbz2
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="flashing-the-qspi-image-from-the-host">
+<h4>Flashing the QSPI Image from the Host<a class="headerlink" href="#flashing-the-qspi-image-from-the-host" title="Link to this heading">#</a></h4>
+<ol class="arabic">
+<li><p>Extract the tarball:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ tar -xvf host_tegraflash_R39.2.2.tbz2
+</pre></div>
+</div>
+</li>
+<li><p>Flash the QSPI image to the device by one of the following methods:</p>
+<ul>
+<li><p>Put the board into recovery mode manually, and then run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo hostflash/host_flash_qspi.sh
+</pre></div>
+</div>
+</li>
+<li><p>Pass <code class="docutils literal notranslate"><span class="pre">-b</span></code> to the <code class="docutils literal notranslate"><span class="pre">host_flash_qspi.sh</span></code> script to use the <code class="docutils literal notranslate"><span class="pre">boardctl</span></code> tool to put the board into recovery mode:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd Linux_for_Tegra
+$ sudo ./hostflash/host_flash_qspi.sh -b
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="options-for-building-the-qspi-tarball">
+<h4>Options for Building the QSPI Tarball<a class="headerlink" href="#options-for-building-the-qspi-tarball" title="Link to this heading">#</a></h4>
+<p>To generate a QSPI tarball for a different board configuration, or to sign and encrypt the image for an ODM-fused (Secure Boot) board, pass additional options to <code class="docutils literal notranslate"><span class="pre">generate_qspi_for_flash.sh</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Usage: [env={value},...] generate_qspi_for_flash.sh [[-u &lt;PKC key file&gt;] [-v &lt;SBK key file&gt;]] [-p &lt;options&gt;] [-f &lt;flash-mode&gt;] &lt;board-name&gt;
+</pre></div>
+</div>
+<p>The options are as follows:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-u</span> <span class="pre">&lt;PKC</span> <span class="pre">key</span> <span class="pre">file&gt;</span></code>: PKC key used for an ODM-fused board.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-v</span> <span class="pre">&lt;SBK</span> <span class="pre">key</span> <span class="pre">file&gt;</span></code>: Secure Boot key (SBK) used for an ODM-fused board.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-p</span> <span class="pre">&lt;options&gt;</span></code>: Options passed directly to <code class="docutils literal notranslate"><span class="pre">flash.sh</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-f</span></code>, <code class="docutils literal notranslate"><span class="pre">--flash-mode</span> <span class="pre">&lt;mode&gt;</span></code>: Flash host type. The options are <code class="docutils literal notranslate"><span class="pre">Linux</span></code>, <code class="docutils literal notranslate"><span class="pre">BMC</span></code>, and <code class="docutils literal notranslate"><span class="pre">Windows</span></code>; the default is <code class="docutils literal notranslate"><span class="pre">Linux</span></code>.</p></li>
+</ul>
+<p>For the full list of options and per-board examples, run the following command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./tools/qspi_flash/generate_qspi_for_flash.sh -h
+</pre></div>
+</div>
+</section>
+</section>
+<section id="mass-storage-flashing">
+<h3>Mass-Storage Flashing<a class="headerlink" href="#mass-storage-flashing" title="Link to this heading">#</a></h3>
+<p>Mass-storage flashing is the second phase of the two-phase flashing process described in <a class="reference internal" href="#flashing-in-two-phases">Flashing in Two Phases</a>. It boots the installer and installs the operating system and root file system to the device’s main storage. You can install from an ISO image on a USB drive or from an ISO image on the network.</p>
+<section id="installing-from-an-iso-image-on-a-usb-drive">
+<h4>Installing from an ISO Image on a USB Drive<a class="headerlink" href="#installing-from-an-iso-image-on-a-usb-drive" title="Link to this heading">#</a></h4>
+<p>You can perform the ISO installation phase by writing the installer ISO image to a USB drive and booting the Jetson device from it. Unlike network installation, this method does not require a DHCP or HTTP server; it requires only a host computer to prepare the USB drive, a display, and a keyboard.</p>
+<p>Prerequisites:</p>
+<ul class="simple">
+<li><p>A host computer running Windows, macOS, or Linux, with at least 25 GB of free storage.</p></li>
+<li><p>A USB flash drive with a capacity of 16 GB or more.</p></li>
+</ul>
+<section id="preparing-the-bootable-usb-drive">
+<h5>Preparing the Bootable USB Drive<a class="headerlink" href="#preparing-the-bootable-usb-drive" title="Link to this heading">#</a></h5>
+<ol class="arabic">
+<li><p>Download the Jetson installer ISO image from the <a class="reference external" href="https://developer.nvidia.com/embedded/jetpack/downloads">JetPack download page</a>.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The ISO image downloaded from the JetPack download page is not signed by UEFI keys nor encrypted. Therefore, the QSPI image generated in the QSPI-only flashing phase must not include UEFI signing or encryption—do not pass <code class="docutils literal notranslate"><span class="pre">--uefi-keys</span></code> or <code class="docutils literal notranslate"><span class="pre">--uefi-enc</span></code> in the <code class="docutils literal notranslate"><span class="pre">-p</span> <span class="pre">&lt;options&gt;</span></code> argument to <code class="docutils literal notranslate"><span class="pre">generate_qspi_for_flash.sh</span></code>.</p>
+</div>
+</li>
+<li><p>Write the ISO image to the USB drive with a disk-imaging tool such as <a class="reference external" href="https://www.balena.io/etcher/">balenaEtcher</a>:</p>
+<ol class="loweralpha simple">
+<li><p>Install and launch balenaEtcher.</p></li>
+<li><p>Select the downloaded ISO image.</p></li>
+<li><p>Select the USB drive as the destination.</p></li>
+<li><p>Start the write operation.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You cannot install the image by copying the ISO file to the USB drive with a file manager. Use a disk-imaging tool that writes the image to the raw device.</p>
+</div>
+</li>
+</ol>
+</section>
+<section id="booting-and-installing-from-the-usb-drive">
+<h5>Booting and Installing from the USB Drive<a class="headerlink" href="#booting-and-installing-from-the-usb-drive" title="Link to this heading">#</a></h5>
+<ol class="arabic">
+<li><p>Connect a display, a USB keyboard, and a USB mouse to the Jetson device.</p></li>
+<li><p>Insert the bootable USB drive into a USB Type-A or USB Type-C port, connect the power supply, and power on the device.</p></li>
+<li><p>The device should boot from the USB drive automatically. If it does not, select the USB drive as the boot device:</p>
+<ol class="loweralpha simple">
+<li><p>Press Esc repeatedly during the NVIDIA logo screen to enter the UEFI menu.</p></li>
+<li><p>Go to <strong>Boot Manager</strong> and move the USB drive to the top of the boot order.</p></li>
+<li><p>Save the change and exit.</p></li>
+</ol>
+</li>
+<li><p>When the installer boot menu appears, select the install option for your target storage device, such as NVMe, eMMC, or an SD card.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>The installer erases the target storage device. Be sure to select the correct device.</p>
+</div>
+</li>
+<li><p>The installer writes the operating system to the target device. This process takes approximately 10 minutes, after which the device reboots.</p></li>
+<li><p>Before the device boots again, remove the USB drive. Otherwise, the device boots from the USB drive instead of from the newly installed system.</p></li>
+<li><p>Complete the initial configuration with <code class="docutils literal notranslate"><span class="pre">oem-config</span></code>.</p></li>
+</ol>
+</section>
+</section>
+<section id="installing-from-an-iso-image-on-the-network">
+<h4>Installing from an ISO Image on the Network<a class="headerlink" href="#installing-from-an-iso-image-on-the-network" title="Link to this heading">#</a></h4>
+<p>This section assumes that you understand how to set up your network and the configuration requirements.</p>
+<p>The UEFI firmware on Jetson supports UEFI HTTPv4. With UEFI HTTPv4, the UEFI firmware downloads a bootable ISO image from an HTTP server over the network, registers it as a RAM disk, and boots it as if it were a locally attached USB drive or CD-ROM. This lets you boot and install an ISO image, such as the Jetson installer ISO, entirely over the network without writing it to a USB drive.</p>
+<p>Unlike PXE boot, UEFI HTTPv4 does not require a TFTP server or an NFS server. It uses only two components:</p>
+<ul class="simple">
+<li><p><strong>DHCP server:</strong> Provides the IP address information and the URL of the ISO image to download.</p></li>
+<li><p><strong>HTTP server:</strong> Hosts the ISO image.</p></li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>UEFI HTTPv4 boot requires a Jetson device with <strong>at least 16 GB of RAM</strong>. Because the UEFI firmware downloads the entire ISO image into memory and boots it as a RAM disk, the device must have enough RAM to hold the image and run the installer.</p>
+<p><strong>A Jetson device with less than 16 GB of RAM (for example, an 8 GB module) cannot use this method.</strong> On such devices, install from a USB drive instead (refer to <a class="reference internal" href="#installing-from-an-iso-image-on-a-usb-drive">Installing from an ISO Image on a USB Drive</a>), or use PXE boot with an NFS root file system, so that the image is not loaded entirely into memory.</p>
+</div>
+<section id="setting-up-the-dhcp-server">
+<h5>Setting Up the DHCP Server<a class="headerlink" href="#setting-up-the-dhcp-server" title="Link to this heading">#</a></h5>
+<p>The DHCP server must be configured to return the ISO image URL to UEFI HTTPv4 clients. This section provides a sample configuration for the <code class="docutils literal notranslate"><span class="pre">isc-dhcp-server</span></code> package on an Ubuntu host. Modify it to match your network configuration.</p>
+<p>A UEFI HTTPv4 client identifies itself with a vendor class identifier that begins with <code class="docutils literal notranslate"><span class="pre">HTTPClient</span></code>. The DHCP server must match on this identifier and echo the <code class="docutils literal notranslate"><span class="pre">HTTPClient</span></code> vendor class identifier back to the client; otherwise the UEFI firmware ignores the response. The <code class="docutils literal notranslate"><span class="pre">filename</span></code> option must be set to the full HTTP URL of the ISO image.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;jetson-installer&gt;.iso</span></code> with the actual filename of the ISO image downloaded from the JetPack download page. The filename includes the version and a build timestamp; for example, <code class="docutils literal notranslate"><span class="pre">jetsoninstaller-r39.2.0-2026-05-28-03-43-24-arm64.iso</span></code>.</p>
+</div>
+<p>Sample configuration:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># /etc/dhcp/dhcpd.conf
+
+authoritative;
+default-lease-time 600;
+max-lease-time 7200;
+
+class &quot;httpclients&quot; {
+        match if substring (option vendor-class-identifier, 0, 10) = &quot;HTTPClient&quot;;
+        # Required: echo the HTTPClient vendor class identifier back to the client.
+        option vendor-class-identifier &quot;HTTPClient&quot;;
+        # The full URL of the ISO image hosted on the HTTP server.
+        filename &quot;http://192.168.0.1/&lt;jetson-installer&gt;.iso&quot;;
+}
+
+subnet 192.168.0.0 netmask 255.255.255.0 {
+        range 192.168.0.11 192.168.0.20;
+        option routers 192.168.0.1;
+        option subnet-mask 255.255.255.0;
+}
+</pre></div>
+</div>
+<p>Set the interface that the DHCP server listens on in <code class="docutils literal notranslate"><span class="pre">/etc/default/isc-dhcp-server</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>INTERFACESv4=&quot;&lt;interface&gt;&quot;
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;interface&gt;</span></code> is the host network interface connected to the Jetson device. Assign a static IP address in the configured subnet (for example, <code class="docutils literal notranslate"><span class="pre">192.168.0.1</span></code>) to this interface so that the URL in the <code class="docutils literal notranslate"><span class="pre">filename</span></code> option is reachable.</p>
+<p>Validate the configuration and start the server:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo dhcpd -t -cf /etc/dhcp/dhcpd.conf
+$ sudo systemctl restart isc-dhcp-server
+$ sudo systemctl enable isc-dhcp-server
+</pre></div>
+</div>
+</section>
+<section id="setting-up-the-http-server">
+<h5>Setting Up the HTTP Server<a class="headerlink" href="#setting-up-the-http-server" title="Link to this heading">#</a></h5>
+<p>Host the ISO image on any HTTP server reachable at the URL configured in the <code class="docutils literal notranslate"><span class="pre">filename</span></code> option. For a simple setup, you can serve the directory that contains the ISO image with Python:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ cd &lt;directory containing the ISO image&gt;
+$ sudo python3 -m http.server 80 --bind 192.168.0.1
+</pre></div>
+</div>
+<p>The URL path in the <code class="docutils literal notranslate"><span class="pre">filename</span></code> option is relative to the directory from which the HTTP server is started. With preceding command, the file <code class="docutils literal notranslate"><span class="pre">&lt;jetson-installer&gt;.iso</span></code> in the served directory is available at <code class="docutils literal notranslate"><span class="pre">http://192.168.0.1/&lt;jetson-installer&gt;.iso</span></code>.</p>
+<p>Before you boot the Jetson device, verify that the image is reachable:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ curl -sI http://192.168.0.1/&lt;jetson-installer&gt;.iso
+</pre></div>
+</div>
+<p>The response should report <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">OK</span></code> and the <code class="docutils literal notranslate"><span class="pre">Content-Length</span></code> of the ISO image.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Python <code class="docutils literal notranslate"><span class="pre">http.server</span></code> module is single-threaded and is suitable only for occasional use. For repeated use, host the ISO image with a dedicated web server such as Apache or nginx.</p>
+</div>
+</section>
+<section id="enabling-uefi-httpv4-on-the-jetson-device">
+<h5>Enabling UEFI HTTPv4 on the Jetson Device<a class="headerlink" href="#enabling-uefi-httpv4-on-the-jetson-device" title="Link to this heading">#</a></h5>
+<p>After you finish configuring the DHCP and HTTP servers:</p>
+<ol class="arabic simple">
+<li><p>Reboot the Jetson device and press Esc during boot time to access the UEFI menu.</p></li>
+<li><p>Confirm that a <strong>RAM Disk Configuration</strong> entry is present under <strong>Device Manager</strong>. Its presence indicates that the UEFI firmware can boot an ISO image from a RAM disk.</p></li>
+<li><p>Return to the <strong>Boot Manager</strong> menu. A <strong>UEFI HTTPv4</strong> boot option appears for the network device.</p></li>
+<li><p>Select the <strong>UEFI HTTPv4</strong> option for the network device that is connected to the DHCP and HTTP server.</p></li>
+</ol>
+<p>The following example shows the <strong>Boot Manager</strong> menu, which lists the <code class="docutils literal notranslate"><span class="pre">UEFI</span> <span class="pre">HTTPv4</span></code> boot option:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>/------------------------------------------------------------------------------\
+|                                Boot Manager                                  |
+\------------------------------------------------------------------------------/
+
+                                                         Device Path :
+   Boot Manager Menu                                     VenHw(1E5A432C-0466-4D
+                                                         31-B009-D4D9239271D3)/
+   UEFI WDS250G3X0C-00SJG0 195045803046 1                MemoryMapped(0xB,0x141
+   UEFI PXEv6 (MAC:48B02DB7EAB9)                         60000,0x1417FFFF)/PciR
+   UEFI PXEv4 (MAC:48B02DB7EAB9)                         oot(0x0)/Pci(0x0,0x0)/
+   UEFI HTTPv6 (MAC:48B02DB7EAB9)                        Pci(0x0,0x0)/NVMe(0x1,
+   UEFI Shell                                            F8-A1-93-46-8B-44-1B-0
+   UEFI HTTPv4 (MAC:48B02DB7EAB9)                        0)
+
+   Use the &lt;^&gt; and &lt;v&gt; keys to choose a boot option,
+   the &lt;Enter&gt; key to select a boot option, and the
+   &lt;Esc&gt; key to exit the Boot Manager Menu.
+
+
+/------------------------------------------------------------------------------\
+|                                                                              |
+| ^v=Move Highlight       &lt;Enter&gt;=Select Entry      Esc=Exit                   |
+\------------------------------------------------------------------------------/
+</pre></div>
+</div>
+<p>The UEFI firmware obtains an IP address and the ISO image URL from the DHCP server, downloads the ISO image over HTTP, registers it as a RAM disk, and boots it. The boot menu of the ISO image then appears, the same as when you boot from a USB drive:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>                           GNU GRUB  version 2.12
+
+/----------------------------------------------------------------------------\
+|*Install Jetson ISO R39.2.2                                                 |
+| Boot from next volume                                                      |
+| UEFI Firmware Settings                                                     |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+\----------------------------------------------------------------------------/
+
+     Use the ^ and v keys to select which entry is highlighted.
+     Press enter to boot the selected OS, `e&#39; to edit the commands
+     before booting or `c&#39; for a command-line.
+</pre></div>
+</div>
+<p>Select <strong>Install Jetson ISO R39.2.2</strong> to continue. A menu for selecting the installation target device then appears:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>                           GNU GRUB  version 2.12
+
+/----------------------------------------------------------------------------\
+|*Install on NVMe                                                            |
+| Install on USB                                                             |
+| Install on eMMC (for AGX Orin)                                             |
+| Install on microSD (for AGX Orin, Orin Nano/NX)                            |
+| Boot Into Rescue Shell                                                     |
+| Check Disc for Defects                                                     |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+\----------------------------------------------------------------------------/
+
+     Use the ^ and v keys to select which entry is highlighted.
+     Press enter to boot the selected OS, `e&#39; to edit the commands
+     before booting or `c&#39; for a command-line. ESC to return previous
+     menu.
+</pre></div>
+</div>
+<p>Before you select which device to install the operating system to, press <code class="docutils literal notranslate"><span class="pre">e</span></code> and then edit the GRUB command:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>                           GNU GRUB  version 2.12
+
+/----------------------------------------------------------------------------\
+|setparams &#39;Install on NVMe&#39;                                                 |
+|                                                                            |
+|        linux /casper/Image autoinstall fsck.mode=skip force-bootdisk=nvme0\|
+|n1 mminit_loglevel=4 clk_ignore_unused pd_ignore_unused firmware_class.path\|
+|=/etc/firmware fbcon=map:0 nospectre_bhb efi=runtime rd.driver.blacklist=no\|
+|uveau nouveau.modeset=0 cloud-init=disabled loglevel=debug subiquity.debug  |
+|        initrd /casper/initrd                                               |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+\----------------------------------------------------------------------------/
+</pre></div>
+</div>
+<p>Append <code class="docutils literal notranslate"><span class="pre">root=/dev/ram0</span> <span class="pre">ramdisk_size=1500000</span> <span class="pre">ip=dhcp</span> <span class="pre">url=&lt;jetson-iso-http-url&gt;</span></code> to the end of the <code class="docutils literal notranslate"><span class="pre">linux</span> <span class="pre">/casper/Image</span> <span class="pre">...</span></code> line, where <code class="docutils literal notranslate"><span class="pre">&lt;jetson-iso-http-url&gt;</span></code> is the URL of the ISO image on your HTTP server (the same URL set in the DHCP <code class="docutils literal notranslate"><span class="pre">filename</span></code> option). These parameters tell the kernel to use a RAM disk, obtain a network address by DHCP, and download the ISO image from the HTTP server.</p>
+<p>The edited GRUB command is shown in the following example. Replace <code class="docutils literal notranslate"><span class="pre">&lt;jetson-installer&gt;.iso</span></code> in the <code class="docutils literal notranslate"><span class="pre">url=</span></code> parameter with the actual filename of the ISO image downloaded from the JetPack download page:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>                           GNU GRUB  version 2.12
+
+/----------------------------------------------------------------------------\
+|setparams &#39;Install on NVMe&#39;                                                 |
+|                                                                            |
+|        linux /casper/Image autoinstall fsck.mode=skip force-bootdisk=nvme0\|
+|n1 mminit_loglevel=4 clk_ignore_unused pd_ignore_unused firmware_class.path\|
+|=/etc/firmware fbcon=map:0 nospectre_bhb efi=runtime rd.driver.blacklist=no\|
+|uveau nouveau.modeset=0 cloud-init=disabled loglevel=debug subiquity.debug \|
+|root=/dev/ram0 ramdisk_size=1500000 ip=dhcp url=http://192.168.0.1/&lt;jetson-\|
+|installer&gt;.iso                                                              |
+|        initrd /casper/initrd                                               |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+|                                                                            |
+\----------------------------------------------------------------------------/
+
+     Minimum Emacs-like screen editing is supported. TAB lists
+     completions. Press Ctrl-x or F10 to boot, Ctrl-c or F2 for a
+     command-line or ESC to discard edits and return to the GRUB menu.
+</pre></div>
+</div>
+<p>Press Ctrl+X or F10 to boot. The installer downloads the ISO image, installs the operating system to the selected device, and reboots.</p>
+</section>
+</section>
+</section>
+</section>
+<section id="flashing-by-using-a-convenient-script">
+<h2>Flashing by Using a Convenient Script<a class="headerlink" href="#flashing-by-using-a-convenient-script" title="Link to this heading">#</a></h2>
+<p>NVIDIA provides a convenient flashing script that automatically detects the Jetson device’s type of carrier board:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>$ sudo ./nvsdkmanager_flash.sh [--storage &lt;storage&gt; ]
+</pre></div>
+</div>
+<p>The value of <code class="docutils literal notranslate"><span class="pre">&lt;storage&gt;</span></code> can be <code class="docutils literal notranslate"><span class="pre">nvme0n1p1</span></code> or <code class="docutils literal notranslate"><span class="pre">nvme1n1p1</span></code> for flashing to an external NVMe SSD, <code class="docutils literal notranslate"><span class="pre">sda1</span></code> for flashing to an external USB storage drive, or <code class="docutils literal notranslate"><span class="pre">mmcblk0p1</span></code> or <code class="docutils literal notranslate"><span class="pre">mmcblk1p1</span></code> for flashing to an external SD card, depending on the target device.</p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--storage</span></code> option, the Jetson device’s default storage is flashed.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../FlashingSupport.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Flashing Support</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="AdvancedFlashing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Advanced Flashing Features</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#before-you-begin">Before You Begin</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flashing-in-two-phases">Flashing in Two Phases</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qspi-only-flashing">QSPI-Only Flashing</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#building-the-qspi-tarball">Building the QSPI Tarball</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#flashing-the-qspi-image-from-the-host">Flashing the QSPI Image from the Host</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#options-for-building-the-qspi-tarball">Options for Building the QSPI Tarball</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mass-storage-flashing">Mass-Storage Flashing</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-from-an-iso-image-on-a-usb-drive">Installing from an ISO Image on a USB Drive</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#preparing-the-bootable-usb-drive">Preparing the Bootable USB Drive</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#booting-and-installing-from-the-usb-drive">Booting and Installing from the USB Drive</a></li>
+</ul>
+</li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-from-an-iso-image-on-the-network">Installing from an ISO Image on the Network</a><ul class="nav section-nav flex-column">
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-the-dhcp-server">Setting Up the DHCP Server</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-up-the-http-server">Setting Up the HTTP Server</a></li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#enabling-uefi-httpv4-on-the-jetson-device">Enabling UEFI HTTPv4 on the Jetson Device</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flashing-by-using-a-convenient-script">Flashing by Using a Convenient Script</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  <noscript><img src="https://docs.nvidia.com/akam/13/pixel_57202a6?a=dD03NWFlNmJkZDI0NDg4NGRkZTNmMTliODlkMmJmMjM5MTY1YTAyYTJkJmpzPW9mZg==" style="visibility: hidden; position: absolute; left: -999px; top: -999px;" /></noscript></body>
+</html>

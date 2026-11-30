@@ -1,0 +1,1348 @@
+
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>PyHSL Programmer Guide &#8212; NVIDIA Jetson Linux Developer Guide</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../../../../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/styles/nvidia-sphinx-theme.css?v=933278ad" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/custom.css?v=767de534" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../../../../../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+
+<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript"
+  data-document-language="true" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5">
+</script>
+<script type="text/javascript">
+  function OptanonWrapper() {
+    var event = new Event('bannerLoaded');
+    window.dispatchEvent(event);
+  }
+</script>
+<script src="https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js" type="text/javascript">
+</script>
+
+
+    <script rel="preload" src="../../../../../../_static/modal-table.js"></script>
+    <script src="../../../../../../_static/documentation_options.js?v=f14c5857"></script>
+    <script src="../../../../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../../_static/scrollspy-patch.js?v=edc4054a"></script>
+    <script src="../../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../../_static/copybutton.js?v=3ccfd28f"></script>
+    <script src="../../../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'SD/CameraDevelopment/SIPLFramework/SIPL-for-L4T/UDDF/pyhsl/pyhsl_guide';</script>
+    <script src="../../../../../../_static/version-patch.js?v=3e13fdd2"></script>
+
+<script type="text/javascript" src="https://assets.adobedtm.com/5d4962a43b79/c1061d2c5e7b/launch-191c2462b890.min.js"></script>
+
+    <link rel="icon" href="../../../../../../_static/favicon.ico"/>
+
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" />
+    <link rel="next" title="PyHSL Reference" href="pyhsl_ref.html" />
+    <link rel="prev" title="PyHSL" href="PyHSL.html" />
+
+<link rel="preload" as="image" href="https://www.nvidia.com/content/dam/1x1-00000000.png">
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Nov 19, 2026"/>
+
+
+  </head>
+
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+<img src="https://www.nvidia.com/content/dam/1x1-00000000.png" width="1" height="1" style="display:none;" alt="country_code">
+
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+    <img src="../../../../../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="NVIDIA Jetson Linux Developer Guide - Home"/>
+  
+  
+    <p class="title logo__title">NVIDIA Jetson Linux Developer Guide</p>
+  
+</a>
+
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Table of Contents">
+  <p class="bd-links__title" role="heading" aria-level="1">Table of Contents</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../index.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../IN/QuickStart.html">Quick Start</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../AR/JetsonSoftwareArchitecture.html">Jetson Software Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../AR/YoctoOnJetson.html">Yocto on Jetson Platforms</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../../AR/BootArchitecture.html">Boot Architecture</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AR/BootArchitecture/JetsonOrinSeriesBootFlow.html">Jetson AGX Orin, Orin NX, and Orin Nano Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AR/BootArchitecture/JetsonThorBootFlow.html">Jetson Thor Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AR/BootArchitecture/PartitionConfiguration.html">Partition Configuration</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Feature Overview</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../SO/JetsonOrinSeries.html">Jetson Orin Series</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../SO/JetsonThorSeries.html">Jetson Thor Series</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Software Features in Depth</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../FlashingSupport.html">Flashing Support</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../FlashingSupport/BasicFlashing.html">Basic Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../FlashingSupport/AdvancedFlashing.html">Advanced Flashing Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../FlashingSupport/OOBE.html">OOBE: First Boot After Flashing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../FlashingSupport/ReferenceManual.html">Reference Manual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../EmulationSupport.html">Emulation Flash Configurations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../RootFileSystem.html">Root File System</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Bootloader.html">Bootloader</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/T23xBCTLoaderIntro.html">T23x/T26x Boot Configuration Table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/PinmuxGpioConfig.html">Pinmux and GPIO Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/CommonProdConfig.html">Common Prod Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/ControllerProdConfig.html">Controller Product Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/PadVoltageDtBinding.html">Pad Voltage DT Binding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/PmicConfig.html">PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/StorageDeviceConfig.html">Storage Device Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/UphyLaneConfig.html">UPHY Lane Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/OemFwRachetConfig.html">OEM-FW Ratchet Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/BootROMResetPMICConfig.html">BootROM Reset PMIC Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/MiscConfig.html">Miscellaneous Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/SdramConfig.html">SDRAM Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/DramEcc.html">DRAM-ECC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/GpioInterruptMapConfig.html">GPIO Interrupt Mapping Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/Mb2BctMiscConfig.html">MB2 BCT Misc Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/SecurityConfig.html">Security Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/PlatformConfigurationProfile.html">Platform Configuration Profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/UEFI.html">UEFI Adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Bootloader/UpdateAndRedundancy.html">Update and Redundancy</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Kernel.html">Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/KernelCustomization.html">Kernel Customization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/RealTimeKernel.html">Installing Real-Time Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/BringYourOwnKernel.html">Bring Your Own Kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/GenericTimestampEngine.html">Generic Timestamp Engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/Bmi088ImuIioDriver.html">BMI088 IMU Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/Enable25GbEthernetOnQSFP.html">Enable 25 Gigabit Ethernet on QSFP Port</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/AF_XDP.html">AF_XDP Zero-Copy Ethernet Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/KernelBootTimeOptimization.html">Kernel Boot Time Optimization</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Kernel/DisplayConfigurationAndBringUp.html">Display Configuration and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Kernel/DisplayConfigurationAndBringUp/CommonDisplayconfig.html">Common Display Configurations for All Platforms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Kernel/DisplayConfigurationAndBringUp/NvLoadDisplayModulesService.html">nv-load-display-modules Service</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Kernel/DisplayConfigurationAndBringUp/OrinDisplayconfig.html">Display Configuration for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Kernel/DisplayConfigurationAndBringUp/ThorDisplayconfig.html">Display Configuration for Jetson Thor</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Kernel/IoCustomization.html">I/O Customization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Kernel/IoCustomization/pwm.html">PWM Frequency Configuration</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Kernel/DebuggingTools.html">Kernel Debugging Tools</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Multimedia.html">Multimedia</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Multimedia/MultimediaApis.html">Multimedia APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Multimedia/AcceleratedDecodeWithFfmpg.html">Accelerated Decode with FFmpeg</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Multimedia/AcceleratedGstreamer.html">Accelerated GStreamer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Multimedia/SoftwareEncodeInOrinNano.html">Software Encode in Orin Nano</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../HardwareAccelerationInTheWebrtcFramework.html">Hardware Acceleration in the WebRTC Framework</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Graphics.html">Graphics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/GraphicsAPIs.html">Graphics APIs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Graphics/GraphicsProgramming.html">Graphics Programming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Graphics/GraphicsProgramming/BinaryShaderProgramManagement.html">Binary Shader Program Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Graphics/GraphicsProgramming/GlslcShaderProgramCompiler.html">GLSLC Shader Program Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Graphics/GraphicsProgramming/OpenglEsProgrammingTips.html">OpenGL ES Programming Tips</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/Eglstream.html">EGLStream</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/Egldevice.html">EGLDevice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/OpenWFD.html">OpenWFD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/VulkanSC.html">Vulkan SC</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Graphics/VulkanSCSamples.html">Vulkan SC Samples</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../WindowingSystems.html">Windowing Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../WindowingSystems/WestonWayland.html">Weston (Wayland)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../WindowingSystems/XWindowSystem.html">X Window System</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../../../../CameraDevelopment.html">Camera Development</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../../../CameraDevelopmentSupportMatrix.html">Camera Support Matrix</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../ArgusFramework/ArgusFramework.html">Argus Framework</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/CameraSoftwareDevelopmentSolution.html">Camera Software Development Solution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor Software Driver Programming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/JetsonVirtualChannelWithGmslCameraFramework.html">Jetson Virtual Channel with GMSL Camera Framework</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/ArgusNvrawTool.html">Argus NvRaw Tool</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/CameraDriverPorting.html">Camera Driver Porting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../ArgusFramework/SensorSoftwareTroubleshooting.html">Sensor Software Troubleshooting</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../../../SIPLFramework.html">SIPL Framework</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../../Introduction-to-SIPL.html">Introduction to SIPL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Camera-HAL.html">Camera Hardware Abstraction Layer (HAL)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Camera-HAL-driver-discovery.html">Camera HAL Driver Discovery</a></li>
+<li class="toctree-l3 current active has-children"><a class="reference internal" href="../UDDF.html">UDDF</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../overview.html">HSL and UDDF Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../uddf_drivers/Guide-to-Writing-UDDF-Drivers.html">Guide to Writing UDDF Drivers</a></li>
+<li class="toctree-l4 current active"><a class="reference internal" href="PyHSL.html">PyHSL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../sipl_integration.html">Integrating UDDF Drivers with SIPL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../release_notes.html">Release Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../faq.html">FAQ</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../GMSL/GMSLCameraDevelopment.html">GMSL Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../GMSL/GMSL-Architecture-Overview.html">GMSL Architecture Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../GMSL/GMSL-Directory-Layout-Build.html">Directory Layout and Build</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../GMSL/GMSL-UDDF-Driver-Guide.html">Guide to Writing GMSL UDDF Drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../GMSL/GMSL-SIPL-Integration.html">Integrating GMSL UDDF Drivers with SIPL</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../CoE/CoECameraDevelopment.html">CoE Camera Development Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../CoE/CameraSoftwareDevelopmentSolutionThor.html">Camera Software Development Solution for Jetson Thor</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CoE/CoE-Solution-Overview.html">Camera-over-Ethernet Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../CoE/Holoscan-Sensor-Bridge.html">Holoscan Sensor Bridge (HSB)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-Migration.html">JetPack 7.2 SIPL Migration Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-JSON-Query-Guide.html">SIPL Query JSON Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-App-Development-Guide.html">SIPL Camera Application Developer Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-Query-sample.html">SIPL Query Sample</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../SIPL-Image-Formats.html">SIPL Image Formats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../CameraSIPLNotifications.html">Camera SIPL Notifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../runtime_intf_char_mode.html">Runtime Interfaces and Sensor Characterization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../SIPL-Stereo-Pipeline.html">SIPL Stereo Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../nvsiplsrc-Guide.html">nvsiplsrc: Hands-On Guide for the GStreamer SIPL Camera Source</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Security.html">Security</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Security/SecureBoot.html">Secure Boot</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/QuickStartThor.html">Quick Start Guide to Enable Secure Boot for Jetson Thor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/QuickStartOrin.html">Quick Start Guide to Enable Secure Boot for Jetson Orin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/FuseConfiguration.html">Fuse Configuration File</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/KeyPreparation.html">Key Preparation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/FuseOperations.html">Fuse Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/SignAndFlash.html">Sign and Flash Secured Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/PkcKeyRevocation.html">PKC Key Revocation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/UefiSecureBoot.html">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/UefiPayloadEncryption.html">UEFI Payload Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/UefiVariableProtection.html">UEFI Variable Protection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/PlatformVendorKey.html">UEFI Platform Vendor Key Feature</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/SecureBoot/KernelModuleSigning.html">Kernel Module Signing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/FSKP.html">Factory Secure Key and Expansion Key Provisioning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/Hafnium.html">Hafnium Secure Partition Manager</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Security/OpTee.html">OP-TEE: Open Portable Trusted Execution Environment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/OpTee/Architecture.html">Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/OpTee/TaCaDevelopment.html">Trusted Application and Client Application Development</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/OpTee/Ekb.html">EKB: Encrypted Key Blob</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/OpTee/SampleApplications.html">Sample Applications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/OpTee/Pkcs11.html">PKCS #11 Support in OP-TEE</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Security/DiskEncryption.html">Disk Encryption</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/DiskEncryption/Concepts.html">Disk Encryption Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/DiskEncryption/PartitionLayout.html">Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/DiskEncryption/EncryptingRootfs.html">Encrypting the Rootfs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/DiskEncryption/DynamicPartitions.html">Dynamic Partition Encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/DiskEncryption/Manufacturing.html">Manufacturing</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/SecureStorage.html">Secure Storage</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../../Security/FirmwareTPM.html">Firmware TPM</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/Architecture.html">Software Architecture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/BootFlow.html">fTPM Boot Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/Provisioning.html">fTPM Provisioning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/ProductionWorkflow.html">Production Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/DeviceOperations.html">Device-Side Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../../Security/FirmwareTPM/TurnkeySolution.html">fTPM Turnkey Solution for Ecosystem Partners</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/RollbackProtection.html">Rollback Protection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/MemoryEncryption.html">Memory Encryption</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/PVAAuthentication.html">PVA Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Security/KeyList.html">Security Keys List</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../Communications.html">Communications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Communications/PcieEndpointMode.html">PCIe Endpoint Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Communications/PcieEndpointModeThor.html">PCIe Endpoint Mode on Jetson Thor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Communications/EnablingBluetoothAudio.html">Enabling Bluetooth Audio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../Communications/AudioSetupAndDevelopment.html">Audio Setup and Development</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../CUDA.html">CUDA Instrumentation Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../MiG.html">Multi-Instance GPU (MIG)</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../PlatformPowerAndPerformance.html">Platform Power and Performance</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html">Jetson Orin Nano Series, Jetson Orin NX Series, and Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../PlatformPowerAndPerformance/JetsonThor.html">Jetson Thor Product Family</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../SoftwarePackagesAndTheUpdateMechanism.html">Software Packages and the Update Mechanism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../JetsonISOCustomization.html">Jetson ISO Customization Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../BootTimeOptimization.html">Boot Time Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../WorkingWithSources.html">Working With Sources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../TestPlanValidation.html">Test Plan and Validation</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Hardware References</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../HR/JetsonDeveloperKitSetup.html">Jetson Developer Kit Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../HR/JetsonEepromLayout.html">Jetson EEPROM Layout</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../../HR/JetsonModuleAdaptationAndBringUp.html">Jetson Module Adaptation and Bring-Up</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonThorAdaptationBringUp.html">Jetson Thor Adaptation and Bring-Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonAgxOrinSeries.html">Jetson AGX Orin Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../HR/JetsonModuleAdaptationAndBringUp/JetsonOrinNxNanoSeries.html">Jetson Orin NX and Nano Series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../HR/JetsonModuleAdaptationAndBringUp/Checklists.html">Checklists</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../HR/ConfiguringTheJetsonExpansionHeaders.html">Configuring the Jetson Expansion Headers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../HR/ControllerAreaNetworkCan.html">Controller Area Network (CAN)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Applications and Tools</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../AT/BoardAutomation.html">Board Automation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../AT/JetsonLinuxToolchain.html">Jetson Linux Toolchain</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../../../AT/JetsonLinuxDevelopmentTools.html">Jetson Linux Development Tools</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AT/JetsonLinuxDevelopmentTools/DebuggingOnJetsonPlatforms.html">Debugging on Jetson Platforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AT/JetsonLinuxDevelopmentTools/PerformanceMonitoring.html">Performance Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html">Tegrastats Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../../../AT/JetsonLinuxDevelopmentTools/TegraCombinedUART.html">Tegra Combined UART</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../AT/HowToSubmitABugReport.html">How to Submit a Bug Report</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Reference Material</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../RM/PackageManifest.html">Package Manifest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../RM/RelatedDocumentation.html">Related Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../RM/LegalInformation.html">Legal Information</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../../../CameraDevelopment.html" class="nav-link">Camera Development</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../../../SIPLFramework.html" class="nav-link">SIPL Framework</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../UDDF.html" class="nav-link">UDDF</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="PyHSL.html" class="nav-link">PyHSL</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">PyHSL Programmer Guide</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+<div class="header-article-item">
+  <div class="d-flex justify-content-end w-100">
+    <a href="https://surveys.hotjar.com/4904bf71-6484-47a7-83ff-4715cceabdb5" id="openPopupButton">Is this page helpful?</a>
+  </div>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pyhsl-programmer-guide">
+<h1>PyHSL Programmer Guide<a class="headerlink" href="#pyhsl-programmer-guide" title="Link to this heading">#</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>PyHSL is a high-level language for constructing HSL sequences.  PyHSL is Python with a set of support classes and functions, and the “compilation” of a PyHSL program is simply execution of the <code class="docutils literal notranslate"><span class="pre">main()</span></code> function provided in the source file.  That execution produces one or more HSL bytecode sequences, packaged into a single output file in HSLC format.</p>
+<figure class="align-default" id="id1">
+<img alt="Static HSL — HSL blob compiled at build time" src="../../../../../../_images/HSL-compile1.svg" />
+<figcaption>
+<p><span class="caption-text">Static HSL (HSL blob compiled and available at build time).</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<img alt="Dynamic HSL — HSL blob compiled only at runtime" src="../../../../../../_images/HSL-runtime1.svg" />
+<figcaption>
+<p><span class="caption-text">Dynamic HSL (HSL blob compiled and available only at runtime).</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
+<p>The PyHSL compiler is named <code class="docutils literal notranslate"><span class="pre">hslcompile.py</span></code>. The options are as follows:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="nl">usage</span><span class="p">:</span><span class="w"> </span><span class="n">hslcompile</span><span class="p">.</span><span class="n">py</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="n">i</span><span class="w"> </span><span class="n">source</span><span class="o">-</span><span class="n">file</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="n">o</span><span class="w"> </span><span class="n">output</span><span class="o">-</span><span class="n">file</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="n">H</span><span class="w"> </span><span class="n">output</span><span class="o">-</span><span class="n">directory</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="n">D</span><span class="w"> </span><span class="n">parameter</span><span class="o">=</span><span class="n">value</span><span class="p">]</span>
+<span class="w">                     </span><span class="p">[</span><span class="o">-</span><span class="n">M</span><span class="w"> </span><span class="n">metadata</span><span class="o">-</span><span class="n">file</span><span class="p">]</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="n">l</span><span class="w"> </span><span class="p">{</span><span class="n">debug</span><span class="p">,</span><span class="n">info</span><span class="p">,</span><span class="n">warning</span><span class="p">,</span><span class="n">error</span><span class="p">,</span><span class="n">critical</span><span class="p">}]</span>
+
+<span class="nl">options</span><span class="p">:</span>
+<span class="w">  </span><span class="o">-</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="n">help</span><span class="w">            </span><span class="n">show</span><span class="w"> </span><span class="k">this</span><span class="w"> </span><span class="n">help</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">exit</span>
+<span class="w">  </span><span class="o">-</span><span class="n">i</span><span class="w"> </span><span class="n">source</span><span class="o">-</span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="n">input</span><span class="w"> </span><span class="n">source</span><span class="o">-</span><span class="n">file</span>
+<span class="w">                        </span><span class="n">source</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">compile</span>
+<span class="w">  </span><span class="o">-</span><span class="n">o</span><span class="w"> </span><span class="n">output</span><span class="o">-</span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="n">output</span><span class="w"> </span><span class="n">output</span><span class="o">-</span><span class="n">file</span>
+<span class="w">                        </span><span class="p">.</span><span class="n">hslc</span><span class="w"> </span><span class="n">output</span><span class="w"> </span><span class="n">file</span>
+<span class="w">  </span><span class="o">-</span><span class="n">H</span><span class="w"> </span><span class="n">output</span><span class="o">-</span><span class="n">directory</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="n">hslb_directory</span><span class="w"> </span><span class="n">output</span><span class="o">-</span><span class="n">directory</span>
+<span class="w">                        </span><span class="n">output</span><span class="w"> </span><span class="n">directory</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">.</span><span class="n">hslb</span><span class="w"> </span><span class="n">files</span>
+<span class="w">  </span><span class="o">-</span><span class="n">D</span><span class="w"> </span><span class="n">parameter</span><span class="o">=</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="n">define</span><span class="w"> </span><span class="n">parameter</span><span class="o">=</span><span class="n">value</span>
+<span class="w">                        </span><span class="n">define</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">configuration</span><span class="w"> </span><span class="n">parameter</span>
+<span class="w">  </span><span class="o">-</span><span class="n">M</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="n">memory_layout_metadata</span><span class="w"> </span><span class="n">metadata</span><span class="o">-</span><span class="n">file</span>
+<span class="w">                        </span><span class="n">memory</span><span class="w"> </span><span class="n">layout</span><span class="w"> </span><span class="n">metadata</span><span class="w"> </span><span class="n">output</span><span class="w"> </span><span class="n">file</span>
+<span class="w">  </span><span class="o">-</span><span class="n">l</span><span class="w"> </span><span class="p">{</span><span class="n">debug</span><span class="p">,</span><span class="n">info</span><span class="p">,</span><span class="n">warning</span><span class="p">,</span><span class="n">error</span><span class="p">,</span><span class="n">critical</span><span class="p">},</span><span class="w"> </span><span class="o">--</span><span class="n">loglevel</span><span class="w"> </span><span class="p">{</span><span class="n">debug</span><span class="p">,</span><span class="n">info</span><span class="p">,</span><span class="n">warning</span><span class="p">,</span><span class="n">error</span><span class="p">,</span><span class="n">critical</span><span class="p">}</span>
+<span class="w">                        </span><span class="n">logging</span><span class="w"> </span><span class="n">level</span>
+</pre></div>
+</div>
+<section id="command-line-parameters">
+<h3>Command-Line Parameters<a class="headerlink" href="#command-line-parameters" title="Link to this heading">#</a></h3>
+<section id="input-source-file-also-i">
+<h4>--input <em>source-file</em> (also -i)<a class="headerlink" href="#input-source-file-also-i" title="Link to this heading">#</a></h4>
+<p>This required parameter specifies the source file, which by convention has the extension <code class="docutils literal notranslate"><span class="pre">.hsl</span></code>.  Only one source file can be specified, although that python module is free to import functions and other definitions from other files.</p>
+</section>
+<section id="output-output-file-also-o">
+<h4>--output <em>output-file</em> (also -o)<a class="headerlink" href="#output-output-file-also-o" title="Link to this heading">#</a></h4>
+<p>This optional parameter specifies the output file, which should have the extension <code class="docutils literal notranslate"><span class="pre">.hslc</span></code>.  This file uses <code class="docutils literal notranslate"><span class="pre">HSLC</span></code> format, which contains multiple HSL bytecode sequences, each of which is labeled with the sequence name provided in the source file.</p>
+<p>The default output filename is <code class="docutils literal notranslate"><span class="pre">out.hslc</span></code>.</p>
+</section>
+<section id="hslb-directory-output-directory-also-h">
+<h4>--hslb_directory <em>output-directory</em> (also -H)<a class="headerlink" href="#hslb-directory-output-directory-also-h" title="Link to this heading">#</a></h4>
+<p>This optional parameter specifies an output directory for files in <code class="docutils literal notranslate"><span class="pre">HSLB</span></code> format.  An <code class="docutils literal notranslate"><span class="pre">HSLB</span></code> file consists of a small header followed by the bytecode for a single sequence.  Each file will be named based on the sequence name in the source; for example, a sequence named ‘Init’ would produce a file called ‘Init.hslb’.  These files are intended to be used only for development, since they are easy to work with but lack many features of the <code class="docutils literal notranslate"><span class="pre">HSLC</span></code> format.</p>
+<p>If this option is not specified, no <code class="docutils literal notranslate"><span class="pre">HSLB</span></code> files will be produced.</p>
+</section>
+<section id="define-parameter-value-also-d">
+<h4>--define <em>parameter=value</em> (also -D)<a class="headerlink" href="#define-parameter-value-also-d" title="Link to this heading">#</a></h4>
+<p>This optional parameter can be provided multiple times.  Each invocation adds a configuration parameter that can be used by the PyHSL source file.  The <code class="docutils literal notranslate"><span class="pre">ph_params()</span></code> utility function returns the configuration parameters as a python dictionary.  Refer to the example in the “Utility Functions” section below.</p>
+</section>
+<section id="loglevel-level-also-l">
+<h4>--loglevel <em>level</em> (also -l)<a class="headerlink" href="#loglevel-level-also-l" title="Link to this heading">#</a></h4>
+<p>This optional parameter specifies the PyHSL log level.  The default is <code class="docutils literal notranslate"><span class="pre">warning</span></code>.</p>
+</section>
+<section id="memory-layout-metadata-metadata-file-also-m">
+<h4>--memory_layout_metadata <em>metadata-file</em> (also -M)<a class="headerlink" href="#memory-layout-metadata-metadata-file-also-m" title="Link to this heading">#</a></h4>
+<p>This optional parameter specifies the name of the generated JSON metadata file containing information on the <code class="docutils literal notranslate"><span class="pre">MemoryLayout</span></code> objects defined in the source.  (This file is for future use by developer tools.)</p>
+</section>
+</section>
+</section>
+<section id="program-structure">
+<h2>Program Structure<a class="headerlink" href="#program-structure" title="Link to this heading">#</a></h2>
+<p>Every PyHSL source file defines a function called <code class="docutils literal notranslate"><span class="pre">main()</span></code> which will be called to generate the HSL sequences.  This function is typically divided into three sections:</p>
+<ol class="arabic simple">
+<li><p>Constant definitions. For example, symbolic names for register offsets, or lists of <code class="docutils literal notranslate"><span class="pre">(offset,</span> <span class="pre">data)</span></code> pairs to be written to an I2C device. These can also be defined before <code class="docutils literal notranslate"><span class="pre">main()</span></code>.</p></li>
+<li><p>Creation of PyHSL objects representing I2C devices, GPIO pins, and so on.  Refer to the next section for information on these objects.</p></li>
+<li><p>Definition of sequences. Each sequence contains method invocations on PyHSL objects to produce specific hardware operations.</p></li>
+</ol>
+<p>The following sample program illustrates this structure:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+
+    <span class="c1"># Section 1: constant definitions</span>
+
+    <span class="n">ph_define_constant</span><span class="p">(</span><span class="s1">&#39;SENSOR_I2C_ADDRESS&#39;</span><span class="p">,</span> <span class="mh">0x42</span><span class="p">)</span>
+    <span class="n">ph_define_constant</span><span class="p">(</span><span class="s1">&#39;POWER_REG&#39;</span><span class="p">,</span> <span class="mh">0x1234</span><span class="p">)</span>
+    <span class="n">ph_define_constant</span><span class="p">(</span><span class="s1">&#39;STATUS_REG_0&#39;</span><span class="p">,</span> <span class="mh">0x6000</span><span class="p">)</span>
+
+    <span class="c1"># Section 2: creation of PyHSL objects</span>
+
+    <span class="n">sensor</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="n">SENSOR_I2C_ADDRESS</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">&#39;cam123&#39;</span><span class="p">)</span>  <span class="c1"># device at address 0x42 with 16-bit offsets and 8-bit registers</span>
+
+    <span class="c1"># Section 3: definition of sequences</span>
+
+    <span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;Init&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">seq</span><span class="p">:</span>
+        <span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">POWER_REG</span><span class="p">,</span> <span class="mh">0xAA</span><span class="p">)</span>                        <span class="c1"># write 0xAA to reg[0x1234]</span>
+        <span class="n">seq</span><span class="o">.</span><span class="n">delay</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>                                       <span class="c1"># pause 100 usec before proceeding</span>
+        <span class="n">seq</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s1">&#39;Begin poll&#39;</span><span class="p">)</span>                           <span class="c1"># (no effect except for possibly being logged)</span>
+        <span class="n">sensor</span><span class="o">.</span><span class="n">poll</span><span class="p">(</span><span class="n">STATUS_REG_0</span><span class="p">,</span> <span class="mh">0xABBA</span><span class="p">,</span> <span class="mh">0xFFFF</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>  <span class="c1"># 5 retries with 10000 usec in between each</span>
+        <span class="n">sensor</span><span class="o">.</span><span class="n">readVerify</span><span class="p">(</span><span class="mh">0x6002</span><span class="p">,</span> <span class="mh">0xB0B0</span><span class="p">,</span> <span class="mh">0xF0F0</span><span class="p">)</span>            <span class="c1"># fail if (reg[0x6002] &amp; 0xF0F0) != 0xB0B0</span>
+
+    <span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;Deinit&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">seq</span><span class="p">:</span>
+        <span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">POWER_REG</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>One essential feature of HSL is its error handling.  If an HSL sequence encounters an error, it terminates execution immediately and returns error information.  This applies to both explicit error detection (for example, if the <code class="docutils literal notranslate"><span class="pre">poll()</span></code> operation times out in the above code) and unexpected execution errors (for example, if an I2C bus transaction fails).</p>
+</section>
+<section id="pyhsl-objects">
+<h2>PyHSL Objects<a class="headerlink" href="#pyhsl-objects" title="Link to this heading">#</a></h2>
+<p>All HSL operations are generated by method calls on various PyHSL objects.</p>
+<section id="i2cdevice">
+<h3>I2CDevice<a class="headerlink" href="#i2cdevice" title="Link to this heading">#</a></h3>
+<p>An <code class="docutils literal notranslate"><span class="pre">I2CDevice</span></code> object represents a single device on an I2C bus.  Example object creation:</p>
+<p><code class="docutils literal notranslate"><span class="pre">sensor</span> <span class="pre">=</span> <span class="pre">I2CDevice(0x42,</span> <span class="pre">16,</span> <span class="pre">8,</span> <span class="pre">'xyzSensor')</span></code></p>
+<ul class="simple">
+<li><p>0x42 is the device’s I2C address.</p></li>
+<li><p>16 is the number of bits used to specify an offset for this device.  Currently, this must be either 8 or 16.</p></li>
+<li><p>8 is the number of bits in a register for this device.  Currently, this must be either 8 or 16.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">'xyzSensor'</span></code> is the name of this device (used primarily for logging and error reporting).</p></li>
+</ul>
+<p>Call PyHSL methods on an I2CDevice object to generate HSL operations.  Examples:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1234</span><span class="p">,</span> <span class="mh">0xAA</span><span class="p">)</span>                    <span class="c1"># write 0xAA to reg[0x1234]</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">poll</span><span class="p">(</span><span class="mh">0x480</span><span class="p">,</span> <span class="mh">0xABBA</span><span class="p">,</span> <span class="mh">0xFFFF</span><span class="p">,</span> <span class="mi">10000</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>  <span class="c1"># wait for reg[0x480] to become 0xABBA; 5 retries with 10000 usec in between</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">readVerify</span><span class="p">(</span><span class="mh">0x6002</span><span class="p">,</span> <span class="mh">0xB0B0</span><span class="p">,</span> <span class="mh">0xF0F0</span><span class="p">)</span>     <span class="c1"># fail if (reg[0x6002] &amp; 0xF0F0) != 0xB0B0</span>
+</pre></div>
+</div>
+<p>The valid range for many parameters is determined by the <code class="docutils literal notranslate"><span class="pre">offset_width</span></code> and <code class="docutils literal notranslate"><span class="pre">data_width</span></code> parameters used when constructing the I2CDevice object.  For example, the sensor object shown above has an <code class="docutils literal notranslate"><span class="pre">offset_width</span></code> of 16 (2 bytes) and a <code class="docutils literal notranslate"><span class="pre">data_width</span></code> of 8 (1 byte).  This means that all offset parameters to I2CDevice methods must be in the range [0, 0xFFFF], and all parameters containing register data must be in [0, 0xFF].  Furthermore, commands that write or read I2C registers will write or read a single byte on the I2C bus for this device.  (There are “stream” forms of several commands that ignore the data width and read or write a specified number of consecutive bytes.)</p>
+<p>I2C devices encode multibyte register values in big-endian form.  HSL takes care of this; if you are specifying a write to a register on a device with <code class="docutils literal notranslate"><span class="pre">data_width</span></code> == 16, simply use the native 16-bit value you want to write, instead of manually swapping bytes because your CPU is little-endian. (This does not apply to the <code class="docutils literal notranslate"><span class="pre">stream</span></code> command forms; bytes are written to or read from the bus exactly as specified.)</p>
+</section>
+<section id="sequence">
+<h3>Sequence<a class="headerlink" href="#sequence" title="Link to this heading">#</a></h3>
+<p>A Sequence object defines an entire HSL sequence.  To define a new sequence, use a <code class="docutils literal notranslate"><span class="pre">with</span></code> block like this:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">as</span> <span class="n">seq</span><span class="p">:</span>
+    <span class="c1"># operations on other PyHSL objects</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> is the name of this sequence, which must be unique with respect to all other sequences in the source file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">seq</span></code> is a variable containing the new Sequence object.</p></li>
+</ul>
+<p>PyHSL operations inside the <code class="docutils literal notranslate"><span class="pre">with</span></code> block add HSL operations to the current sequence.  When the <code class="docutils literal notranslate"><span class="pre">with</span></code> block terminates successfully, the sequence is finalized and added to the list of sequences that will be written to the output file.</p>
+<p>The PyHSL methods defined on Sequence objects generate HSL operations that are not tied to a particular device.  The most commonly-used are <code class="docutils literal notranslate"><span class="pre">delay()</span></code>, which pauses execution for a specified interval, and <code class="docutils literal notranslate"><span class="pre">annotate()</span></code>, which inserts a comment into the stream.  For details, refer to <a class="reference internal" href="pyhsl_ref.html#pyhsl-reference"><span class="std std-ref">PyHSL Reference</span></a>.</p>
+<p>Sequence objects have the following constraints:</p>
+<ul class="simple">
+<li><p>HSL-generating methods on other objects fail if not done in the context of a Sequence (that is, inside a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">Sequence</span></code> block).</p></li>
+<li><p>Sequences cannot be nested.</p></li>
+<li><p>Sequence names must be unique across the entire module.</p></li>
+</ul>
+</section>
+<section id="gpiopin">
+<h3>GPIOPin<a class="headerlink" href="#gpiopin" title="Link to this heading">#</a></h3>
+<p>A GPIOPin object represents a single GPIO pin.  Example object creation:</p>
+<p><code class="docutils literal notranslate"><span class="pre">aPin</span> <span class="pre">=</span> <span class="pre">GPIOPin(address,</span> <span class="pre">name,</span> <span class="pre">readable=True,</span> <span class="pre">writable=True)</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">address</span></code> is an index into the device tree array of GPIO pins used by the camera stack.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> is a name for this pin (used primarily for logging and error reporting).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">readable</span></code> specifies whether this pin can be read by Tegra.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">writable</span></code> specifies whether this pin can be written by Tegra.</p></li>
+</ul>
+<p>Methods defined on GPIOPin objects:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">write(value)</span></code> drives the pin high (if <code class="docutils literal notranslate"><span class="pre">value</span></code> is True or any other “true” value) or low (if <code class="docutils literal notranslate"><span class="pre">value</span></code> is False, None, or 0).  If the <code class="docutils literal notranslate"><span class="pre">writable</span></code> flag for the object is False, this method fails.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">poll(expectedValue,</span> <span class="pre">intervalInUsec,</span> <span class="pre">retries)</span></code> polls the pin until its value (high or low) matches <code class="docutils literal notranslate"><span class="pre">expectedValue</span></code>, or the operation times out. If the operation times out, the sequence execution terminates with a failure.  If the <code class="docutils literal notranslate"><span class="pre">readable</span></code> flag for the object is False, this method fails.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">readVerify(expectedValue)</span></code> reads the pin and terminates the sequence with a failure if its value does not match <code class="docutils literal notranslate"><span class="pre">expectedValue</span></code>.  This operation is equivalent to calling <code class="docutils literal notranslate"><span class="pre">poll()</span></code> with <code class="docutils literal notranslate"><span class="pre">retries==0</span></code>.  If the <code class="docutils literal notranslate"><span class="pre">readable</span></code> flag for the object is False, this method fails.</p></li>
+</ul>
+</section>
+<section id="fence-not-currently-supported">
+<h3>Fence (Not Currently Supported)<a class="headerlink" href="#fence-not-currently-supported" title="Link to this heading">#</a></h3>
+<p>A Fence object represents a system fence, which is represented by an address and a value.  Fences support two operations: <code class="docutils literal notranslate"><span class="pre">wait()</span></code> and <code class="docutils literal notranslate"><span class="pre">signal()</span></code>.  To wait on a fence is to wait for the value at the specified address to become greater than or equal to the specified value.  Signaling a fence simply means to increment the value at the specified address.</p>
+<p>Example object creation:</p>
+<p><code class="docutils literal notranslate"><span class="pre">sofFence</span> <span class="pre">=</span> <span class="pre">Fence(address,</span> <span class="pre">goalValue,</span> <span class="pre">name)</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">address</span></code> is the memory address of the fence.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">goalValue</span></code> is the target value of the fence.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> is a name for this fence (used primarily for logging and error reporting).</p></li>
+</ul>
+<p>Methods defined on Fence objects:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wait(timeoutInUsec)</span></code> waits for the value at the fence’s address to become greater than or equal to its <code class="docutils literal notranslate"><span class="pre">goalValue</span></code>.  If this does not happen within <code class="docutils literal notranslate"><span class="pre">timeoutInUsec</span></code> microseconds, the sequence terminates with a failure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">signal()</span></code> increments the value at the fence’s address.</p></li>
+</ul>
+</section>
+<section id="internalsemaphore-not-currently-supported">
+<h3>InternalSemaphore (Not Currently Supported)<a class="headerlink" href="#internalsemaphore-not-currently-supported" title="Link to this heading">#</a></h3>
+<p>An InternalSemaphore object represents a semaphore that is internal to the HSL interpreter.  An interpreter can support one or more of these semaphores, and use them to coordinate an HSL sequence with other processing—typically other HSL sequences executing in parallel.</p>
+<p>Example object creation:</p>
+<p><code class="docutils literal notranslate"><span class="pre">sem</span> <span class="pre">=</span> <span class="pre">InternalSemaphore(index,</span> <span class="pre">name)</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">index</span></code> is the internal index of the semaphore.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> is a name for this semaphore (used primarily for logging and error reporting).</p></li>
+</ul>
+<p>Methods defined on InternalSemaphore objects:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">wait(timeoutInUsec)</span></code> acquires the semaphore (waits for its value to become positive and then decrements it).  If the initial wait does not complete within <code class="docutils literal notranslate"><span class="pre">timeoutInUsec</span></code> microseconds, the sequence terminates with a failure.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">signal()</span></code> signals the semaphore (increments its value).</p></li>
+</ul>
+</section>
+<section id="memoryblock">
+<h3>MemoryBlock<a class="headerlink" href="#memoryblock" title="Link to this heading">#</a></h3>
+<p>A MemoryBlock object represents a chunk of memory (separate from bytecode) that provides values to or receives values from I2C devices.</p>
+<p>Example object creation:</p>
+<p><code class="docutils literal notranslate"><span class="pre">theBlock</span> <span class="pre">=</span> <span class="pre">MemoryBlock(Layout,</span> <span class="pre">name)</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">layout</span></code> is a partitioning of the block into fields. (Refer to the next section, <a class="reference internal" href="#pyhsl-memorylayout"><span class="std std-ref">MemoryLayout</span></a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> is a name for this block (used primarily for logging and error reporting).</p></li>
+</ul>
+<p>Methods defined on MemoryBlock objects:</p>
+<ul class="simple">
+<li><p>None.  Refer to <code class="docutils literal notranslate"><span class="pre">writeFromMemory()</span></code> and similar methods on <code class="docutils literal notranslate"><span class="pre">I2CDevice</span></code> and <code class="docutils literal notranslate"><span class="pre">Sequence</span></code>.</p></li>
+</ul>
+</section>
+<section id="memorylayout">
+<span id="pyhsl-memorylayout"></span><h3>MemoryLayout<a class="headerlink" href="#memorylayout" title="Link to this heading">#</a></h3>
+<p>A MemoryLayout object defines fields within a single block of memory.  Example object creation:</p>
+<p><code class="docutils literal notranslate"><span class="pre">myLayout</span> <span class="pre">=</span> <span class="pre">MemoryLayout('initLayout')</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">'initLayout'</span></code> is the name of this layout. This name must be unique across all memory layouts defined in this source file.</p></li>
+</ul>
+<p>Only one PyHSL method is defined on a MemoryLayout object:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">addItem(name,</span> <span class="pre">size)</span></code> defines a new field in the layout with the given <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">size</span></code> (in bytes).  <code class="docutils literal notranslate"><span class="pre">name</span></code> must be unique within this layout.  Each new field is added onto the end of the existing layout; thus, the first field’s offset will be zero, the second field’s offset will be the size of the first field, and so on.  No padding or alignment is implicitly added or enforced.</p></li>
+</ul>
+<p>When a MemoryBlock is created, the fields in the provided layout are dynamically added as attributes to the MemoryBlock object, and are used directly in the <code class="docutils literal notranslate"><span class="pre">writeFromMemory()</span></code> and <code class="docutils literal notranslate"><span class="pre">readToMemory()</span></code> methods on <code class="docutils literal notranslate"><span class="pre">I2CDevice</span></code>. For example:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sensor</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="mh">0x44</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">&#39;sensor&#39;</span><span class="p">)</span>
+
+<span class="n">layout</span> <span class="o">=</span> <span class="n">MemoryLayout</span><span class="p">()</span>
+<span class="n">layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;firstDword&#39;</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>   <span class="c1"># 4 bytes at offset 0</span>
+<span class="n">layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;secondDword&#39;</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># 4 bytes at offset 4</span>
+<span class="n">layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;finalWord&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>    <span class="c1"># 2 bytes at offset 8</span>
+
+<span class="n">block</span> <span class="o">=</span> <span class="n">MemoryBlock</span><span class="p">(</span><span class="n">layout</span><span class="p">,</span> <span class="s1">&#39;some block&#39;</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;DoSomething&#39;</span><span class="p">):</span>
+    <span class="c1"># Write the two bytes at offset 8 in the memory block to I2C starting at offset 0x88</span>
+    <span class="n">sensor</span><span class="o">.</span><span class="n">writeFromMemory</span><span class="p">(</span><span class="mh">0x88</span><span class="p">,</span> <span class="n">block</span><span class="o">.</span><span class="n">finalWord</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="conveniences">
+<h2>Conveniences<a class="headerlink" href="#conveniences" title="Link to this heading">#</a></h2>
+<p>For long sequences it can be tedious to invoke every operation as a method on an object. Consider this section of a sequence:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1010</span><span class="p">,</span> <span class="mh">0x38</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1012</span><span class="p">,</span> <span class="mh">0xD0</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1014</span><span class="p">,</span> <span class="mh">0x08</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1040</span><span class="p">,</span> <span class="mh">0xF0</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1042</span><span class="p">,</span> <span class="mh">0x18</span><span class="p">)</span>
+<span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1050</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>There are several ways to remove the repetitive appearance of <code class="docutils literal notranslate"><span class="pre">sensor</span></code> in every command.</p>
+<section id="overloaded-write-commands">
+<h3>Overloaded write() Commands<a class="headerlink" href="#overloaded-write-commands" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">write()</span></code> command has a form that allows writing of multiple register values with a single command:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">((</span><span class="mh">0x1010</span><span class="p">,</span> <span class="mh">0x38</span><span class="p">),</span> <span class="p">(</span><span class="mh">0x1012</span><span class="p">,</span> <span class="mh">0xD0</span><span class="p">),</span> <span class="p">(</span><span class="mh">0x1014</span><span class="p">,</span> <span class="mh">0x08</span><span class="p">),</span> <span class="p">(</span><span class="mh">0x1040</span><span class="p">,</span> <span class="mh">0xF0</span><span class="p">),</span> <span class="p">(</span><span class="mh">0x1042</span><span class="p">,</span> <span class="mh">0x18</span><span class="p">),</span> <span class="p">(</span><span class="mh">0x1050</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>This works well for long sequences of writes to a single device, but does not help with other commands such as <code class="docutils literal notranslate"><span class="pre">writeMasked()</span></code> or <code class="docutils literal notranslate"><span class="pre">poll()</span></code>.</p>
+</section>
+<section id="chained-commands">
+<h3>Chained Commands<a class="headerlink" href="#chained-commands" title="Link to this heading">#</a></h3>
+<p>The various HSL operation methods all return <code class="docutils literal notranslate"><span class="pre">self</span></code>, allowing this sort of pattern:</p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">sensor</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1010</span><span class="p">,</span><span class="w"> </span><span class="mh">0x38</span><span class="p">)</span>
+<span class="w">      </span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1012</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD0</span><span class="p">)</span>
+<span class="w">      </span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1014</span><span class="p">,</span><span class="w"> </span><span class="mh">0x08</span><span class="p">)</span>
+<span class="w">      </span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1040</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF0</span><span class="p">)</span>
+<span class="w">      </span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1042</span><span class="p">,</span><span class="w"> </span><span class="mh">0x18</span><span class="p">)</span>
+<span class="w">      </span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x1050</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This approach allows usage of multiple different operations on the same device.</p>
+</section>
+<section id="convenience-functions">
+<h3>Convenience Functions<a class="headerlink" href="#convenience-functions" title="Link to this heading">#</a></h3>
+<p>If you want to invoke operations as global functions instead of object methods, PyHSL has a set of convenience functions that pair with the various methods. They use the <code class="docutils literal notranslate"><span class="pre">with</span></code> construct to provide the context of which object is the target of the operations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">sensor</span><span class="p">:</span>
+  <span class="n">write</span><span class="p">(</span><span class="mh">0x1010</span><span class="p">,</span> <span class="mh">0x38</span><span class="p">)</span>
+  <span class="n">write</span><span class="p">(</span><span class="mh">0x1012</span><span class="p">,</span> <span class="mh">0xD0</span><span class="p">)</span>
+  <span class="n">write</span><span class="p">(</span><span class="mh">0x1014</span><span class="p">,</span> <span class="mh">0x08</span><span class="p">)</span>
+  <span class="n">write</span><span class="p">(</span><span class="mh">0x1040</span><span class="p">,</span> <span class="mh">0xF0</span><span class="p">)</span>
+  <span class="n">write</span><span class="p">(</span><span class="mh">0x1042</span><span class="p">,</span> <span class="mh">0x18</span><span class="p">)</span>
+  <span class="n">write</span><span class="p">(</span><span class="mh">0x1050</span><span class="p">,</span> <span class="mh">0x00</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>While such a <code class="docutils literal notranslate"><span class="pre">with</span></code> statement can (obviously) be nested inside a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">Sequence</span></code> construct, it cannot be nested within another convenience function <code class="docutils literal notranslate"><span class="pre">with</span></code> block.</p>
+</section>
+</section>
+<section id="utility-functions">
+<h2>Utility Functions<a class="headerlink" href="#utility-functions" title="Link to this heading">#</a></h2>
+<section id="ph-params">
+<h3>ph_params()<a class="headerlink" href="#ph-params" title="Link to this heading">#</a></h3>
+<p>This function returns a dictionary of configuration parameters as specified by the <code class="docutils literal notranslate"><span class="pre">--define</span> <span class="pre">parameter=value</span></code> command-line option.</p>
+<p>For example, if the compiler had been invoked like this:</p>
+<p><code class="docutils literal notranslate"><span class="pre">hslcompile.py</span> <span class="pre">--define</span> <span class="pre">module_version=c2</span> <span class="pre">--define</span> <span class="pre">use_broadcast=true</span> <span class="pre">(other</span> <span class="pre">options....)</span></code></p>
+<p>then <code class="docutils literal notranslate"><span class="pre">ph_params()</span></code> would return the python dictionary <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">'module_version'</span> <span class="pre">:</span> <span class="pre">'c2',</span> <span class="pre">'use_broadcast'</span> <span class="pre">:</span> <span class="pre">'true'</span> <span class="pre">}</span></code></p>
+<p>Note that all keys and values in the dictionary are strings; there is no interpretation of values formatted as integers, booleans, and so on.  <code class="docutils literal notranslate"><span class="pre">--define</span> <span class="pre">the_answer=42</span></code> results in <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">'the_answer'</span> <span class="pre">:</span> <span class="pre">'42'</span> <span class="pre">}</span></code>.</p>
+</section>
+<section id="ph-logger">
+<h3><code class="docutils literal notranslate"><span class="pre">ph_logger()</span></code><a class="headerlink" href="#ph-logger" title="Link to this heading">#</a></h3>
+<p>This function returns the default logger for PyHSL.  Its log level is initialized to the level specified by the <code class="docutils literal notranslate"><span class="pre">--loglevel</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">hslcompile.py</span></code>.</p>
+</section>
+<section id="ph-set-sequence-hooks">
+<h3><code class="docutils literal notranslate"><span class="pre">ph_set_sequence_hooks()</span></code><a class="headerlink" href="#ph-set-sequence-hooks" title="Link to this heading">#</a></h3>
+<p>This function allows the author to specify hook functions that are called at the beginning and end of every sequence definition:</p>
+<p><code class="docutils literal notranslate"><span class="pre">ph_set_sequence_hooks(before_hook,</span> <span class="pre">after_hook)</span></code></p>
+<p>After this call is made, the <code class="docutils literal notranslate"><span class="pre">before_hook</span></code> function is called immediately after the new Sequence is created, before the instructions in the <code class="docutils literal notranslate"><span class="pre">with</span></code> block are executed, and the <code class="docutils literal notranslate"><span class="pre">after_hook</span></code> function is called after the last instruction in the <code class="docutils literal notranslate"><span class="pre">with</span></code> block, but before the final bytecode is generated for the Sequence.  This allows common processing (including generation of HSL operations) to be done at the beginning or end of every sequence.</p>
+<p>Either or both of the <code class="docutils literal notranslate"><span class="pre">before_hook</span></code> and <code class="docutils literal notranslate"><span class="pre">after_hook</span></code> parameters can be <code class="docutils literal notranslate"><span class="pre">None</span></code>, resulting in no call to that hook function.</p>
+</section>
+<section id="ph-define-constant">
+<h3>ph_define_constant()<a class="headerlink" href="#ph-define-constant" title="Link to this heading">#</a></h3>
+<p>This function defines a Python constant value and also makes it available in the generated C++ header file.  The constant can be either an unsigned integer or a string.</p>
+<p>For example, these lines:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ph_define_constant</span><span class="p">(</span><span class="s1">&#39;SENSOR_REG_EXPOSURE&#39;</span><span class="p">,</span> <span class="mh">0x100</span><span class="p">)</span>
+<span class="n">ph_define_constant</span><span class="p">(</span><span class="s1">&#39;DEVICE_NAME&#39;</span><span class="p">,</span> <span class="s1">&#39;CAM123&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>will define Python variables:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SENSOR_REG_EXPOSURE</span> <span class="o">=</span> <span class="mh">0x100</span>
+<span class="n">DEVICE_NAME</span> <span class="o">=</span> <span class="s1">&#39;CAM123&#39;</span>
+</pre></div>
+</div>
+<p>and also add these lines to the generated C++ header file:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">SENSOR_REG_EXPOSURE</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mh">0x0100U</span><span class="w"> </span><span class="p">};</span>
+<span class="kr">inline</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">DEVICE_NAME</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;CAM123&quot;</span><span class="w"> </span><span class="p">};</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="best-practices">
+<h2>Best Practices<a class="headerlink" href="#best-practices" title="Link to this heading">#</a></h2>
+<p>This section discusses best practices for using PyHSL.</p>
+<section id="maximize-sequence-length">
+<h3>Maximize Sequence Length<a class="headerlink" href="#maximize-sequence-length" title="Link to this heading">#</a></h3>
+<p>There is constant overhead associated with submitting an HSL sequence to hardware. The magnitude varies, but on some platforms it may be significant—for example, it may require one or more system calls. Therefore, instead of splitting up HSL operations into multiple sequences that are called in order with no intervening logic, build them all into a single sequence.</p>
+<p>If you want to split up operations in the PyHSL source, you can do that without placing them into separate sequences. PyHSL is built on top of Python, so you have all the power of that language at your disposal. For example, if initialization of a device has two steps—applying power and resetting the device by writing a control register—you can separate those in PyHSL while building a single sequence:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">apply_power</span><span class="p">(</span><span class="n">pin</span><span class="p">,</span> <span class="n">device</span><span class="p">):</span>
+  <span class="n">pin</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+  <span class="c1"># Wait for the device to become available on I2C</span>
+  <span class="n">device</span><span class="o">.</span><span class="n">poll</span><span class="p">(</span><span class="mh">0x100</span><span class="p">,</span> <span class="mh">0x80</span><span class="p">,</span> <span class="mh">0x80</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="n">device</span><span class="p">):</span>
+  <span class="c1"># Set the upper nibble of the reset control register to 0xF</span>
+  <span class="n">device</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="mh">0x80</span><span class="p">,</span> <span class="mh">0xF0</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;init&#39;</span><span class="p">):</span>
+  <span class="c1"># This sequence will contain instructions from both apply_power() and reset()</span>
+  <span class="n">apply_power</span><span class="p">(</span><span class="n">power_pin</span><span class="p">,</span> <span class="n">my_device</span><span class="p">)</span>
+  <span class="n">reset</span><span class="p">(</span><span class="n">my_device</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you want to split up sequences to get better debugging information, be aware that existing HSL interpreters provide very good context when reporting any HSL error:</p>
+<ul class="simple">
+<li><p>The name of the sequence that was executing.</p></li>
+<li><p>The location of the operation in that sequence.</p></li>
+<li><p>The operation that failed and details of that operation. For example, details of a failed I2C <code class="docutils literal notranslate"><span class="pre">readVerify()</span></code> operation would include the I2C device address, the register offset being read, and both the expected and actual values.</p></li>
+<li><p>The contents of the most recent <code class="docutils literal notranslate"><span class="pre">annotate()</span></code> operation in the sequence.</p></li>
+</ul>
+</section>
+<section id="build-alternate-sequences-efficiently">
+<h3>Build Alternate Sequences Efficiently<a class="headerlink" href="#build-alternate-sequences-efficiently" title="Link to this heading">#</a></h3>
+<p>PyHSL can create similar (but not identical) sequences for similar devices—for example, for different revisions of a particular device, or for different devices in a family. The differences required for a single sequence can be easily managed with a bit of Python programming.</p>
+<p>The following is a simple example of a reset sequence generated for three different hardware revisions (A, B, and C):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cam123</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="mh">0x42</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">&#39;cam123&#39;</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_reset_sequence</span><span class="p">(</span><span class="n">sensor</span><span class="p">:</span><span class="n">I2CDevice</span><span class="p">,</span> <span class="n">hardware_rev</span><span class="p">:</span><span class="nb">str</span><span class="p">):</span>
+  <span class="k">if</span> <span class="n">hardware_rev</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="n">PyHslException</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Bad hardware rev: </span><span class="si">{</span><span class="n">hardware_rev</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+  <span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;reset_rev_</span><span class="si">{</span><span class="n">hardware_rev</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">seq</span><span class="p">:</span>
+    <span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">RESET_0_REG</span><span class="p">,</span> <span class="mh">0xFF</span><span class="p">)</span>
+    <span class="c1"># Revs A and B require a delay; rev C added a status bit for ready</span>
+    <span class="k">if</span> <span class="n">hardware_rev</span> <span class="o">==</span> <span class="s1">&#39;C&#39;</span><span class="p">:</span>
+      <span class="n">sensor</span><span class="o">.</span><span class="n">poll</span><span class="p">(</span><span class="n">STATUS_1_REG</span><span class="p">,</span> <span class="mh">0x80</span><span class="p">,</span> <span class="mh">0x80</span><span class="p">,</span> <span class="mi">1000</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+      <span class="n">seq</span><span class="o">.</span><span class="n">delay</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+    <span class="c1"># Rev A requires an additional write to finish the sequence</span>
+    <span class="k">if</span> <span class="n">hardware_rev</span> <span class="o">==</span> <span class="s1">&#39;A&#39;</span><span class="p">:</span>
+      <span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">RESET_1_REG</span><span class="p">,</span> <span class="mh">0x0</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+  <span class="k">for</span> <span class="n">rev</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">,</span> <span class="s1">&#39;C&#39;</span><span class="p">):</span>
+    <span class="n">create_reset_sequence</span><span class="p">(</span><span class="n">cam123</span><span class="p">,</span> <span class="n">rev</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This example creates sequences for all three revisions, named <code class="docutils literal notranslate"><span class="pre">reset_rev_A</span></code>, <code class="docutils literal notranslate"><span class="pre">reset_rev_B</span></code>, and <code class="docutils literal notranslate"><span class="pre">reset_rev_C</span></code>. If you instead want to create only one of these for a particular driver, you can instead use a configuration variable. For example, you could invoke <code class="docutils literal notranslate"><span class="pre">hslcompile.py</span></code> with the option <code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">SENSOR_REV=A</span></code> and replace the above code with:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">create_reset_sequence</span><span class="p">(</span><span class="n">sensor</span><span class="p">:</span><span class="n">I2CDevice</span><span class="p">,</span> <span class="n">hardware_rev</span><span class="p">:</span><span class="nb">str</span><span class="p">):</span>
+  <span class="c1"># (same as example code above)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+  <span class="n">create_reset_sequence</span><span class="p">(</span><span class="n">ph_params</span><span class="p">()[</span><span class="s2">&quot;SENSOR_REV&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>This would create the single sequence <code class="docutils literal notranslate"><span class="pre">reset_rev_A</span></code>.</p>
+</section>
+<section id="centralize-hardware-definitions-in-pyhsl">
+<h3>Centralize Hardware Definitions in PyHSL<a class="headerlink" href="#centralize-hardware-definitions-in-pyhsl" title="Link to this heading">#</a></h3>
+<p>For ease of maintenance and understanding, drivers often define symbolic constants for various values, such as:</p>
+<ul class="simple">
+<li><p>I2C addresses</p></li>
+<li><p>Register offsets</p></li>
+<li><p>Register values/fields</p></li>
+</ul>
+<p>Best practice is to put all those definitions into a separate PyHSL file and use <code class="docutils literal notranslate"><span class="pre">ph_define_constant()</span></code> to create them. This provides:</p>
+<ul class="simple">
+<li><p>Definitions that are visible to both PyHSL and the UDDF drivers that use the resulting sequences.</p></li>
+<li><p>Centralization of all definitions for a specific device.</p></li>
+<li><p>Reusability of those definitions - for example, you could write an alternative version of a driver that reuses the same definitions.</p></li>
+</ul>
+<p>For example, you could create a file called <code class="docutils literal notranslate"><span class="pre">cam123.py</span></code> with these contents:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyhsl</span><span class="w"> </span><span class="kn">import</span> <span class="n">ph_define_constant</span>
+
+<span class="n">ph_define_constant</span><span class="p">(</span><span class="s2">&quot;CAM123_I2C_ADDRESS&quot;</span><span class="p">,</span> <span class="mh">0x42</span><span class="p">)</span>
+
+<span class="n">ph_define_constant</span><span class="p">(</span><span class="s2">&quot;RESET_0_REG&quot;</span><span class="p">,</span>  <span class="mh">0x100</span><span class="p">)</span>
+<span class="n">ph_define_constant</span><span class="p">(</span><span class="s2">&quot;STATUS_1_REG&quot;</span><span class="p">,</span> <span class="mh">0x200</span><span class="p">)</span>
+<span class="n">ph_define_constant</span><span class="p">(</span><span class="s2">&quot;RESET_1_REG&quot;</span><span class="p">,</span>  <span class="mh">0x104</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>And use it in your main PyHSL source file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyhsl</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">cam123</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="n">cam123</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="n">CAM123_I2C_ADDRESS</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="s1">&#39;cam123&#39;</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+  <span class="c1"># define sequences, etc.</span>
+  <span class="c1"># can use constants like RESET_0_REG defined in cam123.py</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
+<section id="memoryblocks-and-memorylayouts">
+<h3>MemoryBlocks and MemoryLayouts<a class="headerlink" href="#memoryblocks-and-memorylayouts" title="Link to this heading">#</a></h3>
+<p>HSL’s memory I/O operations support several use cases.  In every case, the HSL sequence defines one or more MemoryBlocks that will be read and/or written by operations in the sequence.  Each MemoryBlock is also associated with a MemoryLayout, which defines fields within the block.</p>
+<section id="writing-dynamic-values">
+<h4>Writing Dynamic Values<a class="headerlink" href="#writing-dynamic-values" title="Link to this heading">#</a></h4>
+<p>Sensor programming is a good example of this use case.  When using autocontrol, sensor values such as exposure and gain need to be programmed every frame.  The sequence of registers written is the same for every frame, but the specific values written to the registers change.  The HSL to handle this might look like this:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">ph_define_constant</span><span class="p">(</span><span class="s1">&#39;SENSOR_REG_EXPOSURE&#39;</span><span class="p">,</span> <span class="mh">0x100</span><span class="p">)</span>
+    <span class="n">ph_define_constant</span><span class="p">(</span><span class="s1">&#39;SENSOR_REG_GAIN&#39;</span><span class="p">,</span> <span class="mh">0x102</span><span class="p">)</span>
+
+    <span class="n">sensor</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="mh">0x42</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="s1">&#39;cam123&#39;</span><span class="p">)</span>
+
+    <span class="n">sensor_param_layout</span> <span class="o">=</span> <span class="n">MemoryLayout</span><span class="p">()</span>
+    <span class="n">sensor_param_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;exposure&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">sensor_param_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;gain&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">sensor_params</span> <span class="o">=</span> <span class="n">MemoryBlock</span><span class="p">(</span><span class="n">sensor_param_layout</span><span class="p">,</span> <span class="s1">&#39;cam123 params&#39;</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;ProgramSensor&#39;</span><span class="p">):</span>
+        <span class="n">sensor</span><span class="o">.</span><span class="n">writeFromMemory</span><span class="p">(</span><span class="n">SENSOR_REG_EXPOSURE</span><span class="p">,</span> <span class="n">sensor_params</span><span class="o">.</span><span class="n">exposure</span><span class="p">)</span>
+        <span class="n">sensor</span><span class="o">.</span><span class="n">writeFromMemory</span><span class="p">(</span><span class="n">SENSOR_REG_GAIN</span><span class="p">,</span> <span class="n">sensor_params</span><span class="o">.</span><span class="n">gain</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>To use this sequence, the caller provides a 4-byte memory block, with the desired exposure in the first two bytes and the desired gain in the next two bytes.  Both of those values are formatted/scaled based on the definition of the sensor’s EXPOSURE and GAIN registers.</p>
+</section>
+<section id="reading-values-to-be-monitored">
+<h4>Reading Values to Be Monitored<a class="headerlink" href="#reading-values-to-be-monitored" title="Link to this heading">#</a></h4>
+<p>Some devices require regular monitoring of certain physical values, such as temperature and voltage, to ensure that the values remain within a safe operating range. HSL can collect those values into a single memory block:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">PSWITCH_REG_INPUT_VOLTAGE</span>  <span class="o">=</span> <span class="mh">0x08</span>
+    <span class="n">PSWITCH_REG_OUTPUT_VOLTAGE</span> <span class="o">=</span> <span class="mh">0x0C</span>
+    <span class="n">PSWITCH_REG_OUTPUT_CURRENT</span> <span class="o">=</span> <span class="mh">0x14</span>
+
+    <span class="n">power_switch</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="mh">0x20</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="s1">&#39;max1234&#39;</span><span class="p">)</span>
+
+    <span class="n">pswitch_param_layout</span> <span class="o">=</span> <span class="n">MemoryLayout</span><span class="p">()</span>
+    <span class="n">pswitch_param_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;timestamp&#39;</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="n">pswitch_param_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;input_voltage&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">pswitch_param_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;output_voltage&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">pswitch_param_layout</span><span class="o">.</span><span class="n">addItem</span><span class="p">(</span><span class="s1">&#39;output_current&#39;</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">pswitch_params</span> <span class="o">=</span> <span class="n">MemoryBlock</span><span class="p">(</span><span class="n">pswitch_param_layout</span><span class="p">,</span> <span class="s1">&#39;max1234 params&#39;</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;MonitorSwitch&#39;</span><span class="p">):</span>
+        <span class="n">power_switch</span><span class="o">.</span><span class="n">writeTimestampToMemory</span><span class="p">(</span><span class="n">pswitch_params</span><span class="o">.</span><span class="n">timestamp</span><span class="p">)</span>
+        <span class="n">power_switch</span><span class="o">.</span><span class="n">readToMemory</span><span class="p">(</span><span class="n">PSWITCH_REG_INPUT_VOLTAGE</span><span class="p">,</span> <span class="n">pswitch_params</span><span class="o">.</span><span class="n">input_voltage</span><span class="p">)</span>
+        <span class="n">power_switch</span><span class="o">.</span><span class="n">readToMemory</span><span class="p">(</span><span class="n">PSWITCH_REG_OUTPUT_VOLTAGE</span><span class="p">,</span> <span class="n">pswitch_params</span><span class="o">.</span><span class="n">output_voltage</span><span class="p">)</span>
+        <span class="n">power_switch</span><span class="o">.</span><span class="n">readToMemory</span><span class="p">(</span><span class="n">PSWITCH_REG_OUTPUT_CURRENT</span><span class="p">,</span> <span class="n">pswitch_params</span><span class="o">.</span><span class="n">output_current</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The caller provides a 14-byte memory block as a parameter to execution of this sequence.  When the sequence returns, that block is filled with useful data: a timestamp specifying when data collection began, and three 2-byte fields containing input voltage, output voltage, and output current (in whatever formats are provided by the power switch registers).</p>
+</section>
+</section>
+<section id="configuration-parameters">
+<h3>Configuration Parameters<a class="headerlink" href="#configuration-parameters" title="Link to this heading">#</a></h3>
+<p>A single HSL source file can generate multiple variants of its sequences by using conditional logic.  PyHSL allows the compiler invocation to provide configuration parameters to select these variations.  The following is a simple example using a single configuration parameter:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">SENSOR_REG_STREAM_CTL</span> <span class="o">=</span> <span class="mh">0x100</span>
+    <span class="n">SENSOR_REG_STATUS_0</span>   <span class="o">=</span> <span class="mh">0x280</span>
+
+    <span class="n">sensor</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="mh">0x42</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="s1">&#39;cam123&#39;</span><span class="p">)</span>
+
+    <span class="c1"># Obtain the sensor revision from the &#39;rev&#39; configuration parameter</span>
+    <span class="n">config_params</span> <span class="o">=</span> <span class="n">ph_params</span><span class="p">()</span>  <span class="c1"># get the dictionary of configuration parameters</span>
+    <span class="n">sensor_rev</span> <span class="o">=</span> <span class="n">config_params</span><span class="p">[</span><span class="s1">&#39;rev&#39;</span><span class="p">]</span>
+
+    <span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;StartStreaming&#39;</span><span class="p">):</span>
+        <span class="c1"># The C2 revision of this sensor needs to wait on bit 2 of the status register before starting streaming</span>
+        <span class="k">if</span> <span class="n">sensor_rev</span> <span class="o">==</span> <span class="s1">&#39;c2&#39;</span><span class="p">:</span>
+            <span class="n">sensor</span><span class="o">.</span><span class="n">poll</span><span class="p">(</span><span class="n">SENSOR_REG_STATUS_0</span><span class="p">,</span> <span class="n">expectedValue</span><span class="o">=</span><span class="mh">0x4</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="mh">0x4</span><span class="p">,</span> <span class="n">intervalInUsec</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">retries</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">sensor</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">SENSOR_REG_STREAM_CTL</span><span class="p">,</span> <span class="mh">0x80</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If this code is compiled with <code class="docutils literal notranslate"><span class="pre">--define</span> <span class="pre">rev=c2</span></code> on the command line, the resulting <code class="docutils literal notranslate"><span class="pre">StartStreaming</span></code> sequence performs a poll operation before writing <code class="docutils literal notranslate"><span class="pre">SENSOR_REG_STREAM_CTL</span></code>. Be aware that these conditionals are evaluated at compile time, <em>not at runtime</em>.  Depending on the value of the <code class="docutils literal notranslate"><span class="pre">'rev'</span></code> configuration parameter, this code generates <em>different sequences</em>.  If this were C or C++, these conditional operations would be like <code class="docutils literal notranslate"><span class="pre">#if</span></code> or <code class="docutils literal notranslate"><span class="pre">#ifdef</span></code>—evaluated at compile time—rather than <code class="docutils literal notranslate"><span class="pre">if</span></code> statements.  HSL does not have runtime conditionals, branching, or looping.</p>
+</section>
+<section id="sequence-hooks">
+<h3>Sequence Hooks<a class="headerlink" href="#sequence-hooks" title="Link to this heading">#</a></h3>
+<p>As described earlier in the <code class="docutils literal notranslate"><span class="pre">ph_set_sequence_hooks()</span></code> section, sequence hooks allow execution of common code at the start or finish of every sequence.  The following is an example of using the <code class="docutils literal notranslate"><span class="pre">before_hook</span></code> function to poll a status register for a ready bit at the beginning of every sequence:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">ph_define_constant</span><span class="p">(</span><span class="s1">&#39;SENSOR_REG_STATUS_0&#39;</span><span class="p">,</span> <span class="mh">0x280</span><span class="p">)</span>
+
+    <span class="n">sensor</span> <span class="o">=</span> <span class="n">I2CDevice</span><span class="p">(</span><span class="mh">0x42</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="s1">&#39;cam123&#39;</span><span class="p">)</span>
+
+    <span class="c1"># Define operations to happen at the beginning of every sequence</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">before_hook</span><span class="p">():</span>
+        <span class="n">sensor</span><span class="o">.</span><span class="n">poll</span><span class="p">(</span><span class="n">SENSOR_REG_STATUS_0</span><span class="p">,</span> <span class="n">expectedValue</span><span class="o">=</span><span class="mh">0x8</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="mh">0x8</span><span class="p">,</span> <span class="n">intervalInUsec</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">retries</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+    <span class="c1"># Install the hook function</span>
+    <span class="n">ph_set_sequence_hooks</span><span class="p">(</span><span class="n">before_hook</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="n">Sequence</span><span class="p">(</span><span class="s1">&#39;Init&#39;</span><span class="p">):</span>
+        <span class="c1"># This sequence will begin with the poll operation specified in before_hook()</span>
+        <span class="c1"># (other operations go here)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="PyHSL.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">PyHSL</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="pyhsl_ref.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">PyHSL Reference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+
+
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction">Introduction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">Usage</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#command-line-parameters">Command-Line Parameters</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#input-source-file-also-i">--input <em>source-file</em> (also -i)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#output-output-file-also-o">--output <em>output-file</em> (also -o)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#hslb-directory-output-directory-also-h">--hslb_directory <em>output-directory</em> (also -H)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#define-parameter-value-also-d">--define <em>parameter=value</em> (also -D)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#loglevel-level-also-l">--loglevel <em>level</em> (also -l)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#memory-layout-metadata-metadata-file-also-m">--memory_layout_metadata <em>metadata-file</em> (also -M)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#program-structure">Program Structure</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pyhsl-objects">PyHSL Objects</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#i2cdevice">I2CDevice</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence">Sequence</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gpiopin">GPIOPin</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fence-not-currently-supported">Fence (Not Currently Supported)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internalsemaphore-not-currently-supported">InternalSemaphore (Not Currently Supported)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#memoryblock">MemoryBlock</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#memorylayout">MemoryLayout</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conveniences">Conveniences</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#overloaded-write-commands">Overloaded write() Commands</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#chained-commands">Chained Commands</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#convenience-functions">Convenience Functions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#utility-functions">Utility Functions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ph-params">ph_params()</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ph-logger"><code class="docutils literal notranslate"><span class="pre">ph_logger()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ph-set-sequence-hooks"><code class="docutils literal notranslate"><span class="pre">ph_set_sequence_hooks()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ph-define-constant">ph_define_constant()</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#best-practices">Best Practices</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maximize-sequence-length">Maximize Sequence Length</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build-alternate-sequences-efficiently">Build Alternate Sequences Efficiently</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#centralize-hardware-definitions-in-pyhsl">Centralize Hardware Definitions in PyHSL</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#memoryblocks-and-memorylayouts">MemoryBlocks and MemoryLayouts</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-dynamic-values">Writing Dynamic Values</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-values-to-be-monitored">Reading Values to Be Monitored</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-parameters">Configuration Parameters</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sequence-hooks">Sequence Hooks</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../../../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+
+<script type="text/javascript">if (typeof _satellite !== "undefined") {_satellite.pageBottom();}</script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+<a class="footer-brand logo" href="https://www.nvidia.com">
+  <img src="../../../../../../_static/nvidia-logo-horiz-rgb-1c-blk-for-screen.svg" class="logo__image only-light" alt="NVIDIA"/>
+  <img src="../../../../../../_static/nvidia-logo-horiz-rgb-1c-wht-for-screen.svg" class="logo__image only-dark" alt="NVIDIA"/>
+</a></div>
+      
+        <div class="footer-item">
+
+<div class="footer-links">
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/product-security/">Product Security</a>
+   | 
+  
+  
+  
+  <a class="external" href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  
+  
+  
+</div>
+</div>
+      
+        <div class="footer-item">
+
+
+
+
+  <p class="copyright">
+    
+      Copyright © 2025-2026, NVIDIA Corporation.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Nov 19, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>
