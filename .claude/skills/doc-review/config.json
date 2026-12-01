@@ -47,7 +47,8 @@
   "filenamePrefixes": [
     "HW_", "AUTOSAR_", "FreeRTOS_", "Safety_", "Tools_",
     "AURIX_TC3xx_", "ARM_M7_", "Core_Comparison_",
-    "Agent_", "AI_"
+    "Agent_", "AI_",
+    "VF_", "COMMON_", "TC3xx_"
   ],
   "todoMarkers": ["TODO", "FIXME", "待验证"]
 }
