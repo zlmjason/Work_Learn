@@ -754,6 +754,7 @@ httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'https://mineru.n
 - 3 个代理分别在"即将开始核对源码 / 已通读待核对 / 已定位窄屏溢出"阶段中断，说明失败与任务内容无关，是账户额度问题
 - 任务状态为 `failed`，结果字段只留下中断前的一句话进度，不能当作评审结论使用
 - 影响：用户要求的"另外 agent 做对抗性评审"未能完成，改由主会话自查
+- **2026-12-02 复现**：验证体系文档（VF_00–VF_07 + SPI 分解）的对抗性评审 agent 同样在运行中 402 终止，未产出任何缺陷清单；本轮按"未做独立校验"记录，待额度恢复后重跑
 
 ### Suggested Action
 
@@ -765,6 +766,8 @@ httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'https://mineru.n
 
 - Related Files: 6 篇 SPI MCAL 笔记 + Config_Explorer.html
 - Pattern-Key: agent.api.balance_exhausted
+- Recurrence-Count: 2
+- Last-Seen: 2026-12-02
 
 ---
 
