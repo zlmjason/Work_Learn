@@ -1,6 +1,6 @@
 # 测试方案：TC3xx SPI
 
-> **文档**：TC3xx_Com_SPI_TP ｜ **版本**：v0.3 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
+> **文档**：TC3xx_Com_SPI_TP ｜ **版本**：v0.4 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
 
 ## 核心问题
 
@@ -31,11 +31,11 @@
 | PTC-TC3XX-COM-SPI-003 | 寄存器访问权限 | PAT-REG-ACC | 特别 | CAP 全表 | 特权/非特权/只读 |
 | PTC-TC3XX-COM-SPI-004 | 复位源行为 | PAT-REG-RSTSRC | 特别 | CAP 全表 | 冷复位/热复位/WDG/软件 |
 | PTC-TC3XX-COM-SPI-010 | 基础收发 | PAT-FUNC-BASIC | 通用 | CFN-COM-SPI-001 | 单帧/多帧/全双工 |
-| PTC-TC3XX-COM-SPI-011 | 时钟模式与采样点 | PAT-FUNC-BOUNDARY | 通用+特别 | CFN-COM-SPI-002、PFN-TC3XX-COM-SPI-002 | 4 组合×早/晚采样 |
+| PTC-TC3XX-COM-SPI-011 | 时钟模式与采样点位置 | PAT-FUNC-BOUNDARY | 特别 | CFN-COM-SPI-002、PFN-TC3XX-COM-SPI-002 | 4 组合 × 两组 A/B/C 段长 |
 | PTC-TC3XX-COM-SPI-012 | 片选与多从机 | PAT-FUNC-BASIC | 通用 | CFN-COM-SPI-003 | 单从机/双从机/未选中 |
 | PTC-TC3XX-COM-SPI-013 | 帧长与位序 | PAT-FUNC-BOUNDARY | 通用 | CFN-COM-SPI-004/005 | 帧长 min/mid/max × MSB/LSB |
-| PTC-TC3XX-COM-SPI-014 | 传输模式切换 | PAT-FUNC-SEQ | 特别 | PFN-TC3XX-COM-SPI-001 | 单次→批量→组合→回退 |
-| PTC-TC3XX-COM-SPI-015 | FIFO 与中断 | PAT-FUNC-BOUNDARY | 特别 | PFN-TC3XX-COM-SPI-003 | 水位 1/半/满 × 快写慢读 |
+| PTC-TC3XX-COM-SPI-014 | 数据组织方式 | PAT-FUNC-SEQ | 特别 | PFN-TC3XX-COM-SPI-001 | Short/Long/Continuous/XXL/Move Counter |
+| PTC-TC3XX-COM-SPI-015 | FIFO 中断模式与阈值 | PAT-FUNC-BOUNDARY | 特别 | PFN-TC3XX-COM-SPI-003 | Single/Batch/Combined × 阈值 |
 | PTC-TC3XX-COM-SPI-016 | 片选与剩余计数 | PAT-FUNC-SEQ | 特别 | PFN-TC3XX-COM-SPI-004 | 计数 1/2/N |
 | PTC-TC3XX-COM-SPI-017 | 异常路径 | PAT-FUNC-SEQ | 特别 | 待定（溢出/超时/时钟停止） | 按异常类型 |
 | PTC-TC3XX-COM-SPI-020 | DMA 联动 | PAT-FUNC-BASIC + APP | 特别 | PFN-TC3XX-COM-SPI-005 | 单次/链式/完成中断 |
@@ -67,15 +67,17 @@
 | sc-05 | max | LSB | 递减 | 位序重排后相等 |
 | sc-06 | mid | 两种 | 随机 | 相等 |
 
-**PTC-TC3XX-COM-SPI-015 FIFO 与中断**
+**PTC-TC3XX-COM-SPI-015 FIFO 中断模式与阈值**（TX 阈值 1–4、RX 阈值 0–3；Single 模式阈值不生效）
 
-| subcase | 水位 | 行为 | 判据 |
-|---|---|---|---|
-| sc-01 | 1 | 写满即中断 | 中断次数 == 写入次数 |
-| sc-02 | 半 | 达到一半触发 | 中断次数 == 1 |
-| sc-03 | 满 | 满后继续写 | 溢出标志置位，数据不覆盖 |
-| sc-04 | 半 | 快速写、慢速读 | 不丢数、不重复 |
-| sc-05 | 半 | 慢速写、快速读 | 中断次数正确 |
+| subcase | 方向 | 模式 | 激励 | 判据 |
+|---|---|---|---|---|
+| sc-01 | TX | Single | 持续写至触发补装 | 中断发生在写入后仍有空位时；写满时不触发（Ch37.3.6.3） |
+| sc-02 | TX | Batch | 填充水平下穿阈值 | 仅在穿过阈值的瞬间产生一次中断 |
+| sc-03 | TX | Combined | 阈值内每写一次 | 水平 ≤ 阈值时每次写入都触发 |
+| sc-04 | RX | Single | 读至仍非空 | 读后仍非空才触发；读空不触发（Ch37.3.6.4） |
+| sc-05 | RX | Batch | 填充水平上穿阈值 | 仅在穿过阈值的瞬间产生一次中断 |
+| sc-06 | RX | Combined | 阈值上每收一帧 | 水平 ≥ 阈值时每次写入都触发 |
+| sc-07 | RX | — | 满后继续收 | 溢出中断置位，已收数据不被覆盖 |
 
 ### 4 判定与观测
 
@@ -123,6 +125,7 @@
 
 | 版本 | 日期 | 修改人 | 改动项 |
 |---|---|---|---|
+| v0.4 | 2026-12-02 | Claude | 按手册修正 TC-011/014/015：采样点为 A/B/C 段长、数据组织方式替代传输模式、FIFO 按 TX/RX 与三种中断模式重写 subcase |
 | v0.3 | 2026-12-01 | Claude | 重构为三段式 TC 清单（17 条），引入模式列与通用/特别类型；补 subcase 示例 |
 | v0.2 | 2026-12-01 | Claude | 表列改为"激励序列/观测点/判定规则"；ID 增加模块段 |
 | v0.1 | 2026-12-01 | Claude | 初稿 |

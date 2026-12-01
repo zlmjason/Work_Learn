@@ -1,6 +1,6 @@
 # 能力档案：TC3xx SPI
 
-> **文档**：TC3xx_Com_SPI_CAP ｜ **版本**：v0.2 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
+> **文档**：TC3xx_Com_SPI_CAP ｜ **版本**：v0.3 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
 
 ## 核心问题
 
@@ -21,15 +21,18 @@
 | 编号 | 能力项 | 声明值 | 来源 | 影响 |
 |---|---|---|---|---|
 | CAP-TC3XX-COM-SPI-001 | 主/从模式 | 支持 | 厂商用户手册（章号待补） | 启用 CTR-COM-SPI-001 |
-| CAP-TC3XX-COM-SPI-002 | 模式组合 CPOL/CPHA | 支持四种 | 厂商用户手册（章号待补） | 启用 CTR-COM-SPI-002 |
-| CAP-TC3XX-COM-SPI-003 | 帧长范围 | 待填 | — | 决定 CTR-COM-SPI-005 的参数 n |
-| CAP-TC3XX-COM-SPI-004 | FIFO 深度 | 待填（示例值 4，需复核） | 厂商用户手册（章号待补） | 触发差异需求：阈值/水位 |
-| CAP-TC3XX-COM-SPI-005 | 传输模式 | 待填（示例：单次 / 批量 / 组合） | 厂商用户手册（章号待补） | 触发差异需求：模式切换与末帧处理 |
-| CAP-TC3XX-COM-SPI-006 | 采样点选择 | 待填（示例：A/B/C 三点） | 厂商用户手册（章号待补） | 触发差异需求：采样点配置 |
+| CAP-TC3XX-COM-SPI-002 | 模式组合 CPOL/CPHA | 主机支持四种组合；从机固定 CPOL=0、CPH=1 | Ch37.3.2.1（p.37-16） | 启用 CTR-COM-SPI-002 |
+| CAP-TC3XX-COM-SPI-003 | 帧长范围 | 待填（BACON 数据长度字段） | Ch37.5.1（寄存器表） | 决定 CTR-COM-SPI-005 的参数 n |
+| CAP-TC3XX-COM-SPI-004 | FIFO 深度 | TX 4×32-bit、RX 4×32-bit | Ch37.3.5（p.37-40） | 决定阈值与水位用例的边界 |
+| CAP-TC3XX-COM-SPI-005 | 数据组织模式 | Short / Long / Continuous / Single Config-Multiple Frames / XXL / Move Counter | Ch37.3.5（p.37-40） | 触发 PTR-001 |
+| CAP-TC3XX-COM-SPI-006 | 采样点位置 | 由 ECON.A/B/C 位段长度决定，固定位于 B/C 交界 | Ch37.3.2.1（p.37-14） | 触发 PTR-002 |
 | CAP-TC3XX-COM-SPI-007 | 片选数量 | 待填 | — | 决定 CTR-COM-SPI-003 的多从机规模 |
-| CAP-TC3XX-COM-SPI-008 | 最高 SCLK | 待填 | 数据手册 / 用户手册 | 决定 CTR-COM-SPI-002 的频率上限 |
+| CAP-TC3XX-COM-SPI-008 | 最高 SCLK | 待填 | 数据手册 | 决定 CTR-COM-SPI-002 的频率条件 |
 | CAP-TC3XX-COM-SPI-009 | LSB-first | 待填 | — | 决定 CTR-COM-SPI-004 是否适用 |
-| CAP-TC3XX-COM-SPI-010 | 厂商扩展功能 | 待填 | 厂商用户手册 | 逐条触发 PTR |
+| CAP-TC3XX-COM-SPI-010 | FIFO 中断生成模式 | TX：Single / Batch / Combined（GLOBALCON1.TXFM）；RX 同（RXFM） | Ch37.3.6.3 / 37.3.6.4（p.37-58 / p.37-62） | 触发 PTR-003 |
+| CAP-TC3XX-COM-SPI-011 | 中断阈值范围 | TX 阈值 1–4；RX 阈值 0–3；Single 模式下阈值 don't care | Ch37.5.1（p.37-85） | 决定 PTR-003 的参数 |
+| CAP-TC3XX-COM-SPI-012 | Move Counter / 剩余计数 | 支持（数据组织方式之一） | Ch37.3.5（p.37-40） | 触发 PTR-001 的末帧判据 |
+| CAP-TC3XX-COM-SPI-013 | DMA 请求 | 两个中断输出可用于产生 DMA 请求 | Ch37.3.8.1（p.37-66） | 触发 PTR-005 |
 
 ### 填写规则
 

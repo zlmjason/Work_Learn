@@ -1,6 +1,6 @@
 # 测试实现设计：TC3xx SPI
 
-> **文档**：TC3xx_Com_SPI_TD ｜ **版本**：v0.2 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
+> **文档**：TC3xx_Com_SPI_TD ｜ **版本**：v0.3 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
 
 ## 核心问题
 
@@ -46,8 +46,8 @@ int  spi_get_status(spi_status_t *st);        /* 计数、中断标志、错误 
 ### 3 单条用例的骨架
 
 ```c
-/* 伪代码：PTC-TC3XX-COM-SPI-020（FIFO 水位） */
-setup:  spi_init(SCLK); spi_config(&cfg_with_watermark_N);
+/* 伪代码：PTC-TC3XX-COM-SPI-015（FIFO 中断模式与阈值） */
+setup:  spi_init(SCLK); spi_config(&cfg_with_tx_threshold_N);
 act:    连续写入 N 字节;
 expect: 中断计数 == 1; 读回字节数 == N;
         /* 判据来自 TP，不在这里发明 */
@@ -96,5 +96,6 @@ expect: 中断计数 == 1; 读回字节数 == N;
 
 | 版本 | 日期 | 修改人 | 改动项 |
 |---|---|---|---|
+| v0.3 | 2026-12-02 | Claude | 骨架示例用例改为 PTC-015（原误写为 020 DMA） |
 | v0.2 | 2026-12-01 | Claude | ID 增加模块段（TC3XX-COM-SPI） |
 | v0.1 | 2026-12-01 | Claude | 初稿：三层结构、适配层接口、用例骨架、自动化要求 |
