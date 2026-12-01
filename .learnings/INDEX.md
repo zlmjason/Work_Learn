@@ -19,7 +19,7 @@
 | 文件 | 条目数 | 状态分布 |
 |------|--------|----------|
 | [LEARNINGS.md](./LEARNINGS.md) | 28 | active: 10, open: 9, pending: 8, resolved: 3 |
-| [ERRORS.md](./ERRORS.md) | 23 | open: 8, pending: 1, resolved: 13, wont_fix: 1 |
+| [ERRORS.md](./ERRORS.md) | 24 | open: 8, pending: 1, resolved: 14, wont_fix: 1 |
 | [FEATURE_REQUESTS.md](./FEATURE_REQUESTS.md) | 0 | — |
 | [DECISIONS.md](./DECISIONS.md) | 3 | accepted: 3, proposed: 1 |
 | [PATTERNS.md](./PATTERNS.md) | 3 | candidate: 3, resolved: 1 |
@@ -59,6 +59,7 @@
 
 ### ERRORS.md
 
+- [ERR-20261201-001] git_fetch_ssh_port22_reset_use_https
 - [ERR-20261126-001] git_fetch_github_flaky_needs_local_proxy
 - [ERR-20261126-002] git_bash_cygwin_fork_add_item_error
 - [ERR-20260805-001] git_bash_minimal_path_python_grep_missing

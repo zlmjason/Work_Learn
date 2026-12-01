@@ -912,3 +912,42 @@ error: Error: listen EADDRINUSE: address already in use 127.0.0.1:3080
 - Pattern-Key: tools.ude.messageview_raw_win32_crash
 - Recurrence-Count: 1
 - First-Seen: 2026-11-08
+
+---
+
+## [ERR-20261201-001] git_fetch_ssh_port22_reset_use_https
+
+**Logged**: 2026-12-01T00:40:00+08:00
+**Priority**: medium
+**Status**: resolved
+**Area**: infra
+
+### Summary
+`git fetch origin` 走 SSH（`git@github.com:22`）连续两次被对端重置，拉取失败；同一时刻 HTTPS 直连一次成功。改用 HTTPS 作为 fetch 传输后正常。
+
+### Error
+```
+Connection reset by 20.205.243.166 port 22
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+```
+
+### Context
+- Command: `git fetch --all --prune`、`git fetch origin`（重试 2 次，间隔 2 s）
+- Remote：`origin git@github.com:zlmjason/Work_Learn.git`
+- 环境：Windows + Git Bash；同日 HTTPS 到 github.com 可用（未启用代理）
+- 成功路径：`git fetch https://github.com/zlmjason/Work_Learn.git master:refs/remotes/origin-https/master`
+
+### Suggested Fix
+1. 本机 fetch 优先 HTTPS：`git fetch https://github.com/<owner>/<repo>.git master:refs/remotes/origin/master`
+2. 仍要用 SSH 时，先 `git ls-remote origin HEAD` 秒级验证连通；失败再切 HTTPS 或代理（见 ERR-20261126-001）
+3. 拉取后先看分歧再合并：`git log --oneline HEAD..origin/master`、`git merge-base --is-ancestor`
+
+### Metadata
+- Reproducible: yes
+- Related Files: `.git/config`（`remote.origin.url`）
+- Pattern-Key: infra.git.ssh_port22_blocked
+- Recurrence-Count: 1
+- First-Seen: 2026-12-01
