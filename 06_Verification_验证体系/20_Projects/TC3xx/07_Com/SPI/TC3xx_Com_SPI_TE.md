@@ -1,6 +1,6 @@
 # 测试验证记录：TC3xx SPI
 
-> **文档**：TC3xx_Com_SPI_TE ｜ **版本**：v0.1 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
+> **文档**：TC3xx_Com_SPI_TE ｜ **版本**：v0.2 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
 
 > ⚠️ **示例数据**：本文件中的执行结果**未在真实硬件上运行**，仅用于演示记录格式与流转方式，不得作为验证证据。
 
@@ -32,19 +32,19 @@
 
 | 用例 | 对应需求 | 日期 | 结果 | 备注 |
 |---|---|---|---|---|
-| CTC-COM-001 | CTR-COM-001 | — | 示例 PASS | 通用用例，全双工基本收发 |
-| CTC-COM-002 | CTR-COM-002 | — | 示例 PASS | 四种模式组合遍历 |
-| CTC-COM-003 | CTR-COM-003 | — | 示例 BLOCKED | 片选数依赖 CAP-007 |
-| CTC-COM-004 | CTR-COM-004 | — | 示例 BLOCKED | 位序能力依赖 CAP-009 |
-| CTC-COM-005 | CTR-COM-005 | — | 示例 BLOCKED | 帧长依赖 CAP-003 |
-| CTC-COM-006 | CTR-COM-006 | — | 示例 BLOCKED | 连续模式依赖 CAP-005 |
-| PTC-TC3XX-COM-001 | PTR-TC3XX-COM-001 | — | 示例 PASS | 单次模式 |
-| PTC-TC3XX-COM-002 | PTR-TC3XX-COM-001 | — | 示例 PASS | 批量模式 |
-| PTC-TC3XX-COM-003 | PTR-TC3XX-COM-001 | — | 示例 BLOCKED | 组合模式切换需先确认 CAP-005 |
-| PTC-TC3XX-COM-010 | PTR-TC3XX-COM-002 | — | 示例 BLOCKED | 采样点能力 CAP-006 未填 |
-| PTC-TC3XX-COM-020 | PTR-TC3XX-COM-003 | — | 示例 BLOCKED | FIFO 深度 CAP-004 未填 |
-| PTC-TC3XX-COM-030 | PTR-TC3XX-COM-004 | — | 示例 BLOCKED | 片选数 CAP-007 未填 |
-| PTC-TC3XX-COM-040 | PTR-TC3XX-COM-005 | — | 示例 BLOCKED | DMA 能力 CAP-010 未填 |
+| CTC-COM-SPI-001 | CTR-COM-SPI-001 | — | 示例 PASS | 通用用例，全双工基本收发 |
+| CTC-COM-SPI-002 | CTR-COM-SPI-002 | — | 示例 PASS | 四种模式组合遍历 |
+| CTC-COM-SPI-003 | CTR-COM-SPI-003 | — | 示例 BLOCKED | 片选数依赖 CAP-TC3XX-COM-SPI-007 |
+| CTC-COM-SPI-004 | CTR-COM-SPI-004 | — | 示例 BLOCKED | 位序能力依赖 CAP-TC3XX-COM-SPI-009 |
+| CTC-COM-SPI-005 | CTR-COM-SPI-005 | — | 示例 BLOCKED | 帧长依赖 CAP-TC3XX-COM-SPI-003 |
+| CTC-COM-SPI-006 | CTR-COM-SPI-006 | — | 示例 BLOCKED | 连续模式依赖 CAP-TC3XX-COM-SPI-005 |
+| PTC-TC3XX-COM-SPI-001 | PTR-TC3XX-COM-SPI-001 | — | 示例 PASS | 单次模式 |
+| PTC-TC3XX-COM-SPI-002 | PTR-TC3XX-COM-SPI-001 | — | 示例 PASS | 批量模式 |
+| PTC-TC3XX-COM-SPI-003 | PTR-TC3XX-COM-SPI-001 | — | 示例 BLOCKED | 组合模式切换需先确认 CAP-TC3XX-COM-SPI-005 |
+| PTC-TC3XX-COM-SPI-010 | PTR-TC3XX-COM-SPI-002 | — | 示例 BLOCKED | 采样点能力 CAP-TC3XX-COM-SPI-006 未填 |
+| PTC-TC3XX-COM-SPI-020 | PTR-TC3XX-COM-SPI-003 | — | 示例 BLOCKED | FIFO 深度 CAP-TC3XX-COM-SPI-004 未填 |
+| PTC-TC3XX-COM-SPI-030 | PTR-TC3XX-COM-SPI-004 | — | 示例 BLOCKED | 片选数 CAP-TC3XX-COM-SPI-007 未填 |
+| PTC-TC3XX-COM-SPI-040 | PTR-TC3XX-COM-SPI-005 | — | 示例 BLOCKED | DMA 能力 CAP-TC3XX-COM-SPI-010 未填 |
 
 ### 3 结果口径
 
@@ -90,4 +90,5 @@
 
 | 版本 | 日期 | 修改人 | 改动项 |
 |---|---|---|---|
+| v0.2 | 2026-12-01 | Claude | ID 增加模块段（TC3XX-COM-SPI） |
 | v0.1 | 2026-12-01 | Claude | 初稿：示例执行索引与结果口径 |
