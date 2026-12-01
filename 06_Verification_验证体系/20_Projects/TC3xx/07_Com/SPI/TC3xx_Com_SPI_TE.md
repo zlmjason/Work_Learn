@@ -1,8 +1,8 @@
 # 测试验证记录：TC3xx SPI
 
-> **文档**：TC3xx_Com_SPI_TE ｜ **版本**：v0.2 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
+> **文档**：TC3xx_Com_SPI_TE ｜ **版本**：v0.3 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
 
-> ⚠️ **示例数据**：本文件中的执行结果**未在真实硬件上运行**，仅用于演示记录格式与流转方式，不得作为验证证据。
+> **当前状态：未执行。** 本文件只登记执行计划与阻塞原因，尚无任何执行数据；有数据后按"结果口径"逐条回填。
 
 ## 核心问题
 
@@ -30,21 +30,25 @@
 
 ### 2 执行索引
 
-| 用例 | 对应需求 | 日期 | 结果 | 备注 |
-|---|---|---|---|---|
-| CTC-COM-SPI-001 | CTR-COM-SPI-001 | — | 示例 PASS | 通用用例，全双工基本收发 |
-| CTC-COM-SPI-002 | CTR-COM-SPI-002 | — | 示例 PASS | 四种模式组合遍历 |
-| CTC-COM-SPI-003 | CTR-COM-SPI-003 | — | 示例 BLOCKED | 片选数依赖 CAP-TC3XX-COM-SPI-007 |
-| CTC-COM-SPI-004 | CTR-COM-SPI-004 | — | 示例 BLOCKED | 位序能力依赖 CAP-TC3XX-COM-SPI-009 |
-| CTC-COM-SPI-005 | CTR-COM-SPI-005 | — | 示例 BLOCKED | 帧长依赖 CAP-TC3XX-COM-SPI-003 |
-| CTC-COM-SPI-006 | CTR-COM-SPI-006 | — | 示例 BLOCKED | 连续模式依赖 CAP-TC3XX-COM-SPI-005 |
-| PTC-TC3XX-COM-SPI-001 | PTR-TC3XX-COM-SPI-001 | — | 示例 PASS | 单次模式 |
-| PTC-TC3XX-COM-SPI-002 | PTR-TC3XX-COM-SPI-001 | — | 示例 PASS | 批量模式 |
-| PTC-TC3XX-COM-SPI-003 | PTR-TC3XX-COM-SPI-001 | — | 示例 BLOCKED | 组合模式切换需先确认 CAP-TC3XX-COM-SPI-005 |
-| PTC-TC3XX-COM-SPI-010 | PTR-TC3XX-COM-SPI-002 | — | 示例 BLOCKED | 采样点能力 CAP-TC3XX-COM-SPI-006 未填 |
-| PTC-TC3XX-COM-SPI-020 | PTR-TC3XX-COM-SPI-003 | — | 示例 BLOCKED | FIFO 深度 CAP-TC3XX-COM-SPI-004 未填 |
-| PTC-TC3XX-COM-SPI-030 | PTR-TC3XX-COM-SPI-004 | — | 示例 BLOCKED | 片选数 CAP-TC3XX-COM-SPI-007 未填 |
-| PTC-TC3XX-COM-SPI-040 | PTR-TC3XX-COM-SPI-005 | — | 示例 BLOCKED | DMA 能力 CAP-TC3XX-COM-SPI-010 未填 |
+| TC | 段 | 状态 | 阻塞原因 |
+|---|---|---|---|
+| PTC-TC3XX-COM-SPI-001 | 寄存器 | 未执行 | 寄存器表未导出 |
+| PTC-TC3XX-COM-SPI-002 | 寄存器 | 未执行 | 寄存器表未导出 |
+| PTC-TC3XX-COM-SPI-003 | 寄存器 | 未执行 | 需特权/非特权切换环境 |
+| PTC-TC3XX-COM-SPI-004 | 寄存器 | 未执行 | 复位源注入手段未定 |
+| PTC-TC3XX-COM-SPI-010 | 功能 | 未执行 | 参考从机未定 |
+| PTC-TC3XX-COM-SPI-011 | 功能 | 未执行 | CAP 采样点未填 |
+| PTC-TC3XX-COM-SPI-012 | 功能 | 未执行 | CAP 片选数未填 |
+| PTC-TC3XX-COM-SPI-013 | 功能 | 未执行 | CAP 帧长未填 |
+| PTC-TC3XX-COM-SPI-014 | 功能 | 未执行 | CAP 传输模式未确认 |
+| PTC-TC3XX-COM-SPI-015 | 功能 | 未执行 | CAP FIFO 深度未填 |
+| PTC-TC3XX-COM-SPI-016 | 功能 | 未执行 | CAP 计数能力未确认 |
+| PTC-TC3XX-COM-SPI-017 | 功能 | 未执行 | 异常类型待确认 |
+| PTC-TC3XX-COM-SPI-020 | 应用 | 未执行 | DMA 通道未分配 |
+| PTC-TC3XX-COM-SPI-021 | 应用 | 未执行 | 压力工具未定 |
+| PTC-TC3XX-COM-SPI-022 | 应用 | 未执行 | 需多实例引脚分配 |
+| PTC-TC3XX-COM-SPI-023 | 应用 | 未执行 | 需多核平台 |
+| PTC-TC3XX-COM-SPI-024 | 应用 | 未执行 | 需多核平台 |
 
 ### 3 结果口径
 
@@ -52,24 +56,24 @@
 |---|---|---|
 | PASS | 判据全部满足 | 计入覆盖率 |
 | FAIL | 判据不满足 | 提 DEF，进报告未关闭项 |
-| BLOCKED | 前置条件缺失（多为 CAP 未填） | 不掩盖，写明阻塞原因 |
+| BLOCKED | 前置条件缺失 | 不掩盖，写明阻塞原因 |
 | N/A | 能力档案声明不支持 | 计入豁免，不参与覆盖率分母 |
 
 ### 4 原始日志约定
 
-- 存放：独立目录（路径待定），按 `日期_用例ID` 命名。
+- 存放：独立目录（路径待定），按 `日期_TC` 命名。
 - 文档只记索引，不贴日志正文、不贴截图。
 - 关键波形若需保留，存图片并在索引备注里写文件名。
 
 ## 应用场景
 
-- 报告阶段：直接按索引统计 PASS/FAIL/BLOCKED。
-- 追溯脚本：解析用例列与结果列，回填矩阵。
-- 复盘：BLOCKED 集中出现时，说明 CAP 没先到位——这是流程问题，不是测试问题。
+- 报告阶段：按索引统计 PASS/FAIL/BLOCKED。
+- 追溯脚本：解析 TC 列与结果列，回填矩阵。
+- 复盘：阻塞集中在某一段时，说明该段前置条件没到位。
 
 ## 关联笔记
 
-- [TC3xx_Com_SPI_TD](TC3xx_Com_SPI_TD.md)
+- [TC3xx_Com_SPI_TP](TC3xx_Com_SPI_TP.md)
 - [TC3xx_Com_SPI_RPT](TC3xx_Com_SPI_RPT.md)
 - [VF_02_纵定义与准出](../../../../00_Framework/VF_02_纵定义与准出.md)
 
@@ -84,11 +88,12 @@
 
 ## Agent 整理记录
 
-- 2026-12-01：建立。所有结果均为示例，未执行；BLOCKED 项对应 CAP 未填条目的真实缺口。
+- 2026-12-01：重构后同步新 TC 清单；全部标记未执行并写明阻塞原因。
 
 ## 变更记录
 
 | 版本 | 日期 | 修改人 | 改动项 |
 |---|---|---|---|
-| v0.2 | 2026-12-01 | Claude | ID 增加模块段（TC3XX-COM-SPI） |
-| v0.1 | 2026-12-01 | Claude | 初稿：示例执行索引与结果口径 |
+| v0.3 | 2026-12-01 | Claude | 同步三段式 TC 清单（17 条），全部标未执行并写阻塞原因 |
+| v0.2 | 2026-12-01 | Claude | ID 增加模块段 |
+| v0.1 | 2026-12-01 | Claude | 初稿：示例执行索引 |
