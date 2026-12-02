@@ -10,10 +10,10 @@ Flash 读一次为什么要"等"？TC3xx 上这个等待到底由谁决定、数
 |---|---|
 | 等待周期是什么 | 把 Flash 的**物理读出时间**（ns）换算成**整数时钟周期**的适配值 |
 | 谁来定 | `DMU_HF_PWAIT`：`RFLASH`/`RECC`（Operation）、`CFLASH`/`CECC`（Cranking） |
-| 怎么算 | `读周期 = ceil(tPF × f)`，寄存器写 `周期 − 1`（且 0/1 都表示 2 周期） |
+| 怎么算 | `读周期 = max(2, ceil(tPF × f))`；`RFLASH` 写 `周期 − 1`（仅它的 0/1 都算 2） |
 | 数值 | `tPF = 30 ns`、`tPFECC = 10 ns`；cranking（VDDP3 降至 2.6 V）`tPF = 60 ns` |
 | 计数时钟 | PFlash 按 `fFSI2` 计；`CCUCON0.FSI2DIV` 只允许 `fFSI2 = fSRI`，实际等价 |
-| CPU 看到什么 | `基础值 + PWS`；取指命中固定 3 周期，与 PWS 无关 |
+| CPU 看到什么 | `基础值 + PWS`；**本地**取指命中固定 3 周期（远端为 6 / 9），与 PWS 无关 |
 | 什么时候必须改 | **改频率之前**；进入 Cranking 之前 |
 | 配错的表现 | 偶发读错数据；`HF_PWAIT` 有 ECC 保护，错配触发读路径监控告警 → SMU |
 | 数据手册管到哪 | 用 Operating Conditions 覆盖全温度全电压，只给最大值，不给逐角曲线 |
@@ -27,8 +27,8 @@ Flash 读一次为什么要"等"？TC3xx 上这个等待到底由谁决定、数
 Flash 阵列物理读出时间 tPF（工艺/电压/温度决定，最大 30 ns）
         │  与时钟周期 T = 1/f 比较
         ▼
-读周期 = ceil(tPF × f)          ← f 取 fFSI2（恒等于 fSRI）
-        │  寄存器写入"周期 − 1"（0/1 都表示 2）
+读周期 = max(2, ceil(tPF × f))  ← f 取 fFSI2（恒等于 fSRI）；最小 2 周期
+        │  寄存器写入"周期 − 1"（RFLASH/CFLASH 的 0/1 都算 2；RECC/CECC 是 value+1）
         ▼
 HF_PWAIT.RFLASH  →  PWS
         │  与访问路径基础开销相加
@@ -66,7 +66,7 @@ CPU ──DPI/PFI──► PFRWB（ECC 校验/纠正）──► PFLASH Bank 阵
 | **读/ECC 粒度** | **256-bit（32 Byte）块** | Ch6：Errors are only reported for 256-bit data blocks |
 | 总线传输 | **BTR4**（4×64-bit = 256 bit） | Ch6 Table 141/142 |
 
-一次读就是一个 256-bit 块——这也是为什么 PWS 是按"块"而非"字节"计的。
+访问宽度按地址属性区分：cacheable 取指/数据走 **BTR4（256-bit）**，non-cacheable 数据为 Minimum width（Ch6 Table 141/142）；ECC 按 256-bit 块计算与上报。
 
 ### ECC 方案
 
@@ -116,13 +116,13 @@ f = 300 MHz → T = 3.33 ns → 30 ns 需要 9 个周期
 
 [TC39xB DS] Table 3-70：
 
-| 参数 | 符号 | 最大值 | 条件 |
+| 参数 | 符号 | 最大值 | DS 原文条件 |
 |---|---|---|---|
-| Program Flash access delay | `tPF` | **30 ns** | 正常 VDDP3 |
-| Program Flash ECC delay | `tPFECC` | **10 ns** | — |
-| Program Flash access delay（cranking） | `tPF_low_VDDP3` | **60 ns** | 降低的 VDDP3 |
-| Data Flash access delay | `tDF` | 100 ns | — |
-| Data Flash ECC delay | `tDFECC` | 20 ns | — |
+| Program Flash access delay | `tPF` | **30 ns** | see RFLASH of DMU register HF_PWAIT |
+| Program Flash ECC delay | `tPFECC` | **10 ns** | see RECC and CECC of DMU register HF_PWAIT |
+| Program Flash access delay（cranking） | `tPF_low_VDDP3` | **60 ns** | see register DMU_HF_PWAIT.CFLASH |
+| Data Flash access delay | `tDF` | 100 ns | see RFLASH of DMU register HF_DWAIT |
+| Data Flash ECC delay | `tDFECC` | 20 ns | see RECC of DMU register HF_DWAIT |
 
 工作条件（Table 3-3）：
 
@@ -158,16 +158,18 @@ Table 3-3 开篇声明：**"All parameters specified in the following tables ref
 
 ### 3.3 CPU 侧看到的周期（Table 71，p.4-33）
 
-`PWS = RFLASH 实际周期`：
+`PWS` 手册只定义为"配置的 PFlash 等待周期（只含 PFlash 访问周期）"；下表按 `PWS = RFLASH 实际周期` 代入 🟡（等式为推断）：
 
 | 访问类型 | 本地 CPU | 本地 SRI | 远端 SRI |
 |---|---|---|---|
 | 数据读 PFlash | 5 + PWS | 10 + PWS | 13 + PWS |
 | 取指（缓冲未命中） | 2 + PWS | 9 + PWS | 12 + PWS |
 | 取指（缓冲命中） | **3** | 6 | 9 |
-| ECC 纠正（仅纠错时） | + RECC | + RECC | + RECC |
+| ECC 纠正（仅纠错时）※ | + RECC 实际周期（复位值 5） | 同左 | 同左 |
 
-按复位值 `PWS = 12` 代入：数据读 17/22/25，取指未命中 14/21/24，命中 3/6/9。
+按复位值 `PWS = 12` **推算**：本地数据读 17、取指未命中 14、命中 3；本地 SRI 22/21/6；远端 25/24/9。
+
+※ ECC 行不是 Table 71 的原行：脚注只说"仅在需要纠正时产生"，周期数由 `HF_PWAIT.RECC` 推得。
 
 **基数从哪来（推断 🟡）**：手册只给结果，未给分解。可观察到的规律是——命中 3 周期说明预取缓冲访问 + 返回约 3 拍；未命中基数 2 比数据读基数 5 少 3 拍，推测取指走 DPI 点对点、数据通路多一次 PFRWB 侧处理；本地与远端相差 5～7 拍，对应 SRI 跳数。这些是**推断，不是手册结论**。
 
@@ -193,7 +195,7 @@ Table 3-3 开篇声明：**"All parameters specified in the following tables ref
 
 1. 确定 `fSRI`（= `fFSI2`）；若用 FM-PLL，手册提示**按 fSRI 的最大频率**计算
 2. 从数据手册取 `tPF`、`tPFECC`
-3. `读周期 = ceil(tPF × fSRI)`；`RFLASH = 读周期 − 1`
+3. `读周期 = max(2, ceil(tPF × fSRI))`；`RFLASH = 读周期 − 1`
 4. `ECC 周期 = ceil(tPFECC × fSRI)`；`RECC = ECC 周期 − 1`
 5. Cranking 用 `tPF_low_VDDP3 = 60 ns` 重算，写入 `CFLASH`/`CECC`
 
@@ -215,7 +217,7 @@ ECC：10 ns @ 200 MHz → 2 周期 → `RECC = 1`。
 - 切换分频时**只允许读 Flash**，其它 Flash 操作禁止
 - 切换前、中、后等待周期都必须足够
 - `fFSI2` 不得低于 `fSRI`（寄存器层面已由 `FSI2DIV` 保证）
-- 复位后等待周期只按**启动频率（100 MHz）**配置
+- **System Reset / Power-On Reset 后**，等待周期只按启动频率（100 MHz）配置（手册原话限定这两类复位）
 - 推论：**先改等待周期，再改时钟**
 
 ### 4.4 Cranking 模式
@@ -233,7 +235,7 @@ ECC：10 ns @ 200 MHz → 2 周期 → `RECC = 1`。
 
 ### 4.6 启动代码该做什么
 
-- 复位值（Operation 12/5）只保证 100 MHz 启动可用，通常偏保守
+- 复位值（Operation 12/5）在 fSRI = 100 MHz 时相当于 120 ns，而 `tPF` 只有 30 ns——**保守约 4 倍**，说明它不是按最优写的
 - 启动流程在切到目标频率**之前**重配 `RFLASH`/`RECC`
 - 若产品支持启停工况，进入 Cranking 前按 60 ns 重配 `CFLASH`/`CECC`
 - 具体由 SSW 还是用户启动代码完成，需按型号确认（见待补充）
@@ -351,6 +353,62 @@ ECC：10 ns @ 200 MHz → 2 周期 → `RECC = 1`。
 
 来源：[TC3xx UM part1] Ch6.5.3.2（p.6-90 / p.6-91）。附图 6 下半部是寄存器位域图（`CECC[26:24]`、`CFLASH[21:16]`、`RECC[10:8]`、`RFLASH[5:0]`，复位值 `0716 040B`）；附图 7 是字段编码（`00H` 与 `01H` 均对应 2 周期）。
 
+## 实战坑清单：硬件与软件
+
+所有坑的根因只有四类，先给分类再看清单：
+
+| 根因 | 本质 | 典型表现 |
+|---|---|---|
+| **时序错配** | 配少了、配晚了、用错值 | 偶发读错、ECC 告警 |
+| **工况越界** | 电压/温度/模式超出配置假设 | 启停、低温、负载突变时出错 |
+| **路径差异** | 本地/远端、命中/未命中、调试口 | 同一代码在不同核/不同阶段表现不同 |
+| **并发与状态** | 多核、擦写、低功耗、缓冲失效 | 只在特定时序组合下复现 |
+
+### 硬件坑
+
+| # | 坑 | 为什么会发生 | 怎么解决 | 验证/依据 |
+|---|---|---|---|---|
+| H1 | 先切频、后配等待周期 | 改 `CCUCON0` 后周期数不足 | **先写 `HF_PWAIT`，再改时钟** | p.6-44 明示 |
+| H2 | 把复位值当最优值 | 复位只按 100 MHz 启动频率配置 | 启动时按目标 `fSRI` 重算并写回 | p.6-44 |
+| H3 | Cranking 未切 `CFLASH` | 低电压下 `tPF` 从 30 ns 变 60 ns | 进入前配 `CFLASH`/`CECC`、挂起 Flash 操作 | DS Table 3-70/3-3；p.6-56 |
+| H4 | 电源纹波或瞬态跌落 | 读出时间随电压下降变长；手册要求数字电源**静态稳压** | 电源完整性设计、去耦、按最低电压配、留 margin | DS §3.4 原话 "must be static regulated voltages"；板级设计属工程经验 🟡 |
+| H5 | 极端温度下 margin 不足 | 按典型值配置，批次/温度差异吃掉余量 | 一律按最大值配；硅后 corner 验证 | DS Table 3-3 适用范围 |
+| H6 | 远端核访问慢一倍 | SRI 跳数：本地 5+PWS vs 远端 13+PWS | 热代码就近放置、进 TCM、按远端值算 WCET | Table 71 |
+| H7 | 擦写期间读同一 bank | 命令模式下读不可用；suspend-to-read 有延迟 | 双 bank 交替、用 suspend、把擦写代码放 RAM | `tSPNDP = 120 µs`（DS）；跨 bank 读能力 🟡 待按 bank 组织确认 |
+| H8 | ECC 纠正延迟未进 WCET | `RECC` 只在真纠错时叠加，平时看不到 | WCET 按"最坏一次"加 `RECC`；监控 SBER 告警 | Table 71 脚注 |
+| H9 | 预取缓冲失效导致变慢 | 擦写后缓冲自动失效；DEMAND 模式关预取 | 擦写后执行顺序代码"预热"；非低功耗场景不关预取 | p.6-44 / p.6-55 |
+| H10 | 调试口访问路径不同 | 调试器走 DAP/AHB，与 CPU 路径不同 | 调试时避开低功耗/停机模式；了解工具访问方式 | 通用经验 🟡（手册未展开） |
+| H11 | 多主同时访问同一 bank | bank 端口仲裁，冲突增加 stall | 错峰调度（DMA/多核）、数据分布到不同 bank | Table 71 前文"conflict ... additional stall cycles" |
+| H12 | `HF_PWAIT` 配错却难发现 | 配置值本身合法；ECC 只保护传输完整性，不判断语义正确 | 启动时读回比对、配置单一来源、监控读路径告警 | Ch6.3.4 + 推断 🟡 |
+
+### 软件坑
+
+| # | 坑 | 为什么会发生 | 怎么解决 | 验证/依据 |
+|---|---|---|---|---|
+| S1 | 启动代码顺序错 | 先切 PLL、后配等待周期 | 启动序列固定为"配 PWAIT → 切时钟" | p.6-44 |
+| S2 | 用实测值配 PWS | 常温实测 15 ns，按 15 ns 算 | 一律用数据手册最大值 30 ns | DS Table 3-70 |
+| S3 | 只配 Operation，不配 Cranking | 启停工况才用 `CFLASH`，容易被忽略 | 两套都要配，并写入配置表 | DS；p.6-56 |
+| S4 | 切频期间做擦写 | 切换时只允许读，其它操作返回 `SQER` | 切频前后禁止 Flash 命令 | p.6-44 |
+| S5 | 多核下只考虑一个核改 `HF_PWAIT` | 它是全局寄存器，任一核改都影响所有核 | 固定由 CPU0 配置，其他核等启动完成标志 | 寄存器为全局；属并发设计经验 🟡 |
+| S6 | 低功耗唤醒后未恢复配置 | 睡眠/待机进出后时钟可能变化 | 唤醒流程重配 `HF_PWAIT` 并校验 | 需按具体低功耗流程确认 🟡 |
+| S7 | Bootloader 跳到 App 后配置失配 | 时钟已变，`HF_PWAIT` 仍是 Boot 的设置 | 交接前重配或由 App 启动代码重配 | p.6-44 的推论 |
+| S8 | OTA 擦写时执行 Flash 中的代码 | 擦写期间同一 bank 不可读 | 擦写例程与中断向量放 RAM | `tSPNDP` + 工程经验 |
+| S9 | 热代码放 Flash 而非 TCM | 每次取指都付 PWS/未命中 | 链接脚本把 ISR/热点放 TCM | Table 71 |
+| S10 | 忽略 ECC 告警 | SBER 被纠正、软件看不见 | 使能并处理 SBER/SBAB 告警，纳入诊断 | Ch6 ECC 章节 |
+| S11 | 误开 DEMAND 模式 | 以为省电，实际关了预取 | 仅在低功耗场景使用，退出后恢复 | p.6-55 |
+| S12 | ISR 放在 Flash | 中断响应延迟含 PWS | ISR 放 TCM/PSPR | Table 71 推论 |
+| S13 | 编译布局变化导致命中率下降 | 函数重排、内联改变取指局部性 | 关注 map 与热点函数布局；必要时对齐/分组 | 工程经验 🟡 |
+| S14 | 调试版与发布版配置不一致 | 两份配置文件各自演化 | 配置单一来源，版本化管理 | 流程要求 |
+| S15 | 多核启动竞态 | 核 1 在核 0 配好前执行 Flash 代码 | 启动同步：核 0 配置完成后释放其他核 | 启动流程要求 |
+
+### 系统性避免
+
+1. **配置单一来源**：`fSRI` → 计算 → 写 `HF_PWAIT` 的代码只允许存在一份，Boot/App/测试共用
+2. **启动检查表**：频率、`RFLASH`、`RECC`、`CFLASH`、`CECC` 五项读回比对并记录
+3. **WCET 按最坏算**：`5/2/3 + PWS + 偶发 RECC`，远端再加 5～7 拍
+4. **corner 验证**：按 §7.2 矩阵跑，判据是"不读错"而非"跑得快"
+5. **告警闭环**：SBER、SBAB、读路径监控三项必须进诊断与日志
+
 ## 应用场景
 
 - 启动代码：按目标频率重配 `HF_PWAIT`
@@ -376,7 +434,7 @@ ECC：10 ns @ 200 MHz → 2 周期 → `RECC = 1`。
 
 | 日期 | 范围 | 方式 | 结论 |
 |---|---|---|---|
-| 2026-12-03 | 本文 | 自查（逐条回手册）+ 原文页附图 | `HF_PWAIT` 编码与复位值、Table 71、`tPF/tPFECC/cranking 60 ns`、Operating Conditions、CC/SR、`CCUCON0.FSI2DIV` 均已回原文核对；已附 7 张原页渲染图供复核；基数分解与跨平台对照标注为推断；**独立评审待补** |
+| 2026-12-03 | 本文 | 自查 + 原文附图 + 独立 agent 评审 | 首轮 13 条（错误 2 / 失准 8 / 存疑 3）已修：RECC 编码、ECC 行周期、PWS 等式标推断、条件列改 DS 原文、256-bit 限定、命中周期限定本地、公式补最小 2 周期、复位范围限定、复位值保守性给出 120 ns 依据 |
 
 ## 标签
 
@@ -384,4 +442,4 @@ ECC：10 ns @ 200 MHz → 2 周期 → `RECC = 1`。
 
 ## Agent 整理记录
 
-- 2026-12-03：建立并三轮扩写；补 `关键机制` 总览与 7 张官方原文附图。依据 [TC3xx UM part1] Ch4.8 Table 71（p.4-33）、Ch6 读通路与 ECC（p.6-13/6-14）、Ch6 配置（p.6-22/6-23）、Ch6.5.3.2（p.6-90/6-91）、时钟规则（p.6-44）、Ch10 `CCUCON0`（FSI2DIV），以及 [TC39xB DS] Table 3-70、Table 3-3、§3.1。
+- 2026-12-03：建立并四轮扩写；补实战坑清单（硬件 12 条 / 软件 15 条，按四类根因组织）。依据 [TC3xx UM part1] Ch4.8 Table 71（p.4-33）、Ch6 读通路与 ECC（p.6-13/6-14）、Ch6 配置（p.6-22/6-23）、Ch6.5.3.2（p.6-90/6-91）、时钟规则（p.6-44）、Ch10 `CCUCON0`（FSI2DIV），以及 [TC39xB DS] Table 3-70、Table 3-3、§3.1。
