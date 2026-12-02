@@ -1,6 +1,6 @@
 # 测试方案：TC3xx SPI
 
-> **文档**：TC3xx_Com_SPI_TP ｜ **版本**：v0.4 ｜ **状态**：草稿 ｜ **更新**：2026-12-01 ｜ **修改人**：Claude
+> **文档**：TC3xx_Com_SPI_TP ｜ **版本**：v0.5 ｜ **状态**：草稿 ｜ **更新**：2026-12-02 ｜ **修改人**：Claude
 
 ## 核心问题
 
@@ -10,11 +10,12 @@
 
 **按"一类一个 TC"合并，TC 内用 subcase 覆盖边界。** 分三段、按依赖顺序：
 
-1. **寄存器基础**（4 条）：复位值、读写、权限、复位源——不通则后面的没有意义
-2. **功能覆盖**（8 条）：按应用导向分组，每条 TC 扫一个功能族的边界
-3. **应用场景**（5 条）：压力、多实例、多核并发、DMA 竞争
+1. **通用基线**（6 条，**引用**通用库 `CTC-COM-SPI-001~006`，不在本项目重复定义）
+2. **特别 · 寄存器基础**（4 条）：复位值、读写、权限、复位源——不通则后面的没有意义
+3. **特别 · 功能覆盖**（5 条）：按应用导向分组，每条 TC 扫一个功能族的边界
+4. **特别 · 应用场景**（5 条）：压力、多实例、多核并发、DMA 竞争
 
-每条 TC 标注**模式**（怎么测）与**类型**（通用/特别），覆盖声明回指 CFN/PTR。
+合计 **20 条**（6 条引用 + 14 条定义）。每条标注**模式**（怎么测），覆盖声明回指 CFN/PTR。
 
 ## 背景
 
@@ -24,27 +25,37 @@
 
 ### 1 TC 总表
 
-| TC | 名称 | 模式 | 类型 | 覆盖 | subcase |
-|---|---|---|---|---|---|
-| PTC-TC3XX-COM-SPI-001 | 寄存器复位值检查 | PAT-REG-RST | 特别 | CAP 全表 | 按寄存器组 |
-| PTC-TC3XX-COM-SPI-002 | 寄存器读写一致性 | PAT-REG-RW | 特别 | CAP 全表 | 按位宽/位型 |
-| PTC-TC3XX-COM-SPI-003 | 寄存器访问权限 | PAT-REG-ACC | 特别 | CAP 全表 | 特权/非特权/只读 |
-| PTC-TC3XX-COM-SPI-004 | 复位源行为 | PAT-REG-RSTSRC | 特别 | CAP 全表 | 冷复位/热复位/WDG/软件 |
-| PTC-TC3XX-COM-SPI-010 | 基础收发 | PAT-FUNC-BASIC | 通用 | CFN-COM-SPI-001 | 单帧/多帧/全双工 |
-| PTC-TC3XX-COM-SPI-011 | 时钟模式与采样点位置 | PAT-FUNC-BOUNDARY | 特别 | CFN-COM-SPI-002、PFN-TC3XX-COM-SPI-002 | 4 组合 × 两组 A/B/C 段长 |
-| PTC-TC3XX-COM-SPI-012 | 片选与多从机 | PAT-FUNC-BASIC | 通用 | CFN-COM-SPI-003 | 单从机/双从机/未选中 |
-| PTC-TC3XX-COM-SPI-013 | 帧长与位序 | PAT-FUNC-BOUNDARY | 通用 | CFN-COM-SPI-004/005 | 帧长 min/mid/max × MSB/LSB |
-| PTC-TC3XX-COM-SPI-014 | 数据组织方式 | PAT-FUNC-SEQ | 特别 | PFN-TC3XX-COM-SPI-001 | Short/Long/Continuous/XXL/Move Counter |
-| PTC-TC3XX-COM-SPI-015 | FIFO 中断模式与阈值 | PAT-FUNC-BOUNDARY | 特别 | PFN-TC3XX-COM-SPI-003 | Single/Batch/Combined × 阈值 |
-| PTC-TC3XX-COM-SPI-016 | 片选与剩余计数 | PAT-FUNC-SEQ | 特别 | PFN-TC3XX-COM-SPI-004 | 计数 1/2/N |
-| PTC-TC3XX-COM-SPI-017 | 异常路径 | PAT-FUNC-SEQ | 特别 | 待定（溢出/超时/时钟停止） | 按异常类型 |
-| PTC-TC3XX-COM-SPI-020 | DMA 联动 | PAT-FUNC-BASIC + APP | 特别 | PFN-TC3XX-COM-SPI-005 | 单次/链式/完成中断 |
-| PTC-TC3XX-COM-SPI-021 | 高速率长时间传输 | PAT-APP-STRESS | 特别 | 压力 | 按频率×时长 |
-| PTC-TC3XX-COM-SPI-022 | 多实例并行 | PAT-APP-PARALLEL | 特别 | 压力 | 实例组合 |
-| PTC-TC3XX-COM-SPI-023 | 多核并发访问 | PAT-APP-CONCURRENT | 特别 | 压力 | 核组合 |
-| PTC-TC3XX-COM-SPI-024 | CPU 与 DMA 竞争 | PAT-APP-CONCURRENT | 特别 | 压力 | 优先级/突发 |
+#### 1.1 通用基线（引用，不在此定义）
 
-通用 TC（协议基线、任何芯片都成立）对应通用库的 `CTC-COM-SPI-001~006`，本表不重复定义，只在覆盖列引用。
+| CTC | 覆盖需求 | 说明 |
+|---|---|---|
+| CTC-COM-SPI-001 | CTR-COM-SPI-001 | 全双工基本收发，图样 0x00/0xFF/0xAA/0x55 |
+| CTC-COM-SPI-002 | CTR-COM-SPI-002 | CPOL×CPHA 四组合遍历 |
+| CTC-COM-SPI-003 | CTR-COM-SPI-003 | 片选建立/保持与未选中行为 |
+| CTC-COM-SPI-004 | CTR-COM-SPI-004 | MSB-first / LSB-first 位序 |
+| CTC-COM-SPI-005 | CTR-COM-SPI-005 | 帧长边界与图样边界 |
+| CTC-COM-SPI-006 | CTR-COM-SPI-006 | 连续传输帧间行为 |
+
+定义见 [COMMON_Com_SPI_TP](../../../../10_Common/07_Com/SPI/COMMON_Com_SPI_TP.md)；执行时纳入 TE。
+
+#### 1.2 特别 TC（本项目定义）
+
+| PTC | 名称 | 模式 | 覆盖 | subcase |
+|---|---|---|---|---|
+| PTC-TC3XX-COM-SPI-001 | 寄存器复位值检查 | PAT-REG-RST | 寄存器表（待建） | 按寄存器组 |
+| PTC-TC3XX-COM-SPI-002 | 寄存器读写一致性 | PAT-REG-RW | 寄存器表（待建） | 按位宽/位型 |
+| PTC-TC3XX-COM-SPI-003 | 寄存器访问权限 | PAT-REG-ACC | 寄存器表（待建） | 特权/非特权/只读 |
+| PTC-TC3XX-COM-SPI-004 | 复位源行为 | PAT-REG-RSTSRC | Application Reset / KRST / GLOBALCON.RESETS | 按复位源 |
+| PTC-TC3XX-COM-SPI-011 | 时钟模式与采样点位置 | PAT-FUNC-BOUNDARY | CFN-COM-SPI-002、PFN-TC3XX-COM-SPI-002 | 4 组合 × 两组 A/B/C 段长 |
+| PTC-TC3XX-COM-SPI-014 | 数据组织方式 | PAT-FUNC-SEQ | PFN-TC3XX-COM-SPI-001 | Short/Long/Continuous/XXL/Move Counter |
+| PTC-TC3XX-COM-SPI-015 | FIFO 中断模式与阈值 | PAT-FUNC-BOUNDARY | PFN-TC3XX-COM-SPI-003 | Single/Batch/Combined × 阈值 |
+| PTC-TC3XX-COM-SPI-016 | 片选与剩余计数 | PAT-FUNC-SEQ | PFN-TC3XX-COM-SPI-004 | 计数 1/2/N |
+| PTC-TC3XX-COM-SPI-017 | 异常路径 | PAT-FUNC-SEQ | 待映射（溢出/超时/时钟停止） | 按异常类型 |
+| PTC-TC3XX-COM-SPI-020 | DMA 联动 | PAT-FUNC-BASIC | PFN-TC3XX-COM-SPI-005 | 单次/链式/完成中断 |
+| PTC-TC3XX-COM-SPI-021 | 高速率长时间传输 | PAT-APP-STRESS | 压力 | 按频率×时长 |
+| PTC-TC3XX-COM-SPI-022 | 多实例并行 | PAT-APP-PARALLEL | 压力 | 实例组合 |
+| PTC-TC3XX-COM-SPI-023 | 多核并发访问 | PAT-APP-CONCURRENT | 压力 | 核组合 |
+| PTC-TC3XX-COM-SPI-024 | CPU 与 DMA 竞争 | PAT-APP-CONCURRENT | 压力 | 优先级/突发 |
 
 ### 2 三段说明
 
@@ -125,6 +136,7 @@
 
 | 版本 | 日期 | 修改人 | 改动项 |
 |---|---|---|---|
+| v0.5 | 2026-12-02 | Claude | 拆为通用基线（引用 CTC×6）+ 特别 TC（PTC×14），去掉重复的 PTC-010/012/013 |
 | v0.4 | 2026-12-02 | Claude | 按手册修正 TC-011/014/015：采样点为 A/B/C 段长、数据组织方式替代传输模式、FIFO 按 TX/RX 与三种中断模式重写 subcase |
 | v0.3 | 2026-12-01 | Claude | 重构为三段式 TC 清单（17 条），引入模式列与通用/特别类型；补 subcase 示例 |
 | v0.2 | 2026-12-01 | Claude | 表列改为"激励序列/观测点/判定规则"；ID 增加模块段 |
