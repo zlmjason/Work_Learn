@@ -13,7 +13,9 @@
 |---|---|---|---|
 | **QSPI** | 图谱 13 章 + END + APP；MCAL 6 篇；总线章 | 空白 | [HW_Periph_Comm_QSPI_INDEX.md](01_Hardware_硬件层/05_Peripherals/01_Communication/01_SPI/HW_Periph_Comm_QSPI_INDEX.md) |
 | **RAM** | 复位/ECC/PROCONRAM/MTU 已整理 | 空白 | [TC3xx_Mem_RAM_INDEX.md](01_Hardware_硬件层/02_Memory/01_RAM/TC3xx_Mem_RAM_INDEX.md) |
+| **Flash** | 等待周期/读时序 + 自测 15 题；预取/写缓冲 | 空白（INDEX 待建） | [HW_Mem_Flash_TC3xx_Wait_Cycle_Mechanism.md](01_Hardware_硬件层/02_Memory/02_Flash/HW_Mem_Flash_TC3xx_Wait_Cycle_Mechanism.md) |
 | **Core / Trap-Exception** | Trap 8 类 + TIN；现场诊断与 9 个排障剧本（已复核） | 异常模型（已复核修正） | [TriCore 篇](01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md) · [ARM 篇](01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M7_Core_Exception_Model_Types_Entry_Return.md) · [对比篇](01_Hardware_硬件层/01_Core/03_Comparison/Core_Comparison_TriCore_Trap_vs_CortexM7_Exception.md) |
+| **Power / VDDP3** | 供电拓扑、EVR33/EVRC、监控；与 Flash 等待周期耦合 | 空白 | [HW_Sys_Power_TC3xx_VDDP3_Supply_Network.md](01_Hardware_硬件层/03_System/02_Power/HW_Sys_Power_TC3xx_VDDP3_Supply_Network.md) |
 
 ### B. 书籍系统学习
 
