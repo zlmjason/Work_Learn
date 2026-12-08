@@ -14,7 +14,7 @@ Flash 读一次为什么要"等"？TC3xx 上等待周期由谁决定、数值是
 | 数值 | `tPF = 30 ns`、`tPFECC = 10 ns`；cranking（VDDP3 2.6 V）`tPF_low_VDDP3 = 60 ns` |
 | Cranking 算法 | **只用 60 ns 算 `CFLASH`**；`CECC` 仍按 `tPFECC = 10 ns` 算（DS 没有 cranking 专用 ECC 值） |
 | 计数时钟 | PFlash 按 `fFSI2` 计；`FSI2DIV` 合法值只有 `01B`（= fSRI），SSW 执行后生效 |
-| CPU 看到什么 | 数据读 `5 + PWS`、取指未命中 `2 + PWS`、**本地命中 3（不加 PWS）**；本地 SRI 为 `10+PWS / 9+PWS / 6`，远端为 `13+PWS / 12+PWS / 9` |
+| CPU 看到什么 | 数据读 `5 + PWS`、取指（预取缓冲）未命中 `2 + PWS`、**本地预取缓冲命中 3（不加 PWS）**；本地 SRI 为 `10+PWS / 9+PWS / 6`，远端为 `13+PWS / 12+PWS / 9` |
 | 什么时候必须改 | **改频率之前**；进入 Cranking 之前（软件写 `HF_CCONTROL.CRANKING`） |
 | 配错的表现 | 两条不同链路：**配置位翻转**→`HF_PWAIT` 的 ECC → read path monitor → SMU；**周期配小**→数据不稳定 → SBER/DBER/MULTIFAIL 或静默错误 |
 
@@ -49,6 +49,16 @@ CPU ◄──数据── PFI ◄────────────── PFRW
 ```
 
 - **PFI**：每个 PFlash bank 有一条点对点连接（DPI）到某个 CPU；**预取缓冲在 PFI 内**。
+
+  > ⚠ 术语：Table 71 的 "buffer hit/miss" 指 **PFI 里的预取缓冲**，不是 CPU 缓存。TC3xx 上三者并存，语义不同：
+  >
+  > | 结构 | 位置 | tag/替换 | 失效方式 |
+  > |---|---|---|---|
+  > | 预取缓冲 | PFI（Flash 接口） | 无，按地址流顺序投机 | 擦写后自动失效 / 复位 |
+  > | 程序缓存 ICACHE | CPU 侧 | 有 tag、有替换 | 显式 invalidate |
+  > | 程序行缓冲 | CPU 侧 | 单行、无替换 | `PBINV` |
+  >
+  > 把预取缓冲当成 cache，会误以为需要 cache 维护操作——这是实质性误导。
 - **PFRWB**：负责 ECC 检测/纠正，把数据回送给 PFI。
 - 本地 CPU 走 DPI；其他主设备经 SRI（远端多一跳）。
 
@@ -161,8 +171,8 @@ f = 300 MHz → T = 3.33 ns → 30 ns 需要 9 个周期
 | 访问类型 | 本地 CPU | 本地 SRI | 远端 SRI |
 |---|---|---|---|
 | 数据读 PFlash | 5 + PWS | 10 + PWS | 13 + PWS |
-| 取指（缓冲未命中） | 2 + PWS | 9 + PWS | 12 + PWS |
-| 取指（缓冲命中） | **3** | 6 | 9 |
+| 取指（**预取缓冲**未命中） | 2 + PWS | 9 + PWS | 12 + PWS |
+| 取指（**预取缓冲**命中） | **3** | 6 | 9 |
 | ECC 纠正（仅可纠正错误时）※ | + `RECC` 实际周期（复位 5） | 同左 | 同左 |
 
 按复位值 `PWS = 12` **推算**：本地 17/14/3，本地 SRI 22/21/6，远端 25/24/9。
