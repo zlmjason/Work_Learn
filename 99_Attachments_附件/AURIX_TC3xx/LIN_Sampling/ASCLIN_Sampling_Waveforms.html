@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURIX TC3xx ASCLIN：UART/LIN 采样策略与波形</title>
+<style>
+  :root{
+    --ink:#14213d; --muted:#5b6b7f; --line:#d7e0ea; --bg:#f5f8fc;
+    --card:#ffffff; --teal:#0f766e; --orange:#c2410c; --red:#b91c1c;
+    --blue:#1d4ed8; --navy:#1e3a8a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+    line-height:1.6}
+  header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#0f766e 100%);
+    color:#fff;padding:34px 28px 28px}
+  header h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px}
+  header p{margin:0;color:#dbeafe;font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:4px 10px;border-radius:999px;font-size:12px}
+  main{max-width:1120px;margin:0 auto;padding:22px 18px 40px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin:16px 0;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  h2{font-size:18px;margin:0 0 6px;color:var(--navy)}
+  h2 .num{display:inline-block;background:#e0ecff;color:#1d4ed8;border-radius:8px;
+    font-size:13px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+  h3{font-size:14px;margin:16px 0 6px;color:#0f172a}
+  p{margin:8px 0;color:#334155;font-size:14px}
+  .muted{color:var(--muted);font-size:12.5px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.grid,.grid3{grid-template-columns:1fr}}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;
+    background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0 14px}
+  .control{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#475569}
+  select,input[type=range]{accent-color:#1d4ed8}
+  select{padding:6px 8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a}
+  input[type=range]{width:170px}
+  .readout{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+  .pill{background:#eef6ff;border:1px solid #cfe0f5;color:#1e40af;border-radius:8px;
+    padding:4px 9px;font-size:12px;font-family:Consolas,monospace}
+  .result{margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid #bbf7d0;
+    background:#f0fdf4;font-size:14px}
+  .result.bad{border-color:#fecaca;background:#fef2f2}
+  .result b{font-family:Consolas,monospace;font-size:16px}
+  svg{display:block;width:100%;height:auto}
+  .cap{font-size:12px;color:var(--muted);margin-top:6px}
+  .note{border-left:3px solid #f59e0b;background:#fffbeb;padding:10px 12px;border-radius:6px;
+    font-size:13px;color:#78350f;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+  th,td{border-bottom:1px solid #e2e8f0;padding:8px 9px;text-align:left;vertical-align:top}
+  th{background:#f1f5f9;color:#334155;font-weight:600}
+  code,pre{font-family:Consolas,"SF Mono",monospace}
+  code{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 5px;font-size:12.5px}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.55}
+  .formula{background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:12px 14px;
+    font-family:Consolas,monospace;font-size:13px;color:#0f172a;overflow:auto}
+  .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;margin-right:6px}
+  .tag.ok{background:#dcfce7;color:#166534}.tag.bad{background:#fee2e2;color:#991b1b}
+  footer{max-width:1120px;margin:0 auto 30px;padding:0 20px;color:#64748b;font-size:12px}
+  footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>AURIX TC3xx ASCLIN：UART / LIN 采样策略</h1>
+  <p>过采样 4–16 tick/bit · 采样点可配 · 三取二多数表决 · LIN 复用同一套 bit timing</p>
+  <div class="chips">
+    <span class="chip">16x 标准：samples 7 / 8 / 9</span>
+    <span class="chip">BITCON.SAMPLEPOINT = 9（中心 8）</span>
+    <span class="chip">BITCON.SM = 1 → 3 samples</span>
+    <span class="chip">LIN：FRAMECON.MODE = 11B</span>
+  </div>
+</header>
+
+<main>
+<section>
+  <h2><span class="num">1</span>一条 bit 被切成 N 个 tick</h2>
+  <p>ASCLIN 先把 fA 经预分频、分数分频、过采样分频得到位速率；每个 bit 被分成 <b>4–16 个 tick</b>。接收端在 <code>BITCON.SAMPLEPOINT</code> 指定的位置取样：<code>SM=1</code> 时取连续 3 个 tick 做“三取二”，<code>SM=0</code> 时只取 1 个 tick。</p>
+  <div class="formula">
+    fPD = fA / (PRESCALER + 1)<br>
+    fOVS = fPD × NUMERATOR / DENOMINATOR<br>
+    fSHIFT = fOVS / (OVERSAMPLING + 1)
+  </div>
+  <p class="muted" style="margin-top:8px">注意：<code>OVERSAMPLING</code> 字段是“tick 数 − 1”。16x 写 <code>0xF</code>，8x 写 <code>0x7</code>；0–2 是非法值（1–3 tick 不允许）。</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>交互波形：毛刺下的三取二</h2>
+  <p>发送字节 <code>0xA5</code>（LSB first：D0…D7 = 1 0 1 0 0 1 0 1），1 位起始、1 位停止。D1 是 0，在它中间注入一个 1-tick 的毛刺。拖动控制项，观察三取二与单点采样的差别。</p>
+
+  <div class="controls">
+    <label class="control">过采样
+      <select id="ovs">
+        <option value="16" selected>16x（16 tick/bit）</option>
+        <option value="8">8x（8 tick/bit）</option>
+      </select>
+    </label>
+    <label class="control">每 bit 采样数
+      <select id="sm">
+        <option value="3" selected>3 samples（多数表决）</option>
+        <option value="1">1 sample（单点）</option>
+      </select>
+    </label>
+    <label class="control">SAMPLEPOINT（最后一个取样位置）
+      <input id="sp" type="range" min="2" max="14" step="1" value="9">
+    </label>
+    <label class="control" style="flex-direction:row;align-items:center;gap:6px">
+      <input id="glitch" type="checkbox" checked> 注入 1-tick 毛刺
+    </label>
+  </div>
+  <div class="readout" id="readout"></div>
+  <svg id="wave" viewBox="0 0 1000 300" role="img" aria-label="ASCLIN 采样波形"></svg>
+  <div class="cap">蓝色虚线 = 实际取样 tick；实心点 = 该 tick 采到的电平。三取样时取 <code>SP−2 / SP−1 / SP</code>；默认配置（16x/3/SP=9 或 8x/3/SP=5）下，D1 的毛刺只命中中间那一个；拖动 SAMPLEPOINT 后可能命中第一个或最后一个。</div>
+  <div class="result" id="result"></div>
+  <div class="note">把“每 bit 采样数”切到 1，再把 SAMPLEPOINT 拖到 8（16x）或 4（8x），毛刺会直接改变 D1 的判决——这就是为什么单点采样对边沿抖动/毛刺更敏感。</div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>三种典型配置</h2>
+  <div class="grid3">
+    <div>
+      <h3>16x · 3 samples · 7/8/9</h3>
+      <svg id="mini16" viewBox="0 0 320 110"></svg>
+      <p class="cap">SAMPLEPOINT = 9；中心 = 8。手册称“relevant sample position 8”。</p>
+    </div>
+    <div>
+      <h3>8x · 3 samples · 3/4/5</h3>
+      <svg id="mini8" viewBox="0 0 320 110"></svg>
+      <p class="cap">SAMPLEPOINT = 5；中心 = 4。低过采样时 tick 更粗，抗噪余量更小。</p>
+    </div>
+    <div>
+      <h3>16x · 1 sample · 12</h3>
+      <svg id="mini16s" viewBox="0 0 320 110"></svg>
+      <p class="cap">SAMPLEPOINT = 12；单点采样，采样点更靠后，适合边沿很干净但需要避开慢上升沿的场合。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>采样点为什么可以右移：开漏 LIN 的边沿不对称</h2>
+  <p>默认采样点应在 bit 中间——当波特率/振荡器不够准、或双方时钟有偏差时，中间点余量最大。但 LIN 常用开漏半双工：上升沿靠上拉电阻，慢；下降沿由驱动器拉低，快。结果是“0”变长、“1”变短。手册明确说可以把采样点移到 bit 的后半段，对准较短的“1”的中心。</p>
+  <svg viewBox="0 0 900 250" role="img" aria-label="开漏 LIN 边沿不对称与采样点">
+    <rect x="0" y="0" width="900" height="250" fill="#fbfdff" rx="10"/>
+    <text x="20" y="24" font-size="13" fill="#334155">a) 发送端理想波形：1 → 0 → 1 → 0</text>
+    <path d="M 40 70 L 200 70 L 200 120 L 400 120 L 400 70 L 600 70 L 600 120 L 800 120"
+          fill="none" stroke="#0f172a" stroke-width="3"/>
+    <text x="20" y="152" font-size="13" fill="#334155">b) 开漏总线：上升慢、下降快</text>
+    <path d="M 40 170 L 200 170 L 200 210 L 400 210 Q 420 210 440 170 L 600 170 L 600 210 L 800 210 Q 820 210 840 170"
+          fill="none" stroke="#c2410c" stroke-width="3"/>
+    <rect x="440" y="170" width="160" height="40" fill="#f97316" opacity="0.12"/>
+    <text x="442" y="164" font-size="10" fill="#c2410c">实际 1 的高电平（变短）</text>
+    <text x="404" y="164" font-size="10" fill="#64748b">慢升</text>
+    <text x="204" y="164" font-size="10" fill="#64748b">快降</text>
+    <line x1="500" y1="46" x2="500" y2="225" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="494" y="42" font-size="11" fill="#1d4ed8" text-anchor="end">名义中点 8</text>
+    <line x1="520" y1="46" x2="520" y2="225" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="526" y="58" font-size="11" fill="#0f766e">右移后中心 ~10</text>
+    <text x="20" y="240" font-size="11" fill="#64748b">0 被拉长、1 被压短；采样点跟着实际高电平的中心右移，受 SAMPLEPOINT &lt; OVERSAMPLING 约束。</text>
+  </svg>
+  <table>
+    <thead><tr><th>位置</th><th>名义 bit（1）</th><th>实际总线（1）</th></tr></thead>
+    <tbody>
+      <tr><td>起点（0→1）</td><td>t = 0</td><td>t = t_r（慢升，晚到）</td></tr>
+      <tr><td>终点（1→0）</td><td>t = T</td><td>t = T（快降，准点）</td></tr>
+      <tr><td>高电平宽度</td><td>T</td><td>T − t_r（变短）</td></tr>
+      <tr><td>高电平中心</td><td>T/2</td><td>T/2 + t_r/2（右移）</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">0 bit 相反：低电平宽度 T + t_r，中心同样右移 t_r/2。右移的硬上限是 <code>SAMPLEPOINT &lt; OVERSAMPLING</code>（BITCON, p.36-65），不是 Figure 437 的原文；工程上再留出对下一个下降沿的余量。依据：Ch36.3.3.2（p.36-27）与 Figure 437。</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>寄存器怎么落</h2>
+  <table>
+    <thead><tr><th>字段</th><th>位置</th><th>作用</th><th>编码 / 注意</th></tr></thead>
+    <tbody>
+      <tr><td><code>BITCON.PRESCALER</code></td><td>[11:0]</td><td>分数分频的预分频，同时产生数字滤波的 microtick</td><td>0–4095，对应 1–4096 分频</td></tr>
+      <tr><td><code>BITCON.OVERSAMPLING</code></td><td>[19:16]</td><td>每 bit 的 tick 数</td><td>字段 = tick 数 − 1；4–16 tick 合法（3–15），0–2 非法</td></tr>
+      <tr><td><code>BITCON.SAMPLEPOINT</code></td><td>[27:24]</td><td>采样位置；<b>填三取样中的最后一个</b></td><td>取样 7/8/9 → 写 9；必须小于 <code>OVERSAMPLING</code> 字段值</td></tr>
+      <tr><td><code>BITCON.SM</code></td><td>[31]</td><td>每 bit 采样数</td><td><code>0B</code> = 1 sample；<code>1B</code> = 3 samples（多数表决）</td></tr>
+      <tr><td><code>IOCR.DEPTH</code></td><td>—</td><td>输入数字毛刺滤波器（增减计数器），不是三取二</td><td>off 或 1–63 microtick；会引入信号延迟</td></tr>
+      <tr><td><code>FRAMECON.MODE</code></td><td>[17:16]</td><td>工作模式</td><td><code>11B</code> = LIN</td></tr>
+      <tr><td><code>FRAMECON.STOP</code></td><td>[11:9]</td><td>停止位长度</td><td>LIN 标准值 1</td></tr>
+    </tbody>
+  </table>
+  <pre>/* 16x，3 samples，samples 7/8/9（SAMPLEPOINT=9），LIN 模式 */
+BITCON.SM          = 1;   /* 3 samples */
+BITCON.OVERSAMPLING= 0xF; /* 16 ticks */
+BITCON.SAMPLEPOINT = 9;   /* 最后一个取样 = 9；中心 8 */
+
+/* 模式切换必须先经 INIT（FRAMECON.MODE，p.36-67） */
+FRAMECON.MODE      = 0;   /* INIT */
+FRAMECON.PEN       = 0;   /* LIN 不用 parity */
+FRAMECON.STOP      = 1;   /* 1 stop bit */
+/* ... 其余配置 ... */
+FRAMECON.MODE      = 3;   /* 11B = LIN */</pre>
+  <p class="muted">三取样时实际取样 tick = SAMPLEPOINT−2、SAMPLEPOINT−1、SAMPLEPOINT；不要把“中心位置”直接写进寄存器。</p>
+</section>
+
+<section>
+  <h2><span class="num">6</span>和旧 SCR-UART 的区别</h2>
+  <table>
+    <thead><tr><th>项目</th><th>ASCLIN（UART / LIN）</th><th>旧 SCR-UART（第 49 章）</th></tr></thead>
+    <tbody>
+      <tr><td>过采样</td><td>4–16x 可配</td><td>异步模式 1/2/3 固定 16x；模式 0 为 fPCLK/2</td></tr>
+      <tr><td>每 bit 取样</td><td>1 或 3（多数表决）</td><td>手册只对“起始位”写了 2/3 判决</td></tr>
+      <tr><td>采样点</td><td><code>SAMPLEPOINT</code> 可配</td><td>未见可配置采样点描述</td></tr>
+      <tr><td>LIN</td><td>硬件 break / sync / checksum / 超时</td><td>49.14.6 有 LIN 支持描述</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">如果你记忆里的“三次”来自旧 UART，那多半是起始位的 2/3 判决；ASCLIN 把它扩展成每个 bit 可选的 1/3 取样。</p>
+</section>
+
+<section>
+  <h2><span class="num">7</span>验证要点</h2>
+  <p><span class="tag ok">配置</span>先确认 <code>BITCON.OVERSAMPLING=0xF</code>、<code>SAMPLEPOINT=9</code>、<code>SM=1</code>；读回寄存器，别只信初始化代码。</p>
+  <p><span class="tag bad">对照</span>在采样 tick 附近注入 1-tick 毛刺：三取样应纠正；切单点且毛刺落在 <code>SAMPLEPOINT</code> 时应出错——这是验证采样逻辑的最小对照实验。</p>
+  <p><span class="tag ok">LIN</span>开漏 + 长线 + 弱上拉会拉长“0”、压短“1”；把中心从 8 移到 10/11（<code>SAMPLEPOINT</code> 9→11/12）比较误码率；边界受 <code>SAMPLEPOINT &lt; OVERSAMPLING</code> 约束，工程上再留出对下一个下降沿的余量。</p>
+  <p><span class="tag ok">边界</span><code>SAMPLEPOINT</code> 必须小于 <code>OVERSAMPLING</code> 字段值；三取样还要保证 <code>SP−2 ≥ 0</code>（由 7/8/9→9 示例推导，手册未明文写下界）。</p>
+</section>
+</main>
+
+<footer>
+  <p>依据：TC3xx UM part2 Ch36.3.3.1（p.36-24）、Ch36.3.3.2（p.36-25）、Figure 436（p.36-26）、Figure 437（p.36-27）、BITCON（p.36-65）、FRAMECON（p.36-66/67）、Ch36.3.7（p.36-29）、Ch36.3.12（p.36-48）；旧 UART 见 Ch49.14.2.2（p.49-261）。</p>
+  <p>本页为交互式自包含 HTML，无外部依赖；波形为示意，不按具体波特率换算时间轴。</p>
+</footer>
+
+<script>
+const BITS = [0,1,0,1,0,0,1,0,1,1]; // start, D0..D7 of 0xA5 LSB-first, stop
+const NAMES = ['Start','D0','D1','D2','D3','D4','D5','D6','D7','Stop'];
+const state = { ovs:16, sm:3, sp:9, glitch:true };
+
+const $ = id => document.getElementById(id);
+const wave = $('wave'), result = $('result'), readout = $('readout');
+const ovsSel = $('ovs'), smSel = $('sm'), spRange = $('sp'), glitchChk = $('glitch');
+
+function sampleTicks(){
+  return state.sm === 3 ? [state.sp-2, state.sp-1, state.sp] : [state.sp];
+}
+function glitchTick(){
+  return state.ovs === 16 ? 8 : 4;
+}
+function sampledValue(bitIndex, tick){
+  if (state.glitch && bitIndex === 2 && tick === glitchTick()) return 1;
+  return BITS[bitIndex];
+}
+function decode(){
+  const sps = sampleTicks();
+  const out = [];
+  for (let i = 1; i <= 8; i++) {
+    if (state.sm === 3) {
+      let ones = 0;
+      for (const p of sps) ones += sampledValue(i, p);
+      out.push(ones >= 2 ? 1 : 0);
+    } else {
+      out.push(sampledValue(i, sps[0]));
+    }
+  }
+  return out;
+}
+function renderWave(){
+  const W=1000, H=300, L=60, R=40, T=70, B=55;
+  const bitW = (W-L-R)/BITS.length;
+  const tickW = bitW/state.ovs;
+  const hi = 95, lo = 205;
+  let s = '';
+
+  for (let i=0;i<BITS.length;i++){
+    const x0 = L+i*bitW;
+    for (let k=0;k<=state.ovs;k++){
+      const x = x0+k*tickW;
+      const strong = (k===0);
+      s += `<line x1="${x}" y1="${T+16}" x2="${x}" y2="${lo+26}" stroke="${strong?'#b9c6d6':'#e8eef5'}" stroke-width="${strong?1.4:1}"/>`;
+    }
+    s += `<text x="${x0+bitW/2}" y="${T+2}" text-anchor="middle" font-size="11" fill="#64748b">${NAMES[i]}</text>`;
+  }
+
+  for (let i=0;i<BITS.length;i++){
+    const x0=L+i*bitW, x1=x0+bitW, y=BITS[i]?hi:lo;
+    s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>`;
+    if (i>0 && BITS[i]!==BITS[i-1]) {
+      s += `<line x1="${x0}" y1="${hi}" x2="${x0}" y2="${lo}" stroke="#0f172a" stroke-width="3"/>`;
+    }
+  }
+
+  if (state.glitch){
+    const i=2, x0=L+i*bitW, gt=glitchTick();
+    const xg=x0+gt*tickW, xg2=xg+tickW;
+    s += `<path d="M ${xg} ${lo} L ${xg} ${hi} L ${xg2} ${hi} L ${xg2} ${lo}" fill="none" stroke="#c2410c" stroke-width="3"/>`;
+    s += `<text x="${xg2+6}" y="${hi-6}" font-size="11" fill="#c2410c">毛刺</text>`;
+  }
+
+  const sps = sampleTicks();
+  for (let i=0;i<BITS.length;i++){
+    const x0=L+i*bitW;
+    for (const p of sps){
+      if (p<0 || p>=state.ovs) continue;
+      const x = x0+(p+0.5)*tickW;
+      const val = sampledValue(i,p);
+      const y = val?hi:lo;
+      s += `<line x1="${x}" y1="${T+24}" x2="${x}" y2="${lo+24}" stroke="#2563eb" stroke-width="1" stroke-dasharray="3 3" opacity="0.35"/>`;
+      s += `<circle cx="${x}" cy="${y}" r="2.2" fill="${val?'#c2410c':'#2563eb'}" stroke="#fff" stroke-width="1"/>`;
+    }
+  }
+
+  wave.innerHTML = s;
+}
+function renderReadout(){
+  const sps = sampleTicks();
+  const ovsField = state.ovs - 1;
+  readout.innerHTML = `
+    <span class="pill">OVERSAMPLING = 0x${ovsField.toString(16).toUpperCase()}（${state.ovs} ticks）</span>
+    <span class="pill">SM = ${state.sm===3?'1（3 samples）':'0（1 sample）'}</span>
+    <span class="pill">SAMPLEPOINT = ${state.sp}</span>
+    <span class="pill">取样 tick = ${sps.join(' / ')}</span>`;
+}
+function renderResult(){
+  const dec = decode();
+  const val = dec.reduce((acc,b,i)=>acc|(b<<i),0);
+  const ok = val === 0xA5;
+  result.className = 'result' + (ok?'':' bad');
+  result.innerHTML = `解码字节 <b>0x${val.toString(16).toUpperCase().padStart(2,'0')}</b> ${ok?'✓ 与发送值 0xA5 一致':'✗ 与发送值 0xA5 不一致'}`
+    + `<div class="muted" style="margin-top:4px">D1（bit 2）的判决：${state.sm===3?'三取样 '+sampleTicks().map(p=>sampledValue(2,p)).join('/')+' → 多数 = '+decode()[1]:'单点 tick '+sampleTicks()[0]+' → '+decode()[1]}</div>`;
+}
+function render(){
+  if (state.sm===3) { spRange.min = 2; } else { spRange.min = 1; }
+  spRange.max = state.ovs - 2;
+  if (state.sp > state.ovs - 2) state.sp = state.ovs - 2;
+  if (state.sp < +spRange.min) state.sp = +spRange.min;
+  spRange.value = state.sp;
+  renderWave(); renderReadout(); renderResult();
+}
+
+function drawMini(id, ovs, sp, sm){
+  const svg = $(id);
+  const W=320, H=110, L=16, R=16, T=26, B=22;
+  const tickW=(W-L-R)/ovs;
+  let s = `<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="#f8fafc" stroke="#dbe4ee" rx="6"/>`;
+  for (let k=0;k<=ovs;k++){
+    const x=L+k*tickW;
+    s += `<line x1="${x}" y1="${T}" x2="${x}" y2="${H-B}" stroke="${k===0?'#94a3b8':'#e2e8f0'}" stroke-width="${k===0?1.2:1}"/>`;
+  }
+  const sps = sm===3 ? [sp-2,sp-1,sp] : [sp];
+  const mid=(T+H-B)/2;
+  for (const p of sps){
+    if (p<0 || p>=ovs) continue;
+    const x=L+(p+0.5)*tickW;
+    s += `<line x1="${x}" y1="${T+6}" x2="${x}" y2="${H-B-6}" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3 2"/>`;
+    s += `<circle cx="${x}" cy="${mid}" r="4" fill="#2563eb" stroke="#fff" stroke-width="1.2"/>`;
+    s += `<text x="${x}" y="${H-7}" text-anchor="middle" font-size="9" fill="#2563eb">${p}</text>`;
+  }
+  s += `<text x="${L+4}" y="${T-7}" font-size="10" fill="#64748b">${ovs}x · ${sm===3?'3 samples':'1 sample'}</text>`;
+  svg.innerHTML = s;
+}
+
+ovsSel.addEventListener('change', e => {
+  state.ovs = +e.target.value;
+  state.sp = state.ovs === 16 ? (state.sm === 3 ? 9 : 12) : (state.sm === 3 ? 5 : 4);
+  render();
+});
+smSel.addEventListener('change', e => {
+  state.sm = +e.target.value;
+  render();
+});
+spRange.addEventListener('input', e => { state.sp = +e.target.value; render(); });
+glitchChk.addEventListener('change', e => { state.glitch = e.target.checked; render(); });
+
+drawMini('mini16',16,9,3);
+drawMini('mini8',8,5,3);
+drawMini('mini16s',16,12,1);
+render();
+</script>
+</body>
+</html>
