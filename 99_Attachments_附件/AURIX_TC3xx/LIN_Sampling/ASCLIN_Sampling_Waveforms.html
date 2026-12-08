@@ -369,6 +369,207 @@ FRAMECON.MODE      = 3;   /* 11B = LIN */</pre>
   </ul>
   <div class="note">以上为典型应用电路（🟡 工程实践）；上拉值、二极管、总线电容和 ESD 选型以 LIN 规范与所选收发器数据手册为准，不是 TC3xx UM 的原文。</div>
 </section>
+
+<section>
+  <h2><span class="num">10</span>实际波形：为什么不是方波</h2>
+  <p>理想方波只存在于教科书画法。真实节点上是“驱动器 + 封装/走线电感 + 负载电容 + 接收端”的 RLC 网络：边沿有上升/下降时间，快了会过冲/振铃，长了会反射，旁边有串扰，地回路还有地弹。下图均为<b>示意波形</b>，不是实测；目的是把“现象 → 原因 → 对策”对上。</p>
+
+  <h3>10.1 推挽边沿：过冲、振铃、下冲</h3>
+  <svg viewBox="0 0 900 220" role="img" aria-label="推挽驱动与寄生参数电路">
+    <rect x="0" y="0" width="900" height="220" fill="#fbfdff" rx="10"/>
+    <line x1="60" y1="30" x2="520" y2="30" stroke="#0f172a" stroke-width="2"/>
+    <line x1="155" y1="30" x2="155" y2="60" stroke="#0f172a" stroke-width="2"/>
+    <text x="60" y="22" font-size="10" fill="#0f172a">VDD</text>
+    <rect x="80" y="60" width="150" height="100" rx="8" fill="#eef6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+    <text x="155" y="86" font-size="12" text-anchor="middle" fill="#1e3a8a" font-weight="600">推挽驱动器</text>
+    <text x="155" y="106" font-size="10" text-anchor="middle" fill="#475569">PMOS 上管 / NMOS 下管</text>
+    <text x="155" y="126" font-size="10" text-anchor="middle" fill="#475569">R_out（输出阻抗）</text>
+    <text x="155" y="146" font-size="10" text-anchor="middle" fill="#475569">封装/引脚</text>
+    <line x1="155" y1="160" x2="155" y2="190" stroke="#64748b" stroke-width="2"/>
+    <line x1="230" y1="110" x2="250" y2="110" stroke="#0f172a" stroke-width="2"/>
+    <rect x="250" y="98" width="34" height="24" rx="3" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+    <text x="267" y="114" font-size="9" text-anchor="middle" fill="#c2410c">R_out</text>
+    <line x1="284" y1="110" x2="330" y2="110" stroke="#0f172a" stroke-width="2"/>
+    <rect x="330" y="98" width="46" height="24" rx="3" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+    <text x="353" y="114" font-size="9" text-anchor="middle" fill="#c2410c">R_s</text>
+    <line x1="376" y1="110" x2="410" y2="110" stroke="#0f172a" stroke-width="2"/>
+    <path d="M 410 110 Q 415 100 420 110 Q 425 120 430 110 Q 435 100 440 110 Q 445 120 450 110"
+          fill="none" stroke="#6a1b9a" stroke-width="1.8"/>
+    <text x="430" y="92" font-size="9" text-anchor="middle" fill="#6a1b9a">L_trace</text>
+    <line x1="450" y1="110" x2="520" y2="110" stroke="#0f172a" stroke-width="2"/>
+    <circle cx="520" cy="110" r="3.5" fill="#0f172a"/>
+    <line x1="520" y1="110" x2="520" y2="160" stroke="#0f172a" stroke-width="2"/>
+    <line x1="506" y1="160" x2="534" y2="160" stroke="#0f172a" stroke-width="2"/>
+    <line x1="510" y1="168" x2="530" y2="168" stroke="#0f172a" stroke-width="2"/>
+    <line x1="520" y1="168" x2="520" y2="190" stroke="#64748b" stroke-width="2"/>
+    <text x="538" y="166" font-size="9" fill="#334155">C_load</text>
+    <line x1="520" y1="110" x2="560" y2="110" stroke="#0f172a" stroke-width="2"/>
+    <rect x="560" y="80" width="120" height="60" rx="8" fill="#f0fdf4" stroke="#0f766e" stroke-width="1.3"/>
+    <text x="620" y="114" font-size="11" text-anchor="middle" fill="#0f766e">接收器</text>
+    <line x1="680" y1="110" x2="720" y2="110" stroke="#0f172a" stroke-width="2"/>
+    <text x="726" y="100" font-size="9" fill="#334155">探头</text>
+    <path d="M 720 110 L 720 130 L 726 136 L 714 142 L 726 148 L 714 154 L 720 160 L 720 190"
+          fill="none" stroke="#6a1b9a" stroke-width="1.8"/>
+    <text x="734" y="150" font-size="9" fill="#6a1b9a">L_g（探头地线）</text>
+    <line x1="120" y1="190" x2="800" y2="190" stroke="#64748b" stroke-width="2"/>
+    <text x="806" y="194" font-size="9" fill="#64748b">GND</text>
+    <text x="60" y="208" font-size="10" fill="#64748b">上管开：VDD → R_out → R_s → L_trace → C_load；下管开：C_load → L_trace → R_s → R_out → GND（R_s 取 22–33 Ω）。</text>
+  </svg>
+  <svg viewBox="0 0 900 280" role="img" aria-label="推挽边沿的过冲振铃与串阻对比">
+    <rect x="0" y="0" width="900" height="280" fill="#fbfdff" rx="10"/>
+    <line x1="60" y1="200" x2="840" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="60" y1="80" x2="840" y2="80" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="18" y="204" font-size="10" fill="#64748b">0 V</text>
+    <text x="18" y="84" font-size="10" fill="#64748b">VDD</text>
+    <path d="M 60 200 L 160 200 L 160 80 L 360 80 L 360 200 L 560 200 L 560 80 L 760 80"
+          fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <path d="M 60 200 L 160 200 C 170 200 175 76 186 68 C 196 60 204 86 214 80 C 224 74 232 82 242 80 L 360 80
+             C 370 80 376 204 386 212 C 396 220 404 194 414 200 C 424 206 432 198 442 200 L 560 200
+             C 570 200 575 76 586 68 C 596 60 604 86 614 80 C 624 74 632 82 642 80 L 760 80"
+          fill="none" stroke="#dc2626" stroke-width="2.2"/>
+    <path d="M 60 200 L 160 200 C 180 200 182 80 202 80 C 222 80 224 200 244 200 L 360 200
+             C 380 200 382 80 402 80 C 422 80 424 200 444 200 L 560 200
+             C 580 200 582 80 602 80 C 622 80 624 200 644 200 L 760 200"
+          fill="none" stroke="#0f766e" stroke-width="2.2"/>
+    <text x="188" y="54" font-size="10" fill="#dc2626">过冲</text>
+    <text x="250" y="70" font-size="10" fill="#dc2626">振铃</text>
+    <text x="388" y="232" font-size="10" fill="#dc2626">下冲</text>
+    <text x="60" y="30" font-size="11" fill="#94a3b8">虚线：理想方波</text>
+    <text x="60" y="46" font-size="11" fill="#dc2626">红：无串阻，边沿快 → 过冲/振铃/下冲</text>
+    <text x="500" y="30" font-size="11" fill="#0f766e">绿：串 22–33 Ω，边沿变缓、振铃收敛</text>
+    <text x="60" y="264" font-size="10" fill="#64748b">原因：封装/走线电感 L 与负载电容 C 形成 RLC；边沿太快时 di/dt、dv/dt 大，阻抗不匹配就振铃。</text>
+  </svg>
+
+  <h3>10.2 长线反射：为什么接收端看到“台阶”</h3>
+  <svg viewBox="0 0 900 210" role="img" aria-label="长线反射电路模型">
+    <rect x="0" y="0" width="900" height="210" fill="#fbfdff" rx="10"/>
+    <line x1="600" y1="30" x2="760" y2="30" stroke="#0f172a" stroke-width="2"/>
+    <text x="766" y="34" font-size="9" fill="#0f172a">VDD</text>
+    <rect x="60" y="60" width="120" height="80" rx="8" fill="#eef6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+    <text x="120" y="96" font-size="11" text-anchor="middle" fill="#1e3a8a">驱动器</text>
+    <text x="120" y="114" font-size="9" text-anchor="middle" fill="#475569">R_out</text>
+    <line x1="120" y1="140" x2="120" y2="170" stroke="#64748b" stroke-width="2"/>
+    <line x1="180" y1="100" x2="210" y2="100" stroke="#0f172a" stroke-width="2"/>
+    <rect x="210" y="88" width="42" height="24" rx="3" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+    <text x="231" y="104" font-size="9" text-anchor="middle" fill="#c2410c">R_s</text>
+    <line x1="252" y1="100" x2="300" y2="100" stroke="#0f172a" stroke-width="2"/>
+    <line x1="300" y1="100" x2="600" y2="100" stroke="#0f172a" stroke-width="2"/>
+    <rect x="300" y="88" width="300" height="24" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="450" y="80" font-size="10" text-anchor="middle" fill="#64748b">传输线 Z0，单程 t_flight</text>
+    <circle cx="600" cy="100" r="3.5" fill="#0f172a"/>
+    <line x1="600" y1="100" x2="600" y2="120" stroke="#0f172a" stroke-width="2"/>
+    <rect x="588" y="120" width="24" height="28" rx="3" fill="#f5f3ff" stroke="#6a1b9a" stroke-width="1.2"/>
+    <text x="618" y="138" font-size="9" fill="#6a1b9a">R_L</text>
+    <line x1="600" y1="148" x2="600" y2="170" stroke="#64748b" stroke-width="2"/>
+    <line x1="600" y1="100" x2="650" y2="100" stroke="#0f172a" stroke-width="2"/>
+    <line x1="650" y1="100" x2="650" y2="140" stroke="#0f172a" stroke-width="2"/>
+    <line x1="636" y1="140" x2="664" y2="140" stroke="#0f172a" stroke-width="2"/>
+    <line x1="640" y1="148" x2="660" y2="148" stroke="#0f172a" stroke-width="2"/>
+    <line x1="650" y1="148" x2="650" y2="170" stroke="#64748b" stroke-width="2"/>
+    <text x="668" y="146" font-size="9" fill="#334155">C_L</text>
+    <line x1="600" y1="100" x2="680" y2="100" stroke="#0f172a" stroke-width="2"/>
+    <rect x="680" y="70" width="120" height="60" rx="8" fill="#f0fdf4" stroke="#0f766e" stroke-width="1.3"/>
+    <text x="740" y="104" font-size="11" text-anchor="middle" fill="#0f766e">接收器</text>
+    <line x1="600" y1="100" x2="600" y2="60" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="588" y="42" width="24" height="22" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="618" y="56" font-size="9" fill="#64748b">R_T（可选端接）</text>
+    <line x1="600" y1="42" x2="600" y2="30" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="60" y1="170" x2="820" y2="170" stroke="#64748b" stroke-width="2"/>
+    <text x="60" y="196" font-size="10" fill="#64748b">t_r &lt; 2×t_flight 时，走线按传输线处理；源端 R_s 或终端 R_T 吸收反射，线长/负载决定台阶间隔。</text>
+  </svg>
+  <svg viewBox="0 0 900 300" role="img" aria-label="长线反射波形">
+    <rect x="0" y="0" width="900" height="300" fill="#fbfdff" rx="10"/>
+    <rect x="60" y="26" width="100" height="46" rx="6" fill="#eef6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="110" y="54" font-size="11" text-anchor="middle" fill="#1e3a8a">驱动器</text>
+    <line x1="160" y1="49" x2="700" y2="49" stroke="#0f172a" stroke-width="2"/>
+    <text x="430" y="40" font-size="10" text-anchor="middle" fill="#64748b">走线 Z0，单程 t_flight</text>
+    <rect x="700" y="26" width="120" height="46" rx="6" fill="#f0fdf4" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="760" y="54" font-size="11" text-anchor="middle" fill="#0f766e">接收器</text>
+    <line x1="60" y1="200" x2="840" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="60" y1="90" x2="840" y2="90" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <path d="M 60 200 L 140 200 L 140 90 L 380 90 L 380 200 L 620 200 L 620 90 L 800 90"
+          fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    <path d="M 60 200 L 200 200 L 200 150 L 260 150 L 260 118 L 320 118 L 320 98 L 380 98 L 380 90
+             L 620 90 L 620 200 L 800 200"
+          fill="none" stroke="#c2410c" stroke-width="2"/>
+    <line x1="200" y1="215" x2="380" y2="215" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="290" y="232" font-size="10" text-anchor="middle" fill="#0f766e">反射叠加，逐级逼近</text>
+    <text x="60" y="272" font-size="10" fill="#64748b">蓝：源端理想阶跃；橙：远端先看到 2×t_flight 延迟，再被多次反射“台阶化”。</text>
+    <text x="60" y="290" font-size="10" fill="#64748b">条件：t_r &lt; 2×t_flight（边沿比往返还快）时按传输线处理；源端串阻/终端匹配可收敛。</text>
+  </svg>
+
+  <h3>10.3 串扰与地弹：静止线也会动</h3>
+  <svg viewBox="0 0 900 240" role="img" aria-label="串扰与地弹电路模型">
+    <rect x="0" y="0" width="900" height="240" fill="#fbfdff" rx="10"/>
+    <text x="30" y="24" font-size="11" fill="#334155">a) 平行走线：互容 C_m + 互感 L_m</text>
+    <rect x="30" y="40" width="80" height="46" rx="6" fill="#eef6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="70" y="68" font-size="9" text-anchor="middle" fill="#1e3a8a">驱动器</text>
+    <line x1="110" y1="63" x2="380" y2="63" stroke="#dc2626" stroke-width="2"/>
+    <rect x="380" y="40" width="80" height="46" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+    <text x="420" y="68" font-size="9" text-anchor="middle" fill="#991b1b">接收器</text>
+    <rect x="30" y="100" width="80" height="46" rx="6" fill="#eef6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="70" y="128" font-size="9" text-anchor="middle" fill="#1e3a8a">驱动器</text>
+    <line x1="110" y1="123" x2="380" y2="123" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="380" y="100" width="80" height="46" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2"/>
+    <text x="420" y="128" font-size="9" text-anchor="middle" fill="#1e3a8a">接收器</text>
+    <line x1="250" y1="63" x2="250" y2="82" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="238" y1="82" x2="262" y2="82" stroke="#0f172a" stroke-width="2"/>
+    <line x1="242" y1="90" x2="258" y2="90" stroke="#0f172a" stroke-width="2"/>
+    <line x1="250" y1="90" x2="250" y2="123" stroke="#0f172a" stroke-width="1.8"/>
+    <text x="268" y="88" font-size="9" fill="#6a1b9a">C_m</text>
+    <text x="268" y="112" font-size="9" fill="#6a1b9a">L_m</text>
+    <line x1="30" y1="190" x2="480" y2="190" stroke="#64748b" stroke-width="2"/>
+    <text x="30" y="214" font-size="9" fill="#64748b">攻击线边沿的 dv/dt、di/dt 通过 C_m/L_m 耦合到受害线。</text>
+
+    <text x="520" y="24" font-size="11" fill="#334155">b) 地弹：IC 地引线电感</text>
+    <rect x="540" y="45" width="150" height="80" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>
+    <text x="615" y="75" font-size="10" text-anchor="middle" fill="#334155">IC（多个输出同时开关）</text>
+    <text x="615" y="94" font-size="9" text-anchor="middle" fill="#64748b">di/dt 大</text>
+    <line x1="615" y1="125" x2="615" y2="140" stroke="#0f172a" stroke-width="2"/>
+    <path d="M 615 140 Q 605 145 615 150 Q 625 155 615 160 Q 605 165 615 170 Q 625 175 615 180"
+          fill="none" stroke="#6a1b9a" stroke-width="1.8"/>
+    <text x="632" y="162" font-size="9" fill="#6a1b9a">L_g（地引线/过孔）</text>
+    <line x1="615" y1="180" x2="615" y2="190" stroke="#64748b" stroke-width="2"/>
+    <line x1="540" y1="190" x2="780" y2="190" stroke="#64748b" stroke-width="2"/>
+    <text x="540" y="214" font-size="9" fill="#64748b">ΔV = L_g · di/dt，把 IC 内部“地”抬高，低电平跟着抖。</text>
+  </svg>
+  <svg viewBox="0 0 900 280" role="img" aria-label="串扰与地弹">
+    <rect x="0" y="0" width="900" height="280" fill="#fbfdff" rx="10"/>
+    <text x="40" y="26" font-size="12" fill="#334155">a) 串扰：攻击线边沿在受害线上感应尖峰</text>
+    <path d="M 50 70 L 130 70 L 130 110 L 230 110 L 230 70 L 330 70 L 330 110 L 430 110"
+          fill="none" stroke="#dc2626" stroke-width="2"/>
+    <text x="50" y="58" font-size="10" fill="#dc2626">攻击线</text>
+    <path d="M 50 180 L 120 180 L 126 168 L 136 180 L 220 180 L 226 192 L 236 180 L 320 180
+             L 326 168 L 336 180 L 420 180"
+          fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="50" y="168" font-size="10" fill="#1d4ed8">受害线</text>
+    <text x="126" y="158" font-size="9" fill="#64748b">正尖峰</text>
+    <text x="226" y="208" font-size="9" fill="#64748b">负尖峰</text>
+    <text x="40" y="240" font-size="10" fill="#64748b">原因：平行走线的互容 C_m 与互感 L_m；攻击线 dv/dt、di/dt 越大，尖峰越大。</text>
+
+    <text x="520" y="26" font-size="12" fill="#334155">b) 地弹：低电平被地电感抬高</text>
+    <line x1="520" y1="210" x2="850" y2="210" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="520" y="228" font-size="9" fill="#64748b">理想地 0 V</text>
+    <path d="M 520 210 L 570 210 Q 585 184 600 210 L 640 210 Q 655 196 670 210 L 710 210"
+          fill="none" stroke="#c2410c" stroke-width="2"/>
+    <text x="575" y="178" font-size="9" fill="#c2410c">地弹</text>
+    <text x="520" y="250" font-size="10" fill="#64748b">原因：多个输出同时开关，di/dt 通过地引线/过孔电感，ΔV = L·di/dt。</text>
+    <text x="520" y="266" font-size="10" fill="#64748b">探头地线太长时，你看到的“地弹”可能一半是探头自己的地电感。</text>
+  </svg>
+
+  <table>
+    <thead><tr><th>现象</th><th>波形特征</th><th>物理原因</th><th>常见对策</th></tr></thead>
+    <tbody>
+      <tr><td>过冲/振铃</td><td>边沿后阻尼振荡</td><td>封装/走线电感 + 负载电容；阻抗不匹配</td><td>串阻、降低驱动强度、端接、缩短走线</td></tr>
+      <tr><td>边沿变慢</td><td>上升/下降圆滑</td><td>驱动弱、负载电容大；LIN 上拉弱</td><td>增大驱动、减小负载、缩短走线、合适上拉</td></tr>
+      <tr><td>反射</td><td>台阶/振铃，随线长变</td><td>未端接，t_r &lt; 2×t_flight</td><td>源端串阻、终端匹配、控制线长</td></tr>
+      <tr><td>串扰</td><td>静止线出现尖峰</td><td>平行走线互容/互感，dv/dt、di/dt 大</td><td>拉开间距、加地屏蔽、降低边沿</td></tr>
+      <tr><td>地弹</td><td>低电平抬高/抖动</td><td>di/dt 通过地引线电感</td><td>地平面、缩短地回路、分散同时开关</td></tr>
+      <tr><td>探头假象</td><td>振铃变多/变少</td><td>探头地线电感、探头电容</td><td>短地弹簧、差分探头、降低带宽</td></tr>
+    </tbody>
+  </table>
+  <div class="note">这些波形是示意，不是实测。真实幅度/频率取决于驱动器的 t_r、封装、走线长度、负载和探头；调试时先在接收端引脚量，再对照驱动器端。</div>
+</section>
 </main>
 
 <footer>
