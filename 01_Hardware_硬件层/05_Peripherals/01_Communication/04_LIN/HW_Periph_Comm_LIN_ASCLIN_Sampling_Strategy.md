@@ -119,6 +119,7 @@ fSHIFT = fOVS / (OVERSAMPLING + 1)
 
 - [HW_Periph_Comm_LIN_INDEX.md](HW_Periph_Comm_LIN_INDEX.md) —— LIN 模块索引
 - [HW_Periph_Comm_QSPI_INDEX.md](../01_SPI/HW_Periph_Comm_QSPI_INDEX.md) —— 同为串行通讯的采样/时序对照
+- [HW_Periph_Comm_Physical_Layer_IO_Circuits.md](../HW_Periph_Comm_Physical_Layer_IO_Circuits.md) —— 跨接口实际电路与实际波形总览
 - [HW_Mem_Flash_TC3xx_Wait_Cycle_Mechanism.md](../../../02_Memory/02_Flash/HW_Mem_Flash_TC3xx_Wait_Cycle_Mechanism.md) —— “物理时间 vs 时钟周期”的另一类时序问题
 
 ## 待补充问题

@@ -439,6 +439,7 @@ FRAMECON.MODE      = 3;   /* 11B = LIN */</pre>
     <text x="500" y="30" font-size="11" fill="#0f766e">绿：串 22–33 Ω，边沿变缓、振铃收敛</text>
     <text x="60" y="264" font-size="10" fill="#64748b">原因：封装/走线电感 L 与负载电容 C 形成 RLC；边沿太快时 di/dt、dv/dt 大，阻抗不匹配就振铃。</text>
   </svg>
+  <div class="note">红/绿差异是<b>示意放大</b>：实际取决于 R_out、L_trace、C_load 与边沿速度。22–33 Ω 通常能显著改善振铃，但不保证完全消失；串阻过大又会拖慢边沿、吃掉 setup/hold。以接收端实测为准。</div>
 
   <h3>10.2 长线反射：为什么接收端看到“台阶”</h3>
   <svg viewBox="0 0 900 210" role="img" aria-label="长线反射电路模型">

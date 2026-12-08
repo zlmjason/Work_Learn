@@ -17,6 +17,7 @@
 | **Core / Trap-Exception** | Trap 8 类 + TIN；现场诊断与 9 个排障剧本（已复核） | 异常模型（已复核修正） | [TriCore 篇](01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md) · [ARM 篇](01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M7_Core_Exception_Model_Types_Entry_Return.md) · [对比篇](01_Hardware_硬件层/01_Core/03_Comparison/Core_Comparison_TriCore_Trap_vs_CortexM7_Exception.md) |
 | **Power / 域图** | 供电拓扑、EVR33/EVRC、监控；电源/复位/时钟三域架构图（5 张 SVG） | 空白 | [VDDP3 笔记](01_Hardware_硬件层/03_System/02_Power/HW_Sys_Power_TC3xx_VDDP3_Supply_Network.md) · [域图笔记](01_Hardware_硬件层/03_System/HW_Sys_TC3xx_Power_Reset_Clock_Domains.md) |
 | **LIN** | ASCLIN 采样策略（4–16x、1/3 取样、SAMPLEPOINT）+ 交互 HTML；旧 UART 对照 | 空白 | [HW_Periph_Comm_LIN_INDEX.md](01_Hardware_硬件层/05_Peripherals/01_Communication/04_LIN/HW_Periph_Comm_LIN_INDEX.md) |
+| **Comm Physical Layer** | 片内 pad + 板级电路 + 实际波形（UART/LIN/I2C/SPI/CAN） | 空白 | [HW_Periph_Comm_Physical_Layer_IO_Circuits.md](01_Hardware_硬件层/05_Peripherals/01_Communication/HW_Periph_Comm_Physical_Layer_IO_Circuits.md) |
 
 ### B. 书籍系统学习
 
@@ -51,6 +52,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 | Core / Trap | A | TC3xx Trap 补诊断流程、FCD/FCU 与 9 个场景（已独立复核） | 补 NMI 告警映射和 PIE/DIE 位域 |
 | 电源/复位/时钟域图 | A | 5 张 SVG + md 入口；独立复核 18 条已修 | 补上电时序图与二次监控寄存器 |
 | LIN | A | 采样策略 + 交互波形；旧 UART 对照 | LIN 帧/调度表；ARM/NXP 对照 |
+| 通讯物理层 | A | 跨接口电路/波形总览；待独立复核 | 补实测波形与 Ethernet |
 | FreeRTOS | C | 路线 S0–S9 + SP 系列已定；port/CSA 两篇成稿 | 按 `FreeRTOS_01_学习TODO.md` 取下一支点 |
 | 具身智能 | C | INDEX 建立，硬件定稿；端侧平台官方资料已入库（约 30 MB） | Phase 0 硬件清单；先定 JetPack 6.x 还是 7.x |
 
