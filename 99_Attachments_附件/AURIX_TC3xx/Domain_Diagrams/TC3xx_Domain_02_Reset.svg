@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="720" viewBox="0 0 1060 720" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker><marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#90a4ae"/></marker></defs>
+<rect width="1060" height="720" fill="#fafafa"/>
+<text x="24" y="36" font-size="20" fill="#1a237e" text-anchor="start" font-weight="700">TC3xx 复位域（生成关系 + 触发映射）</text>
+<text x="24" y="58" font-size="12" fill="#546e7a" text-anchor="start" font-weight="normal">POR 生成 Debug 与 System；System 生成 Application；Module Reset 独立，不在包含链上</text>
+<rect x="24" y="84" width="480" height="570" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-width="1"/>
+<text x="40" y="110" font-size="13" fill="#37474f" text-anchor="start" font-weight="600">生成关系与作用范围</text>
+<rect x="150" y="130" width="220" height="90" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+<text x="260.0" y="153" font-size="14" fill="#b71c1c" text-anchor="middle" font-weight="600">POR（冷 / 热）</text>
+<text x="260.0" y="174" font-size="11" fill="#546e7a" text-anchor="middle" font-weight="normal">完整系统初始化</text>
+<text x="260.0" y="192" font-size="11" fill="#546e7a" text-anchor="middle" font-weight="normal">生成 Debug + System</text>
+<rect x="150" y="270" width="220" height="86" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+<text x="260.0" y="293" font-size="14" fill="#f57f17" text-anchor="middle" font-weight="600">System Reset</text>
+<text x="260.0" y="314" font-size="11" fill="#546e7a" text-anchor="middle" font-weight="normal">不含电源子系统、Debug、</text>
+<text x="260.0" y="332" font-size="11" fill="#546e7a" text-anchor="middle" font-weight="normal">复位配置寄存器</text>
+<rect x="390" y="270" width="100" height="86" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="440.0" y="293" font-size="12" fill="#37474f" text-anchor="middle" font-weight="600">Debug Reset</text>
+<text x="440.0" y="314" font-size="11" fill="#546e7a" text-anchor="middle" font-weight="normal">仅调试子系统</text>
+<rect x="150" y="400" width="220" height="86" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="260.0" y="423" font-size="14" fill="#1b5e20" text-anchor="middle" font-weight="600">Application Reset</text>
+<text x="260.0" y="444" font-size="11" fill="#546e7a" text-anchor="middle" font-weight="normal">全部外设 + CPU</text>
+<text x="260.0" y="462" font-size="11" fill="#546e7a" text-anchor="middle" font-weight="normal">+ SCU 部分</text>
+<rect x="150" y="530" width="220" height="80" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="1.5"/>
+<text x="260.0" y="553" font-size="14" fill="#006064" text-anchor="middle" font-weight="600">Module Reset</text>
+<text x="260.0" y="574" font-size="11" fill="#546e7a" text-anchor="middle" font-weight="normal">单模块 / 单 CPU</text>
+<text x="260.0" y="592" font-size="11" fill="#546e7a" text-anchor="middle" font-weight="normal">不影响芯片其它部分</text>
+<line x1="260" y1="220" x2="260" y2="268" stroke="#37474f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="270" y="250" font-size="10" fill="#78909c" text-anchor="start" font-weight="normal">生成</text>
+<path d="M 370 175 C 440 175, 440 250, 442 268" fill="none" stroke="#90a4ae" stroke-width="2" marker-end="url(#ar)"/>
+<text x="448" y="240" font-size="10" fill="#78909c" text-anchor="start" font-weight="normal">生成</text>
+<line x1="260" y1="356" x2="260" y2="398" stroke="#37474f" stroke-width="2" marker-end="url(#ar)"/>
+<text x="270" y="382" font-size="10" fill="#78909c" text-anchor="start" font-weight="normal">生成</text>
+<line x1="260" y1="486" x2="260" y2="528" stroke="#37474f" stroke-width="2"/>
+<text x="270" y="514" font-size="10" fill="#78909c" text-anchor="start" font-weight="normal">独立，不在包含链上</text>
+<rect x="524" y="84" width="512" height="570" rx="8" fill="#ffffff" stroke="#cfd8dc" stroke-width="1"/>
+<text x="540" y="110" font-size="13" fill="#37474f" text-anchor="start" font-weight="600">触发源 → 复位类型（Table 242 / 244 + OCDS 章）</text>
+<rect x="540" y="130" width="480" height="28" rx="2" fill="#eceff1" stroke="#b0bec5" stroke-width="1"/>
+<text x="552" y="149" font-size="11" fill="#37474f" text-anchor="start" font-weight="600">触发源</text>
+<text x="800" y="149" font-size="11" fill="#37474f" text-anchor="start" font-weight="600">复位类型 / 作用域</text>
+<rect x="540" y="158" width="480" height="32" rx="0" fill="#fafafa" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="179" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">STBYR / SWD / EVRC / EVR33</text>
+<text x="800" y="179" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">冷 POR（特定，不可配）</text>
+<rect x="540" y="190" width="480" height="32" rx="0" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="211" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">PORST 引脚</text>
+<text x="800" y="211" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">热 POR；或延长冷 POR</text>
+<rect x="540" y="222" width="480" height="32" rx="0" fill="#fafafa" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="243" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">ESR0 / ESR1</text>
+<text x="800" y="243" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">Application 或 System（可配）</text>
+<rect x="540" y="254" width="480" height="32" rx="0" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="275" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">SMU（含 WDT 超时）</text>
+<text x="800" y="275" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">Application 或 System（可配）</text>
+<rect x="540" y="286" width="480" height="32" rx="0" fill="#fafafa" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="307" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">STMx / 软件（SW）</text>
+<text x="800" y="307" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">Application 或 System（可配）</text>
+<rect x="540" y="318" width="480" height="32" rx="0" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="339" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">Cerberus CB0</text>
+<text x="800" y="339" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">System</text>
+<rect x="540" y="350" width="480" height="32" rx="0" fill="#fafafa" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="371" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">Cerberus CB1</text>
+<text x="800" y="371" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">Debug</text>
+<rect x="540" y="382" width="480" height="32" rx="0" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="403" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">Cerberus CB3</text>
+<text x="800" y="403" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">Application</text>
+<rect x="540" y="414" width="480" height="32" rx="0" fill="#fafafa" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="435" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">JTAG / OCDS</text>
+<text x="800" y="435" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">类型按 OCDS 章（❓未验证）</text>
+<rect x="540" y="446" width="480" height="32" rx="0" fill="#ffffff" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="467" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">MOD_KRSTx</text>
+<text x="800" y="467" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">Module</text>
+<rect x="540" y="478" width="480" height="32" rx="0" fill="#fafafa" stroke="#e0e0e0" stroke-width="0.8"/>
+<text x="552" y="499" font-size="11" fill="#37474f" text-anchor="start" font-weight="normal">CPUx_KRSTy</text>
+<text x="800" y="499" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">单 CPU 模块复位</text>
+<text x="540" y="530" font-size="12" fill="#37474f" text-anchor="start" font-weight="600">要点</text>
+<text x="540" y="550" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">• Debug Reset 由专用触发源请求，不能经 RSTCON 选择</text>
+<text x="540" y="571" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">• 可配置触发源写 RSTCON 对应位域；00B = 禁用</text>
+<text x="540" y="592" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">• SMU 连续两次 Application Reset → 永久复位，直到 POR/System</text>
+<text x="540" y="613" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">• Warm/Cold 区别：RAM 保留、Cache 失效、EVR/PMS 是否复位</text>
+<text x="540" y="634" font-size="11" fill="#546e7a" text-anchor="start" font-weight="normal">• OCDS disabled 时，Application Reset 也会触发 DebugReset（p.9-8）</text>
+<text x="30" y="690" font-size="11" fill="#78909c" text-anchor="start" font-weight="normal">依据：UM part1 Ch9.1.2.2/9.1.2.3/9.1.2.4（p.9-4/9-5）、Table 242（p.9-4）、Table 244（p.9-8）、Ch9.1.3.3.3（p.9-8）</text>
+</svg>

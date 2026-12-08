@@ -15,7 +15,7 @@
 | **RAM** | 复位/ECC/PROCONRAM/MTU 已整理 | 空白 | [TC3xx_Mem_RAM_INDEX.md](01_Hardware_硬件层/02_Memory/01_RAM/TC3xx_Mem_RAM_INDEX.md) |
 | **Flash** | 等待周期/读时序 + 自测 15 题；预取/写缓冲 | 空白（INDEX 待建） | [HW_Mem_Flash_TC3xx_Wait_Cycle_Mechanism.md](01_Hardware_硬件层/02_Memory/02_Flash/HW_Mem_Flash_TC3xx_Wait_Cycle_Mechanism.md) |
 | **Core / Trap-Exception** | Trap 8 类 + TIN；现场诊断与 9 个排障剧本（已复核） | 异常模型（已复核修正） | [TriCore 篇](01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md) · [ARM 篇](01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M7_Core_Exception_Model_Types_Entry_Return.md) · [对比篇](01_Hardware_硬件层/01_Core/03_Comparison/Core_Comparison_TriCore_Trap_vs_CortexM7_Exception.md) |
-| **Power / VDDP3** | 供电拓扑、EVR33/EVRC、监控；与 Flash 等待周期耦合 | 空白 | [HW_Sys_Power_TC3xx_VDDP3_Supply_Network.md](01_Hardware_硬件层/03_System/02_Power/HW_Sys_Power_TC3xx_VDDP3_Supply_Network.md) |
+| **Power / 域图** | 供电拓扑、EVR33/EVRC、监控；电源/复位/时钟三域架构图（5 张 SVG） | 空白 | [VDDP3 笔记](01_Hardware_硬件层/03_System/02_Power/HW_Sys_Power_TC3xx_VDDP3_Supply_Network.md) · [域图笔记](01_Hardware_硬件层/03_System/HW_Sys_TC3xx_Power_Reset_Clock_Domains.md) |
 
 ### B. 书籍系统学习
 
@@ -48,6 +48,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 | QSPI | A | 第 7 章触发语义/阈值选型/实现矩阵；第 8 章总线足迹与拓扑图 | ECC 错误路径（PIE/DIE vs SMU alarm）尚未落进章节 |
 | RAM | A | §4.4 PROCONRAM 全字段 + §4.4.4 MBIST 联动 + §7.4 MTU 自测 | ARM 列；MTU 错误注入的实践记录 |
 | Core / Trap | A | TC3xx Trap 补诊断流程、FCD/FCU 与 9 个场景（已独立复核） | 补 NMI 告警映射和 PIE/DIE 位域 |
+| 电源/复位/时钟域图 | A | 5 张 SVG + md 入口；独立复核 18 条已修 | 补上电时序图与二次监控寄存器 |
 | FreeRTOS | C | 路线 S0–S9 + SP 系列已定；port/CSA 两篇成稿 | 按 `FreeRTOS_01_学习TODO.md` 取下一支点 |
 | 具身智能 | C | INDEX 建立，硬件定稿；端侧平台官方资料已入库（约 30 MB） | Phase 0 硬件清单；先定 JetPack 6.x 还是 7.x |
 
