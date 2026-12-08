@@ -432,6 +432,7 @@ f = 300 MHz → T = 3.33 ns → 30 ns 需要 9 个周期
 ## 关联笔记
 
 - [AURIX_TC3xx_Mem_Flash_Prefetch_Store_Buffer_System_Requirements.md](AURIX_TC3xx_Mem_Flash_Prefetch_Store_Buffer_System_Requirements.md) —— 预取/读缓冲/写缓冲
+- [HW_Mem_Flash_TC3xx_Wait_Cycle_Mechanism_自测.md](HW_Mem_Flash_TC3xx_Wait_Cycle_Mechanism_自测.md) —— 15 题自测（五层框架）
 - [TC3xx_Mem_RAM_INDEX.md](../01_RAM/TC3xx_Mem_RAM_INDEX.md) —— 存储子系统索引
 
 ## 待补充问题
