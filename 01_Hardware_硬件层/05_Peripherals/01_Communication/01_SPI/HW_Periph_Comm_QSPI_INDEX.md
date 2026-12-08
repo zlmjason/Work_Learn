@@ -49,6 +49,7 @@ QSPI 是三条学习主线里做得最深的一条：硬件图谱、AUTOSAR MCAL
 | MCAL 实现 | 需求模型 / 概念映射 / Level 0 / Level 1-2 / 配置 / 调试 | `AUTOSAR_Comm_SPI_MCAL_01..06.md` |
 | 场景伪代码 | 10 种 FIFO 补给场景 | `HW_Periph_Comm_QSPI_10_Scenarios_Register_Pseudocode.md` |
 | 架构工程页 | 17K 单页 | `HW_Periph_Comm_QSPI_Hardware_Architecture_Engineering.html` |
+| 电气/IO 与采样 | 第 02 章新增“电气/IO”展开块 | 同上 |
 | ARM 对照 | **未开始** | — |
 
 ## 应用场景

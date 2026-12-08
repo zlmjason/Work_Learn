@@ -132,6 +132,16 @@
     <details open><summary>A、B、C 的寄存器编码与真实长度</summary><div class="detail-body"><ul><li>A[7:6] 编码为 0…3，对应真实 1…4 个 TQz。</li><li>B[9:8]、C[11:10] 编码为 0…3，对应真实 0…3 个 channel TQ。</li><li>若 B=0 且 C=0，硬件把 C 的有效长度强制为 1。</li><li>波特率公式中的 A+1、B、C 是由 raw field 换算后的代表值，写驱动时不要把示意图的“A=4”直接当 raw value 4。</li></ul><p class="formula">fSCLK,z = fPER / [(TQ+1)(Qz+1)(A+1+B+C)]</p></div></details>
     <details><summary>CPOL / CPH 如何改变首尾边沿语义</summary><div class="detail-body"><p><b>CPOL</b> 决定 SCLK 空闲电平。<b>CPH=0</b> 适合从机在 CS 激活后已经提供首 bit 的情况，第一条边沿用于锁存；此时 SLSO 到首边沿的有效间隔是 <b>T_LEAD + A×TQz</b>。<b>CPH=1</b> 时第一条边沿先让从机 shift，下一条边沿再 sample；末边沿到 CS 释放的有效间隔是 <b>T_TRAIL + (B+C)×TQz</b>。<span class="mini">注意两项量纲不同：LEAD/TRAIL 以 TPER 为基（×4^PRE），A/B/C 以 TQz 为基，相加前先各自换成 ns。</span></p><p>Slave mode 的行为固定为 CPOL=0、CPH=1，A/B/C 不用于移动从机采样点；从机在 SCLKI 下降沿采样。</p></div></details>
     <details><summary>示波器调试时应该按什么顺序调</summary><div class="detail-body"><ol><li>先按从机手册确认 CPOL/CPH，避免把“边沿选错”误诊成“采样点太早”。</li><li>用 A 与 B+C 满足 tHIGH/tLOW，并补偿 pad/走线上升下降不对称。</li><li>固定 A、固定 B+C，再把 TQ 从 C 搬到 B，逐步后移 sample point。</li><li>在电压、温度、最长走线、最大负载和从机最大 tCO 下复测。</li></ol><div class="quiz"><b>自测：</b>A=3、B=1、C=2 改为 A=3、B=2、C=1，频率会变吗？<div class="answer">不会；总和与 duty 都不变，只把采样点后移 1 个 TQz。</div></div></div></details>
+    <details><summary>电气/IO：驱动、边沿、负载与采样点</summary><div class="detail-body">
+      <p>LIN 的开漏结论在 SPI 上换一种形式出现：SPI 通常推挽，但驱动器强度、串阻、走线/输入电容、扇出仍会改变上升/下降时间与数据眼。同步接口不看“三取二”，看采样沿是否落在数据眼内（setup/hold）。</p>
+      <ul>
+        <li><b>驱动类型</b>：推挽边沿对称性较好；开漏/电平转换会重现 LIN 的“0 长 1 短”，采样沿要避开慢升沿。</li>
+        <li><b>边沿与负载</b>：驱动强度大 → 边沿快、振铃/EMI；串阻/弱驱动 → 边沿慢、setup/hold 余量变小；走线电容、输入电容、扇出都要算。</li>
+        <li><b>偏斜</b>：SCLK 与数据走线长度、从机 tCO、回环延迟；在接收端引脚量，不在驱动器端量。</li>
+        <li><b>可调项</b>：CPOL/CPH 选采样沿；A/B/C 移动 master 采样点（本章）；板级用串阻/驱动强度/走线匹配。</li>
+      </ul>
+      <p class="mini">🟡 以上为板级/IO 工程实践，不是 UM 原文；与 LIN 的开漏采样点可对照 <a href="../../../../99_Attachments_附件/AURIX_TC3xx/LIN_Sampling/ASCLIN_Sampling_Waveforms.html">ASCLIN 采样页</a>。</p>
+    </div></details>
   </div></div>
   <p class="source">依据：TC3xx UM Part 2 V2.0.0 §37.3.2.1、Figures 465–468、§37.3.2.3–37.3.2.4；CPH=0 时 SLSO→首边沿为 LEAD+A、CPH=1 时末边沿→SLSO 为 TRAIL+B+C，见 §37.3.2.2 两处 Attention。45 ns 为教学算例，不是器件保证值。</p>
 </section>
