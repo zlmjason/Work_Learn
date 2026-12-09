@@ -63,6 +63,7 @@ Host CPU/DMA → MCMCAN 用户接口（时钟/中断/BPI）
 
 - [HW_Periph_Comm_CANFD_From_Zero.md](HW_Periph_Comm_CANFD_From_Zero.md) —— 从零主笔记
 - [HW_Periph_Comm_CANFD_S0_S1_Problem_Map.md](HW_Periph_Comm_CANFD_S0_S1_Problem_Map.md) —— 进阶 S0/S1
+- [AUTOSAR_Comm_CANFD_BSW_Layers_INDEX.md](../../../../02_Middleware_中间件层/01_AUTOSAR/01_Communication/01_CAN_CANFD/AUTOSAR_Comm_CANFD_BSW_Layers_INDEX.md) —— AUTOSAR CAN BSW L0–L4 分层与逐位帧波形
 - [HW_Periph_Comm_Physical_Layer_IO_Circuits.md](../HW_Periph_Comm_Physical_Layer_IO_Circuits.md) —— 通讯物理层电路/波形
 - [HW_Periph_Comm_LIN_INDEX.md](../04_LIN/HW_Periph_Comm_LIN_INDEX.md) —— LIN 对照
 - [WORKBENCH.md](../../../../WORKBENCH.md) —— 工作台登记

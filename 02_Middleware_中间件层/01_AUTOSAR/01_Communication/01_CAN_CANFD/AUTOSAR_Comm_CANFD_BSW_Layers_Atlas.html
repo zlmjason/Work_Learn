@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAN BSW 分层图谱：从硬点到 MCAL · AURIX TC3xx</title>
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#eef3f8;--paper:#fff;--paper2:#f8fafc;--ink:#12263b;--muted:#526578;
+    --line:#d5e0ea;--nav:#10283d;--navInk:#edf6fc;--blue:#176fb0;--blueSoft:#e4f1fb;
+    --green:#066a52;--greenSoft:#e3f4ee;--violet:#6752b4;--violetSoft:#eeeafb;
+    --amber:#7a4a00;--amberSoft:#fff0d1;--red:#a3392d;--redSoft:#fde9e6;
+    --shadow:0 16px 38px rgba(28,57,84,.09)
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.58}
+  button{font:inherit;color:inherit}
+  .app{max-width:1500px;margin:auto;display:grid;grid-template-columns:278px minmax(0,1fr);min-height:100vh}
+  .sidebar{position:sticky;top:0;height:100vh;background:var(--nav);color:var(--navInk);
+    padding:24px 16px;overflow:auto}
+  .brand{padding:0 10px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .brand small{display:block;color:#84c9f3;letter-spacing:.14em;font-weight:800;font-size:11px}
+  .brand h1{font-size:23px;line-height:1.14;margin:7px 0}
+  .brand p{font-size:12px;color:#b9ccda;margin:8px 0 0}
+  .nav{display:grid;gap:6px;margin-top:16px}
+  .nav button{width:100%;border:0;background:transparent;color:#c6d8e5;text-align:left;
+    border-radius:11px;padding:10px 11px;cursor:pointer;display:grid;
+    grid-template-columns:34px 1fr;gap:8px;align-items:center;font-size:13px}
+  .nav button:hover{background:rgba(255,255,255,.07)}
+  .nav button.active{background:#f5fbff;color:#12314a;font-weight:800}
+  .nav .n{font:700 11px ui-monospace,monospace;opacity:.72}
+  .side-note{margin:18px 8px 0;padding:12px;background:rgba(255,255,255,.07);
+    border-radius:11px;color:#bdd0dc;font-size:12px}
+  .side-note b{color:#fff}
+  .content{min-width:0;padding:28px 36px 72px}
+  .view{display:none;animation:in .18s ease-out}
+  .view.active{display:block}
+  @keyframes in{from{opacity:.25;transform:translateY(5px)}}
+  .topbar{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:20px}
+  .eyebrow{font-size:11px;letter-spacing:.14em;font-weight:900;color:var(--blue);text-transform:uppercase}
+  .topbar h2{font-size:clamp(28px,3.6vw,46px);line-height:1.05;margin:7px 0 9px;letter-spacing:-.03em}
+  .lead{max-width:880px;color:var(--muted);margin:0;font-size:15.5px}
+  .stamp{white-space:nowrap;border-radius:999px;padding:7px 12px;background:var(--greenSoft);
+    color:var(--green);font-size:11px;font-weight:900}
+  .stamp.mcal{background:var(--amberSoft);color:var(--amber)}
+  .thesis{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}
+  .thesis article{border-radius:15px;padding:15px 17px;min-height:108px}
+  .thesis h3{margin:0 0 5px;font-size:14px}
+  .thesis p{margin:0;color:var(--muted);font-size:13.5px}
+  .why{background:var(--blueSoft)}.what{background:var(--amberSoft)}.how{background:var(--greenSoft)}
+  .why h3{color:var(--blue)}.what h3{color:var(--amber)}.how h3{color:var(--green)}
+  .section{margin:24px 0}
+  .section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;
+    border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:12px}
+  .section-head h3{margin:0;font-size:16px}
+  .section-head span{font-size:10.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .board{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow)}
+  .board+.board{margin-top:13px}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .tile{background:var(--paper2);border:1px solid var(--line);border-radius:13px;padding:14px}
+  .tile h4{margin:0 0 5px;font-size:14.5px}
+  .tile p{margin:4px 0;color:var(--muted);font-size:13.5px}
+  .tile b{color:var(--ink)}
+  .flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap}
+  .node{flex:1 1 145px;min-width:0;padding:13px;border:1px solid var(--line);border-radius:12px;
+    text-align:center;background:var(--paper2)}
+  .node b{display:block}
+  .node small{color:var(--muted)}
+  .node.blue{background:var(--blueSoft);color:var(--blue)}
+  .node.green{background:var(--greenSoft);color:var(--green)}
+  .node.violet{background:var(--violetSoft);color:var(--violet)}
+  .node.amber{background:var(--amberSoft);color:var(--amber)}
+  .node.red{background:var(--redSoft);color:var(--red)}
+  .arrow{align-self:center;font-weight:900;font-size:20px;color:var(--muted)}
+  .lane{display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:center;margin:10px 0}
+  .lane-label b{display:block;font-size:13px}
+  .lane-label small{color:var(--muted);font-size:11px}
+  .formula{padding:12px 15px;border-radius:11px;background:var(--nav);color:var(--navInk);
+    font:600 13.5px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center;overflow-wrap:anywhere}
+  .callout{padding:11px 13px;border-radius:11px;background:var(--amberSoft);border-left:5px solid var(--amber);font-size:13.5px}
+  .callout b{color:var(--amber)}
+  .warning{background:var(--redSoft);border-color:var(--red)}
+  .warning b{color:var(--red)}
+  .good{background:var(--greenSoft);border-color:var(--green)}
+  .good b{color:var(--green)}
+  .deep{display:grid;gap:9px}
+  .deep details{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .deep summary{list-style:none;cursor:pointer;padding:13px 15px;font-weight:850;
+    display:flex;gap:9px;align-items:center;font-size:14px}
+  .deep summary::-webkit-details-marker{display:none}
+  .deep summary:before{content:"＋";width:23px;height:23px;display:grid;place-items:center;
+    border-radius:50%;background:var(--blueSoft);color:var(--blue);font-weight:900;flex:0 0 auto}
+  .deep details[open] summary:before{content:"−"}
+  .detail-body{padding:0 16px 16px}
+  .detail-body p{margin:7px 0}
+  .detail-body ul,.detail-body ol{padding-left:21px;margin:8px 0}
+  .detail-body li+li{margin-top:5px}
+  .detail-body h4{margin:15px 0 5px;color:var(--blue);font-size:14px}
+  .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+  table.table{width:100%;border-collapse:collapse;font-size:12.8px;background:var(--paper)}
+  .table th,.table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .table th{background:var(--paper2);color:var(--muted);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+  .table tr:last-child td{border-bottom:none}
+  .badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;
+    font-family:ui-monospace,monospace;white-space:nowrap}
+  .badge.ok{background:var(--greenSoft);color:var(--green)}
+  .badge.warn{background:var(--amberSoft);color:var(--amber)}
+  .badge.unk{background:var(--redSoft);color:var(--red)}
+  .badge.mcal{background:var(--violetSoft);color:var(--violet)}
+  .mini{font-size:12px;color:var(--muted)}
+  .src{font-size:11.5px;color:var(--muted)}
+  .chapter-tools{display:flex;justify-content:flex-end;gap:8px;margin:-6px 0 10px}
+  .chapter-tools button{border:1px solid var(--line);background:var(--paper);border-radius:9px;
+    padding:6px 10px;color:var(--muted);cursor:pointer;font-size:12px;font-weight:800}
+  .chapter-tools button:hover{color:var(--blue);border-color:var(--blue)}
+  .code{background:var(--nav);color:var(--navInk);padding:12px 14px;border-radius:10px;
+    font:12px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+  .quiz{padding:11px 13px;border-left:5px solid var(--blue);background:var(--blueSoft);
+    border-radius:10px;margin-top:11px;font-size:13.5px}
+  .quiz b{color:var(--blue)}
+  .answer{color:var(--muted);margin-top:5px}
+  .frame-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .frame-tabs button{border:1px solid var(--line);background:var(--paper2);border-radius:999px;
+    padding:7px 12px;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .frame-tabs button:hover{color:var(--blue);border-color:var(--blue)}
+  .frame-tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .frame-title{font-weight:850;margin:8px 0 4px;font-size:15px}
+  .frame-svg{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .frame-svg svg{display:block;width:100%;min-width:900px;height:auto;background:#fbfdff;border:1px solid var(--line);border-radius:12px}
+  .bit-table td:first-child,.bit-table th:first-child{font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+  .bit-table td:nth-child(3),.bit-table td:nth-child(4){font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+  .bit-table td:nth-child(4){text-align:center}
+  @media(max-width:1050px){
+    .app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:20;height:auto;max-height:100vh;overflow:auto;padding:16px}
+    .brand{padding:0 5px 12px}.nav{display:flex;overflow:auto}.nav button{min-width:168px}
+    .side-note{display:none}.content{padding:22px 17px 56px}
+    .thesis,.grid2,.grid3{grid-template-columns:1fr}.lane{grid-template-columns:1fr}
+    .topbar{display:block}.stamp{display:inline-block;margin-top:10px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}.view{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">
+    <small>CAN BSW · LAYER ATLAS</small>
+    <h1>从硬点到 MCAL</h1>
+    <p>L0–L4 接口栈 · AURIX TC3xx / AUTOSAR R4.x</p>
+  </div>
+  <nav class="nav" aria-label="章节导航">
+    <button class="active" data-view="overview"><span class="n">00</span><span>总览与读法</span></button>
+    <button data-view="l0"><span class="n">L0</span><span>总线 / 终端 / 防护</span></button>
+    <button data-view="l1"><span class="n">L1</span><span>CAN 收发器</span></button>
+    <button data-view="l2"><span class="n">L2</span><span>MCU IO / Pad</span></button>
+    <button data-view="l3"><span class="n">L3</span><span>CAN 控制器 IP</span></button>
+    <button data-view="frames"><span class="n">F</span><span>帧与波形（逐位）</span></button>
+    <button data-view="l4"><span class="n">L4</span><span>MCAL Can Driver</span></button>
+    <button data-view="verify"><span class="n">V</span><span>验证剧本</span></button>
+    <button data-view="evidence"><span class="n">E</span><span>证据与来源</span></button>
+  </nav>
+  <div class="side-note">
+    <b>L0–L4</b> 是本次主线：硬点电路 → 收发器 → Pad → 控制器 → MCAL。<br><br>
+    L5 及以上（CanIf/PduR/COM）本次不展开，只保留边界说明。<br><br>
+    正文默认折叠，点“＋”展开；每节可用“展开全部/收起全部”。
+  </div>
+</aside>
+
+<main class="content">
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview" class="view active">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Overview · L0–L4</div>
+      <h2>同一帧 CAN 数据，在每一层长什么样</h2>
+      <p class="lead">在 L0 它是 CAN_H/CAN_L 的差分电压；在 L1 是 TXD/RXD 位流；在 L2 是 pad 引脚；在 L3 是帧和邮箱；在 L4 是 <code>Can_Write</code>/HTH。L5 以上（CanIf/PduR/COM）本次只保留边界，不展开。</p>
+    </div>
+    <div class="stamp">L0–L4 · 5 层</div>
+  </div>
+
+  <div class="thesis">
+    <article class="why"><h3>为什么按 5 层切</h3><p>硬件侧拆成总线/终端、收发器、IO/Pad、控制器四层，再以 MCAL 作为软件终点。每一层都换了一种“数据形态”和一组“责任边界”。</p></article>
+    <article class="what"><h3>MCAL 在哪</h3><p><b>L4</b> 是 MCAL Can Driver。它向下管控制器寄存器/message RAM，向上提供 Controller、HTH、HRH；上一层 CanIf 通过 HOH 看到它（本次不展开）。</p></article>
+    <article class="how"><h3>怎么读</h3><p>先看总览表，再按 L0→L4 点左侧章节。每节只展开你当前关心的细节，不需要一次读完。</p></article>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h3>1. 一张栈图</h3><span>Top = software · Bottom = hardware</span></div>
+    <div class="board">
+      <div class="lane"><div class="lane-label"><b>L5+</b><small>本次不展开</small></div><div class="flow"><div class="node" style="border-style:dashed"><b>CanIf → PduR/CanTp → COM</b><small>MCAL 的消费者，仅保留边界</small></div></div></div>
+      <div class="lane"><div class="lane-label"><b>L4</b><small>MCAL 终点</small></div><div class="flow"><div class="node amber"><b>Can Driver</b><small>Controller / HTH / HRH</small></div><div class="node amber"><b>CanTrcv</b><small>外部收发器模式/唤醒</small></div></div></div>
+      <div class="lane"><div class="lane-label"><b>L3</b><small>协议引擎</small></div><div class="flow"><div class="node red"><b>MCMCAN / M_CAN</b><small>帧 / 位时序 / CRC / message RAM</small></div></div></div>
+      <div class="lane"><div class="lane-label"><b>L2</b><small>芯片边界</small></div><div class="flow"><div class="node blue"><b>TXD / RXD Pad</b><small>电平 / 驱动 / ESD / mux</small></div></div></div>
+      <div class="lane"><div class="lane-label"><b>L1</b><small>模拟前端</small></div><div class="flow"><div class="node green"><b>CAN Transceiver</b><small>差分驱动 / 接收 / 保护</small></div></div></div>
+      <div class="lane"><div class="lane-label"><b>L0</b><small>板级物理</small></div><div class="flow"><div class="node"><b>Twisted Pair</b><small>CAN_H / CAN_L</small></div><div class="node"><b>2 × 120Ω</b><small>终端 / 反射</small></div><div class="node"><b>Connector / ESD</b><small>TVS / 共模 / 地</small></div></div></div>
+      <p class="mini" style="margin:12px 0 0">PPTX 封面那条 <code>CANDR → CANIF → PDUR → COM</code> 里，只有 <b>CANDR</b> 对应本次的 <b>L4</b>；CANIF/PDUR/COM 在 L5 以上，本次不展开。它下面缺的 L0–L3，才是“硬点电路 → 控制器”的部分。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h3>2. L0–L4 一览</h3><span>Contract first</span></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>层</th><th>这一层回答什么</th><th>对上/对下契约</th><th>平台锚点</th><th>证据</th></tr></thead>
+        <tbody>
+          <tr><td><b>L0</b> 总线/终端</td><td>差分信号怎么传、怎么不反射</td><td>H/L 差分、共模、Z0≈120Ω</td><td>线束/连接器/终端</td><td><span class="badge ok">ISO 11898-2</span></td></tr>
+          <tr><td><b>L1</b> 收发器</td><td>单端 TXD/RXD ↔ 差分 H/L</td><td>VOD、共模、loop delay、对称性</td><td>TCAN1042 / SN55HVD233</td><td><span class="badge ok">数据手册</span></td></tr>
+          <tr><td><b>L2</b> IO/Pad</td><td>数字引脚电平/驱动/ESD/复用</td><td>TXD/RXD 数字时序</td><td>Port / SIUL2 / pinmux</td><td><span class="badge warn">型号相关</span></td></tr>
+          <tr><td><b>L3</b> 控制器</td><td>位流 ↔ 帧；过滤/存储/中断</td><td>寄存器、message RAM、中断</td><td>MCMCAN / M_CAN / FlexCAN</td><td><span class="badge ok">UM Ch40</span></td></tr>
+          <tr><td><b>L4</b> MCAL Can</td><td>用 AUTOSAR API 管控制器</td><td>Controller / HTH / HRH / HOH</td><td>AUTOSAR Can SWS</td><td><span class="badge warn">SWS 未本地全文</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h3>3. 这份 PPTX 的定位</h3><span>What it covers</span></div>
+    <div class="board">
+      <div class="callout"><b>先说实话：</b>我逐页看了 <code>CAN_BSW.pptx</code>（77 页）。正文议程是 CAN/CAN FD 协议：物理层、帧结构、位定时、错误、CAN FD；BSW 只出现在封面 <code>CANDR → CANIF → PDUR → COM</code>，正文没有 MCAL API、HTH/HRH 的展开。所以它主要支撑 <b>L0–L3</b>，<b>L4</b> 要按 AUTOSAR Can SWS 补；L5 以上本次不展开。</div>
+      <div class="callout warning" style="margin-top:10px"><b>不要直接照抄的旧表述：</b>PPTX 里个别说法（如显性差分 1.5–2.5 V）是旧版/简化表述；L0–L3 的电压、终端、位时序以 ISO 11898-2:2016、数据手册和 TC3xx UM 为准。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= L0 ================= -->
+<section id="l0" class="view">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Layer 0 · Board / Physical</div>
+      <h2>总线、连接器、终端与防护</h2>
+      <p class="lead">这一层不写代码，但它决定 L1 看到的差分波形还有没有眼图。核心问题只有三个：差分怎么传、终端怎么放、干扰怎么泄放。</p>
+    </div>
+    <div class="stamp">L0 · 板级</div>
+  </div>
+  <div class="chapter-tools"><button data-expand>展开全部</button><button data-collapse>收起全部</button></div>
+  <div class="deep">
+    <details><summary>L0 的契约：H/L、共模、Z0、回流路径</summary><div class="detail-body">
+      <p>L0 向 L1 提供的不是“0/1”，而是三组物理量：<b>差分电压</b>（H−L）、<b>共模电压</b>（(H+L)/2）、<b>阻抗/回流路径</b>。收发器只认这三组量，不认“代码里的 0/1”。</p>
+      <ul>
+        <li><b>显性</b>：收发器主动把 H 拉高、L 拉低；H−L 约 1.5–3 V（RL 50–65Ω；45–50Ω 时 1.4–3 V）。</li>
+        <li><b>隐性</b>：差分驱动器关闭，收发器内部输入偏置把 H/L 共模拉到约 VCC/2（5 V 收发器约 2.5 V；3.3 V 器件如 SN55HVD233 约 1.65 V）；两端 120Ω 使 H−L≈0 V。</li>
+        <li><b>线与</b>：任一节点发显性，总线就是显性；这是仲裁“显性 0 赢”的物理基础。</li>
+      </ul>
+      <div class="formula">V_diff = V(CAN_H) − V(CAN_L)　　V_cm = (V(CAN_H)+V(CAN_L))/2</div>
+      <p class="src">电压条件：TI TCAN1042-Q1 §7.7；隐性共模偏置：TI SN55HVD233-SP §9.3.3。</p>
+    </div></details>
+
+    <details><summary>120Ω 终端、分裂终端与桩线</summary><div class="detail-body">
+      <ul>
+        <li>双绞线特性阻抗约 120Ω；<b>只在总线两端</b>各放一个 120Ω，中间节点不加。</li>
+        <li>两个 120Ω 并联，驱动器看到的差分负载约 60Ω；这也解释为什么“每个节点都加终端”会过载。</li>
+        <li><b>分裂终端</b>：2×60Ω 串联，中点经电容到地；TI SN55HVD233-SP §12.1.2 推荐的可选做法，4.7 nF 只是常见示例值，不是数据手册规定值（该节未给具体容值）。</li>
+        <li>桩线（stub）尽量短；ISO 11898-2 基线：1 Mbit/s、40 m、0.3 m 桩线、30 节点。</li>
+      </ul>
+      <p class="src">ISO 11898-2 基线来自 TI SN55HVD233-SP §10.2.1/§12.1.1（引 ISO 11898-2）；分裂终端见 §12.1.2。</p>
+    </div></details>
+
+    <details><summary>速率 × 长度：40/100/200 m 怎么来的</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>总线长度</th><th>建议速率</th><th>备注</th></tr></thead><tbody>
+        <tr><td>40 m</td><td>1 Mbit/s</td><td>ISO 11898-2 基线</td></tr>
+        <tr><td>100 m</td><td>500 kbit/s</td><td>TI Table 5</td></tr>
+        <tr><td>200 m</td><td>250 kbit/s</td><td>TI Table 5；0.25×200=50</td></tr>
+        <tr><td>&gt;100 m</td><td>Mbps×m ≤ 50</td><td>TI SN55HVD233-SP §10.2.2 p.22 原文限定 &gt;100 m；Table 5 的 100–1000 m 各点也满足</td></tr>
+      </tbody></table></div>
+      <p class="mini">注意：`Mbps×m≤50` 是 TI 对 &gt;100 m 总线的经验规则，不是所有短总线的硬上限。</p>
+    </div></details>
+
+    <details><summary>连接器、ESD、共模与隔离</summary><div class="detail-body">
+      <ul>
+        <li><b>ESD/TVS</b>：连接器入口放 TVS/ESD，钳位到收发器耐受范围内；注意 TVS 结电容对 5 Mbit/s 眼图的影响。</li>
+        <li><b>共模电感</b>：长线/强干扰时抑制共模；会引入差分欠阻尼，需和终端一起看。</li>
+        <li><b>地</b>：CAN 是差分，但共模范围有限；地偏移过大仍会误判。强干扰/长距离用隔离收发器。</li>
+        <li><b>连接器</b>：H/L 反接、开路、对电源/对地短路，是台架最常见的 L0 故障。</li>
+      </ul>
+    </div></details>
+
+    <details><summary>L0 验证与故障注入</summary><div class="detail-body">
+      <ul>
+        <li>断电测两端 120Ω；上电测 H/L 隐性共模、显性差分。</li>
+        <li>TDR/眼图看反射、桩线；共模噪声用差分探头看 H−L。</li>
+        <li>故障注入：拔一端终端、H/L 反接、H/L 短接、长桩线、地偏移、ESD 枪。</li>
+      </ul>
+      <div class="quiz"><b>自测：</b>两端各 120Ω，中间节点再加一个 120Ω，驱动器差分负载变成多少？<div class="answer">三个 120Ω 并联 = 40Ω；负载过重，显性差分幅度下降，眼图变小。</div></div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= L1 ================= -->
+<section id="l1" class="view">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Layer 1 · Analog Front-End</div>
+      <h2>CAN 收发器：单端逻辑 ↔ 差分总线</h2>
+      <p class="lead">收发器是唯一把 TXD/RXD 的 0/1 变成 CAN_H/CAN_L 差分电压的模拟边界；它的环路延迟、对称性和共模范围，决定 CAN FD 数据段能跑多快。</p>
+    </div>
+    <div class="stamp">L1 · 模拟</div>
+  </div>
+  <div class="chapter-tools"><button data-expand>展开全部</button><button data-collapse>收起全部</button></div>
+  <div class="deep">
+    <details><summary>发送与接收链路：TXD → H/L → RXD</summary><div class="detail-body">
+      <div class="flow"><div class="node blue"><b>M_CAN TXD</b><small>单端逻辑</small></div><div class="arrow">→</div><div class="node green"><b>Transceiver Driver</b><small>显性驱动/隐性释放</small></div><div class="arrow">→</div><div class="node"><b>CAN_H / CAN_L</b><small>差分</small></div><div class="arrow">→</div><div class="node green"><b>Receiver</b><small>差分比较</small></div><div class="arrow">→</div><div class="node blue"><b>M_CAN RXD</b><small>单端逻辑</small></div></div>
+      <ul>
+        <li>发送：TXD=0 → 显性（H 高、L 低）；TXD=1 → 隐性（驱动器释放，内部偏置定共模）。</li>
+        <li>接收：收发器比较 H−L，输出 RXD；RXD 再进 CAN 控制器。</li>
+        <li>MCU 不能直接接总线：需要差分驱动、12 V 级耐受、显性/隐性状态和总线保护。</li>
+      </ul>
+      <p class="src">MCMCAN UM p.40-25：协议控制器通过 TXD 发、通过本地收发器的 RXD 收回。<span class="badge ok">✅ Ch40</span></p>
+      <p class="mini">本页用 TI 数据手册做电气证据；项目选型可以是 IFX TLE925x / NXP TJA105x，型号不同，但 L1 契约（VOD、loop delay、共模、模式）相同。</p>
+    </div></details>
+
+    <details><summary>VOD、共模与环路延迟：为什么 CAN FD 需要 TDC/SSP</summary><div class="detail-body">
+      <ul>
+        <li><b>VOD</b>：显性 1.5–3 V（RL 50–65Ω；45–50Ω 时 1.4–3 V）；隐性 −120…+12 mV（RL=60Ω）。</li>
+        <li><b>Loop delay</b>：TXD 边沿 → 收发器 → 总线 → 收发器 → RXD；TCAN1042 典型 100/110 ns，最大 160/175 ns（具体看器件）。</li>
+        <li>数据段 bit time 变短后，loop delay 可能大于 TSEG1；发送端会在自己的位上误判 bit error。TDC 在 SSP 回采自己的数据，SSP = 测量 TX→RX 延迟 + TDCO。</li>
+        <li>约束：测量延迟 + TDCO &lt; 6 个数据段 bit time，且 ≤127 mtq；TDCF &gt; TDCO 才启用过滤窗；仲裁段 TDC 关闭。</li>
+      </ul>
+      <p class="src">TCAN1042-Q1 §7.8；MCMCAN UM p.40-25/26/27、TDCR p.40-111/112。</p>
+    </div></details>
+
+    <details><summary>Normal / Standby / Sleep、唤醒与保护</summary><div class="detail-body">
+      <ul>
+        <li><b>模式</b>：Normal（收发）、Standby/Sleep（低功耗、RXD 可能仍监听）、Wake（总线活动唤醒）。</li>
+        <li><b>控制引脚</b>：STB/EN/INH（器件相关）；外部收发器通常由 GPIO 或 CanTrcv 控制。</li>
+        <li><b>保护</b>：总线故障耐受（如 ±58 V）、ESD、热关断、显性超时（TXD_DTO）；失效时不能把总线长期拉死在显性。</li>
+        <li><b>隔离</b>：强干扰/长距离/地偏移大时用隔离收发器；隔离侧的电源和地要单独处理。</li>
+      </ul>
+    </div></details>
+
+    <details><summary>CanTrcv：L4 旁边的 MCAL 模块</summary><div class="detail-body">
+      <p>外部收发器的 normal/standby/sleep、唤醒检查，通常由 AUTOSAR <b>CanTrcv</b> 模块负责，而不是 Can Driver 本身。代表 API：<code>CanTrcv_SetOpMode</code>、<code>CanTrcv_GetOpMode</code>、<code>CanTrcv_CheckWakeup</code>。</p>
+      <div class="callout">如果收发器集成在 MCU 内，或者硬件把 STB/EN 固定接死，CanTrcv 可能不存在或只做空实现；这时 L4 的“收发器模式”要回到 L1/L2 的硬件接法上解释。</div>
+    </div></details>
+
+    <details><summary>L1 验证：波形、环路延迟、对称性、唤醒</summary><div class="detail-body">
+      <ul>
+        <li>显性/隐性 VOD、共模、RXD 电平；TXD→总线→RXD 的 loop delay。</li>
+        <li>上升/下降对称性、脉宽失真；2/5 Mbit/s 眼图。</li>
+        <li>Standby/Sleep 电流、唤醒图案、INH/STB 时序；总线短路/开路/反接。</li>
+      </ul>
+    </div></details>
+  </div>
+</section>
+
+<!-- L2 / L3 / L4 / FRAMES / VERIFY / EVIDENCE: populated below -->
+<!-- ================= L2 ================= -->
+<section id="l2" class="view">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Layer 2 · Silicon Boundary</div>
+      <h2>MCU IO / Pad：数字域与模拟域的缝合点</h2>
+      <p class="lead">pad 是芯片内部数字逻辑和外部收发器之间的最后一道边界。pinmux 错、VIO 错、TXD 复位态错、RXD 悬空，后面的 MCAL 配置全对也没用。</p>
+    </div>
+    <div class="stamp">L2 · 芯片边界</div>
+  </div>
+  <div class="chapter-tools"><button data-expand>展开全部</button><button data-collapse>收起全部</button></div>
+  <div class="deep">
+    <details><summary>L2 的契约：TXD 输出、RXD 输入、VIO 与复位态</summary><div class="detail-body">
+      <p>L2 向上（L3 控制器）提供的是<b>数字引脚</b>，向下（L1 收发器）提供的是<b>电平/驱动/ESD</b>。这一层最容易把“协议问题”伪装成“板级问题”：TXD 没出脚、RXD 没进脚、VIO 不匹配，现象都像“CAN 不收不发”。</p>
+      <div class="table-wrap"><table class="table"><thead><tr><th>信号</th><th>方向</th><th>L2 必须保证</th><th>常见错误</th></tr></thead><tbody>
+        <tr><td><b>TXD</b></td><td>MCU → 收发器</td><td>推挽输出；复位/未驱动时为隐性高；驱动足够</td><td>配成输入、开漏、复位低、pinmux 选错</td></tr>
+        <tr><td><b>RXD</b></td><td>收发器 → MCU</td><td>输入；不悬空；电平不超过 VIO</td><td>没选输入源、内部上下拉错、5 V 直接进 3.3 V 脚</td></tr>
+        <tr><td><b>VIO</b></td><td>电平参考</td><td>与 MCU IO 电平一致（3.3 V 或 5 V）</td><td>VIO 悬空、收发器 5 V RXD 直连 3.3 V MCU</td></tr>
+      </tbody></table></div>
+      <p class="src">AURIX Port 的输入选择/输出复用见 TC3xx UM part1 Ch14；具体引脚号按封装/数据手册。<span class="badge warn">🟡 型号相关</span></p>
+    </div></details>
+
+    <details><summary>Pinmux / Port：TXD 怎么出脚、RXD 怎么进脚</summary><div class="detail-body">
+      <p>CAN 控制器只认内部信号名（如 <code>CAN0_TXD</code>/<code>CAN0_RXD</code>），不认封装引脚号。中间要经过 Port 的<b>输出复用</b>和<b>输入选择</b>：</p>
+      <ul>
+        <li><b>AURIX TC3xx</b>：每个引脚有 IOCR（方向/复用/上下拉/开漏）、PISEL（输入源选择）、PDISC（pad 数字功能使能）、PDR（驱动强度/斜率）等。TXD 走输出复用，RXD 走输入选择；具体寄存器名/位域按 Port 章。</li>
+        <li><b>NXP S32K</b>：SIUL2 的 MSCR 配引脚复用/驱动/上下拉，IMCR 配输入源；CAN TX/RX 的实例号与引脚映射按封装。</li>
+        <li><b>ARM Cortex-M7</b>：pinmux 属于 SoC，不属于 Cortex-M 内核；同一 M7 在不同 SoC 上引脚编程完全不同。</li>
+      </ul>
+      <div class="callout warning"><b>先查 pinmux，再查 MCAL：</b>如果 TXD 引脚被配成 GPIO 输入，<code>Can_Write</code> 会返回成功、Tx confirmation 可能也来，但总线上永远没有显性——因为信号根本没出芯片。</div>
+    </div></details>
+
+    <details><summary>电平、驱动、边沿与 pad 延迟</summary><div class="detail-body">
+      <ul>
+        <li><b>VIH/VIL</b>：RXD 输入必须落在 MCU 的 VIH/VIL 内；收发器 RXD 的输出高电平通常跟随 VIO，不是“天然 3.3 V”。</li>
+        <li><b>VIO</b>：TCAN1042V 这类带 VIO 的收发器，VIO 接 3.3 V 时 RXD 才是 3.3 V 电平；没有 VIO 的 5 V 收发器，RXD 高电平接近 5 V，不能直连不耐 5 V 的 MCU 脚。</li>
+        <li><b>驱动强度/ slew</b>：TXD 是推挽数字输出，边沿太快会加重收发器输入侧的振铃；按板级 EMI 需要选驱动档位。</li>
+        <li><b>pad 延迟</b>：TXD 输出延迟、RXD 输入延迟都会进入 L1 的 loop delay；CAN FD 高数据段要把 pad + 收发器 + 线束一起算。</li>
+        <li><b>复位态</b>：TXD 在复位/未初始化时最好为隐性高；确认 pad 复位态和收发器 TXD 内部上拉，避免上电时把总线拉成显性。</li>
+      </ul>
+      <p class="src">TCAN1042-Q1 特性：VIO 版本支持 3.3 V/5 V IO；未供电时总线/逻辑端高阻。<span class="badge ok">✅ 数据手册</span></p>
+    </div></details>
+
+    <details><summary>ESD、latch-up、热插拔与地</summary><div class="detail-body">
+      <ul>
+        <li><b>pad ESD</b> 只保证芯片在装配/操作中不被损坏，不等于连接器级 IEC ESD；连接器入口仍需 TVS/ESD 器件。</li>
+        <li><b>latch-up</b>：外部注入电流超过 pad 的绝对最大额定值，可能触发闩锁；TVS 的钳位电压和走线电感要一起看。</li>
+        <li><b>热插拔</b>：未上电的节点不能把总线拉死；收发器“ideal passive”特性很关键。</li>
+        <li><b>地</b>：pad 的地回流和收发器地要短；地偏移会吃掉共模余量，严重时 RXD 判决错误。</li>
+      </ul>
+    </div></details>
+
+    <details><summary>三种 loopback：分别证明哪一层</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>Loopback</th><th>路径</th><th>证明什么</th><th>不证明什么</th></tr></thead><tbody>
+        <tr><td>控制器内部 loopback</td><td>M_CAN TX → 内部 RX</td><td>L3 协议引擎/位时序/帧格式</td><td>pad、收发器、总线</td></tr>
+        <tr><td>引脚 loopback</td><td>TXD 引脚 → 外部短接 → RXD 引脚</td><td>L2 pinmux、pad 输出/输入、电平</td><td>收发器、差分总线</td></tr>
+        <tr><td>收发器 loopback</td><td>MCU TXD → 收发器 → 总线 → 收发器 → RXD</td><td>L1 模拟前端、终端、总线</td><td>L3 过滤器/message RAM 的完整路径</td></tr>
+      </tbody></table></div>
+      <p class="mini">顺序建议：先内部 loopback 证明 L3，再引脚 loopback 证明 L2，最后收发器/双节点证明 L1+L0。</p>
+    </div></details>
+
+    <details><summary>L2 验证清单</summary><div class="detail-body">
+      <ul>
+        <li>pinmux 读回：TXD 输出复用、RXD 输入源、PDISC 使能、上下拉。</li>
+        <li>GPIO 翻转 TXD，示波器看 pad 边沿/电平；RXD 外部注入 0/1，读回正确。</li>
+        <li>VIH/VIL、驱动强度、pad 延迟、复位态、热插拔、ESD（连接器级）。</li>
+        <li>边界扫描/BSR 或测试点确认 TXD/RXD 连通性；检查 H/L 是否反接。</li>
+      </ul>
+      <div class="quiz"><b>自测：</b>CAN 收发器用 5 V VCC、无 VIO，RXD 高电平约 5 V；MCU 是 3.3 V 且不耐 5 V。直接接会怎样？<div class="answer">RXD 高电平超过 MCU 输入绝对最大额定值，可能损坏输入级或通过 ESD 二极管灌电流；应选带 VIO 的收发器或加电平转换。</div></div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= L3 ================= -->
+<section id="l3" class="view">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Layer 3 · Protocol Engine</div>
+      <h2>CAN 控制器 IP：位流 ↔ 帧，MCMCAN vs FlexCAN</h2>
+      <p class="lead">控制器把总线上的位流变成帧，把帧放进 message RAM/MB；它和 MCAL 的边界不是“CAN 协议”，而是寄存器、邮箱/缓冲区和中断。下面用 IFX MCMCAN 与 NXP FlexCAN 做对照。</p>
+    </div>
+    <div class="stamp">L3 · 控制器</div>
+  </div>
+  <div class="chapter-tools"><button data-expand>展开全部</button><button data-collapse>收起全部</button></div>
+  <div class="deep">
+    <details><summary>L3 的契约：寄存器 + message RAM/MB + 中断</summary><div class="detail-body">
+      <p>L3 向下接 L2 的 TXD/RXD 位流，向上给 L4 三样东西：<b>控制寄存器</b>、<b>消息存储</b>、<b>中断/状态</b>。不同 IP 的差别，主要就在“消息存储长什么样”。</p>
+      <div class="table-wrap"><table class="table"><thead><tr><th>维度</th><th>IFX MCMCAN（Bosch M_CAN）</th><th>NXP FlexCAN（S32K 典型）</th></tr></thead><tbody>
+        <tr><td>节点/实例</td><td>最多 4 个 M_CAN 节点，共享一块 message RAM</td><td>每个 FlexCAN 实例独立的 MB/FIFO RAM；实例数按芯片</td></tr>
+        <tr><td>消息存储</td><td>Rx FIFO0/1、Rx Buffer、Tx Buffer/FIFO/Queue、Tx Event FIFO</td><td>Message Buffer（MB）+ Rx FIFO；MB 可配 Tx/Rx</td></tr>
+        <tr><td>过滤</td><td>标准/扩展 ID 过滤器元素；GFC/XIDAM；过滤到 FIFO/Buffer</td><td>全局掩码、每 MB 独立掩码、Rx FIFO 全局掩码/ID 表</td></tr>
+        <tr><td>主机接口</td><td>MCMCAN 用户接口：时钟、中断压缩、BPI</td><td>外设总线 + DMA 请求；MB/FIFO 中断</td></tr>
+        <tr><td>时钟</td><td>fASYN（位速率）/fSYN（寄存器/RAM），fSYN ≥ fASYN</td><td>协议时钟/外设时钟；CAN FD 有独立数据段时序</td></tr>
+      </tbody></table></div>
+      <p class="src">MCMCAN：TC3xx UM part2 Ch40.1/40.2（p.40-2/3）。FlexCAN：以 S32K 参考手册 FlexCAN 章为准；本页只做结构对照，不把某一版寄存器位域写成通用结论。<span class="badge warn">🟡 FlexCAN 待具体 RM 核对</span></p>
+    </div></details>
+
+    <details><summary>协议引擎：经典 CAN 与 CAN FD 的帧处理</summary><div class="detail-body">
+      <ul>
+        <li><b>帧字段</b>：SOF、仲裁（ID/RTR 或 RRS）、控制（IDE/FDF/res/BRS/ESI/DLC）、数据、CRC、ACK、EOF。</li>
+        <li><b>仲裁</b>：显性 0 赢；输的节点转接收，不破坏赢的帧。</li>
+        <li><b>位填充</b>：SOF 到 CRC 序列之间，连续 5 个相同位插 1 个相反位；接收端删除。</li>
+        <li><b>CAN FD CRC</b>：≤16 字节用 CRC17，≥20 字节用 CRC21；CRC 域含 4 位 stuff count（3 位 Gray + 偶校验）和固定 stuff 位（stuff count 前 1 个，之后 CRC 域每 4 位 1 个）。</li>
+        <li><b>错误处理</b>：位/填充/CRC/格式/ACK 五类；TEC/REC；error-active/passive/bus-off；MCMCAN 的 bus-off 恢复等待 129 次 Bus Idle（129×11 隐性位），ISO 基线是 128 次。</li>
+      </ul>
+      <div class="table-wrap"><table class="table"><thead><tr><th>项目</th><th>经典 CAN</th><th>CAN FD</th></tr></thead><tbody>
+        <tr><td>数据长度</td><td>0–8 字节</td><td>0–64 字节；DLC 9–15 → 12/16/20/24/32/48/64</td></tr>
+        <tr><td>仲裁/数据速率</td><td>同一速率</td><td>BRS=recessive 后切数据段；CRC delimiter 或错误切回</td></tr>
+        <tr><td>远程帧</td><td>有</td><td>无；RTR 位置改为 RRS</td></tr>
+        <tr><td>CRC</td><td>CRC15</td><td>CRC17/21 + stuff count + FSB</td></tr>
+      </tbody></table></div>
+      <p class="src">TC3xx UM Ch40.3.2.1.3（p.40-24/25）；ISO 11898-1:2015 公开复述（§10.4.2.3/§10.4.2.6/§10.5）。ISO 全本付费，未本地获取。</p>
+      <p class="mini">逐位波形与每个 bit 的说明见左侧「帧与波形（逐位）」。</p>
+    </div></details>
+
+    <details><summary>位时序：NBTP/DBTP、采样点、SJW 与 BRS</summary><div class="detail-body">
+      <div class="formula">tq = (NBRP + 1) 或 (DBRP + 1) 个 CAN 时钟<br>bit time = (NTSEG1 + NTSEG2 + 3) tq<br>采样点 = (NTSEG1 + 2) / (NTSEG1 + NTSEG2 + 3)</div>
+      <ul>
+        <li><b>NTSEG1/NTSEG2 是寄存器编程值</b>；实际 TSEG1 = NTSEG1+1、TSEG2 = NTSEG2+1。</li>
+        <li><b>NBTP</b> 管仲裁段；<b>DBTP</b> 管数据段；BRS=recessive 后切 DBTP。</li>
+        <li><b>SJW</b> 限制一次重同步能挪多少 tq；太小会失步，太大会抖。</li>
+        <li><b>采样点</b>：MCMCAN 复位值对应 75%（NTSEG1=10、NTSEG2=3）；75–80% 是工程范围，80% 需按网络验证。</li>
+        <li><b>FlexCAN</b>：典型用 CTRL1/CBT（经典）与 FDCBT/FDCTRL（FD）配置位时序；字段名和编码按 S32K RM，不直接套 MCMCAN 的 NTSEG 编码。</li>
+      </ul>
+      <p class="src">MCMCAN NBTP p.40-102、DBTP p.40-96/97；S0/S1 笔记有完整字段表。</p>
+    </div></details>
+
+    <details><summary>TDC/SSP：CAN FD 数据段为什么要“回采”</summary><div class="detail-body">
+      <ul>
+        <li>数据段只有一个发送端；TXD → 收发器 → 总线 → 收发器 → RXD 有环路延迟。</li>
+        <li>数据 bit 变短后，延迟可能大于 TSEG1；发送端会在自己的位上误判 bit error。TDC 让发送端在 <b>SSP</b> 回采自己的数据。</li>
+        <li><b>SSP = 测量 TX→RX 延迟 + TDCO</b>；TDCV 给出实际值（0…127 mtq）；1 mtq = fASYNi 周期。</li>
+        <li>约束：测量延迟 + TDCO &lt; 6 个数据段 bit time，且 ≤127 mtq；TDCF &gt; TDCO 才启用过滤窗；仲裁段 TDC 关闭；数据段到 CRC delimiter 采样点结束。</li>
+        <li><b>FlexCAN FD</b> 是否有 TDC/SSP 以及寄存器名，按具体 S32K 实例的 RM；不要把 MCMCAN 的 TDCR 直接套过去。<span class="badge warn">🟡 待核对</span></li>
+      </ul>
+      <p class="src">TC3xx UM Ch40.3.2.1.4（p.40-25/26/27）、TDCR p.40-111/112。</p>
+    </div></details>
+
+    <details><summary>Message RAM / MB：Rx FIFO、Rx Buffer、Tx Buffer、TEF</summary><div class="detail-body">
+      <h4>MCMCAN（M_CAN）</h4>
+      <ul>
+        <li><b>Rx FIFO0/1</b>：每个 FIFO 可配多个元素；接收过滤器把帧送到 FIFO0/1 或专用 Rx Buffer。</li>
+        <li><b>Rx Buffer</b>：最多 64 个专用接收缓冲；适合“每个 ID 一个固定槽”。</li>
+        <li><b>Tx Buffer</b>：最多 32 个；可做专用 Tx Buffer、Tx FIFO 或 Tx Queue；支持取消、优先级、Tx Event FIFO。</li>
+        <li><b>Tx Event FIFO</b>：记录发送完成事件（ID、DLC、时间戳、ESI/BRS 等），用于 Tx confirmation 和诊断。</li>
+        <li><b>过滤器</b>：标准/扩展 ID 过滤元素，支持 range/dual ID/classic/disable；GFC 配全局策略，XIDAM 是扩展 ID 的 AND mask。</li>
+      </ul>
+      <h4>FlexCAN</h4>
+      <ul>
+        <li>以 <b>Message Buffer</b> 为核心：每个 MB 有 CS/ID/DATA 字；可配 Tx/Rx；数量按实例（常见 32/64）。</li>
+        <li><b>Rx FIFO</b>：一组过滤器 + FIFO；适合多 ID 接收；DMA 可搬运 FIFO。</li>
+        <li><b>掩码</b>：全局掩码 + 每 MB 独立掩码（RXIMR）；Rx FIFO 有全局掩码/ID 表。</li>
+        <li>没有 MCMCAN 那种“跨节点共享 message RAM”；每个 FlexCAN 实例自己的 RAM。</li>
+      </ul>
+      <div class="table-wrap"><table class="table"><thead><tr><th>需求</th><th>MCMCAN 落点</th><th>FlexCAN 落点</th></tr></thead><tbody>
+        <tr><td>固定 ID 接收</td><td>专用 Rx Buffer + 标准/扩展过滤器</td><td>专用 Rx MB + 独立掩码</td></tr>
+        <tr><td>多 ID 流接收</td><td>Rx FIFO0/1 + 过滤元素</td><td>Rx FIFO + 过滤表/全局掩码</td></tr>
+        <tr><td>发送队列</td><td>Tx FIFO/Queue + TXBAR/TXBRP</td><td>多个 Tx MB + 优先级/仲裁</td></tr>
+        <tr><td>发送完成事件</td><td>Tx Event FIFO</td><td>MB IFLAG / 中断</td></tr>
+      </tbody></table></div>
+      <p class="src">MCMCAN：Ch40.3.2.4/40.3.2.5（p.40-31…41）、40.4.6 Message RAM（p.40-159…165+）。FlexCAN：按 S32K RM 的 MB/FIFO 章。<span class="badge warn">🟡 FlexCAN 具体数量/寄存器待 RM</span></p>
+    </div></details>
+
+    <details><summary>寄存器与中断：L4 真正要碰的东西</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>MCMCAN 寄存器</th><th>作用</th><th>L4 关注点</th></tr></thead><tbody>
+        <tr><td><code>CCCR</code></td><td>CC 控制：INIT/CCE、测试、时钟停止、FD 使能</td><td>初始化/配置模式、Bus-Off 恢复、时钟停止</td></tr>
+        <tr><td><code>NBTP</code> / <code>DBTP</code></td><td>仲裁段/数据段位时序</td><td>波特率、采样点、SJW、TDC 使能</td></tr>
+        <tr><td><code>TDCR</code></td><td>TDC 偏移 TDCO、过滤窗 TDCF</td><td>CAN FD 数据段 SSP</td></tr>
+        <tr><td><code>GFC</code>/<code>SIDFC</code>/<code>XIDFC</code>/<code>XIDAM</code></td><td>全局/标准/扩展过滤配置</td><td>HOH/HRH 的过滤落点</td></tr>
+        <tr><td><code>RXF0C/RXF1C</code>、<code>RXBC</code></td><td>Rx FIFO0/1、Rx Buffer 配置</td><td>Rx 队列深度、元素大小、起始地址</td></tr>
+        <tr><td><code>TXBC</code>、<code>TXEFC</code></td><td>Tx Buffer/FIFO/Queue、TEF 配置</td><td>HTH、发送完成事件</td></tr>
+        <tr><td><code>IR</code>/<code>IE</code>/<code>ILS</code>/<code>ILE</code>/<code>GIL</code></td><td>中断标志/使能/线选择/全局</td><td>Rx/Tx/Error/Bus-Off/Wakeup 中断</td></tr>
+        <tr><td><code>PSR</code>/<code>ECR</code></td><td>协议状态、错误计数</td><td>LEC/DLEC、BO/EP/EW、TEC/REC</td></tr>
+      </tbody></table></div>
+      <p><b>FlexCAN 典型寄存器</b>：<code>MCR</code>、<code>CTRL1/2</code>、<code>CBT</code>、<code>FDCBT</code>、<code>FDCTRL</code>、<code>ECR</code>、<code>ESR</code>、<code>IMASK/IFLAG</code>、<code>RXIMR</code>、<code>RXFGMASK</code> 等；具体位域按 S32K RM。L4 不直接写这些寄存器，而是通过 Can Driver 的配置表落到这些寄存器。</p>
+      <div class="callout"><b>中断压缩：</b>MCMCAN 用户接口有中断压缩单元，把多个 M_CAN 节点的中断源汇聚到较少的服务请求线；L4 的 ISR 要先读 <code>IR</code>/<code>PSR</code> 再分派，不能假设“一个中断 = 一个邮箱”。<span class="badge ok">✅ Ch40.3.1.2（p.40-6…10；Figure586 p.40-10）</span></div>
+    </div></details>
+
+    <details><summary>MCMCAN vs FlexCAN：L3 对照表</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>能力</th><th>IFX MCMCAN</th><th>NXP FlexCAN</th><th>对 L4 的影响</th></tr></thead><tbody>
+        <tr><td>协议</td><td>ISO 11898-1/-4，CAN FD 64B</td><td>CAN FD 支持按 S32K 实例/RM</td><td>FD 配置项是否可用</td></tr>
+        <tr><td>消息存储</td><td>共享 message RAM；Rx FIFO/Buffer、Tx Buffer/FIFO/Queue、TEF</td><td>每实例 MB + Rx FIFO</td><td>HTH/HRH 的落点不同</td></tr>
+        <tr><td>过滤</td><td>标准/扩展过滤元素；GFC/XIDAM</td><td>全局/每 MB 掩码、Rx FIFO 过滤</td><td>HOH 过滤配置不同</td></tr>
+        <tr><td>Tx 完成</td><td>TEF + Tx 中断</td><td>MB IFLAG/中断</td><td>Tx confirmation 的来源不同</td></tr>
+        <tr><td>DMA</td><td>CPU/DMA 访问 message RAM；互连决定</td><td>FlexCAN 有 DMA 请求</td><td>是否用 DMA 搬运 Rx/Tx</td></tr>
+        <tr><td>时钟</td><td>fASYN/fSYN，fSYN ≥ fASYN</td><td>协议时钟/外设时钟</td><td>波特率计算源不同</td></tr>
+      </tbody></table></div>
+      <p class="src">MCMCAN：Ch40.1/40.2（p.40-2/3）、Ch40.3.1.1（p.40-5）。FlexCAN：S32K RM（本地未入库，标 🟡）。</p>
+    </div></details>
+
+    <details><summary>L3 验证清单</summary><div class="detail-body">
+      <ul>
+        <li><b>帧</b>：标准/扩展、经典/FD、DLC 9–15、BRS/FDF/res/ESI、CRC17/21、stuff count/FSB。</li>
+        <li><b>过滤器</b>：命中/不命中、range/dual ID/classic（+XIDAM）、标准/扩展、Rx FIFO vs Rx Buffer、溢出。</li>
+        <li><b>Tx</b>：优先级、FIFO/Queue、取消、Tx Event FIFO、发送完成中断。</li>
+        <li><b>错误</b>：位/填充/CRC/格式/ACK 注入；TEC/REC；error-passive；bus-off；129×11 恢复。</li>
+        <li><b>时序</b>：NBTP/DBTP、采样点、SJW、TDC/SSP、TDCV；示波器看 BRS 切换与 CRC delimiter 回慢。</li>
+        <li><b>中断</b>：Rx/Tx/Error/Bus-Off/Wakeup；中断压缩后的分派；中断与 polling 两种模式。</li>
+        <li><b>RAM/时钟</b>：message RAM 越界/对齐、ECC/parity（按型号）、时钟停止/恢复、fSYN ≥ fASYN。</li>
+      </ul>
+      <div class="quiz"><b>自测：</b>MCMCAN 的 Rx FIFO 满了，但 Rx Buffer 还有空位；一个本该进 FIFO 的帧会被收进 Buffer 吗？<div class="answer">不会自动改道；过滤器元素决定目标（FIFO0/1 或专用 Buffer）。FIFO 满时按溢出/丢弃策略处理，需读 RXFnS 的溢出标志。</div></div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= FRAMES ================= -->
+<section id="frames" class="view">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Layer 3 · Deep Dive</div>
+      <h2>帧与波形：逐位看经典 CAN 与 CAN FD</h2>
+      <p class="lead">这一节把“帧”拆到 bit：每个字段占几位、每一位是什么、总线上是显性还是隐性、ACK 槽谁驱动、CRC 域里的 stuff count/FSB 在哪。波形是 H−L 差分示意，点上面的帧类型切换。</p>
+    </div>
+    <div class="stamp">L3 · Bit Level</div>
+  </div>
+  <div class="chapter-tools"><button data-expand>展开全部</button><button data-collapse>收起全部</button></div>
+
+  <div class="section">
+    <div class="section-head"><h3>1. 选择帧类型</h3><span>One frame at a time</span></div>
+    <div class="board">
+      <div class="frame-tabs" id="frameTabs">
+        <button class="active" data-frame="classicStd">经典标准数据帧</button>
+        <button data-frame="classicExt">经典扩展数据帧</button>
+        <button data-frame="remoteStd">标准远程帧</button>
+        <button data-frame="remoteExt">扩展远程帧</button>
+        <button data-frame="errorFrame">主动错误帧</button>
+        <button data-frame="errorPassive">被动错误帧</button>
+        <button data-frame="overloadFrame">过载帧</button>
+        <button data-frame="fdStd">CAN FD 标准帧</button>
+        <button data-frame="fdExt">CAN FD 扩展帧</button>
+        <button data-frame="fdCrc21">FD CRC21 域</button>
+      </div>
+      <div class="frame-title" id="frameTitle"></div>
+      <div class="frame-svg" id="frameSvg"></div>
+      <div id="frameFields"></div>
+      <p class="mini">字段被 STUFF 分隔时会显示多行；位名表按原字段连续编号（如 DLC3/DLC2、STUFF、DLC1/DLC0）。窄字段（1–2 bit）色带可能不画标签，字段名/位名以下方字段表和逐位表为准。</p>
+      <p class="mini" id="frameNote" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><h3>2. 逐位表</h3><span id="bitCount"></span></div>
+    <div class="board"><div id="frameBitTable"></div></div>
+  </div>
+
+  <div class="deep">
+    <details><summary>波形怎么读：显性 0、隐性 1、ACK 槽与采样点</summary><div class="detail-body">
+      <ul>
+        <li>波形画的是 <b>H−L 差分</b>：显性=0 画在低电平，隐性=1 画在高电平；不是 H/L 单根对地。要看 H/L 单端与收发器共模，回到 <a href="../../../../99_Attachments_附件/AURIX_TC3xx/CANFD/CANFD_From_Zero.html">CANFD_From_Zero.html</a> 的物理层图。</li>
+        <li>每个 bit cell 的边界是虚线；接收端在采样点读值。采样点通常在位时间内 75–80%，本图不画具体 tq。</li>
+        <li><b>本图是位序，不是时间比例</b>：BRS 之后数据段的实际位时间会缩短，但图中仍按等宽画；相位/时序比例见 S0/S1 的帧相位图。</li>
+        <li><b>ACK 槽</b>：发送端发隐性；至少一个正确接收的节点把它驱动成显性。图中按“有接收端”画 0；单节点无 ACK 时发送端会报 ACK error。</li>
+        <li><b>CRC 位</b>：图中用交替模式做占位，方便看清位边界；真实 CRC14..0 / CRC16..0 由控制器计算，不由本页手算。</li>
+        <li><b>动态填充位</b>：经典示例在 RTR/IDE/r0/DLC 的 6 连 0 中插入 1 个 STUFF（粉色）；FD 示例动态填充位数为 0。填充规则见“位填充、stuff count 与 FSB”一节。</li>
+      </ul>
+    </div></details>
+
+    <details><summary>经典标准数据帧：字段与每一位</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>字段</th><th>位数</th><th>数据帧取值</th><th>说明</th></tr></thead><tbody>
+        <tr><td>SOF</td><td>1</td><td>0（显性）</td><td>帧起始；总线空闲为隐性，第一个显性就是 SOF</td></tr>
+        <tr><td>ID10..ID0</td><td>11</td><td>MSB 先发</td><td>标准标识符；ID 越小优先级越高</td></tr>
+        <tr><td>RTR</td><td>1</td><td>0（显性）</td><td>数据帧=显性；远程帧=隐性</td></tr>
+        <tr><td>IDE</td><td>1</td><td>0（显性）</td><td>标准帧=显性；扩展帧=隐性</td></tr>
+        <tr><td>r0</td><td>1</td><td>0（显性）</td><td>保留位；经典帧发送显性</td></tr>
+        <tr><td>DLC3..DLC0</td><td>4</td><td>0000–1000</td><td>0–8 字节；经典帧 DLC 9–15 按 8 处理</td></tr>
+        <tr><td>Data</td><td>0–64</td><td>MSB 先发</td><td>0–8 字节，每字节 8 位</td></tr>
+        <tr><td>CRC14..CRC0</td><td>15</td><td>控制器计算</td><td>CRC15；计算范围 SOF–Data，含未填充位流</td></tr>
+        <tr><td>CRC delimiter</td><td>1</td><td>1（隐性）</td><td>CRC 界定符</td></tr>
+        <tr><td>ACK slot</td><td>1</td><td>接收端驱动 0</td><td>发送端发 1；至少一个接收端发 0 表示收到</td></tr>
+        <tr><td>ACK delimiter</td><td>1</td><td>1（隐性）</td><td>ACK 界定符</td></tr>
+        <tr><td>EOF</td><td>7</td><td>1111111</td><td>帧结束，7 个隐性位</td></tr>
+        <tr><td>IFS</td><td>3</td><td>111</td><td>帧间隔（不属于帧本身）</td></tr>
+      </tbody></table></div>
+      <p class="mini">实际发送时 SOF–CRC 序列按连续 5 位插入动态填充位；本页示例在 DLC 处有 1 个 STUFF，见上方波形/逐位表。</p>
+    </div></details>
+
+    <details><summary>经典扩展数据帧：多出来的 SRR/IDE/18 位 ID/r1</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>字段</th><th>位数</th><th>取值</th><th>说明</th></tr></thead><tbody>
+        <tr><td>SOF</td><td>1</td><td>0</td><td>帧起始</td></tr>
+        <tr><td>Base ID28..ID18</td><td>11</td><td>MSB 先发</td><td>基本 ID</td></tr>
+        <tr><td>SRR</td><td>1</td><td>1（隐性）</td><td>替代远程请求；扩展帧固定隐性</td></tr>
+        <tr><td>IDE</td><td>1</td><td>1（隐性）</td><td>扩展帧标志</td></tr>
+        <tr><td>ID17..ID0</td><td>18</td><td>MSB 先发</td><td>扩展 ID</td></tr>
+        <tr><td>RTR</td><td>1</td><td>0/1</td><td>数据帧=0；远程帧=1</td></tr>
+        <tr><td>r1</td><td>1</td><td>0</td><td>保留位</td></tr>
+        <tr><td>r0</td><td>1</td><td>0</td><td>保留位</td></tr>
+        <tr><td>DLC3..0</td><td>4</td><td>0000–1000</td><td>0–8 字节</td></tr>
+        <tr><td>Data</td><td>0–64</td><td>MSB 先发</td><td>0–8 字节</td></tr>
+        <tr><td>CRC15 / delimiter</td><td>15+1</td><td>计算 / 1</td><td>同标准帧</td></tr>
+        <tr><td>ACK slot/delimiter</td><td>1+1</td><td>0 / 1</td><td>接收端驱动 ACK 槽</td></tr>
+        <tr><td>EOF</td><td>7</td><td>1111111</td><td>帧结束</td></tr>
+      </tbody></table></div>
+      <p class="mini">标准帧与扩展帧的仲裁：前 11 位 ID 相同后，标准数据帧的 RTR=0 会压过扩展帧的 SRR=1；标准远程帧 RTR=1 与 SRR=1 相同，再在 IDE 位置由标准帧的 IDE=0 压过扩展帧的 IDE=1。数据帧优先于远程帧，标准帧优先于扩展帧。</p>
+      <p class="mini">实际发送时 SOF–CRC 序列按连续 5 位插入动态填充位；本页扩展示例在 DLC 处有 1 个 STUFF，见上方波形/逐位表。</p>
+    </div></details>
+
+    <details><summary>远程帧、错误帧、过载帧与帧间隔</summary><div class="detail-body">
+      <h4>远程帧</h4>
+      <ul>
+        <li>RTR = 1（隐性）；没有数据段；DLC 表示“请求的数据长度”，不是本帧数据长度。</li>
+        <li>标准远程帧：SOF + 11 位 ID + RTR(1) + IDE(0) + r0(0) + DLC + CRC15 + ACK + EOF。</li>
+        <li>扩展远程帧：SOF + 11 位基 ID + SRR(1) + IDE(1) + 18 位扩展 ID + RTR(1) + r1/r0 + DLC + CRC15 + ACK + EOF。</li>
+        <li>CAN FD 没有远程帧；RTR 位置改为 RRS。</li>
+      </ul>
+      <h4>错误帧</h4>
+      <ul>
+        <li>错误标志：主动错误 6 个显性位；被动错误 6 个隐性位。</li>
+        <li>错误界定符：8 个隐性位。</li>
+        <li>位/填充/格式/ACK 错误：在错误位的下一位开始发错误帧；CRC 错误：在 ACK 界定符后开始。</li>
+      </ul>
+      <h4>过载帧</h4>
+      <ul>
+        <li>过载标志：6 个显性位；过载界定符：8 个隐性位。</li>
+        <li>触发：接收端需要延迟、间歇段前两位出现显性、错误/过载界定符第 8 位出现显性。</li>
+      </ul>
+      <h4>帧间隔 IFS</h4>
+      <ul>
+        <li>间歇段 3 个隐性位；之后总线空闲或下一帧。</li>
+        <li>被动错误节点在发送后还要插入 8 位“暂停传输”（suspend transmission）。</li>
+      </ul>
+    </div></details>
+
+    <details><summary>CAN FD 帧：FDF/res/BRS/ESI、CRC 域与 FSB</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>字段</th><th>位数</th><th>取值/说明</th></tr></thead><tbody>
+        <tr><td>SOF</td><td>1</td><td>0</td></tr>
+        <tr><td>ID / RRS</td><td>11/29 + 1</td><td>标准/扩展 ID；RRS 替代 RTR，FD 固定显性</td></tr>
+        <tr><td>IDE</td><td>1</td><td>标准=0，扩展=1</td></tr>
+        <tr><td>FDF</td><td>1</td><td>1=FD 帧；0=经典帧</td></tr>
+        <tr><td>res</td><td>1</td><td>显性；res=隐性视为协议异常（PXE）</td></tr>
+        <tr><td>BRS</td><td>1</td><td>1=切数据段速率；0=不切</td></tr>
+        <tr><td>ESI</td><td>1</td><td>发送端 error-passive 时为 1，否则 0</td></tr>
+        <tr><td>DLC3..0</td><td>4</td><td>0–8 字节；9–15 映射 12/16/20/24/32/48/64</td></tr>
+        <tr><td>Data</td><td>0–512</td><td>0–64 字节，MSB 先发</td></tr>
+        <tr><td>Stuff count</td><td>4</td><td>3 位 Gray（动态填充位数 mod 8）+ 1 位偶校验</td></tr>
+        <tr><td>CRC17/21</td><td>17/21</td><td>≤16 字节用 17；≥20 字节用 21；init=10…0（CRC21 见下方证据说明）</td></tr>
+        <tr><td>FSB</td><td>6/7</td><td>stuff count 前 1 个；CRC 域每 4 位后 1 个；值取前一位反</td></tr>
+        <tr><td>CRC delimiter</td><td>1</td><td>隐性；发送该位时切回仲裁速率</td></tr>
+        <tr><td>ACK slot/delimiter</td><td>1+1</td><td>接收端驱动 ACK 槽；ACK 界定符隐性</td></tr>
+        <tr><td>EOF</td><td>7</td><td>7 个隐性位</td></tr>
+      </tbody></table></div>
+      <p class="mini">FD 没有远程帧；FDF 位于经典帧保留位（r0/r1）的位置，RRS 位于 RTR 的位置；res 必须显性，BRS 才决定是否切速。CRC17 有 6 个 FSB，CRC21 有 7 个；点上方「FD CRC21 域」看 CRC21 放大图。64B 帧的数据段是 512 bit，按字节重复，字段顺序不变。</p>
+      <p class="mini">CRC17 多项式：x¹⁷+x¹⁶+x¹⁴+x¹³+x¹¹+x⁶+x⁴+x³+x+1；CRC21：x²¹+x²⁰+x¹³+x¹¹+x⁷+x⁴+x³+1。CRC17 的 init=10…0 在 CiA/ESA p.15 直接给出；CRC21 的 init 按 ISO 11898-1:2015 §10.4.2.6 为 10…0，本地公开页未重复，正式文本待核（🟡）。</p>
+    </div></details>
+
+    <details><summary>位填充、stuff count 与 FSB 的位置</summary><div class="detail-body">
+      <ul>
+        <li><b>经典 CAN 动态填充</b>：SOF 到 CRC 序列，连续 5 个相同位后插 1 个相反位；CRC delimiter/ACK/EOF 不填充。</li>
+        <li><b>CAN FD 动态填充</b>：SOF 到 Data 最后一位，连续 5 个相同位后插 1 个相反位；CRC 域改用固定填充。</li>
+        <li><b>FD CRC 计算</b>：CRC17/21 对 SOF 到 Data 最后一位的位流计算，<b>包含动态填充位</b>；经典 CAN 的 CRC 对未填充位流计算。这是两种 CRC 的关键差异。</li>
+        <li><b>Stuff count</b>：统计 SOF 到 Data 最后一位的动态填充位数，取 mod 8；3 位 Gray 码 + 1 位偶校验。</li>
+        <li><b>FSB 位置</b>：stuff count 前 1 个；stuff count 之后，CRC 域每 4 位后 1 个。CRC17 共 6 个 FSB，CRC21 共 7 个。</li>
+        <li><b>FSB 值</b>：取前一位的反码；接收端若发现 FSB 不是前一位反码，按格式错误处理。</li>
+      </ul>
+      <div class="formula">FSB = NOT(previous_bit)　　stuff_count = Gray(dynamic_stuff_bits mod 8) + even_parity</div>
+    </div></details>
+
+    <details><summary>波形假设与证据边界</summary><div class="detail-body">
+      <ul>
+        <li>经典示例在 RTR/IDE/r0/DLC 的 6 连 0 中插入 1 个 STUFF；FD 示例动态填充位数为 0。真实帧的填充位由控制器按连续 5 位插入。</li>
+        <li>CRC 位用交替模式占位；真实 CRC 由控制器按多项式计算，本页不手算。</li>
+        <li>ACK 槽按“至少一个接收端正确接收”画 0；单节点/无接收端时总线为 1，发送端报 ACK error。</li>
+        <li>字段顺序/位数：ISO 11898-1:2015 公开复述（CiA/ESA、Microchip Section 56、Linux can-length 补丁）；MCMCAN 的 FDF/BRS/ESI/TDC 见 TC3xx UM Ch40.3.2.1.3/4（p.40-24/25/26/27）。</li>
+        <li>ISO 全本付费，未本地获取；如与正式文本有差异，以 ISO 正式文本为准。</li>
+      </ul>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= L4 ================= -->
+<section id="l4" class="view">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Layer 4 · MCAL Endpoint</div>
+      <h2>MCAL Can Driver：Controller、HTH、HRH 与 HOH</h2>
+      <p class="lead">MCAL 不改变 CAN 协议；它把 L3 的控制器/邮箱包装成 AUTOSAR 的 Controller、HTH、HRH，让 CanIf 用 HOH 看到它。下面用 IFX MCMCAN 和 NXP FlexCAN 两套实现说明“同一 API、不同落点”。</p>
+    </div>
+    <div class="stamp mcal">L4 · MCAL 终点</div>
+  </div>
+  <div class="chapter-tools"><button data-expand>展开全部</button><button data-collapse>收起全部</button></div>
+  <div class="deep">
+    <details><summary>L4 的对象模型：Controller / HTH / HRH / HOH</summary><div class="detail-body">
+      <div class="flow">
+        <div class="node green"><b>CanIf</b><small>HOH / L-PDU</small></div><div class="arrow">→</div>
+        <div class="node amber"><b>Can Driver</b><small>HTH / HRH / Controller</small></div><div class="arrow">→</div>
+        <div class="node red"><b>MCMCAN / FlexCAN</b><small>Tx Buffer / MB / FIFO</small></div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>对象</th><th>谁定义</th><th>含义</th><th>示例</th></tr></thead><tbody>
+        <tr><td><b>Controller</b></td><td>Can Driver</td><td>一个 CAN 控制器实例</td><td>MCMCAN node 0；FlexCAN0</td></tr>
+        <tr><td><b>HTH</b></td><td>Can Driver</td><td>Hardware Transmit Handle：发送硬件对象句柄</td><td>HTH0 → Tx Buffer/FIFO 或 Tx MB</td></tr>
+        <tr><td><b>HRH</b></td><td>Can Driver</td><td>Hardware Receive Handle：接收硬件对象句柄</td><td>HRH0 → Rx FIFO/Buffer 或 Rx MB</td></tr>
+        <tr><td><b>HOH</b></td><td>CanIf</td><td>Hardware Object Handle：CanIf 看到的硬件对象句柄</td><td>HOH0 → HTH0；HOH1 → HRH0</td></tr>
+      </tbody></table></div>
+      <p><b>一句话：</b>CanIf 用 HOH 索引；配置表把 HOH 映射到 Can Driver 的 HTH/HRH；Can Driver 只认 HTH/HRH；HTH/HRH 再落到具体 Tx/Rx 邮箱或 FIFO。HOH 是“CanIf 的抽象句柄”，HTH/HRH 是“驱动句柄”，不要混。</p>
+      <p class="src">AUTOSAR Can Driver SWS / CanIf SWS；MCMCAN 的 Tx/Rx 对象见 Ch40.3.2.5（p.40-38…41）。<span class="badge warn">🟡 SWS 未本地全文，API 名以版本为准</span></p>
+    </div></details>
+
+    <details><summary>API 与状态机：Can_Write 到底做了什么</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>API / 回调</th><th>方向</th><th>作用</th><th>L3 落点</th></tr></thead><tbody>
+        <tr><td><code>Can_Init</code></td><td>上层 → Can</td><td>初始化控制器；配置 message RAM/MB、过滤器、中断</td><td>MCMCAN CCCR/配置；FlexCAN MCR/CTRL</td></tr>
+        <tr><td><code>Can_Write</code></td><td>CanIf → Can</td><td>把 PDU 写进 HTH 对应的硬件对象</td><td>Tx Buffer + TXBAR；FlexCAN Tx MB</td></tr>
+        <tr><td><code>Can_MainFunction_Write</code></td><td>调度 → Can</td><td>polling 模式下推进 Tx confirmation</td><td>读 Tx 完成/TEF</td></tr>
+        <tr><td><code>Can_MainFunction_Read</code></td><td>调度 → Can</td><td>polling 模式下推进 Rx indication</td><td>读 Rx FIFO/Buffer/MB</td></tr>
+        <tr><td><code>Can_MainFunction_BusOff</code></td><td>调度 → Can</td><td>处理 bus-off 状态</td><td>PSR/ECR；FlexCAN ESR/ECR</td></tr>
+        <tr><td><code>Can_MainFunction_Mode</code></td><td>调度 → Can</td><td>推进控制器模式变化</td><td>CCCR/模式寄存器</td></tr>
+        <tr><td><code>Can_SetControllerMode</code></td><td>上层 → Can</td><td>请求 STARTED/STOPPED/SLEEP</td><td>CCCR.INIT；FlexCAN MCR</td></tr>
+        <tr><td><code>Can_GetControllerMode</code></td><td>上层 → Can</td><td>读当前控制器状态</td><td>驱动内部状态 + 硬件状态</td></tr>
+        <tr><td><code>Can_GetControllerErrorState</code></td><td>上层 → Can</td><td>读 error-active/passive/bus-off</td><td>PSR.BO/EP；FlexCAN ESR</td></tr>
+        <tr><td><code>Can_GetControllerRx/TxErrorCounter</code></td><td>上层 → Can</td><td>读 REC/TEC</td><td>ECR；FlexCAN ECR</td></tr>
+        <tr><td><code>CanIf_TxConfirmation</code></td><td>Can → CanIf</td><td>发送完成回调</td><td>TEF/Tx 中断</td></tr>
+        <tr><td><code>CanIf_RxIndication</code></td><td>Can → CanIf</td><td>接收指示，携带 HOH/CanId</td><td>Rx FIFO/Buffer/MB</td></tr>
+        <tr><td><code>CanIf_ControllerBusOff</code></td><td>Can → CanIf</td><td>bus-off 通知</td><td>PSR.BO/ESR</td></tr>
+        <tr><td><code>CanIf_ControllerModeIndication</code></td><td>Can → CanIf</td><td>模式变化通知</td><td>CCCR/MCR</td></tr>
+      </tbody></table></div>
+      <h4>Can_Write 的两套落点（示意）</h4>
+      <div class="table-wrap"><table class="table"><thead><tr><th>步骤</th><th>IFX MCMCAN</th><th>NXP FlexCAN</th></tr></thead><tbody>
+        <tr><td>1. 选对象</td><td>HTH → Tx Buffer/FIFO/Queue 元素</td><td>HTH → Tx MB</td></tr>
+        <tr><td>2. 写描述</td><td>写 T0/T1（ID、DLC、FDF/BRS、ESI）</td><td>写 CS/ID 字（CODE、DLC、IDE、RTR、BRS）</td></tr>
+        <tr><td>3. 写数据</td><td>写 message RAM 的 data words（0…64B）</td><td>写 MB 的 DATA 字（0…64B）</td></tr>
+        <tr><td>4. 触发</td><td>置 <code>TXBAR</code> 对应位</td><td>置 MB CODE = Tx</td></tr>
+        <tr><td>5. 完成</td><td>Tx Event FIFO / Tx 中断</td><td>MB IFLAG / 中断</td></tr>
+      </tbody></table></div>
+      <p class="mini">这是“驱动内部可能怎么做”的示意；具体写寄存器顺序、锁/解锁、内存屏障由 MCAL 实现决定，不要在上层直接复刻。</p>
+    </div></details>
+
+    <details><summary>状态机与 Bus-Off 恢复</summary><div class="detail-body">
+      <div class="flow">
+        <div class="node"><b>UNINIT</b><small>上电/未初始化</small></div><div class="arrow">→</div>
+        <div class="node blue"><b>STOPPED</b><small>已初始化，未上总线</small></div><div class="arrow">→</div>
+        <div class="node green"><b>STARTED</b><small>正常收发</small></div>
+      </div>
+      <p class="mini">SLEEP 通常从 STOPPED 进入；唤醒后回 STOPPED，再回 STARTED。具体允许的转换按 Can Driver SWS 版本。</p>
+      <ul>
+        <li><b>UNINIT → STOPPED</b>：<code>Can_Init</code>；控制器不进总线。</li>
+        <li><b>STOPPED ↔ STARTED</b>：<code>Can_SetControllerMode</code>；STARTED 前要清 INIT/等 Bus Idle。</li>
+        <li><b>STOPPED ↔ SLEEP</b>：请求睡眠；唤醒后回 STOPPED，再回 STARTED。</li>
+        <li><b>Bus-Off</b>：TEC &gt; 255；驱动上报 <code>CanIf_ControllerBusOff</code>。恢复可以配自动重启，或由上层重新 <code>Can_SetControllerMode(STARTED)</code>；MCMCAN 恢复要等 129 次 Bus Idle（129×11 隐性位）。</li>
+        <li><b>Error Passive</b>：TEC/REC ≥128；仍能收发，但错误帧变被动；驱动上报错误状态，DEM/DET 记录。</li>
+      </ul>
+      <div class="callout warning"><b>常见误解：</b><code>Can_Write</code> 返回 <code>E_OK</code> 只表示“PDU 已交给驱动”，不表示“已经发到总线”。真正的发送完成看 <code>CanIf_TxConfirmation</code>；总线错误看 bus-off/error state。</div>
+    </div></details>
+
+    <details><summary>配置项：从 AUTOSAR 参数到 MCMCAN/FlexCAN 寄存器</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>AUTOSAR 配置（代表）</th><th>作用</th><th>MCMCAN 落点</th><th>FlexCAN 落点</th></tr></thead><tbody>
+        <tr><td><code>CanControllerBaudRateConfig</code></td><td>仲裁段波特率/采样点/SJW</td><td>NBTP、CCCR</td><td>CTRL1/CBT</td></tr>
+        <tr><td><code>CanControllerFdConfig</code></td><td>数据段波特率、TDC</td><td>DBTP、TDCR</td><td>FDCBT/FDCTRL（按实例）</td></tr>
+        <tr><td><code>CanHardwareObject</code></td><td>HTH/HRH、BASIC/FULL、标准/扩展、掩码</td><td>Tx Buffer/FIFO、Rx FIFO/Buffer、SIDFC/XIDFC/GFC</td><td>Tx/Rx MB、Rx FIFO、RXIMR/RXFGMASK</td></tr>
+        <tr><td><code>CanRxProcessing</code>/<code>CanTxProcessing</code></td><td>中断/polling/mixed</td><td>IR/IE/ILS/ILE</td><td>IMASK/IFLAG</td></tr>
+        <tr><td><code>CanMainFunctionPeriod</code></td><td>polling 周期</td><td>MainFunction_Read/Write</td><td>同左</td></tr>
+        <tr><td><code>CanFdPaddingValue</code></td><td>FD 帧填充值</td><td>Tx 元素 data padding</td><td>MB data padding</td></tr>
+        <tr><td><code>CanMultiplexedTransmission</code></td><td>多路发送</td><td>Tx Buffer/FIFO/Queue 选择</td><td>多 Tx MB</td></tr>
+        <tr><td><code>CanRamCheck</code>/RAM 初始化</td><td>message RAM/MB 检查</td><td>message RAM 初始化/校验（厂商扩展）</td><td>MB RAM 初始化（厂商扩展）</td></tr>
+      </tbody></table></div>
+      <p><b>配置示例（只讲落点，不手填数）：</b>500 kbit/s 仲裁 + 2 Mbit/s 数据；工具按 fCAN、采样点 75%/80%、SJW 计算 NBTP/DBTP（MCMCAN）或 CTRL1/CBT/FDCBT（FlexCAN）。<b>不要</b>把 MCMCAN 的 NTSEG 编码直接抄到 FlexCAN，反之亦然。</p>
+      <p class="src">MCMCAN 字段：NBTP p.40-102、DBTP p.40-96/97、TDCR p.40-111/112。FlexCAN 字段按 S32K RM。<span class="badge warn">🟡 工具/版本相关</span></p>
+    </div></details>
+
+    <details><summary>HOH → HTH/HRH 映射：一个具体例子</summary><div class="detail-body">
+      <p>假设一个 ECU 有 2 路 CAN：CAN0 收 0x100–0x1FF，CAN1 发 0x200；用 MCMCAN 和 FlexCAN 各举一次。</p>
+      <div class="table-wrap"><table class="table"><thead><tr><th>CanIf 配置</th><th>MCMCAN 落点</th><th>FlexCAN 落点</th></tr></thead><tbody>
+        <tr><td>Tx PDU 0x200 → HOH0</td><td>HTH0 → Tx Buffer/FIFO 元素</td><td>HTH0 → Tx MB0</td></tr>
+        <tr><td>Rx PDU 0x100–0x1FF → HOH1</td><td>HRH0 → Rx FIFO0 + 标准过滤元素（range/dual/classic）</td><td>HRH0 → Rx FIFO 或 Rx MB + 掩码</td></tr>
+        <tr><td>Tx confirmation</td><td>TEF/Tx 中断 → <code>CanIf_TxConfirmation</code></td><td>MB IFLAG → <code>CanIf_TxConfirmation</code></td></tr>
+        <tr><td>Rx indication</td><td>Rx FIFO 中断 → <code>CanIf_RxIndication</code></td><td>Rx FIFO/MB 中断 → <code>CanIf_RxIndication</code></td></tr>
+      </tbody></table></div>
+      <p class="mini">HOH 的编号是 CanIf 配置里的逻辑编号；HTH/HRH 的编号是 Can Driver 配置里的硬件对象编号。两者可以相同，也可以不同；关键是映射表一致。</p>
+    </div></details>
+
+    <details><summary>错误、DET/DEM、CanTrcv 与唤醒</summary><div class="detail-body">
+      <ul>
+        <li><b>DET</b>：开发错误（未初始化调用、参数越界、句柄非法）→ 开发阶段抓；<b>DEM</b>：生产错误事件（bus-off、error passive）→ 诊断/降级。</li>
+        <li><b>CanTrcv</b>：外部收发器的 normal/standby/sleep、唤醒检查；代表 API <code>CanTrcv_SetOpMode</code>/<code>CanTrcv_GetOpMode</code>/<code>CanTrcv_CheckWakeup</code>。</li>
+        <li><b>唤醒</b>：总线唤醒图案 → 收发器 RXD → Can 控制器 wakeup → CanIf/EcuM；注意“收发器唤醒”和“控制器唤醒”是两件事。</li>
+        <li><b>Bus-Off</b>：先查 L0/L1（终端、H/L、共地、收发器），再查 L3/L4（波特率、采样点、TDC）；不要只复位。</li>
+      </ul>
+    </div></details>
+
+    <details><summary>L4 验证清单</summary><div class="detail-body">
+      <ul>
+        <li><b>API 状态</b>：未初始化调用、重复 Init、STOPPED/STARTED/SLEEP 转换、参数越界。</li>
+        <li><b>HTH/HRH 映射</b>：CanIf HOH → Can HTH/HRH → 具体邮箱/FIFO；Tx confirmation/Rx indication 的 HOH 是否正确。</li>
+        <li><b>过滤器</b>：标准/扩展、掩码/范围、命中/不命中、FIFO 溢出、HRH 映射。</li>
+        <li><b>Bus-Off</b>：TEC 涨到 256、恢复 129×11、CanIf_ControllerBusOff、自动/手动恢复。</li>
+        <li><b>模式</b>：STARTED→STOPPED→STARTED、SLEEP/唤醒、收发器 standby。</li>
+        <li><b>中断/polling</b>：两种模式都跑一遍；中断压缩后的分派；MainFunction 周期。</li>
+        <li><b>RAM/DET</b>：message RAM/MB 初始化、越界、对齐；DET hook 是否命中。</li>
+        <li><b>CanIf 集成</b>：CanIf_Transmit → Can_Write → Tx confirmation；Rx indication → CanIf → PduR。</li>
+      </ul>
+      <div class="quiz"><b>自测：</b><code>Can_Write</code> 返回 <code>E_OK</code>，但 <code>CanIf_TxConfirmation</code> 一直不来。先查 L3 还是 L4？<div class="answer">先看 L4 的 HTH 是否真的落到一个可发送对象（Tx Buffer/MB 是否 pending、TXBAR/CODE 是否置位），再看 L3 的控制器是否 STARTED、总线是否有 ACK/错误；<code>E_OK</code> 只代表入队成功。</div></div>
+    </div></details>
+
+    <details><summary>L4 的证据边界</summary><div class="detail-body">
+      <ul>
+        <li><span class="badge ok">✅</span> MCMCAN 的寄存器/位时序/TDC/message RAM 落点：TC3xx UM part2 Ch40（p.40-2/3、24/25/26/27、31…41、96/97、102、111/112、40.4.6 p.40-159…165+）。</li>
+        <li><span class="badge warn">🟡</span> AUTOSAR Can Driver/CanIf SWS 的 API 名与参数：按 R4.x 文档结构整理，本地未保存全文；不同版本/厂商 MCAL 可能有差异。</li>
+        <li><span class="badge warn">🟡</span> FlexCAN 的 MB/FIFO/寄存器：按 S32K FlexCAN 典型结构整理，具体实例/位域以 S32K 参考手册为准。</li>
+        <li><span class="badge unk">❓</span> 具体项目的 HOH/HTH 编号、过滤器数量、message RAM 大小：由 ECU 配置和芯片型号决定，不能从本页直接抄。</li>
+      </ul>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= VERIFY ================= -->
+<section id="verify" class="view">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Verification · L0 → L4</div>
+      <h2>验证剧本：先物理，后协议，再 MCAL</h2>
+      <p class="lead">不要一上来就跑 <code>Can_Write</code>。按 L0→L4 的顺序，每一步只引入一个变量；出错时才能用“现象 → 层”表快速定位。</p>
+    </div>
+    <div class="stamp">Bring-up</div>
+  </div>
+  <div class="chapter-tools"><button data-expand>展开全部</button><button data-collapse>收起全部</button></div>
+  <div class="deep">
+    <details><summary>Bring-up 顺序与通过标准</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>步骤</th><th>层</th><th>做什么</th><th>通过标准</th></tr></thead><tbody>
+        <tr><td>0</td><td>L0</td><td>断电测 H/L 电阻、终端、H/L 反接/短路</td><td>两端终端并联约 60Ω；无短路；连接器针脚正确</td></tr>
+        <tr><td>1</td><td>L1</td><td>上电静态：隐性共模、显性差分、RXD 空闲高</td><td>隐性 H−L≈0；显性 1.5–3 V；RXD 空闲为高</td></tr>
+        <tr><td>2</td><td>L2</td><td>pinmux + GPIO 翻转 TXD + 引脚 loopback</td><td>TXD 有边沿；RXD 能读回；无 5 V 灌入 3.3 V 脚</td></tr>
+        <tr><td>3</td><td>L3</td><td>控制器内部 loopback：单帧、标准/扩展、经典/FD</td><td>无总线也能收发自环；无错误计数</td></tr>
+        <tr><td>4</td><td>L3</td><td>两节点 500 kbit/s 经典帧；1 字节→8 字节</td><td>ACK 正常；TEC/REC=0；示波器看 SOF/ACK/EOF</td></tr>
+        <tr><td>5</td><td>L3</td><td>CAN FD 64B 不切速 → BRS 2 Mbit/s → 5 Mbit/s</td><td>BRS 切换、CRC delimiter 回慢；TDCV 合理；无 bus-off</td></tr>
+        <tr><td>6</td><td>L4</td><td><code>Can_Init</code> + <code>Can_Write</code> + CanIf Tx confirmation</td><td>HTH→Tx 对象；<code>CanIf_TxConfirmation</code> 按预期到达</td></tr>
+        <tr><td>7</td><td>L4</td><td>Rx 过滤器 + <code>CanIf_RxIndication</code> + 模式/bus-off</td><td>命中/不命中正确；STARTED/STOPPED/SLEEP 正确</td></tr>
+      </tbody></table></div>
+    </div></details>
+
+    <details><summary>现象 → 先查哪一层</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>现象</th><th>先查</th><th>再看</th><th>典型根因</th></tr></thead><tbody>
+        <tr><td>Can_Write 返回 E_OK，但 TXD 无波形</td><td>L4</td><td>L3/L2</td><td>HTH 映射错、控制器未 STARTED、pinmux 未出脚</td></tr>
+        <tr><td>TXD 有波形，总线无显性</td><td>L1</td><td>L0</td><td>收发器 standby、VIO/供电、H/L 开路</td></tr>
+        <tr><td>总线有帧，但发送端报 ACK error</td><td>L0/L1</td><td>L3</td><td>没有第二个活动节点、收发器/线束、位时序/采样点；过滤器只影响 CanIf 是否收到，不影响 ACK</td></tr>
+        <tr><td>短帧正常，长帧/高速 FD 出错</td><td>L1</td><td>L3</td><td>loop delay/对称性、TDC/SSP、采样点、桩线</td></tr>
+        <tr><td>总线有帧，CanIf 收不到</td><td>L3</td><td>L4</td><td>过滤器、HRH 映射、Rx FIFO 溢出、中断/polling</td></tr>
+        <tr><td>偶发 bus-off</td><td>L0/L1</td><td>L3</td><td>终端、共地、H/L 干扰、波特率/采样点、TDC</td></tr>
+        <tr><td>Tx confirmation 不来</td><td>L4</td><td>L3</td><td>HTH 落到不可发送对象、TEF/中断未清、总线无 ACK</td></tr>
+      </tbody></table></div>
+    </div></details>
+
+    <details><summary>故障注入矩阵</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>层</th><th>注入</th><th>预期现象</th><th>证明什么</th></tr></thead><tbody>
+        <tr><td>L0</td><td>拔一端终端 / H/L 反接 / H/L 短接 / 长桩线</td><td>振铃、眼图变小、ACK/CRC 错误、bus-off</td><td>物理层余量与终端</td></tr>
+        <tr><td>L1</td><td>STB 拉低/拉高、VIO 错、换不同 loop delay 收发器</td><td>不收不发、RXD 电平错、长帧错</td><td>收发器模式/电平/延迟</td></tr>
+        <tr><td>L2</td><td>TXD 配输入、RXD 悬空、5 V 直连 3.3 V</td><td>TXD 无输出、RXD 随机、输入过压</td><td>pinmux/电平/ESD</td></tr>
+        <tr><td>L3</td><td>错 NBTP/DBTP、错采样点、错过滤器、FIFO 溢出、TDC 关</td><td>收不到、偶发错误、长帧错、bus-off</td><td>位时序/过滤/TDC</td></tr>
+        <tr><td>L4</td><td>HTH/HRH 对调、HOH 映射错、polling 周期过长</td><td>Tx confirmation 错、Rx indication 错、丢帧</td><td>对象映射/调度</td></tr>
+      </tbody></table></div>
+    </div></details>
+
+    <details><summary>最小闭环检查表</summary><div class="detail-body">
+      <ol>
+        <li>L0：断电 60Ω、无短路；上电隐性/显性电压正确。</li>
+        <li>L1：RXD 空闲高；TXD 发 0 时总线显性。</li>
+        <li>L2：TXD 引脚有边沿；RXD 引脚能读回；引脚 loopback 通。</li>
+        <li>L3：内部 loopback 单帧通；两节点 500 kbit/s ACK 正常。</li>
+        <li>L4：Can_Init 后 STARTED；Can_Write 后 Tx confirmation；Rx indication 命中过滤器。</li>
+      </ol>
+      <div class="callout good"><b>顺序原则：</b>每一步只引入一个新层。L0 没通就不要调 L4 的 HTH；L3 没通就不要怀疑 CanIf 的 PDU 路由。</div>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= EVIDENCE ================= -->
+<section id="evidence" class="view">
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">Evidence · Traceability</div>
+      <h2>证据与来源：哪些是手册，哪些是推断</h2>
+      <p class="lead">本页把事实、工程经验和未验证项分开。关键结论尽量落到手册页码/数据手册章节；取不到全文的，明确标出来。</p>
+    </div>
+    <div class="stamp">Traceable</div>
+  </div>
+  <div class="deep">
+    <details><summary>证据等级</summary><div class="detail-body">
+      <ul>
+        <li><span class="badge ok">✅ 已核实</span>：TC3xx UM part2 Ch40、TI TCAN1042-Q1、TI SN55HVD233-SP、ISO 11898-1/-2 的公开复述。</li>
+        <li><span class="badge warn">🟡 推断/工程经验</span>：AUTOSAR SWS 的 API 名/版本差异、FlexCAN 具体寄存器、采样点 80%、分裂终端选型。</li>
+        <li><span class="badge unk">❓ 未验证</span>：ISO 11898-1/-2/16845 全本（付费）、具体 S32K RM、具体项目 HOH/message RAM 数量、硅片 errata。</li>
+      </ul>
+    </div></details>
+
+    <details><summary>MCMCAN：页码索引</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>主题</th><th>位置</th></tr></thead><tbody>
+        <tr><td>Feature list / 架构</td><td>Ch40.1/40.2（p.40-2/3）；MCMCAN 用户接口/时钟图 p.40-4；中断压缩/中断组 p.40-6…10（Figure586 p.40-10）</td></tr>
+        <tr><td>时钟 fASYN/fSYN</td><td>Ch40.3.1.1（p.40-5）</td></tr>
+        <tr><td>CAN FD 操作（FDF/res/BRS/ESI/DLC）</td><td>Ch40.3.2.1.3（p.40-24/25）</td></tr>
+        <tr><td>TDC/SSP</td><td>Ch40.3.2.1.4（p.40-25/26/27）</td></tr>
+        <tr><td>验收过滤</td><td>Ch40.3.2.4（p.40-31…34）</td></tr>
+        <tr><td>Rx FIFO / Rx Buffer</td><td>Ch40.3.2.4.2/40.3.2.4.3（p.40-34…37）</td></tr>
+        <tr><td>Tx Handler / Tx FIFO/Queue / TEF</td><td>Ch40.3.2.5（p.40-37…41）</td></tr>
+        <tr><td>Message RAM 访问/配置</td><td>p.40-42（访问）；40.4.6（p.40-159…165+）</td></tr>
+        <tr><td>NBTP / DBTP / TDCR</td><td>p.40-102 / p.40-96/97 / p.40-111/112</td></tr>
+        <tr><td>寄存器总览</td><td>p.40-66/67/68</td></tr>
+      </tbody></table></div>
+    </div></details>
+
+    <details><summary>收发器与物理层：页码索引</summary><div class="detail-body">
+      <div class="table-wrap"><table class="table"><thead><tr><th>主题</th><th>来源</th></tr></thead><tbody>
+        <tr><td>显性/隐性电压、负载条件</td><td>TI TCAN1042-Q1 §7.7（p.10）</td></tr>
+        <tr><td>环路延迟/对称性</td><td>TI TCAN1042-Q1 §7.8（p.12）</td></tr>
+        <tr><td>隐性共模偏置 VCC/2（5 V≈2.5 V；3.3 V≈1.65 V）</td><td>TI SN55HVD233-SP §9.3.3（p.17）</td></tr>
+        <tr><td>40 m/0.3 m/30 节点、120Ω 两端</td><td>TI SN55HVD233-SP §10.2.1/§12.1.1（p.22/24）</td></tr>
+        <tr><td>分裂终端 2×60Ω + 电容</td><td>TI SN55HVD233-SP §12.1.2（p.24）</td></tr>
+        <tr><td>速率-长度表（40/100/200 m）</td><td>TI SN55HVD233-SP §10.2.2 Table 5（p.22）</td></tr>
+      </tbody></table></div>
+    </div></details>
+
+    <details><summary>AUTOSAR 与 FlexCAN 的证据边界</summary><div class="detail-body">
+      <ul>
+        <li><b>AUTOSAR Can Driver/CanIf SWS</b>：本页按 R4.x 的模块边界和代表 API 整理；本地没有保存 SWS 全文，API 名/参数/可选性以具体版本为准。<span class="badge warn">🟡</span></li>
+        <li><b>FlexCAN</b>：本页只做 MCMCAN 对照，使用 MB/Rx FIFO/掩码/CTRL1/CBT/FDCBT 等典型概念；具体 S32K 实例的寄存器位域、MB 数量、FD 支持以 S32K RM 为准。<span class="badge warn">🟡</span></li>
+        <li><b>CanTrcv</b>：外部收发器模式/唤醒的 API 名按 AUTOSAR CanTrcv SWS；具体器件 STB/EN/INH 接法看数据手册。<span class="badge warn">🟡</span></li>
+        <li><b>具体项目</b>：HOH/HTH/HRH 编号、过滤器数量、message RAM 大小、引脚映射由 ECU 配置/芯片型号决定，不能从本页直接抄。<span class="badge unk">❓</span></li>
+      </ul>
+    </div></details>
+
+    <details><summary>CAN_BSW.pptx 的定位与校正</summary><div class="detail-body">
+      <ul>
+        <li>77 页，正文议程：CAN 通讯简介、帧结构、协议标准、位定时、信号错误、CAN FD；BSW 只在封面写 <code>CANDR → CANIF → PDUR → COM</code>。</li>
+        <li>可直接用：CAN 协议/帧/位定时/错误的概念图；不能直接用：MCAL API、HTH/HRH、CanIf/PduR 的具体实现。</li>
+        <li>旧表述校正：如显性差分“1.5–2.5 V”应按 ISO 11898-2:2016 / 数据手册的负载条件重写；本页 L0/L1 已按 TI 数据手册标注。</li>
+      </ul>
+    </div></details>
+  </div>
+</section>
+
+<footer class="src" style="margin-top:28px;border-top:1px solid var(--line);padding-top:12px">
+  配套索引：<a href="AUTOSAR_Comm_CANFD_BSW_Layers_INDEX.md">AUTOSAR_Comm_CANFD_BSW_Layers_INDEX.md</a>
+  · 硬件侧：<a href="../../../../01_Hardware_硬件层/05_Peripherals/01_Communication/03_CAN_CANFD/HW_Periph_Comm_CANFD_From_Zero.md">CAN FD From Zero</a>
+</footer>
+</main>
+</div>
+<script>
+const views=[...document.querySelectorAll('.view')];
+const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function openView(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  views.forEach(v=>v.classList.toggle('active',v===target));
+  document.querySelectorAll('.nav button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.view===id);
+    b.setAttribute('aria-current',b.dataset.view===id?'page':'false');
+  });
+  try{history.replaceState(null,'',location.pathname+location.search+'#'+id)}catch(e){location.hash=id;}
+  window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));
+if(location.hash)openView(location.hash.slice(1));
+window.addEventListener('hashchange',()=>{
+  const id=location.hash.slice(1);
+  const target=id&&document.getElementById(id);
+  if(target&&!target.classList.contains('active'))openView(id);
+});
+document.querySelectorAll('[data-expand]').forEach(b=>b.addEventListener('click',()=>b.closest('.view').querySelectorAll('details').forEach(d=>d.open=true)));
+document.querySelectorAll('[data-collapse]').forEach(b=>b.addEventListener('click',()=>b.closest('.view').querySelectorAll('details').forEach(d=>d.open=false)));
+</script>
+<script>
+/* ================= 帧/波形渲染 ================= */
+const bit=(v,f,n)=>({v:v?1:0,f:f,n:n||''});
+const bitsOf=(value,n)=>{const a=[];for(let i=n-1;i>=0;i--)a.push((value>>i)&1);return a;};
+const alt=n=>Array.from({length:n},(_,i)=>i%2===0?1:0);
+const F=(f,vals,n)=>vals.map(v=>bit(v,f,n));
+function addClassicStuff(bits){
+  const out=[];let run=0,last=null,stop=false;
+  for(const b of bits){
+    if(stop){out.push(b);continue;}
+    out.push(b);
+    if(b.f==='CRC-D'){stop=true;continue;}
+    if(last===b.v){run++;}else{run=1;last=b.v;}
+    if(run===5){
+      out.push(bit(b.v?0:1,'STUFF','动态填充位=前一位反码'));
+      last=1-b.v;run=1;
+    }
+  }
+  return out;
+}
+const FRAME_DEFS={};
+
+(function(){
+  let a=[];
+  a.push(...F('SOF',[0],'帧起始，1 个显性位'));
+  a.push(...F('ID',bitsOf(0x123,11),'11 位标准 ID（MSB 先发）'));
+  a.push(...F('RTR',[0],'数据帧=显性'));
+  a.push(...F('IDE',[0],'标准帧=显性'));
+  a.push(...F('r0',[0],'保留位=显性'));
+  a.push(...F('DLC',bitsOf(1,4),'DLC=0001 → 1 字节'));
+  a.push(...F('DATA',bitsOf(0x55,8),'数据 0x55（MSB 先发）'));
+  a.push(...F('CRC15',alt(15),'CRC15 占位模式（真实值由控制器计算）'));
+  a.push(bit(1,'CRC-D','CRC 界定符=隐性'));
+  a.push(bit(0,'ACK-S','ACK 槽：接收端驱动显性'));
+  a.push(bit(1,'ACK-D','ACK 界定符=隐性'));
+  a.push(...F('EOF',[1,1,1,1,1,1,1],'7 个隐性位'));
+  a.push(...F('IFS',[1,1,1],'帧间隔 3 个隐性位（不属于帧）'));
+  a=addClassicStuff(a);
+  FRAME_DEFS.classicStd={title:'经典标准数据帧（ID=0x123，DLC=1，Data=0x55）',bits:a,note:'RTR/IDE/r0/DLC 形成 6 连 0，按 ISO 11898-1 插入 1 个动态填充位（STUFF）；CRC15 为占位模式。'};
+})();
+
+(function(){
+  let a=[];
+  a.push(...F('SOF',[0],'帧起始'));
+  a.push(...F('ID-A',bitsOf(0x123,11),'11 位基本 ID'));
+  a.push(bit(1,'SRR','SRR=隐性（替代远程请求）'));
+  a.push(bit(1,'IDE','扩展帧=隐性'));
+  a.push(...F('ID-B',bitsOf(0x12345,18),'18 位扩展 ID'));
+  a.push(bit(0,'RTR','数据帧=显性'));
+  a.push(bit(0,'r1','保留位=显性'));
+  a.push(bit(0,'r0','保留位=显性'));
+  a.push(...F('DLC',bitsOf(1,4),'DLC=0001 → 1 字节'));
+  a.push(...F('DATA',bitsOf(0x55,8),'数据 0x55'));
+  a.push(...F('CRC15',alt(15),'CRC15 占位模式'));
+  a.push(bit(1,'CRC-D','CRC 界定符=隐性'));
+  a.push(bit(0,'ACK-S','ACK 槽：接收端驱动显性'));
+  a.push(bit(1,'ACK-D','ACK 界定符=隐性'));
+  a.push(...F('EOF',[1,1,1,1,1,1,1],'7 个隐性位'));
+  a.push(...F('IFS',[1,1,1],'帧间隔 3 个隐性位'));
+  a=addClassicStuff(a);
+  FRAME_DEFS.classicExt={title:'经典扩展数据帧（Base ID=0x123，Ext ID=0x12345，DLC=1）',bits:a,note:'RTR/r1/r0/DLC 形成 6 连 0，插入 1 个动态填充位（STUFF）；扩展帧仲裁段含 SRR/IDE/18 位扩展 ID。'};
+})();
+
+(function(){
+  let a=[];
+  a.push(...F('SOF',[0],'帧起始'));
+  a.push(...F('ID',bitsOf(0x123,11),'11 位标准 ID'));
+  a.push(bit(1,'RTR','远程帧=隐性'));
+  a.push(bit(0,'IDE','标准帧=显性'));
+  a.push(bit(0,'r0','保留位=显性'));
+  a.push(...F('DLC',bitsOf(8,4),'DLC=1000 → 请求 8 字节'));
+  a.push(...F('CRC15',alt(15),'CRC15 占位模式'));
+  a.push(bit(1,'CRC-D','CRC 界定符=隐性'));
+  a.push(bit(0,'ACK-S','ACK 槽：接收端驱动显性'));
+  a.push(bit(1,'ACK-D','ACK 界定符=隐性'));
+  a.push(...F('EOF',[1,1,1,1,1,1,1],'7 个隐性位'));
+  a.push(...F('IFS',[1,1,1],'帧间隔 3 个隐性位'));
+  FRAME_DEFS.remoteStd={title:'标准远程帧（ID=0x123，DLC=8，无数据段）',bits:a,note:'远程帧 RTR=1；DLC 表示请求的数据长度，不是本帧数据长度。'};
+})();
+
+(function(){
+  let a=[];
+  a.push(...F('SOF',[0],'帧起始'));
+  a.push(...F('ID-A',bitsOf(0x123,11),'11 位基本 ID'));
+  a.push(bit(1,'SRR','SRR=隐性'));
+  a.push(bit(1,'IDE','扩展帧=隐性'));
+  a.push(...F('ID-B',bitsOf(0x12345,18),'18 位扩展 ID'));
+  a.push(bit(1,'RTR','远程帧=隐性'));
+  a.push(bit(0,'r1','保留位=显性'));
+  a.push(bit(0,'r0','保留位=显性'));
+  a.push(...F('DLC',bitsOf(8,4),'DLC=1000 → 请求 8 字节'));
+  a.push(...F('CRC15',alt(15),'CRC15 占位模式'));
+  a.push(bit(1,'CRC-D','CRC 界定符=隐性'));
+  a.push(bit(0,'ACK-S','ACK 槽：接收端驱动显性'));
+  a.push(bit(1,'ACK-D','ACK 界定符=隐性'));
+  a.push(...F('EOF',[1,1,1,1,1,1,1],'7 个隐性位'));
+  a.push(...F('IFS',[1,1,1],'帧间隔'));
+  FRAME_DEFS.remoteExt={title:'扩展远程帧（Base ID=0x123，Ext ID=0x12345，DLC=8，无数据段）',bits:a,note:'扩展远程帧：SRR/IDE/18 位扩展 ID/RTR=1；无数据段，DLC 表示请求长度。'};
+})();
+
+(function(){
+  let a=[];
+  a.push(...F('FLAG',[0,0,0,0,0,0],'主动错误标志：6 个显性位'));
+  a.push(...F('DEL',[1,1,1,1,1,1,1,1],'错误界定符：8 个隐性位'));
+  a.push(...F('IFS',[1,1,1],'帧间隔'));
+  FRAME_DEFS.errorFrame={title:'主动错误帧（6 显性 + 8 隐性）',bits:a,note:'主动错误帧：6 个显性错误标志 + 8 个隐性界定符；错误标志可能与其他节点重叠。'};
+})();
+
+(function(){
+  let a=[];
+  a.push(...F('FLAG',[1,1,1,1,1,1],'被动错误标志：6 个隐性位'));
+  a.push(...F('DEL',[1,1,1,1,1,1,1,1],'错误界定符：8 个隐性位'));
+  a.push(...F('IFS',[1,1,1],'帧间隔'));
+  FRAME_DEFS.errorPassive={title:'被动错误帧（6 隐性 + 8 隐性）',bits:a,note:'被动错误帧：6 个隐性错误标志 + 8 个隐性界定符；若其他节点发显性，错误标志会被覆盖。'};
+})();
+
+(function(){
+  let a=[];
+  a.push(...F('FLAG',[0,0,0,0,0,0],'过载标志：6 个显性位'));
+  a.push(...F('DEL',[1,1,1,1,1,1,1,1],'过载界定符：8 个隐性位'));
+  a.push(...F('IFS',[1,1,1],'帧间隔'));
+  FRAME_DEFS.overloadFrame={title:'过载帧（6 显性 + 8 隐性）',bits:a,note:'接收端需要延迟、间歇段前两位出现显性、错误/过载界定符第 8 位出现显性时触发。'};
+})();
+
+function crcField(lastBit,crcLen){
+  let out=[];
+  let last=lastBit;
+  const addFSB=()=>{const v=last?0:1;out.push(bit(v,'FSB','固定填充位=前一位反码'));last=v;};
+  addFSB(); /* stuff count 前 1 个 */
+  for(let i=0;i<4;i++){out.push(bit(0,'SC','stuff count：示例假设动态填充位数=0 → Gray(0)=000 + 偶校验 0'));last=0;}
+  addFSB(); /* stuff count 后 1 个 */
+  const crc=alt(crcLen);
+  for(let i=0;i<crcLen;i++){
+    out.push(bit(crc[i],'CRC'+crcLen,'CRC 占位模式（真实值由控制器计算）'));
+    last=crc[i];
+    if((i+1)%4===0 && i+1<crcLen) addFSB();
+  }
+  out.push(bit(1,'CRC-D','CRC 界定符=隐性'));
+  return out;
+}
+
+(function(){
+  let a=[];
+  a.push(...F('SOF',[0],'帧起始'));
+  a.push(...F('ID',bitsOf(0x123,11),'11 位标准 ID'));
+  a.push(bit(0,'RRS','RRS=显性（替代 RTR）'));
+  a.push(bit(0,'IDE','标准帧=显性'));
+  a.push(bit(1,'FDF','FDF=隐性 → CAN FD 帧'));
+  a.push(bit(0,'res','res=显性'));
+  a.push(bit(1,'BRS','BRS=隐性 → 切数据段速率'));
+  a.push(bit(0,'ESI','ESI=显性 → 发送端 error-active'));
+  a.push(...F('DLC',bitsOf(1,4),'DLC=0001 → 1 字节'));
+  a.push(...F('DATA',bitsOf(0x55,8),'数据 0x55'));
+  a.push(...crcField(1,17));
+  a.push(bit(0,'ACK-S','ACK 槽：接收端驱动显性'));
+  a.push(bit(1,'ACK-D','ACK 界定符=隐性'));
+  a.push(...F('EOF',[1,1,1,1,1,1,1],'7 个隐性位'));
+  a.push(...F('IFS',[1,1,1],'帧间隔'));
+  FRAME_DEFS.fdStd={title:'CAN FD 标准帧（ID=0x123，DLC=1，BRS=1，CRC17）',bits:a,note:'CRC 域含 stuff count、6 个 FSB 和 CRC17；动态填充位数=0，所以 stuff count=0000。'};
+})();
+
+(function(){
+  let a=[];
+  a.push(...F('SOF',[0],'帧起始'));
+  a.push(...F('ID-A',bitsOf(0x123,11),'11 位基本 ID'));
+  a.push(bit(1,'SRR','SRR=隐性'));
+  a.push(bit(1,'IDE','扩展帧=隐性'));
+  a.push(...F('ID-B',bitsOf(0x12345,18),'18 位扩展 ID'));
+  a.push(bit(0,'RRS','RRS=显性（替代 RTR）'));
+  a.push(bit(1,'FDF','FDF=隐性 → CAN FD 帧'));
+  a.push(bit(0,'res','res=显性'));
+  a.push(bit(1,'BRS','BRS=隐性 → 切数据段速率'));
+  a.push(bit(0,'ESI','ESI=显性 → 发送端 error-active'));
+  a.push(...F('DLC',bitsOf(1,4),'DLC=0001 → 1 字节'));
+  a.push(...F('DATA',bitsOf(0x55,8),'数据 0x55'));
+  a.push(...crcField(1,17));
+  a.push(bit(0,'ACK-S','ACK 槽：接收端驱动显性'));
+  a.push(bit(1,'ACK-D','ACK 界定符=隐性'));
+  a.push(...F('EOF',[1,1,1,1,1,1,1],'7 个隐性位'));
+  a.push(...F('IFS',[1,1,1],'帧间隔'));
+  FRAME_DEFS.fdExt={title:'CAN FD 扩展帧（Base ID=0x123，Ext ID=0x12345，DLC=1，BRS=1）',bits:a,note:'FD 扩展帧：仲裁段为 Base ID + SRR + IDE + Ext ID + RRS；控制段为 FDF/res/BRS/ESI/DLC。'};
+})();
+
+(function(){
+  let a=[];
+  a.push(...crcField(1,21));
+  FRAME_DEFS.fdCrc21={title:'CAN FD CRC21 域摘录（相对位序 1–33；64B 数据段假设）',bits:a,note:'CRC21 用于 DLC>10（≥20 字节）；7 个 FSB。示例假设动态填充位数=0，所以 stuff count=0000；实际 64B 数据必须按真实填充位数计算。完整 64B 数据段是 512 bit，按字节重复；这里只放大 CRC 域，位范围 1–33 是域内相对位序，不是整帧 bit 1。'};
+})();
+
+const FRAME_COLORS={
+  SOF:'#e2e8f0',ID:'#e0ecff','ID-A':'#e0ecff','ID-B':'#dbeafe',RTR:'#fef3c7',SRR:'#fef3c7',IDE:'#fde68a',
+  r0:'#fde68a',r1:'#fde68a',DLC:'#fef3c7',DATA:'#ffedd5',CRC15:'#f5f3ff',CRC17:'#f5f3ff',CRC21:'#f5f3ff',
+  'CRC-D':'#e2e8f0','ACK-S':'#dcfce7','ACK-D':'#dcfce7',EOF:'#e2e8f0',IFS:'#f1f5f9',FLAG:'#fee2e2',DEL:'#e2e8f0',
+  RRS:'#fef3c7',FDF:'#fde68a',res:'#fde68a',BRS:'#fde68a',ESI:'#fde68a',SC:'#ede9fe',FSB:'#ddd6fe',STUFF:'#fbcfe8'
+};
+const colorOf=f=>FRAME_COLORS[f]||'#f1f5f9';
+
+function groupsOf(bits){
+  const gs=[];
+  bits.forEach((b,i)=>{
+    if(!gs.length||gs[gs.length-1].f!==b.f) gs.push({f:b.f,start:i,end:i,note:b.n});
+    else gs[gs.length-1].end=i;
+  });
+  return gs;
+}
+
+function renderFrame(key){
+  const def=FRAME_DEFS[key]; if(!def)return;
+  const bits=def.bits, n=bits.length;
+  document.getElementById('frameTitle').textContent=def.title;
+  document.getElementById('frameNote').textContent=def.note;
+  const hasIFS=bits.some(b=>b.f==='IFS');
+  document.getElementById('bitCount').textContent=n+' bit'+(hasIFS?'（含 IFS）':'（CRC 域，不含 IFS）');
+  const W=1000,H=250,X0=35,X1=965,bw=(X1-X0)/n;
+  const high=88,low=140,cellTop=64,cellBot=160;
+  const gs=groupsOf(bits);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${def.title}">`;
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fbfdff"/>`;
+  gs.forEach((g,idx)=>{
+    const x=X0+g.start*bw,w=(g.end-g.start+1)*bw;
+    s+=`<rect x="${x.toFixed(2)}" y="24" width="${w.toFixed(2)}" height="30" fill="${colorOf(g.f)}" stroke="#94a3b8" stroke-width="0.7"/>`;
+    if(w>=24){
+      s+=`<text x="${(x+w/2).toFixed(2)}" y="${idx%2?49:42}" font-size="7" text-anchor="middle" fill="#334155">${g.f}</text>`;
+    }
+  });
+  for(let i=0;i<n;i++){
+    const x=X0+i*bw;
+    s+=`<rect x="${x.toFixed(2)}" y="${cellTop}" width="${bw.toFixed(2)}" height="${cellBot-cellTop}" fill="${i%2?'#f8fafc':'#ffffff'}"/>`;
+    s+=`<line x1="${x.toFixed(2)}" y1="${cellTop}" x2="${x.toFixed(2)}" y2="${cellBot}" stroke="#e2e8f0" stroke-width="0.5"/>`;
+  }
+  let d=`M ${X0} ${bits[0].v?high:low}`;
+  for(let i=0;i<n;i++){
+    const y=bits[i].v?high:low, x2=X0+(i+1)*bw;
+    if(i===0) d+=` L ${x2.toFixed(2)} ${y}`;
+    else{
+      const py=bits[i-1].v?high:low;
+      d+=` V ${y} H ${x2.toFixed(2)}`;
+    }
+  }
+  s+=`<path d="${d}" fill="none" stroke="#c2410c" stroke-width="2"/>`;
+  gs.forEach(g=>{
+    const x=X0+g.start*bw;
+    s+=`<line x1="${x.toFixed(2)}" y1="${cellTop}" x2="${x.toFixed(2)}" y2="${cellBot}" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="3 3"/>`;
+  });
+  for(let i=0;i<n;i++){
+    const x=X0+(i+0.5)*bw;
+    s+=`<text x="${x.toFixed(2)}" y="176" font-size="7" text-anchor="middle" fill="#334155">${bits[i].v}</text>`;
+    if(i%5===0) s+=`<text x="${x.toFixed(2)}" y="194" font-size="6" text-anchor="middle" fill="#64748b">${i+1}</text>`;
+  }
+  s+=`<text x="${X0}" y="222" font-size="8" fill="#64748b">0 = dominant（低）　1 = recessive（高）　H−L 差分示意；bit 宽度等分，不代表时间比例</text>`;
+  s+=`<text x="${X0}" y="238" font-size="8" fill="#64748b">橙色波形 = 总线差分；字段色带只标范围；CRC 位为占位模式</text>`;
+  s+=`</svg>`;
+  document.getElementById('frameSvg').innerHTML=s;
+
+  let ft=`<div class="table-wrap" style="margin-top:12px"><table class="table"><thead><tr><th>字段</th><th>位范围</th><th>位数</th><th>说明</th></tr></thead><tbody>`;
+  gs.forEach(g=>{
+    ft+=`<tr><td><b>${g.f}</b></td><td>${g.start+1}–${g.end+1}</td><td>${g.end-g.start+1}</td><td>${g.note||''}</td></tr>`;
+  });
+  ft+=`</tbody></table></div>`;
+  document.getElementById('frameFields').innerHTML=ft;
+
+  let bt=`<div class="table-wrap"><table class="table bit-table"><thead><tr><th>#</th><th>字段</th><th>位名</th><th>值</th><th>说明</th></tr></thead><tbody>`;
+  const cnt={};
+  const next=k=>{const v=cnt[k]||0;cnt[k]=v+1;return v;};
+  bits.forEach((b,i)=>{
+    let label=b.f;
+    if(b.f==='ID'){const k=next('ID');label='ID'+(10-k);}
+    else if(b.f==='ID-A'){const k=next('ID-A');label='ID'+(28-k);}
+    else if(b.f==='ID-B'){const k=next('ID-B');label='ID'+(17-k);}
+    else if(b.f==='DLC'){const k=next('DLC');label='DLC'+(3-k);}
+    else if(b.f==='DATA'){const k=next('DATA');label='D'+Math.floor(k/8)+'.'+(7-k%8);}
+    else if(b.f==='CRC15'){const k=next('CRC15');label='CRC'+(14-k);}
+    else if(b.f==='CRC17'){const k=next('CRC17');label='CRC'+(16-k);}
+    else if(b.f==='CRC21'){const k=next('CRC21');label='CRC'+(20-k);}
+    else if(b.f==='SC'){const k=next('SC');label=k<3?'SC'+(2-k):'P';}
+    else if(b.f==='EOF'){const k=next('EOF');label='EOF'+(k+1);}
+    else if(b.f==='IFS'){const k=next('IFS');label='IFS'+(k+1);}
+    else if(b.f==='FLAG'){const k=next('FLAG');label='FLAG'+(k+1);}
+    else if(b.f==='DEL'){const k=next('DEL');label='DEL'+(k+1);}
+    else if(b.f==='ACK-S') label='ACK slot';
+    else if(b.f==='ACK-D') label='ACK delim';
+    else if(b.f==='CRC-D') label='CRC delim';
+    bt+=`<tr><td>${i+1}</td><td>${b.f}</td><td>${label}</td><td>${b.v}</td><td>${b.n||''}</td></tr>`;
+  });
+  bt+=`</tbody></table></div>`;
+  document.getElementById('frameBitTable').innerHTML=bt;
+}
+
+document.querySelectorAll('[data-frame]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-frame]').forEach(x=>{
+    const on=x===b;
+    x.classList.toggle('active',on);
+    x.setAttribute('aria-pressed',on?'true':'false');
+  });
+  renderFrame(b.dataset.frame);
+  try{history.replaceState(null,'','?frame='+b.dataset.frame+'#frames')}catch(e){location.hash='frames';}
+}));
+renderFrame('classicStd');
+document.querySelectorAll('[data-frame]').forEach(x=>x.setAttribute('aria-pressed',x.classList.contains('active')?'true':'false'));
+const frameParam=new URLSearchParams(location.search).get('frame');
+if(frameParam&&FRAME_DEFS[frameParam]){
+  document.querySelectorAll('[data-frame]').forEach(x=>{
+    const on=x.dataset.frame===frameParam;
+    x.classList.toggle('active',on);
+    x.setAttribute('aria-pressed',on?'true':'false');
+  });
+  renderFrame(frameParam);
+  openView('frames');
+}
+</script>
+</body>
+</html>
