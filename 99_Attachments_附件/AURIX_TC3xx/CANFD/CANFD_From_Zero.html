@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAN / CAN FD 从零：物理层、电路、协议、位时序</title>
+<style>
+  :root{--ink:#14213d;--muted:#5b6b7f;--line:#d7e0ea;--bg:#f5f8fc;--card:#fff;
+        --teal:#0f766e;--orange:#c2410c;--blue:#1d4ed8;--navy:#1e3a8a;--red:#b91c1c;--violet:#6a1b9a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;line-height:1.7}
+  header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0f766e 100%);
+    color:#fff;padding:34px 28px 28px}
+  header h1{margin:0 0 8px;font-size:26px}
+  header p{margin:0;color:#dbeafe;font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:4px 10px;border-radius:999px;font-size:12px}
+  main{max-width:1140px;margin:0 auto;padding:22px 18px 40px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin:16px 0;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  h2{font-size:18px;margin:0 0 6px;color:var(--navy)}
+  h2 .num{display:inline-block;background:#e0ecff;color:#1d4ed8;border-radius:8px;
+    font-size:13px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+  h3{font-size:14px;margin:16px 0 6px;color:#0f172a}
+  p{margin:8px 0;color:#334155;font-size:14px}
+  .muted{color:var(--muted);font-size:12.5px}
+  svg{display:block;width:100%;height:auto;margin:8px 0}
+  .cap{font-size:12px;color:var(--muted);margin:4px 0 8px}
+  .note{border-left:3px solid #f59e0b;background:#fffbeb;padding:10px 12px;border-radius:6px;
+    font-size:13px;color:#78350f;margin:12px 0}
+  .tip{border-left:3px solid #0f766e;background:#f0fdfa;padding:10px 12px;border-radius:6px;
+    font-size:13px;color:#134e4a;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+  th,td{border-bottom:1px solid #e2e8f0;padding:8px 9px;text-align:left;vertical-align:top}
+  th{background:#f1f5f9;color:#334155;font-weight:600}
+  code{font-family:Consolas,"SF Mono",monospace;background:#f1f5f9;border:1px solid #e2e8f0;
+    border-radius:5px;padding:1px 5px;font-size:12.5px}
+  .formula{background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:12px 14px;
+    font-family:Consolas,monospace;font-size:13px;color:#0f172a;overflow:auto}
+  footer{max-width:1140px;margin:0 auto 30px;padding:0 20px;color:#64748b;font-size:12px}
+  footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>CAN / CAN FD 从零：物理层、电路、协议、位时序</h1>
+  <p>先把 CAN 当成“两根线、多个节点、显性 0 赢仲裁”的总线，再进 CAN FD 的 BRS、CRC、SSP</p>
+  <div class="chips">
+    <span class="chip">差分两根线</span>
+    <span class="chip">显性 0 / 隐性 1</span>
+    <span class="chip">120 Ω 两端</span>
+    <span class="chip">CAN FD 64 字节</span>
+  </div>
+</header>
+
+<main>
+<section>
+  <h2><span class="num">0</span>CAN 是什么：一根“大家都能说话”的总线</h2>
+  <p>CAN 是一根（严格说是两根差分线）多主、广播、消息型总线：没有主机/从机，谁都可以在总线空闲时发；所有节点都听；两个节点同时发时，靠 <b>ID 仲裁</b> 决定谁继续，输的那个自动退出、稍后重发，数据不会撞坏。</p>
+  <p>它长在车上，是因为它解决三件事：<b>抗干扰</b>（差分）、<b>多节点</b>（两根线挂很多 ECU）、<b>实时</b>（高优先级消息能抢到总线）。</p>
+  <svg viewBox="0 0 900 230" role="img" aria-label="CAN 总线多节点拓扑">
+    <rect x="0" y="0" width="900" height="230" fill="#fbfdff" rx="10"/>
+    <line x1="80" y1="80" x2="820" y2="80" stroke="#c2410c" stroke-width="2.5"/>
+    <line x1="80" y1="130" x2="820" y2="130" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="830" y="84" font-size="9" fill="#c2410c">CAN_H</text>
+    <text x="830" y="134" font-size="9" fill="#1d4ed8">CAN_L</text>
+    <rect x="80" y="55" width="22" height="100" rx="3" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+    <text x="91" y="48" font-size="9" text-anchor="middle" fill="#c2410c">120Ω</text>
+    <rect x="798" y="55" width="22" height="100" rx="3" fill="#fff7ed" stroke="#c2410c" stroke-width="1.2"/>
+    <text x="809" y="48" font-size="9" text-anchor="middle" fill="#c2410c">120Ω</text>
+    <g>
+      <rect x="170" y="145" width="120" height="50" rx="6" fill="#eef6ff" stroke="#1d4ed8"/>
+      <text x="230" y="174" font-size="10" text-anchor="middle" fill="#1e3a8a">ECU 1</text>
+      <line x1="220" y1="145" x2="220" y2="80" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <line x1="240" y1="145" x2="240" y2="130" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3 2"/>
+    </g>
+    <g>
+      <rect x="390" y="145" width="120" height="50" rx="6" fill="#eef6ff" stroke="#1d4ed8"/>
+      <text x="450" y="174" font-size="10" text-anchor="middle" fill="#1e3a8a">ECU 2</text>
+      <line x1="440" y1="145" x2="440" y2="80" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <line x1="460" y1="145" x2="460" y2="130" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3 2"/>
+    </g>
+    <g>
+      <rect x="610" y="145" width="120" height="50" rx="6" fill="#eef6ff" stroke="#1d4ed8"/>
+      <text x="670" y="174" font-size="10" text-anchor="middle" fill="#1e3a8a">ECU n</text>
+      <line x1="660" y1="145" x2="660" y2="80" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <line x1="680" y1="145" x2="680" y2="130" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3 2"/>
+    </g>
+    <text x="450" y="220" font-size="10" text-anchor="middle" fill="#64748b">双绞线 + 两端各 120Ω；中间节点不额外加终端</text>
+  </svg>
+  <div class="tip">小白先记住三句话：<b>两根线是差分</b>（看 H−L，不看单根对地）；<b>0 是显性、1 是隐性</b>；<b>ID 越小优先级越高</b>（显性 0 赢）。</div>
+</section>
+
+<section>
+  <h2><span class="num">1</span>物理层：显性、隐性、差分、120Ω</h2>
+  <p>CAN 不传“0 V / 5 V”，它传 <b>CAN_H 与 CAN_L 的差值</b>。显性（dominant，逻辑 0）时收发器主动把 H 拉高、L 拉低；隐性（recessive，逻辑 1）时差分驱动器关闭，收发器内部输入偏置把 H/L 共模拉到约 VCC/2（2.5 V），两端 120Ω 终端使 H−L≈0 V。</p>
+  <table>
+    <thead><tr><th>状态</th><th>逻辑</th><th>CAN_H</th><th>CAN_L</th><th>H−L</th><th>谁在驱动</th></tr></thead>
+    <tbody>
+      <tr><td>显性 dominant</td><td>0</td><td>2.75–4.5 V（RL 50–65 Ω）</td><td>0.5–2.25 V（RL 50–65 Ω）</td><td>1.5–3 V（RL 50–65 Ω；45–50 Ω 时 1.4–3 V）</td><td>收发器主动驱动</td></tr>
+      <tr><td>隐性 recessive</td><td>1</td><td>2–3 V（typ 2.5；RL open）</td><td>2–3 V（typ 2.5；RL open）</td><td>−120…+12 mV（RL=60 Ω）</td><td>收发器释放；内部偏置定共模，终端使 H−L≈0</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">范围来自 TI TCAN1042-Q1 §7.7：显性 H/L 为 50–65 Ω 负载，差分在 50–65 Ω 时 1.5–3 V（45–50 Ω 时 1.4–3 V）；隐性 H/L 为 RL open，差分为 RL=60 Ω。波形图用 3.5/1.5/2.5 V 只是示意。</p>
+  <svg viewBox="0 0 900 250" role="img" aria-label="CAN 显性与隐性波形">
+    <rect x="0" y="0" width="900" height="250" fill="#fbfdff" rx="10"/>
+    <line x1="60" y1="70" x2="840" y2="70" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="60" y1="120" x2="840" y2="120" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="60" y1="180" x2="840" y2="180" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="18" y="74" font-size="9" fill="#64748b">3.5V</text>
+    <text x="18" y="124" font-size="9" fill="#64748b">2.5V</text>
+    <text x="18" y="184" font-size="9" fill="#64748b">1.5V</text>
+    <path d="M 60 120 L 140 120 L 140 70 L 260 70 L 260 120 L 380 120 L 380 70 L 500 70 L 500 120 L 620 120 L 620 70 L 740 70 L 740 120 L 840 120"
+          fill="none" stroke="#c2410c" stroke-width="2.2"/>
+    <path d="M 60 120 L 140 120 L 140 180 L 260 180 L 260 120 L 380 120 L 380 180 L 500 180 L 500 120 L 620 120 L 620 180 L 740 180 L 740 120 L 840 120"
+          fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+    <text x="60" y="40" font-size="10" fill="#c2410c">CAN_H</text>
+    <text x="120" y="40" font-size="10" fill="#1d4ed8">CAN_L</text>
+    <text x="200" y="60" font-size="9" fill="#334155">显性：H 高、L 低，H−L≈2V（逻辑 0）</text>
+    <text x="420" y="60" font-size="9" fill="#334155">隐性：两者≈2.5V，H−L≈0V（逻辑 1）</text>
+    <text x="60" y="220" font-size="10" fill="#64748b">接收端看差分 H−L；单看 H 或 L 会把共模噪声当成信号。</text>
+  </svg>
+  <ul>
+    <li><b>为什么差分</b>：电机、逆变器、继电器带来的共模噪声同时加在 H/L 上，H−L 相减后抵消；地偏移也不容易误判。</li>
+    <li><b>为什么 120Ω</b>：双绞线是传输线；两端各 120Ω 吸收反射，等于总线特性阻抗。中间节点不加终端，否则负载过重。</li>
+    <li><b>为什么双绞</b>：两根线挨在一起，外部干扰以共模形式进入；同时减小环路面积。</li>
+  </ul>
+  <p class="cap">ISO 11898-2 基线（1 Mbit/s）：总线 ≤40 m、桩线 ≤0.3 m、≤30 节点；120Ω 双绞线、两端终端。来源：TI SN55HVD233-SP §10.2.1/12.1.1（引 ISO 11898-2）。</p>
+  <h3>1.1 为什么差分能抗干扰</h3>
+  <p>单端接收是“拿信号对本地地”比较：电机/继电器/逆变器带来的噪声直接叠加在信号上，地一抖，判决就错。差分接收是“拿 H 对 L”比较：噪声同时加在两根线上（共模），相减后抵消。</p>
+  <svg viewBox="0 0 900 240" role="img" aria-label="差分共模噪声抵消">
+    <rect x="0" y="0" width="900" height="240" fill="#fbfdff" rx="10"/>
+    <path d="M 60 90 L 220 90 Q 280 60 340 90 L 520 90 Q 580 60 640 90 L 840 90"
+          fill="none" stroke="#c2410c" stroke-width="2"/>
+    <path d="M 60 150 L 220 150 Q 280 120 340 150 L 520 150 Q 580 120 640 150 L 840 150"
+          fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    <path d="M 60 210 L 840 210" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+    <text x="18" y="94" font-size="9" fill="#c2410c">H</text>
+    <text x="18" y="154" font-size="9" fill="#1d4ed8">L</text>
+    <text x="18" y="214" font-size="9" fill="#0f766e">H−L</text>
+    <text x="360" y="48" font-size="9" fill="#64748b">共模噪声同时加在 H/L</text>
+    <text x="360" y="226" font-size="9" fill="#0f766e">相减后噪声抵消，差分保持稳定</text>
+    <text x="60" y="236" font-size="9" fill="#64748b">前提：噪声是共模的、且没有超出收发器共模范围；差模噪声/地偏移过大仍会出错。</text>
+  </svg>
+  <p class="cap">共模范围由收发器决定；超过范围，H/L 可能被削顶/饱和，差分也会失真。长距离/强干扰可用隔离收发器。</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>电路：MCU 不能直接接总线</h2>
+  <p>CAN 是 5 V 供电的差分总线，显性差分约 1.5–3 V（典型 2 V）、隐性约 0 V；MCU 的 3.3 V TX/RX 不能直接接。中间必须有 <b>CAN 收发器</b>：MCU 侧是 TXD/RXD（单端逻辑），总线侧是 CAN_H/CAN_L（差分驱动/接收）。</p>
+  <svg viewBox="0 0 900 300" role="img" aria-label="CAN 节点与终端电路">
+    <rect x="0" y="0" width="900" height="300" fill="#fbfdff" rx="10"/>
+    <rect x="40" y="70" width="150" height="90" rx="8" fill="#eef6ff" stroke="#1d4ed8"/>
+    <text x="115" y="100" font-size="11" text-anchor="middle" fill="#1e3a8a">MCU</text>
+    <text x="115" y="120" font-size="9" text-anchor="middle" fill="#475569">CAN TX / RX</text>
+    <line x1="190" y1="95" x2="280" y2="95" stroke="#0f172a" stroke-width="2"/>
+    <line x1="280" y1="125" x2="190" y2="125" stroke="#0f172a" stroke-width="2"/>
+    <rect x="280" y="60" width="150" height="110" rx="8" fill="#f0fdf4" stroke="#0f766e"/>
+    <text x="355" y="88" font-size="11" text-anchor="middle" fill="#0f766e">CAN 收发器</text>
+    <text x="355" y="108" font-size="9" text-anchor="middle" fill="#475569">TXD / RXD ↔ H/L</text>
+    <text x="355" y="128" font-size="9" text-anchor="middle" fill="#475569">VCC / VIO / GND</text>
+    <line x1="430" y1="95" x2="799" y2="95" stroke="#c2410c" stroke-width="2.4"/>
+    <line x1="430" y1="125" x2="799" y2="125" stroke="#1d4ed8" stroke-width="2.4"/>
+    <text x="650" y="86" font-size="9" fill="#c2410c">CAN_H</text>
+    <text x="650" y="142" font-size="9" fill="#1d4ed8">CAN_L</text>
+    <line x1="450" y1="95" x2="450" y2="97" stroke="#0f172a" stroke-width="1.6"/>
+    <rect x="441" y="97" width="18" height="10" rx="2" fill="#fff7ed" stroke="#c2410c" stroke-width="1.1"/>
+    <text x="469" y="106" font-size="8" fill="#c2410c">60</text>
+    <line x1="450" y1="107" x2="450" y2="113" stroke="#0f172a" stroke-width="1.6"/>
+    <rect x="441" y="113" width="18" height="10" rx="2" fill="#fff7ed" stroke="#c2410c" stroke-width="1.1"/>
+    <text x="469" y="122" font-size="8" fill="#c2410c">60</text>
+    <line x1="450" y1="123" x2="450" y2="125" stroke="#0f172a" stroke-width="1.6"/>
+    <circle cx="450" cy="110" r="2.5" fill="#0f172a"/>
+    <line x1="450" y1="110" x2="450" y2="176" stroke="#0f172a" stroke-width="1.6"/>
+    <line x1="436" y1="176" x2="464" y2="176" stroke="#0f172a" stroke-width="1.6"/>
+    <line x1="440" y1="184" x2="460" y2="184" stroke="#0f172a" stroke-width="1.6"/>
+    <line x1="450" y1="184" x2="450" y2="210" stroke="#64748b" stroke-width="1.6"/>
+    <text x="469" y="150" font-size="8" fill="#64748b">本端分裂终端</text>
+    <text x="469" y="162" font-size="8" fill="#64748b">2×60Ω + 电容（如 4.7nF）</text>
+    <rect x="790" y="72" width="18" height="76" rx="3" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.1"/>
+    <text x="799" y="66" font-size="8" text-anchor="middle" fill="#b91c1c">120</text>
+    <text x="812" y="100" font-size="8" fill="#b91c1c">远端 120Ω</text>
+    <line x1="40" y1="210" x2="840" y2="210" stroke="#64748b" stroke-width="2"/>
+    <text x="450" y="232" font-size="10" text-anchor="middle" fill="#64748b">共地；收发器 VCC/VIO 按 MCU IO 电平；TVS/共模电感按需</text>
+    <text x="40" y="270" font-size="9" fill="#64748b">CAN 收发器不是“可选”：它把单端 TXD/RXD 变成差分 H/L，并提供显性驱动/隐性释放。</text>
+  </svg>
+  <ul>
+    <li><b>终端只在两端</b>：中间节点不要加 120Ω；每个节点到总线的支线（stub）尽量短。</li>
+    <li><b>分裂终端</b>：2×60Ω 中点经电容到地（如 4.7 nF），兼顾共模/EMC；不是所有场景都必须，按设计规范选。</li>
+    <li><b>防护</b>：连接器处 TVS/ESD；长线/强干扰可加共模电感；地偏移大时考虑隔离。</li>
+  </ul>
+  <p class="cap">分裂终端 2×60Ω + 电容到地是 TI SN55HVD233-SP §12.1.2 推荐的可选做法；4.7 nF 是 TCAN1042-Q1 §7.7 的测试条件，不是唯一值；ISO 11898-2 基线是两端 120Ω。</p>
+</section>
+
+<section>
+  <h2><span class="num">3</span>实际波形：为什么不能只看 H 或 L</h2>
+  <p>理想 H/L 是方波；实际有上升/下降时间、振铃、过冲。终端缺失、桩线过长、负载过重时，H/L 上会出现明显振铃，差分眼图变小。判断 CAN 信号好不好，要看 <b>H−L</b> 的差分波形和接收端引脚，不是只看单根对地。</p>
+  <svg viewBox="0 0 900 240" role="img" aria-label="CAN 实际差分波形">
+    <rect x="0" y="0" width="900" height="240" fill="#fbfdff" rx="10"/>
+    <line x1="60" y1="70" x2="840" y2="70" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="60" y1="170" x2="840" y2="170" stroke="#cbd5e1" stroke-width="1"/>
+    <path d="M 60 120 L 140 120 L 140 62 L 250 62 C 260 58 270 66 280 62 L 380 62 L 380 120 L 500 120 L 500 62 L 610 62 C 620 58 630 66 640 62 L 740 62 L 740 120 L 840 120"
+          fill="none" stroke="#c2410c" stroke-width="2"/>
+    <path d="M 60 120 L 140 120 L 140 178 L 250 178 C 260 182 270 174 280 178 L 380 178 L 380 120 L 500 120 L 500 178 L 610 178 C 620 182 630 174 640 178 L 740 178 L 740 120 L 840 120"
+          fill="none" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="18" y="74" font-size="9" fill="#c2410c">H</text>
+    <text x="18" y="174" font-size="9" fill="#1d4ed8">L</text>
+    <text x="255" y="48" font-size="9" fill="#64748b">振铃/过冲</text>
+    <text x="60" y="210" font-size="10" fill="#64748b">终端缺失/桩线过长 → 反射 → H/L 振铃；差分眼图变小，误码/错误帧增加。</text>
+  </svg>
+  <div class="tip">调试顺序：先看两端 120Ω 是否在、H/L 是否反、共地是否可靠；再看差分波形；最后才怀疑波特率/采样点。</div>
+</section>
+
+<section>
+  <h2><span class="num">4</span>经典 CAN 帧：ID、仲裁、ACK</h2>
+  <p>经典 CAN 帧由 SOF、仲裁段、控制段、数据段、CRC、ACK、EOF 组成。11 位 ID 是标准帧，29 位 ID 是扩展帧；数据帧 0–8 字节，远程帧无数据段、DLC 表示请求长度。</p>
+  <svg viewBox="0 0 900 230" role="img" aria-label="经典 CAN 帧结构">
+    <rect x="0" y="0" width="900" height="230" fill="#fbfdff" rx="10"/>
+    <rect x="30" y="60" width="40" height="44" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="50" y="86" font-size="8" text-anchor="middle" fill="#334155">SOF</text>
+    <rect x="70" y="60" width="150" height="44" rx="4" fill="#e0ecff" stroke="#1d4ed8"/>
+    <text x="145" y="78" font-size="8" text-anchor="middle" fill="#1e3a8a">仲裁段</text>
+    <text x="145" y="92" font-size="8" text-anchor="middle" fill="#1e3a8a">ID + RTR</text>
+    <rect x="220" y="60" width="100" height="44" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="270" y="78" font-size="8" text-anchor="middle" fill="#92400e">控制段</text>
+    <text x="270" y="92" font-size="8" text-anchor="middle" fill="#92400e">IDE/r0/DLC</text>
+    <rect x="320" y="60" width="180" height="44" rx="4" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="410" y="86" font-size="8" text-anchor="middle" fill="#9a3412">数据 0–8 字节</text>
+    <rect x="500" y="60" width="120" height="44" rx="4" fill="#f5f3ff" stroke="#6a1b9a"/>
+    <text x="560" y="86" font-size="8" text-anchor="middle" fill="#6a1b9a">CRC15</text>
+    <rect x="620" y="60" width="80" height="44" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="660" y="86" font-size="8" text-anchor="middle" fill="#166534">ACK</text>
+    <rect x="700" y="60" width="70" height="44" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="735" y="86" font-size="8" text-anchor="middle" fill="#334155">EOF</text>
+    <text x="30" y="140" font-size="9" fill="#64748b">显性=0，隐性=1；ID 越小，越早出现显性位，优先级越高。</text>
+    <text x="30" y="160" font-size="9" fill="#64748b">ACK：任何正确接收的节点在 ACK 槽驱动显性，发送端看到才认为成功。</text>
+    <text x="30" y="180" font-size="9" fill="#64748b">位填充：连续 5 个相同位后插 1 个相反位；接收端删掉。填充错→Stuff Error。</text>
+  </svg>
+  <h3>4.1 仲裁：为什么低 ID 赢</h3>
+  <p>两个节点同时发：每个节点一边发 ID、一边听总线。自己发隐性（1），却听到显性（0），就知道自己输了，立刻退出仲裁、转接收。ID 越小，越早发显性，越容易赢。输的帧不会破坏赢的帧，稍后自动重发。</p>
+  <svg viewBox="0 0 900 220" role="img" aria-label="CAN 仲裁示例">
+    <rect x="0" y="0" width="900" height="220" fill="#fbfdff" rx="10"/>
+    <text x="30" y="34" font-size="10" fill="#334155">节点 A：ID = 0x100（二进制 …001 0000 0000）</text>
+    <text x="30" y="114" font-size="10" fill="#334155">节点 B：ID = 0x200（二进制 …010 0000 0000）</text>
+    <text x="30" y="194" font-size="10" fill="#334155">总线：显性 0 赢；A 在 ID9 发 0、B 发 1，B 退出</text>
+    <line x1="420" y1="26" x2="420" y2="200" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="420" y="18" font-size="8" text-anchor="middle" fill="#c2410c">ID9</text>
+    <text x="426" y="40" font-size="9" fill="#c2410c">冲突位（ID9）</text>
+    <text x="30" y="64" font-size="9" fill="#64748b">A 继续 → 赢得总线</text>
+    <text x="30" y="144" font-size="9" fill="#64748b">B 退出 → 转接收，稍后重发</text>
+  </svg>
+  <table>
+    <thead><tr><th>字段</th><th>作用</th><th>小白要点</th></tr></thead>
+    <tbody>
+      <tr><td>SOF</td><td>帧起始，1 个显性位</td><td>总线空闲后第一个 0</td></tr>
+      <tr><td>仲裁段</td><td>11/29 位 ID + RTR</td><td>ID 越小优先级越高；RTR 区分数据帧/远程帧</td></tr>
+      <tr><td>控制段</td><td>IDE、r0、DLC</td><td>DLC 经典 CAN 0–8 字节</td></tr>
+      <tr><td>数据段</td><td>0–8 字节</td><td>经典 CAN 上限</td></tr>
+      <tr><td>CRC15</td><td>15 位 CRC + delimiter</td><td>检错，不纠错</td></tr>
+      <tr><td>ACK</td><td>接收端驱动显性</td><td>发送端看到 ACK 才认为有人收到</td></tr>
+      <tr><td>EOF</td><td>7 个隐性位</td><td>帧结束</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">上表按标准数据帧列字段；扩展帧仲裁段为 11 位基本 ID + SRR + IDE + 18 位 ID + RTR，控制段为 r1/r0/DLC；远程帧无数据段，DLC 表示请求长度。</p>
+</section>
+
+<section>
+  <h2><span class="num">5</span>错误处理：五种错误、计数器、bus-off</h2>
+  <p>CAN 不靠“重发到成功”硬扛，它有一套错误检测、错误帧和错误计数：节点根据 TEC/REC 进入 error-active、error-passive、bus-off。理解这套机制，才能看懂“为什么偶发错误最后会把节点踢下线”。</p>
+
+  <h3>5.1 五种错误</h3>
+  <table>
+    <thead><tr><th>错误</th><th>怎么发现</th><th>常见原因</th></tr></thead>
+    <tbody>
+      <tr><td>位错误 Bit Error</td><td>发送端回读总线，发现自己发的位和听到的不一致（仲裁/ACK 槽除外）</td><td>驱动器/线束、比特率/采样点、收发器</td></tr>
+      <tr><td>填充错误 Stuff Error</td><td>填充字段里出现 6 个连续相同位</td><td>噪声、时钟偏差、帧损坏</td></tr>
+      <tr><td>CRC 错误</td><td>接收端算出的 CRC 与帧内 CRC 不一致</td><td>噪声、位错误、CRC 实现</td></tr>
+      <tr><td>格式错误 Form Error</td><td>固定格式位（CRC delimiter、ACK delimiter、EOF）不合法</td><td>帧损坏、收发器/采样问题</td></tr>
+      <tr><td>ACK 错误</td><td>发送端在 ACK 槽没看到任何接收端发的显性</td><td>没有其他节点、接收端出错、ACK 被破坏</td></tr>
+    </tbody>
+  </table>
+
+  <h3>5.2 错误帧与计数器</h3>
+  <ul>
+    <li><b>主动错误帧</b>：6 个连续显性位；<b>被动错误帧</b>：6 个连续隐性位；两者后面都跟 8 个隐性位的错误界定符。</li>
+    <li><b>TEC（发送错误计数器）</b>：发送出错通常 +8；成功发送 -1。</li>
+    <li><b>REC（接收错误计数器）</b>：接收出错通常 +1；成功接收 -1。</li>
+    <li>计数规则有例外分支（error-passive、ACK 错误等），以 ISO 11898-1 为准；这里只给主干。</li>
+  </ul>
+  <p class="cap">TEC/REC 的 +8/+1/−1 是 ISO 11898-1 的主干规则；MCMCAN 的 PSR/ECR 给出实现状态与计数。</p>
+  <table>
+    <thead><tr><th>状态</th><th>条件（典型）</th><th>行为</th></tr></thead>
+    <tbody>
+      <tr><td>Error Active</td><td>TEC 和 REC 都 &lt; 128</td><td>正常收发；检测到错误发主动错误帧（6 个显性位）</td></tr>
+      <tr><td>Error Passive</td><td>TEC 或 REC ≥ 128</td><td>仍可收发；发被动错误帧（6 个隐性位），发送后多等一段时间</td></tr>
+      <tr><td>Bus Off</td><td>TEC &gt; 255</td><td>主动断开总线；等 128 次“11 个连续隐性位”后恢复（MCMCAN 手册写 129 次 Bus Idle，按实现）</td></tr>
+    </tbody>
+  </table>
+  <svg viewBox="0 0 900 220" role="img" aria-label="CAN 错误状态机">
+    <rect x="0" y="0" width="900" height="220" fill="#fbfdff" rx="10"/>
+    <rect x="50" y="70" width="180" height="70" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="140" y="98" font-size="11" text-anchor="middle" fill="#166534">Error Active</text>
+    <text x="140" y="116" font-size="9" text-anchor="middle" fill="#166534">TEC/REC &lt; 128</text>
+    <rect x="360" y="70" width="180" height="70" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="450" y="98" font-size="11" text-anchor="middle" fill="#92400e">Error Passive</text>
+    <text x="450" y="116" font-size="9" text-anchor="middle" fill="#92400e">TEC 或 REC ≥ 128</text>
+    <rect x="670" y="70" width="180" height="70" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="760" y="98" font-size="11" text-anchor="middle" fill="#991b1b">Bus Off</text>
+    <text x="760" y="116" font-size="9" text-anchor="middle" fill="#991b1b">TEC &gt; 255</text>
+    <line x1="230" y1="105" x2="355" y2="105" stroke="#0f172a" stroke-width="2"/>
+    <text x="292" y="96" font-size="8" text-anchor="middle" fill="#64748b">TEC/REC ≥128</text>
+    <line x1="355" y1="125" x2="230" y2="125" stroke="#0f172a" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="292" y="140" font-size="8" text-anchor="middle" fill="#64748b">都 &lt;128</text>
+    <line x1="540" y1="105" x2="665" y2="105" stroke="#dc2626" stroke-width="2"/>
+    <text x="602" y="96" font-size="8" text-anchor="middle" fill="#b91c1c">TEC &gt;255</text>
+    <path d="M 760 140 L 760 180 L 140 180 L 140 145" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <text x="450" y="196" font-size="8" text-anchor="middle" fill="#0f766e">恢复：128×11 隐性位（MCMCAN 129×11），TEC/REC 清零</text>
+  </svg>
+
+  <h3>5.3 bus-off 剧本：先查物理层，不要只复位</h3>
+  <p>bus-off 不是“芯片坏了”，而是节点把自己隔离：它发现错误太多，继续发错误帧只会让总线更糟，于是主动退出。恢复流程是等足够多的隐性位，确认总线安静，再重新加入；如果根因没解决，它会再次 bus-off。</p>
+  <ol>
+    <li><b>看 TEC/REC</b>：TEC 持续涨 → 发送端问题（驱动器/线/波特率/ACK）；REC 涨 → 接收端问题（采样/线/干扰）。</li>
+    <li><b>看物理层</b>：两端 120Ω、H/L 是否反、共地、桩线、终端过多/缺失。</li>
+    <li><b>看配置</b>：比特率、采样点、SJW、收发器环路延迟；CAN FD 还要看 DBTP/SSP。</li>
+    <li><b>看节点</b>：是否只有一个节点在发（没有 ACK）、是否有节点持续发错误帧。</li>
+    <li><b>再复位/恢复</b>：根因没解决，复位后还会 bus-off。</li>
+  </ol>
+  <div class="tip">MCMCAN 观测点：PSR.BO/EP/EW、ECR.TEC/REC、PSR.LEC；CAN FD 数据段错误看 DLEC。固定 stuff 位错误在 MCMCAN 里报 Form Error，不是 Stuff Error。</div>
+</section>
+
+<section>
+  <h2><span class="num">6</span>CAN FD 改了什么：更长、更快、CRC 更复杂</h2>
+  <p>经典 CAN 两个瓶颈：数据最多 8 字节、仲裁段和数据段同一速率。CAN FD 把数据扩到 <b>64 字节</b>，并允许 <b>数据段用更高位速率</b>。代价是帧格式、CRC、位时序、收发器都更复杂。</p>
+  <svg viewBox="0 0 900 300" role="img" aria-label="经典 CAN 与 CAN FD 帧对比">
+    <rect x="0" y="0" width="900" height="300" fill="#fbfdff" rx="10"/>
+    <text x="30" y="34" font-size="11" fill="#334155">经典 CAN</text>
+    <rect x="30" y="46" width="50" height="36" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><text x="55" y="69" font-size="8" text-anchor="middle">SOF</text>
+    <rect x="80" y="46" width="150" height="36" rx="3" fill="#e0ecff" stroke="#1d4ed8"/><text x="155" y="69" font-size="8" text-anchor="middle">ID + RTR</text>
+    <rect x="230" y="46" width="90" height="36" rx="3" fill="#fef3c7" stroke="#f59e0b"/><text x="275" y="69" font-size="8" text-anchor="middle">控制/DLC</text>
+    <rect x="320" y="46" width="160" height="36" rx="3" fill="#ffedd5" stroke="#c2410c"/><text x="400" y="69" font-size="8" text-anchor="middle">Data 0–8B</text>
+    <rect x="480" y="46" width="120" height="36" rx="3" fill="#f5f3ff" stroke="#6a1b9a"/><text x="540" y="69" font-size="8" text-anchor="middle">CRC15</text>
+    <rect x="600" y="46" width="70" height="36" rx="3" fill="#dcfce7" stroke="#16a34a"/><text x="635" y="69" font-size="8" text-anchor="middle">ACK</text>
+    <rect x="670" y="46" width="60" height="36" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><text x="700" y="69" font-size="8" text-anchor="middle">EOF</text>
+    <text x="30" y="124" font-size="11" fill="#334155">CAN FD</text>
+    <rect x="30" y="136" width="50" height="36" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><text x="55" y="159" font-size="8" text-anchor="middle">SOF</text>
+    <rect x="80" y="136" width="130" height="36" rx="3" fill="#e0ecff" stroke="#1d4ed8"/><text x="145" y="159" font-size="8" text-anchor="middle">ID + RRS</text>
+    <rect x="210" y="136" width="60" height="36" rx="3" fill="#fef3c7" stroke="#f59e0b"/><text x="240" y="159" font-size="8" text-anchor="middle">FDF/res/BRS</text>
+    <rect x="270" y="136" width="50" height="36" rx="3" fill="#ffedd5" stroke="#c2410c"/><text x="295" y="159" font-size="8" text-anchor="middle">ESI/DLC</text>
+    <rect x="320" y="136" width="180" height="36" rx="3" fill="#ffedd5" stroke="#c2410c"/><text x="410" y="159" font-size="8" text-anchor="middle">Data 0–64B</text>
+    <rect x="500" y="136" width="150" height="36" rx="3" fill="#f5f3ff" stroke="#6a1b9a"/><text x="575" y="152" font-size="8" text-anchor="middle">Stuff count +</text><text x="575" y="164" font-size="8" text-anchor="middle">CRC17/21 + FSB</text>
+    <rect x="650" y="136" width="70" height="36" rx="3" fill="#dcfce7" stroke="#16a34a"/><text x="685" y="159" font-size="8" text-anchor="middle">ACK</text>
+    <rect x="720" y="136" width="60" height="36" rx="3" fill="#e2e8f0" stroke="#94a3b8"/><text x="750" y="159" font-size="8" text-anchor="middle">EOF</text>
+    <rect x="30" y="210" width="240" height="26" rx="3" fill="#e0ecff" stroke="#1d4ed8"/>
+    <text x="150" y="227" font-size="9" text-anchor="middle" fill="#1e3a8a">仲裁段：NBTP（慢）</text>
+    <rect x="270" y="244" width="380" height="26" rx="3" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="460" y="261" font-size="9" text-anchor="middle" fill="#9a3412">数据段：DBTP（快，BRS 后 → CRC delimiter）</text>
+    <line x1="270" y1="190" x2="270" y2="272" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="276" y="204" font-size="8" fill="#c2410c">BRS 后切速</text>
+    <text x="30" y="290" font-size="9" fill="#64748b">FDF=recessive → FD 帧；res=dominant 且 BRS=recessive → 切数据段；CRC delimiter/错误切回。</text>
+  </svg>
+  <table>
+    <thead><tr><th>变化</th><th>经典 CAN</th><th>CAN FD</th></tr></thead>
+    <tbody>
+      <tr><td>数据长度</td><td>0–8 字节</td><td>0–64 字节（DLC 9–15 映射 12/16/20/24/32/48/64）</td></tr>
+      <tr><td>帧格式</td><td>RTR、无 FDF/BRS/ESI</td><td>RRS 替代 RTR；FDF/res/BRS/ESI；无远程帧</td></tr>
+      <tr><td>CRC</td><td>CRC15</td><td>CRC17（≤16 字节）/ CRC21（≥20 字节）+ stuff count + 固定 stuff 位</td></tr>
+      <tr><td>位速率</td><td>全帧一个速率</td><td>仲裁段 NBTP；数据段 DBTP；BRS 切换</td></tr>
+      <tr><td>采样/延迟</td><td>不需要 SSP</td><td>高速数据段（位时间接近/短于环路延迟）需要 TDC/SSP；不切速或低速 FD 通常不需要。</td></tr>
+    </tbody>
+  </table>
+  <div class="note">CRC17/21、stuff count、固定 stuff 位来自 ISO 11898-1:2015 的公开复述（CiA/ESA、Microchip、Linux can-length 补丁）；ISO 全本付费，条款号以正式文本为准。</div>
+</section>
+
+<section>
+  <h2><span class="num">7</span>位时序：一个 bit 怎么被切开</h2>
+  <p>CAN 的每个 bit 不是“一个时钟”，而是被切成若干 <b>tq</b>（time quantum），分成 Sync、Prop、Phase1、Phase2 四段。接收端在 <b>采样点</b> 决定这一位是 0 还是 1。</p>
+  <div class="formula">
+    tq = (NBRP + 1) 或 (DBRP + 1) 个 CAN 时钟周期<br>
+    bit time = (NTSEG1 + NTSEG2 + 3) tq<br>
+    采样点 = (NTSEG1 + 2) / (NTSEG1 + NTSEG2 + 3)<br>
+    <span class="muted">NTSEG1/NTSEG2 为寄存器编程值；实际 TSEG1 = NTSEG1 + 1、TSEG2 = NTSEG2 + 1</span>
+  </div>
+  <svg viewBox="0 0 900 220" role="img" aria-label="CAN 位时序四段">
+    <rect x="0" y="0" width="900" height="220" fill="#fbfdff" rx="10"/>
+    <rect x="60" y="60" width="60" height="60" fill="#e0ecff" stroke="#1d4ed8"/>
+    <text x="90" y="96" font-size="9" text-anchor="middle" fill="#1e3a8a">Sync</text>
+    <rect x="120" y="60" width="120" height="60" fill="#eef6ff" stroke="#1d4ed8"/>
+    <text x="180" y="96" font-size="9" text-anchor="middle" fill="#1e3a8a">Prop_Seg</text>
+    <rect x="240" y="60" width="240" height="60" fill="#f0fdf4" stroke="#0f766e"/>
+    <text x="360" y="96" font-size="9" text-anchor="middle" fill="#0f766e">Phase_Seg1</text>
+    <rect x="480" y="60" width="180" height="60" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="570" y="96" font-size="9" text-anchor="middle" fill="#9a3412">Phase_Seg2</text>
+    <line x1="480" y1="40" x2="480" y2="145" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="486" y="38" font-size="9" fill="#1d4ed8">采样点</text>
+    <line x1="60" y1="145" x2="660" y2="145" stroke="#64748b" stroke-width="1.5"/>
+    <text x="360" y="164" font-size="9" text-anchor="middle" fill="#64748b">1 bit time = Sync + Prop + Phase1 + Phase2</text>
+    <text x="60" y="192" font-size="9" fill="#64748b">NTSEG1 = Prop + Phase1 − 1；NTSEG2 = Phase2 − 1（实际段长 = 编程值 + 1）；SJW 限制一次重同步能挪多少 tq。</text>
+  </svg>
+  <table>
+    <thead><tr><th>概念</th><th>小白解释</th></tr></thead>
+    <tbody>
+      <tr><td>BRP</td><td>把 CAN 时钟先分频，得到 tq；BRP 越大，tq 越慢。</td></tr>
+      <tr><td>TSEG1 / TSEG2</td><td>采样点前/后的时间段；两者决定采样点位置和位时间。</td></tr>
+      <tr><td>采样点</td><td>接收端在这一刻判断 0/1；MCMCAN 复位值对应 75%；75–80% 是常见工程范围（🟡，80% 需按网络验证）。</td></tr>
+      <tr><td>SJW</td><td>重同步跳宽；允许接收端一次调整多少 tq，太小会失步，太大会抖。</td></tr>
+      <tr><td>NBTP / DBTP</td><td>MCMCAN 两套寄存器：仲裁段/数据段各一套；数据段必须 ≥ 仲裁段。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">8</span>SSP：发送端为什么要“听自己”</h2>
+  <p>数据段只有一个发送端，其他都在收。发送端从 TXD 发出去，经收发器和总线回到 RXD，有环路延迟。数据 bit 变短后，延迟可能大于 TSEG1，发送端会在自己的位上误判 bit error。TDC 让发送端在 <b>SSP</b> 回采自己的数据，补偿延迟。</p>
+  <svg viewBox="0 0 900 340" role="img" aria-label="SSP 与环路延迟">
+    <rect x="0" y="0" width="900" height="340" fill="#fbfdff" rx="10"/>
+    <rect x="40" y="40" width="120" height="36" rx="6" fill="#eef6ff" stroke="#1d4ed8"/>
+    <text x="100" y="62" font-size="9" text-anchor="middle" fill="#1e3a8a">M_CAN TX</text>
+    <rect x="40" y="150" width="120" height="36" rx="6" fill="#eef6ff" stroke="#1d4ed8"/>
+    <text x="100" y="172" font-size="9" text-anchor="middle" fill="#1e3a8a">M_CAN RX</text>
+    <rect x="230" y="40" width="140" height="146" rx="6" fill="#f0fdf4" stroke="#0f766e"/>
+    <text x="300" y="66" font-size="9" text-anchor="middle" fill="#0f766e">收发器</text>
+    <text x="238" y="54" font-size="7" fill="#0f766e">TXD</text>
+    <text x="238" y="162" font-size="7" fill="#0f766e">RXD</text>
+    <rect x="300" y="80" width="50" height="50" rx="3" fill="#ecfdf5" stroke="#0f766e" stroke-dasharray="4 3"/>
+    <text x="325" y="109" font-size="8" text-anchor="middle" fill="#0f766e">接收</text>
+    <line x1="160" y1="58" x2="230" y2="58" stroke="#0f172a" stroke-width="2"/>
+    <text x="195" y="50" font-size="7" text-anchor="middle" fill="#334155">TXD</text>
+    <line x1="230" y1="168" x2="160" y2="168" stroke="#0f172a" stroke-width="2"/>
+    <text x="195" y="160" font-size="7" text-anchor="middle" fill="#334155">RXD</text>
+    <line x1="370" y1="72" x2="500" y2="72" stroke="#c2410c" stroke-width="2"/>
+    <line x1="370" y1="100" x2="500" y2="100" stroke="#c2410c" stroke-width="2"/>
+    <text x="435" y="64" font-size="8" text-anchor="middle" fill="#c2410c">CAN_H</text>
+    <text x="435" y="114" font-size="8" text-anchor="middle" fill="#c2410c">CAN_L</text>
+    <text x="435" y="132" font-size="8" text-anchor="middle" fill="#c2410c">总线（差分对，双向）</text>
+    <path d="M 370 72 L 350 72 L 350 90" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <path d="M 370 100 L 350 100" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <path d="M 325 130 L 325 168 L 230 168" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <rect x="650" y="80" width="180" height="70" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="740" y="108" font-size="9" text-anchor="middle" fill="#334155">SSP 比较</text>
+    <text x="740" y="124" font-size="8" text-anchor="middle" fill="#64748b">延迟 TX vs RX</text>
+    <path d="M 100 186 L 100 220 L 740 220 L 740 150" fill="none" stroke="#0f172a" stroke-width="2"/>
+    <text x="300" y="212" font-size="8" fill="#334155">RX 数据</text>
+    <path d="M 100 40 L 100 20 L 740 20 L 740 80" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="430" y="14" font-size="8" fill="#6a1b9a">延迟 TX 数据（TDC 内部）</text>
+    <line x1="60" y1="265" x2="840" y2="265" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="120" y1="265" x2="120" y2="245" stroke="#0f172a" stroke-width="2"/>
+    <line x1="180" y1="265" x2="180" y2="245" stroke="#c2410c" stroke-width="2"/>
+    <line x1="230" y1="265" x2="230" y2="245" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="120" y="283" font-size="8" text-anchor="middle" fill="#0f172a">TX 边沿</text>
+    <text x="180" y="283" font-size="8" text-anchor="middle" fill="#c2410c">RX 边沿</text>
+    <text x="230" y="283" font-size="8" text-anchor="middle" fill="#1d4ed8">SSP</text>
+    <line x1="120" y1="299" x2="180" y2="299" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="150" y="313" font-size="8" text-anchor="middle" fill="#c2410c">测量延迟</text>
+    <line x1="180" y1="299" x2="230" y2="299" stroke="#6a1b9a" stroke-width="1.5"/>
+    <text x="205" y="313" font-size="8" text-anchor="middle" fill="#6a1b9a">TDCO</text>
+    <text x="60" y="332" font-size="8" fill="#64748b">SSP = 测量 TX→RX 延迟 + TDCO；TDCV 给出实际值。</text>
+  </svg>
+  <ul>
+    <li><b>接收端采样点 SP</b>：收数据用；<b>SSP</b>：发送端检查自己发出去的数据有没有被干扰，两个点不是一回事。</li>
+    <li><b>TDCV</b>：MCMCAN 实测的补偿值（0…127 mtq）；<b>TDCO</b>：可编程偏移；<b>TDCF</b>：过滤窗，忽略过早的 RX 强边沿。</li>
+    <li><b>约束</b>：测量延迟 + TDCO &lt; 6 个数据段 bit time，且 ≤127 mtq；TDCF &gt; TDCO 时才启用过滤窗；测量从 FDF→res 下降沿开始，数据段到 CRC delimiter 采样点结束；仲裁段 TDC 关闭。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">9</span>MCMCAN：TC3xx 里长什么样</h2>
+  <p>AURIX TC3xx 的 CAN/CAN FD 模块叫 <b>MCMCAN</b>：内部是 Bosch M_CAN 节点，多个节点共享一块 message RAM。每个节点有 Rx FIFO、专用 Rx Buffer、Tx Buffer/FIFO/Queue、Tx Event FIFO 和过滤器；时钟分 fASYN（位速率）和 fSYN（寄存器/RAM 接口）。</p>
+  <svg viewBox="0 0 900 240" role="img" aria-label="MCMCAN 结构">
+    <rect x="0" y="0" width="900" height="240" fill="#fbfdff" rx="10"/>
+    <rect x="30" y="80" width="150" height="80" rx="8" fill="#eef6ff" stroke="#1d4ed8"/>
+    <text x="105" y="110" font-size="10" text-anchor="middle" fill="#1e3a8a">CPU / DMA</text>
+    <text x="105" y="130" font-size="8" text-anchor="middle" fill="#475569">SPB / 中断</text>
+    <line x1="180" y1="120" x2="250" y2="120" stroke="#0f172a" stroke-width="2"/>
+    <rect x="250" y="50" width="180" height="140" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="340" y="76" font-size="10" text-anchor="middle" fill="#334155">MCMCAN 用户接口</text>
+    <text x="340" y="98" font-size="8" text-anchor="middle" fill="#64748b">时钟 / 中断压缩 / BPI</text>
+    <text x="340" y="120" font-size="8" text-anchor="middle" fill="#64748b">Message RAM（共享）</text>
+    <text x="340" y="142" font-size="8" text-anchor="middle" fill="#64748b">Rx FIFO / Tx Buffer / 过滤器</text>
+    <line x1="430" y1="90" x2="520" y2="70" stroke="#0f766e" stroke-width="2"/>
+    <line x1="430" y1="120" x2="520" y2="120" stroke="#0f766e" stroke-width="2"/>
+    <line x1="430" y1="150" x2="520" y2="170" stroke="#0f766e" stroke-width="2"/>
+    <rect x="520" y="45" width="130" height="50" rx="6" fill="#f0fdf4" stroke="#0f766e"/>
+    <text x="585" y="74" font-size="9" text-anchor="middle" fill="#0f766e">M_CAN node 0</text>
+    <rect x="520" y="95" width="130" height="50" rx="6" fill="#f0fdf4" stroke="#0f766e"/>
+    <text x="585" y="124" font-size="9" text-anchor="middle" fill="#0f766e">M_CAN node 1</text>
+    <rect x="520" y="145" width="130" height="50" rx="6" fill="#f0fdf4" stroke="#0f766e"/>
+    <text x="585" y="174" font-size="9" text-anchor="middle" fill="#0f766e">M_CAN node 2 …</text>
+    <line x1="650" y1="70" x2="760" y2="70" stroke="#c2410c" stroke-width="2"/>
+    <line x1="650" y1="120" x2="760" y2="120" stroke="#c2410c" stroke-width="2"/>
+    <line x1="650" y1="170" x2="760" y2="170" stroke="#c2410c" stroke-width="2"/>
+    <text x="770" y="74" font-size="8" fill="#c2410c">CAN_H/L</text>
+    <text x="770" y="124" font-size="8" fill="#c2410c">CAN_H/L</text>
+    <text x="770" y="174" font-size="8" fill="#c2410c">CAN_H/L</text>
+    <text x="30" y="220" font-size="9" fill="#64748b">fASYN 供 nominal/fast 位速率；fSYN ≥ fASYN；推荐 fASYN = 80/40/20 MHz。</text>
+  </svg>
+  <div class="tip">配置顺序：进入 INIT/CCE → 配 NBTP/DBTP/TDCR → 配 message RAM/过滤器 → 清 INIT → 等 11 个连续隐性位（Bus_Idle）→ 收发。</div>
+</section>
+
+<section>
+  <h2><span class="num">10</span>上手顺序：从 500 kbit/s 开始，不要一上来 5 Mbit/s</h2>
+  <ol>
+    <li><b>物理层</b>：两端 120Ω、H/L 不反、共地；示波器看 H−L，隐性≈0 V、显性≈2 V。</li>
+    <li><b>经典 CAN 500 kbit/s</b>：两个节点，一个发一个收；确认 ACK、错误计数器为 0。</li>
+    <li><b>CAN FD 不切速</b>：DLC=15（64 字节），BRS=0；先确认 64 字节帧能收发。</li>
+    <li><b>BRS 切速</b>：仲裁 500 kbit/s、数据 2 Mbit/s；示波器看 BRS 后 bit 变短、CRC delimiter 回慢。</li>
+    <li><b>SSP/TDC</b>：读 TDCV；在数据段注入延迟/换长线，看 TDCV 是否变化、是否出错。</li>
+    <li><b>错误注入</b>：CRC/stuff/ACK/位错误；看 TEC/REC、error-passive、bus-off。</li>
+    <li><b>再上 5 Mbit/s</b>：确认收发器/拓扑/终端支持；用差分探头看眼图。</li>
+  </ol>
+  <table>
+    <thead><tr><th>现象</th><th>先查</th></tr></thead>
+    <tbody>
+      <tr><td>完全收不到</td><td>H/L 反接、120Ω 缺失/过多、收发器未供电、TX/RX 接反</td></tr>
+      <tr><td>偶发错误帧</td><td>终端、桩线、共地、波特率偏差、采样点</td></tr>
+      <tr><td>只有长帧出错</td><td>CRC/stuff、BRS 数据段、SSP/TDC、收发器对称性</td></tr>
+      <tr><td>bus-off</td><td>TEC 持续涨；先查物理层，再查配置</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">11</span>为什么：把物理约束串起来</h2>
+  <p>下面每个“为什么”都尽量落到“物理上发生了什么、后果是什么”，而不是只给结论。</p>
+  <table>
+    <thead><tr><th>#</th><th>问题</th><th>一句话答案</th><th>机制 / 后果</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>为什么用差分两根线？</td><td>抗共模噪声、抗地偏移</td><td>噪声同时加在 H/L 上，H−L 相减抵消；单端会把噪声当信号。</td></tr>
+      <tr><td>2</td><td>为什么显性叫 0、隐性叫 1？</td><td>显性主动驱动，隐性靠释放</td><td>显性时 H/L 被主动拉开；隐性时收发器释放，内部偏置定共模，终端使 H−L≈0。</td></tr>
+      <tr><td>3</td><td>为什么 ID 越小优先级越高？</td><td>显性 0 赢仲裁</td><td>ID 越小越早出现 0；发 1 的节点听到 0 就知道输了，退出重发。</td></tr>
+      <tr><td>4</td><td>为什么需要 120Ω 终端？</td><td>吸收反射，匹配传输线</td><td>双绞线 Z0≈120Ω；两端各 120Ω，反射回来被吸收，否则振铃/过冲。</td></tr>
+      <tr><td>5</td><td>为什么终端只在两端？</td><td>多一个终端就多一份负载</td><td>120Ω 并联会降低总线差分负载、增大驱动器电流；中间节点只留短桩线。</td></tr>
+      <tr><td>6</td><td>为什么 MCU 不能直接接总线？</td><td>MCU 没有差分驱动/12V 耐受</td><td>收发器把单端 TXD/RXD 变成差分 H/L，提供显性驱动、接收、保护；TC397 的 MCMCAN 也必须外接收发器。</td></tr>
+      <tr><td>7</td><td>为什么最高速率受总线长度限制？</td><td>bit 时间要覆盖传播 + 收发器延迟 + 仲裁</td><td>速率越高 Tbit 越短；信号到最远节点再回来占掉 Tbit，仲裁要求所有节点在同一 bit 内看到显性。ISO 11898-2 基线：1 Mbit/s 40 m、桩线 0.3 m、30 节点；可谨慎延长，但“Mbps × m ≤ 50（&gt;100 m 总线）”是经验规则（🟡）。</td></tr>
+      <tr><td>8</td><td>为什么 CAN FD 数据段能更快，仲裁段不更快？</td><td>数据段只有一个发送端，不用仲裁</td><td>仲裁段多节点逐位比较，必须留传播/同步余量；数据段单发，可用 BRS 切快，但仍受收发器环路延迟/对称性限制。</td></tr>
+      <tr><td>9</td><td>为什么需要 SSP/TDC？</td><td>发送端要回采自己的数据</td><td>TX→收发器→总线→RX 有延迟；数据 bit 变短后延迟可能大于 TSEG1，发送端会在自己的位上误判 bit error。SSP 补偿这段延迟。</td></tr>
+      <tr><td>10</td><td>为什么 CAN FD 用 CRC17/21，还要 stuff count？</td><td>长负载需要更强 CRC；stuff count 防填充相关漏检</td><td>≤16 字节用 CRC17，≥20 字节用 CRC21；stuff count 记录填充位数，固定 stuff 位保护 CRC 域；详见 ISO 11898-1。</td></tr>
+      <tr><td>11</td><td>为什么位填充？</td><td>保证足够的边沿用于重同步</td><td>连续 5 个相同位后插 1 个相反位；接收端删掉。填充错→Stuff Error。</td></tr>
+      <tr><td>12</td><td>为什么 ACK 槽由接收端驱动？</td><td>让发送端知道“至少有人收到”</td><td>任何正确接收的节点在 ACK 槽发显性；发送端看到显性才认为成功，否则重发。</td></tr>
+      <tr><td>13</td><td>为什么需要共地/隔离？</td><td>收发器有共模范围</td><td>地偏移超过收发器共模范围会误判；共地是最低要求，强干扰/长距离用隔离。</td></tr>
+      <tr><td>14</td><td>为什么 bus-off 是保护？</td><td>节点把自己隔离，防止持续破坏总线</td><td>TEC &gt;255 后主动断开；等 128×11 个隐性位恢复。先查物理层，不要只复位。</td></tr>
+      <tr><td>15</td><td>为什么 CAN FD 没有远程帧？</td><td>RTR 位置被 RRS 替代</td><td>FD 用 FDF/RRS 区分格式；远程帧机制不再保留。</td></tr>
+      <tr><td>16</td><td>为什么采样点常在 75–80%？</td><td>避开慢边沿，又留重同步余量</td><td>太早会采到未稳定的位，太晚离下一位太近；MCMCAN 复位值对应 75%，80% 属工程经验；具体按网络/收发器验证，数据段可能不同。</td></tr>
+      <tr><td>17</td><td>为什么 CAN FD 最大 64 字节？</td><td>DLC 4 位 + 效率/延迟折中</td><td>DLC 9–15 映射到 12/16/20/24/32/48/64；64 是协议上限，不是“随便加长”。</td></tr>
+      <tr><td>18</td><td>为什么 5 Mbit/s 对收发器更苛刻？</td><td>bit 时间只有 200 ns</td><td>收发器对称性、环路延迟、振铃、终端/桩线占 Tbit 的比例更大；ISO 11898-2 对 2/5 Mbit/s 的测试条件更严。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.1 为什么“速率 × 长度”有上限</h3>
+  <p>把一次位传输拆开：驱动器边沿 → 收发器延迟 → 总线传播到最远节点 → 接收端采样/同步。仲裁还要求所有节点在同一个 bit 内对显性/隐性达成一致。速率越高，Tbit 越短，能容纳的“传播 + 延迟 + 余量”越少，所以线必须越短。</p>
+  <div class="formula">
+    可用余量 ≈ Tbit − (传播往返 + 收发器延迟 + 采样/同步余量)
+  </div>
+  <p>工程经验（🟡，不是标准硬上限）：1 Mbit/s ≈ 40 m、500 kbit/s ≈ 100 m、250 kbit/s ≈ 200 m；Mbps×m≤50 的规则适用于 &gt;100 m 的总线；实际按收发器、拓扑、终端和误码率验证。</p>
+
+  <h3>11.2 为什么偏偏是 120Ω</h3>
+  <p>CAN 用的双绞线特性阻抗通常在 120Ω 左右。传输线末端不匹配时，能量会反射回来，和后面的边沿叠加成振铃/过冲。两端各接一个 120Ω，等于用“和线一样的阻抗”把能量吸掉。两个 120Ω 并联，驱动器看到的差分负载约 60Ω；这也是为什么不能每个节点都加 120Ω——并得越多，负载越重。</p>
+
+  <h3>11.3 为什么必须用收发器</h3>
+  <p>MCU 的 CAN 控制器只输出单端 TXD、接收单端 RXD，电压 3.3 V/5 V，既没有差分驱动能力，也没有 12 V 故障耐受。收发器负责：把 TXD 变成 H/L 的显性/隐性；把 H−L 差分还原成 RXD；提供总线保护和共模范围。没有收发器，MCMCAN 只是在“自言自语”。</p>
+
+  <h3>11.4 为什么 CAN FD 要 stuff count 和固定 stuff 位</h3>
+  <p>CAN 靠位填充保证足够的边沿；但填充位本身可能让某些错误“看起来像合法帧”。ISO CAN FD 在 CRC 域加了 4 位 stuff count（3 位 Gray 码 + 偶校验）和固定 stuff 位，让接收端能核对填充情况，降低漏检概率。CRC17/21 则是对应不同负载长度的更强校验。</p>
+</section>
+
+<section>
+  <h2><span class="num">12</span>术语表</h2>
+  <table>
+    <thead><tr><th>术语</th><th>一句话</th></tr></thead>
+    <tbody>
+      <tr><td>Dominant / Recessive</td><td>显性 0 / 隐性 1；显性赢仲裁。</td></tr>
+      <tr><td>RTR / RRS</td><td>经典帧远程请求位 / FD 帧替代 RTR 的位。</td></tr>
+      <tr><td>FDF</td><td>FD Format；recessive=FD 帧，dominant=经典帧。</td></tr>
+      <tr><td>BRS</td><td>Bit Rate Switch；recessive 时数据段切快。</td></tr>
+      <tr><td>ESI</td><td>Error State Indicator；发送端 error-passive 时 recessive。</td></tr>
+      <tr><td>DLC</td><td>Data Length Code；FD 9–15 映射到 12…64 字节。</td></tr>
+      <tr><td>CRC17/21</td><td>FD 的 CRC 序列长度；≤16 字节用 17，≥20 字节用 21。</td></tr>
+      <tr><td>Stuff count</td><td>CRC 域内 4 位：3 位 Gray 码 + 偶校验。</td></tr>
+      <tr><td>SSP / TDC</td><td>发送端回采点 / 收发器延迟补偿。</td></tr>
+      <tr><td>TEC / REC</td><td>发送/接收错误计数器；决定 error-active/passive/bus-off。</td></tr>
+      <tr><td>MCMCAN / M_CAN</td><td>TC3xx CAN 模块 / 其内部 Bosch CAN 节点。</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">13</span>证据等级与来源</h2>
+  <p><b>✅ 手册/规范/数据手册</b>：可直接落到章节/页码或数据手册表；<b>🟡 工程经验</b>：板级/网络设计经验，需实测；<b>❓ 未验证</b>：本地没有全文或尚未上台架。</p>
+  <ul>
+    <li>✅ <b>AURIX TC3xx UM part2 Ch40（MCMCAN）</b>：FDF/res/BRS/ESI、DLC、NBTP/DBTP、TDCR/PSR、fASYN/fSYN。</li>
+    <li>✅ <b>TI TCAN1042-Q1 数据手册</b>：显性/隐性总线电压范围与负载条件（§7.7）、环路延迟（§7.8）、总线状态定义、共模范围。https://www.ti.com/lit/ds/symlink/tcan1042-q1.pdf</li>
+    <li>✅ <b>TI SN55HVD233-SP 数据手册</b>：ISO 11898-2 的 120Ω 双绞线、两端终端、40 m/0.3 m/30 节点基线（§10.2.1/12.1.1）、隐性共模偏置（§9.3.3）、分裂终端（§12.1.2）。https://www.ti.com/lit/ds/symlink/sn55hvd233-sp.pdf</li>
+    <li>✅ <b>CiA/ESA CAN FD 讲义</b>：CRC17/21、stuff count、固定 stuff 位、2/5 Mbit/s 条件（对 ISO 11898-1/-2 的公开复述）。https://indico.esa.int/event/120/contributions/481/attachments/655/701/01_esa_zeltwanger_cia.pdf</li>
+    <li>✅ <b>Microchip Section 56（CAN FD）</b>：经典/FD 帧、CRC 域、DLC。https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/ReferenceManuals/Section_56_Controller_Area_Network_with_Flexible_Data_rate_DS60001549A.pdf</li>
+    <li>✅ <b>Linux can-length 补丁</b>：ISO 11898-1:2015 §10.4.2.6/§10.5/§10.4.2.3 的条款号与字段位置。https://lore.kernel.org/linux-can/20230530144637.4746-3-mailhol.vincent@wanadoo.fr/T/</li>
+    <li>❓ <b>ISO 11898-1:2015 / 11898-2:2016 / 16845-2:2018 全本</b>：付费标准，本地未获取；当前用公开预览/复述，正式条款需购买或公司订阅。</li>
+    <li>🟡 <b>工程经验</b>：采样点 75–80%（75% 有 MCMCAN 复位值依据，80% 属工程经验）、速率×长度 ≤50（适用于 &gt;100 m 总线）、典型电压示意、分裂终端的具体容值/选型；需按网络实测。</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>依据：AURIX TC3xx UM part2 Ch40（MCMCAN）：40.1/40.2（p.40-2/3）、40.3.1.1（p.40-5，fASYN/fSYN）、40.3.2.1.3（p.40-24/25，FDF/res/BRS/ESI、DLC、BRS 切速）、40.3.2.1.4（p.40-25/26/27，TDC/SSP）、NBTP（p.40-102）、DBTP（p.40-96/97）、TDCR（p.40-111/112）。经典 CAN 帧/仲裁/错误处理与 CAN FD CRC/stuff 细节来自 ISO 11898-1:2015 的公开复述（CiA/ESA 讲义、Microchip Section 56、Linux can-length 补丁）；ISO 全本付费，条款以正式文本为准。ISO 11898-2 的 2/5 Mbit/s 条件来自 CiA/ESA 公开讲义复述。</p>
+  <p>本页为学习用示意；电压/终端值以收发器数据手册和 ISO 11898-2 为准。寄存器写入前核对具体型号的 MCMCAN 实例/地址与 CCCR.INIT/CCE 保护。</p>
+</footer>
+</body>
+</html>

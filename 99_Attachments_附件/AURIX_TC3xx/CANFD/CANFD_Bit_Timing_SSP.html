@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAN FD S0/S1：帧相位、位时序与 SSP</title>
+<style>
+  :root{--ink:#14213d;--muted:#5b6b7f;--line:#d7e0ea;--bg:#f5f8fc;--card:#fff;
+        --teal:#0f766e;--orange:#c2410c;--blue:#1d4ed8;--navy:#1e3a8a;--red:#b91c1c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;line-height:1.65}
+  header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0f766e 100%);
+    color:#fff;padding:34px 28px 28px}
+  header h1{margin:0 0 8px;font-size:26px}
+  header p{margin:0;color:#dbeafe;font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:4px 10px;border-radius:999px;font-size:12px}
+  main{max-width:1140px;margin:0 auto;padding:22px 18px 40px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin:16px 0;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  h2{font-size:18px;margin:0 0 6px;color:var(--navy)}
+  h2 .num{display:inline-block;background:#e0ecff;color:#1d4ed8;border-radius:8px;
+    font-size:13px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+  h3{font-size:14px;margin:16px 0 6px;color:#0f172a}
+  p{margin:8px 0;color:#334155;font-size:14px}
+  .muted{color:var(--muted);font-size:12.5px}
+  svg{display:block;width:100%;height:auto;margin:8px 0}
+  .cap{font-size:12px;color:var(--muted);margin:4px 0 8px}
+  .note{border-left:3px solid #f59e0b;background:#fffbeb;padding:10px 12px;border-radius:6px;
+    font-size:13px;color:#78350f;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+  th,td{border-bottom:1px solid #e2e8f0;padding:8px 9px;text-align:left;vertical-align:top}
+  th{background:#f1f5f9;color:#334155;font-weight:600}
+  code{font-family:Consolas,"SF Mono",monospace;background:#f1f5f9;border:1px solid #e2e8f0;
+    border-radius:5px;padding:1px 5px;font-size:12.5px}
+  .formula{background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:12px 14px;
+    font-family:Consolas,monospace;font-size:13px;color:#0f172a;overflow:auto}
+  footer{max-width:1140px;margin:0 auto 30px;padding:0 20px;color:#64748b;font-size:12px}
+  footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>CAN FD S0/S1：帧相位、位时序与 SSP</h1>
+  <p>仲裁用 NBTP，数据段用 DBTP；BRS 切换；SSP 补偿收发器环路延迟</p>
+  <div class="chips">
+    <span class="chip">FDF / res / BRS / ESI</span>
+    <span class="chip">NBTP → DBTP → NBTP</span>
+    <span class="chip">TDC：TDCO / TDCF / TDCV</span>
+  </div>
+</header>
+
+<main>
+<section>
+  <h2><span class="num">0</span>一张图：CAN FD 帧的两个位速率相位</h2>
+  <p>CAN FD 帧在 <b>BRS</b> 之后切到数据段位速率；在 <b>CRC delimiter</b> 或检测到错误时切回仲裁位速率。仲裁段用 <code>NBTP</code>，数据段用 <code>DBTP</code>。</p>
+  <svg viewBox="0 0 900 250" role="img" aria-label="CAN FD 帧相位与位速率切换">
+    <rect x="0" y="0" width="900" height="250" fill="#fbfdff" rx="10"/>
+    <text x="20" y="26" font-size="11" fill="#334155">帧字段（简化）</text>
+    <rect x="40" y="46" width="70" height="34" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="75" y="68" font-size="9" text-anchor="middle" fill="#334155">SOF</text>
+    <rect x="110" y="46" width="150" height="34" rx="4" fill="#e0ecff" stroke="#1d4ed8"/>
+    <text x="185" y="68" font-size="9" text-anchor="middle" fill="#1e3a8a">ID / 仲裁</text>
+    <rect x="260" y="46" width="90" height="34" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="305" y="61" font-size="8" text-anchor="middle" fill="#92400e">FDF/res/BRS</text>
+    <text x="305" y="73" font-size="7.5" text-anchor="middle" fill="#92400e">控制（至 BRS）</text>
+    <rect x="350" y="46" width="60" height="34" rx="4" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="380" y="67" font-size="8" text-anchor="middle" fill="#9a3412">ESI/DLC</text>
+    <rect x="410" y="46" width="240" height="34" rx="4" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="530" y="68" font-size="9" text-anchor="middle" fill="#9a3412">Data（0…64 字节）</text>
+    <rect x="650" y="46" width="150" height="34" rx="4" fill="#f5f3ff" stroke="#6a1b9a"/>
+    <text x="725" y="62" font-size="8" text-anchor="middle" fill="#6a1b9a">CRC 域（数据段）</text>
+    <text x="725" y="74" font-size="8" text-anchor="middle" fill="#6a1b9a">stuff count + CRC17/21</text>
+    <rect x="800" y="46" width="60" height="34" rx="4" fill="#e2e8f0" stroke="#94a3b8"/>
+    <text x="830" y="68" font-size="9" text-anchor="middle" fill="#334155">ACK/EOF</text>
+    <line x1="350" y1="100" x2="350" y2="190" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="356" y="116" font-size="9" fill="#c2410c">BRS（recessive）后切数据段</text>
+    <line x1="800" y1="100" x2="800" y2="190" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="794" y="116" font-size="9" fill="#1d4ed8" text-anchor="end">CRC delimiter / 错误 → 切回</text>
+    <rect x="40" y="150" width="310" height="28" rx="4" fill="#e0ecff" stroke="#1d4ed8"/>
+    <text x="195" y="169" font-size="10" text-anchor="middle" fill="#1e3a8a">仲裁相位：NBTP</text>
+    <rect x="350" y="184" width="450" height="28" rx="4" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="575" y="203" font-size="9" text-anchor="middle" fill="#9a3412">数据相位：DBTP（ESI/DLC、Data、CRC 序列，至 CRC delimiter 采样点）</text>
+    <rect x="800" y="150" width="60" height="28" rx="4" fill="#e0ecff" stroke="#1d4ed8"/>
+    <text x="830" y="169" font-size="8" text-anchor="middle" fill="#1e3a8a">NBTP</text>
+    <text x="20" y="238" font-size="10" fill="#64748b">FDF=recessive 表示 FD 帧；res=dominant 且 BRS=recessive 才切换位速率；res=recessive 保留给协议扩展。</text>
+  </svg>
+  <p class="cap">控制字段跨两个相位：FDF/res/BRS 在仲裁相位；ESI/DLC 在 BRS 之后的数据相位。位速率在 BRS 之后切换，Data 从 DLC 之后开始。</p>
+  <table>
+    <thead><tr><th>字段</th><th>含义 / 行为</th></tr></thead>
+    <tbody>
+      <tr><td>FDF</td><td>recessive = CAN FD 帧；dominant = 经典 CAN 帧；FDF 位于经典帧保留位（r0/r1）的位置，经典帧的 RTR 位置由 RRS 替代</td></tr>
+      <tr><td>res</td><td>res=dominant、BRS=recessive 才表示切换位速率；res=recessive 保留，接收端视为协议异常</td></tr>
+      <tr><td>BRS</td><td>recessive = 数据段切到 DBTP；dominant = 不切换</td></tr>
+      <tr><td>ESI</td><td>发送端在帧开始时的错误状态：Error Passive → recessive，否则 dominant</td></tr>
+      <tr><td>DLC 9–15</td><td>映射到 12 / 16 / 20 / 24 / 32 / 48 / 64 字节（Table 366）</td></tr>
+      <tr><td>远程帧</td><td>CAN FD 没有远程帧；RTR 位位置改为 RRS（Remote Request Substitution）</td></tr>
+      <tr><td>CRC 序列</td><td>DLC ≤ 10（≤16 字节）用 CRC17：x¹⁷+x¹⁶+x¹⁴+x¹³+x¹¹+x⁶+x⁴+x³+x+1，init = 10…0；DLC &gt; 10（≥20 字节）用 CRC21：x²¹+x²⁰+x¹³+x¹¹+x⁷+x⁴+x³+1，init = 10…0</td></tr>
+      <tr><td>Stuff count</td><td>4 位：3 位“stuff 位数 mod 8”的 Gray 码 + 1 位偶校验</td></tr>
+      <tr><td>固定 stuff 位</td><td>CRC 域内：stuff count 前 1 个；stuff count 之后，CRC 域每 4 位后插 1 个（即 stuff count 后紧跟 1 个，随后 CRC 序列每 4 位 1 个）；值取前一位的反</td></tr>
+      <tr><td>CRC delimiter</td><td>发送 CRC delimiter 时切回仲裁位速率，该位长度可变；之后下一个 recessive→dominant 边沿重新同步</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2><span class="num">1</span>位时序：一个 bit 里的 4 段</h2>
+  <div class="formula">
+    tq = (NBRP + 1) 或 (DBRP + 1) 个 CAN 时钟周期<br>
+    bit time = (NTSEG1 + NTSEG2 + 3) tq 或 (DTSEG1 + DTSEG2 + 3) tq<br>
+    采样点 = (NTSEG1 + 2) / (NTSEG1 + NTSEG2 + 3)（同理 DBTP）
+  </div>
+  <svg viewBox="0 0 900 230" role="img" aria-label="CAN 位时序四段">
+    <rect x="0" y="0" width="900" height="230" fill="#fbfdff" rx="10"/>
+    <rect x="60" y="60" width="60" height="60" fill="#e0ecff" stroke="#1d4ed8"/>
+    <text x="90" y="96" font-size="9" text-anchor="middle" fill="#1e3a8a">Sync</text>
+    <rect x="120" y="60" width="120" height="60" fill="#eef6ff" stroke="#1d4ed8"/>
+    <text x="180" y="96" font-size="9" text-anchor="middle" fill="#1e3a8a">Prop_Seg</text>
+    <rect x="240" y="60" width="240" height="60" fill="#f0fdf4" stroke="#0f766e"/>
+    <text x="360" y="96" font-size="9" text-anchor="middle" fill="#0f766e">Phase_Seg1</text>
+    <rect x="480" y="60" width="180" height="60" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="570" y="96" font-size="9" text-anchor="middle" fill="#9a3412">Phase_Seg2</text>
+    <line x1="480" y1="40" x2="480" y2="145" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="486" y="38" font-size="9" fill="#1d4ed8">采样点</text>
+    <line x1="60" y1="145" x2="660" y2="145" stroke="#64748b" stroke-width="1.5"/>
+    <text x="360" y="162" font-size="9" text-anchor="middle" fill="#64748b">1 bit time = Sync + Prop + Phase1 + Phase2</text>
+    <text x="60" y="190" font-size="10" fill="#64748b">NBTP：NSJW[31:25] / NBRP[24:16] / NTSEG1[15:8] / NTSEG2[6:0]；DBTP：TDC[23] / DBRP[20:16] / DTSEG1[12:8] / DTSEG2[7:4] / DSJW[3:0]。</text>
+    <text x="60" y="210" font-size="10" fill="#64748b">编程值都要 +1 才是实际 tq 数；数据段位速率必须 ≥ 仲裁段。</text>
+  </svg>
+  <p class="cap">说明：上图按功能段画；Sync=1 tq，Prop+Phase1=NTSEG1 功能值，Phase2=NTSEG2 功能值。</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>SSP / TDC：为什么发送端要“回采”</h2>
+  <p>数据段只有一个节点在发，其他都在收；发送端从 TXD 发出去，经收发器和总线回来到 RXD，存在环路延迟。数据 bit 变短后，这个延迟可能大于 TSEG1，发送端会在自己的位上误判 bit error。TDC 让发送端在 <b>SSP</b> 回采自己的数据，补偿这段延迟。</p>
+  <svg viewBox="0 0 900 420" role="img" aria-label="SSP 与收发器环路延迟">
+    <rect x="0" y="0" width="900" height="420" fill="#fbfdff" rx="10"/>
+    <rect x="40" y="50" width="130" height="40" rx="8" fill="#eef6ff" stroke="#1d4ed8"/>
+    <text x="105" y="74" font-size="10" text-anchor="middle" fill="#1e3a8a">M_CAN TX</text>
+    <rect x="40" y="170" width="130" height="40" rx="8" fill="#eef6ff" stroke="#1d4ed8"/>
+    <text x="105" y="194" font-size="10" text-anchor="middle" fill="#1e3a8a">M_CAN RX</text>
+    <rect x="250" y="50" width="150" height="160" rx="8" fill="#f0fdf4" stroke="#0f766e"/>
+    <text x="325" y="84" font-size="10" text-anchor="middle" fill="#0f766e">收发器</text>
+    <text x="262" y="62" font-size="8" fill="#0f766e">TXD</text>
+    <text x="262" y="182" font-size="8" fill="#0f766e">RXD</text>
+    <rect x="330" y="95" width="55" height="55" rx="4" fill="#ecfdf5" stroke="#0f766e" stroke-dasharray="4 3"/>
+    <text x="357" y="127" font-size="9" text-anchor="middle" fill="#0f766e">接收器</text>
+    <path d="M 400 80 L 385 80 L 385 105" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <path d="M 400 110 L 385 110 L 385 125" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <path d="M 357 150 L 357 190 L 250 190" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="170" y1="70" x2="250" y2="70" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="244,66 252,70 244,74" fill="#0f172a"/>
+    <text x="210" y="62" font-size="8" text-anchor="middle" fill="#334155">TXD</text>
+    <line x1="250" y1="190" x2="170" y2="190" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="176,186 168,190 176,194" fill="#0f172a"/>
+    <text x="210" y="182" font-size="8" text-anchor="middle" fill="#334155">RXD</text>
+    <line x1="400" y1="80" x2="560" y2="80" stroke="#c2410c" stroke-width="2"/>
+    <line x1="400" y1="110" x2="560" y2="110" stroke="#c2410c" stroke-width="2"/>
+    <text x="420" y="74" font-size="8" fill="#c2410c">CAN_H</text>
+    <text x="420" y="124" font-size="8" fill="#c2410c">CAN_L</text>
+    <text x="480" y="150" font-size="9" text-anchor="middle" fill="#c2410c">总线（差分对，双向；两端 120Ω）</text>
+    <rect x="650" y="90" width="210" height="100" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="755" y="120" font-size="10" text-anchor="middle" fill="#334155">SSP 比较</text>
+    <text x="755" y="142" font-size="9" text-anchor="middle" fill="#64748b">延迟 TX 数据 vs RX</text>
+    <path d="M 105 210 L 105 250 L 755 250 L 755 190" fill="none" stroke="#0f172a" stroke-width="2"/>
+    <polygon points="751,196 759,196 755,188" fill="#0f172a"/>
+    <text x="300" y="242" font-size="8" fill="#334155">RX 数据</text>
+    <path d="M 105 50 L 105 25 L 755 25 L 755 90" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <polygon points="751,84 759,84 755,92" fill="#6a1b9a"/>
+    <text x="430" y="18" font-size="9" fill="#6a1b9a">延迟 TX 数据（TDC 内部）</text>
+    <line x1="60" y1="330" x2="840" y2="330" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="120" y1="330" x2="120" y2="310" stroke="#0f172a" stroke-width="2"/>
+    <line x1="180" y1="330" x2="180" y2="310" stroke="#c2410c" stroke-width="2"/>
+    <line x1="230" y1="330" x2="230" y2="310" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="120" y="348" font-size="9" text-anchor="middle" fill="#0f172a">TX 边沿</text>
+    <text x="180" y="348" font-size="9" text-anchor="middle" fill="#c2410c">RX 边沿</text>
+    <text x="230" y="348" font-size="9" text-anchor="middle" fill="#1d4ed8">SSP</text>
+    <line x1="120" y1="368" x2="180" y2="368" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="150" y="384" font-size="9" text-anchor="middle" fill="#c2410c">测量延迟</text>
+    <line x1="180" y1="368" x2="230" y2="368" stroke="#6a1b9a" stroke-width="1.5"/>
+    <text x="205" y="384" font-size="9" text-anchor="middle" fill="#6a1b9a">TDCO</text>
+    <text x="60" y="410" font-size="10" fill="#64748b">SSP = 测量 TX→RX 延迟 + TDCO；TDCV 给出实际值（0…127 mtq）。</text>
+  </svg>
+  <ul>
+    <li><b>SSP 位置</b>：TDCV = 测量延迟 + TDCO，向下取整到 mtq；1 mtq = fASYNi 周期。</li>
+    <li><b>TDC 测量</b>：从 FDF→res 的下降沿开始，到 RX 看到该边沿停止；分辨率 1 mtq。</li>
+    <li><b>约束</b>：测量延迟 + TDCO &lt; 6 个数据段 bit time，且 ≤ 127 mtq；超过 127 按 127 处理。</li>
+    <li><b>TDCF</b>：SSP 最小位置过滤窗；大于 TDCO 时启用，忽略过早的 RX 强边沿。</li>
+    <li><b>只在数据段</b>：仲裁段 TDC 关闭；数据段到 CRC delimiter 采样点结束。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="num">3</span>数值例与寄存器</h2>
+  <table>
+    <thead><tr><th>场景</th><th>时钟 / tq</th><th>位速率</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>手册示例</td><td>fMCAN=20 MHz，4 tq/bit</td><td>5 Mbit/s</td><td>手册明确例子；4 tq 很紧，需确认环境</td></tr>
+      <tr><td>高速</td><td>fMCAN=80 MHz，10 tq/bit</td><td>8 Mbit/s</td><td>手册说可扩展到 8 Mbit/s，但必须考虑收发器不对称/网络拓扑</td></tr>
+      <tr><td>仲裁段</td><td>8 MHz，16 tq/bit</td><td>500 kbit/s</td><td>NBTP 复位值 0x06000A03 的示例</td></tr>
+    </tbody>
+  </table>
+  <h3>3.1 ISO 11898-2 的 2 / 5 Mbit/s 条件（公开复述）</h3>
+  <table>
+    <thead><tr><th>数据段速率</th><th>VCC</th><th>温度</th><th>RL / CL</th><th>RxD CL</th><th>bit time</th><th>recessive bit time</th></tr></thead>
+    <tbody>
+      <tr><td>2 Mbit/s</td><td>4.75–5.25 V</td><td>−40…150 °C</td><td>60 Ω / 100 pF</td><td>15 pF</td><td>500 ns</td><td>400–550 ns</td></tr>
+      <tr><td>5 Mbit/s</td><td>4.85–5.15 V</td><td>−40…85 °C</td><td>60 Ω / 100 pF</td><td>15 pF</td><td>200 ns</td><td>120–220 ns</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">bit time / recessive bit time 为“连续 5 个显性位后”的接收条件。来源：CiA/ESA 公开讲义对 ISO 11898-2 测试条件的复述（非 ISO 原文）；全本 ISO 11898-2 需购买。它说明为什么 5 Mbit/s 对收发器对称性、负载和温度范围更苛刻。</p>
+  <div class="note">ISO 11898-2:2016 下 MCMCAN 支持到 5 Mbit/s；8 Mbit/s 是 fMCAN=80 MHz 的扩展用法，收发器/拓扑必须支持。采样点没有“万能值”：NBTP/DBTP 复位值（NTSEG1=10、NTSEG2=3）对应 75%；80% 也常见于工程实践，但未在手册/公开复述中找到依据（🟡）；最终以网络验证为准。</div>
+  <table>
+    <thead><tr><th>寄存器</th><th>字段</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td><code>NBTP</code></td><td>NSJW[31:25] / NBRP[24:16] / NTSEG1[15:8] / NTSEG2[6:0]</td><td>仲裁段位时序；复位 0x06000A03（8 MHz → 500 kbit/s）</td></tr>
+      <tr><td><code>DBTP</code></td><td>TDC[23] / DBRP[20:16] / DTSEG1[12:8] / DTSEG2[7:4] / DSJW[3:0]</td><td>数据段位时序；复位 0x00000A33（8 MHz → 500 kbit/s）</td></tr>
+      <tr><td><code>TDCR</code></td><td>TDCO[14:8] / TDCF[6:0]</td><td>TDC 偏移与过滤窗；复位 0</td></tr>
+      <tr><td><code>PSR</code></td><td>TDCV[22:16] / DLEC / RESI / RBRS / RFDF / PXE</td><td>SSP 实际值；数据段错误码；FD/ESI/BRS 状态</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">NBTP/DBTP/TDCR 都受 CCCR.INIT + CCE 保护；写前先进入初始化/配置模式。</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>S1 验证点（先列，不急着跑）</h2>
+  <ul>
+    <li>BRS 切换：recessive 切数据段；dominant 不切；CRC delimiter/错误切回。</li>
+    <li>FDF/res：FDF=recessive FD；res=recessive 触发协议异常（PXE）。</li>
+    <li>DLC 9–15：12/16/20/24/32/48/64 字节映射。</li>
+    <li>NBTP/DBTP：采样点、SJW、tq；数据段位速率 ≥ 仲裁段。</li>
+    <li>TDC/SSP：TDCV、TDCO、TDCF；测量延迟+TDCO &lt; 6 bit time 且 ≤127 mtq。</li>
+    <li>错误码：LEC vs DLEC（数据段错误进 DLEC；固定 stuff 位错误报 Form Error）。</li>
+    <li>时钟：fASYN 用于 nominal/fast；fSYN ≥ fASYN；80/40/20 MHz 推荐。</li>
+    <li>总线：120Ω 两端、桩线、共模、收发器对称性；8 Mbit/s 时尤其敏感。</li>
+    <li>错误注入：CRC、stuff、BRS、FDF、res、ACK、bus-off。</li>
+    <li>一致性：ISO 16845-1/-2（本地无全文，需另取）。</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>依据：AURIX TC3xx UM part2 Ch40（MCMCAN）：Ch40.3.2.1.3（p.40-24/25，FDF/res/BRS/ESI、DLC 表、位速率切换）、Ch40.3.2.1.4（p.40-25/26/27，TDC/SSP）、NBTP（p.40-102）、DBTP（p.40-96/97）、TDCR（p.40-111/112）、Ch40.3.1.1（p.40-5，fASYN/fSYN）。ISO 11898-1:2015 的 CRC field / frame coding / RRS 条款（§10.4.2.6、§10.5、§10.4.2.3）由公开 Linux can-length 补丁、CiA/ESA 讲义与 Microchip Section 56 交叉复述；ISO 全本为付费标准，本次未获取全文。ISO 11898-2 的 2/5 Mbit/s 测试条件来自 CiA/ESA 公开讲义复述；ISO 16845-1/-2 一致性测试需另取规范。</p>
+  <p>本页为学习用示意图；寄存器写入前必须核对具体型号的 MCMCAN 实例/地址与 CCCR.INIT/CCE 保护。公开复述与 ISO 原文如有差异，以购买的 ISO 正式文本为准。</p>
+</footer>
+</body>
+</html>
