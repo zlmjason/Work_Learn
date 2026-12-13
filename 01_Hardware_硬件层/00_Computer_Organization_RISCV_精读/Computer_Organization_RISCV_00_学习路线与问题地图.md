@@ -91,7 +91,7 @@
 
 | 假设/问题 | 目前依据 | 如何验证 | 状态 |
 |---|---|---|---|
-| 扫描 PDF 无文本层，无法直接检索 | `pypdf` 提取前 16 页均为 0 字符 | 渲染页面阅读；必要时本地 OCR | ✅ 已确认 |
+| 扫描 PDF 无文本层，无法直接检索 | `pypdf` 提取前 16 页均为 0 字符 | 渲染页面阅读；必要时本地 OCR 或 MinerU 分块解析 | ✅ 已确认 |
 | PDF 页码与印刷页码不一致 | 扫描件由 Pdg2Pic/FreePic2Pdf 生成 | 对照纸书目录/页脚 | ❓ 待核对 |
 | 中文版术语与英文原版有差异 | 译本前言/目录 | 关键术语保留英文，回原版索引 | 🟡 需对照 |
 | 书的例子以 RISC-V 64 位/服务器/GPU 为主 | 前言与目录 | 迁移到 MCU 时显式标注“延伸” | ✅ 已确认 |
@@ -111,7 +111,10 @@
 
 - **本地素材**：`计算机组成与设计硬件软件接口risc-v中文.pdf`（仓库根目录，495 页，约 216 MB，扫描版，无文本层）。
 - **不入 git**：216 MB 超过 GitHub 单文件 100 MB 限制；只保留本地，仓库只放本路线与后续笔记。若要版本化，另用 Git LFS 或外部书库，不建议塞进普通 git。
-- **阅读方式**：用 PyMuPDF 按页渲染成图片阅读；需要全文检索时再做本地 OCR（Tesseract 未安装，需另装）。不建议把整本扫描件上传第三方云 OCR。
+- **阅读方式**：
+  - 本地：PyMuPDF 按页渲染成图片阅读；全文检索可做本地 OCR（Tesseract 未安装，需另装）。
+  - 结构化解析：MinerU 云端 API（495 页 > 200 页，用 `doc_to_md_split.py` 分块 → 逐块解析 → 合并 `full.md`，支持断点续跑）。扫描件 OCR 质量取决于原图；需 `MINERU_API_TOKEN` 或免登录 flash 模式。
+  - 版权/上传：原书是受版权保护教材，上传第三方云前确认使用范围；解析产物入 `99_Attachments_附件`，原 PDF 不入 git。
 - **页码引用**：PDF 页码 ≠ 印刷页码；当前用“章/节”引用，待纸书目录核对后再补 `p.X`。
 - **来源纪律**：原书观点 / 解读 / 延伸 / 验证四类标签必须显式；MCU 映射属延伸，回一手手册验证。
 
@@ -134,12 +137,30 @@
 3. 第 5 版 RISC-V Edition 与当前 RISC-V 规范的差异；只取稳定概念。
 4. TC3xx cache/MPU/Flash 预取、Cortex-M7 双发射/流水线的一手手册页码。
 5. 8 个伟大思想在第 1 章中的准确表述与出现位置。
-6. 是否需要本地 OCR 以支持全文检索（Tesseract 未安装；不建议上传第三方云）。
+6. OCR/解析路线：本地 PyMuPDF + OCR，还是 MinerU 云端分块解析；需确认 Token、扫描质量与书籍版权/上传范围。
+
+## 本地素材索引
+
+| 项 | 值 |
+|---|---|
+| 文件 | `计算机组成与设计硬件软件接口risc-v中文.pdf`（仓库根目录） |
+| 类型 | 原书扫描 PDF |
+| 大小 | 216,562,293 B（约 206.5 MiB） |
+| 页数 | 495 |
+| 文本层 | 无（`pypdf` 提取前 16 页均为 0 字符） |
+| 版本 | RISC-V Edition 第 5 版中文版；机械工业出版社（华章），2021（据 PDF 元数据/前言） |
+| SHA256 | `29983cbe9569fbb8d859c8a3bf54c570133d892fce031b015d9acf3e0c69244a` |
+| Git | **不入库**，仅本地保留；仓库只保留本索引 |
+| 阅读方式 | 本地 PyMuPDF 按页渲染；结构化解析用 MinerU 云端（495 页 > 200 页，走 `doc_to_md_split.py` 分块）；扫描件 OCR 质量取决于原图 |
+| 阶段映射 | S01–S07，见上方路线表 |
+
+> 移动/替换 PDF 后请同步更新本表；引用时用“章/节”，页码待与纸书目录核对。
 
 ## 配套图谱（V1）
 
 - [全书图谱 HTML](Computer_Organization_RISCV_01_全书图谱.html)：思维导图 / 章节依赖 / S01 完整样板 / S02–S07 骨架，自包含离线可开。
 - [思维导图大纲](Computer_Organization_RISCV_02_思维导图.md)：可导入 XMind / markmap。
+- [思维导图 XMind](Computer_Organization_RISCV_02_思维导图.xmind)：XMind 8/12 兼容格式（legacy `content.xml`），已含 56 个主题。
 - [章节讲解底稿](Computer_Organization_RISCV_03_章节讲解.md)：第 1 章完整，S02–S07 结构化占位。
 - drawio 图源：[全书结构](Computer_Organization_RISCV_04_全书结构.drawio) · [流水线冒险](Computer_Organization_RISCV_05_流水线冒险.drawio) · [存储层次](Computer_Organization_RISCV_06_存储层次.drawio) · [多核一致性](Computer_Organization_RISCV_07_多核一致性.drawio)。
 
