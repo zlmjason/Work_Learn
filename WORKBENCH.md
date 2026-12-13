@@ -27,12 +27,14 @@
 |---|---|---|
 | **SoC 设计基础教程** | 路线页 + 第 2 章（处理器子系统）；最后更新 2026-08-23 | [SoC_Book_00_学习路线与问题地图.md](01_Hardware_硬件层/00_SoC_Design_Book_精读/SoC_Book_00_学习路线与问题地图.md) |
 | **Cortex-M7 CPU 与总线架构** | 路线已建（S01–S06 + 按需/暂缓两阶段）；素材四份一手规范齐备 | [ARM_M7_Core_CPU_Bus_00_学习路线与问题地图.md](01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M7_Core_CPU_Bus_00_学习路线与问题地图.md) · 素材：`99_Attachments_附件/Processor_Architecture_处理器架构/`、`Bus_Architecture_总线架构/` |
+| **计算机组成与设计（RISC-V 版，第 5 版）** | 路线已建（S01–S07）；V1 全书图谱 + 第 1 章样板已出 | [全书图谱 HTML](01_Hardware_硬件层/00_Computer_Organization_RISCV_精读/Computer_Organization_RISCV_01_全书图谱.html) · [学习路线](01_Hardware_硬件层/00_Computer_Organization_RISCV_精读/Computer_Organization_RISCV_00_学习路线与问题地图.md) · 素材：本地 PDF（216MB，不入 git） |
 
 ### C. 项目学习与实践
 
 | 项目 | 平台 | 状态 | 入口 |
 |---|---|---|---|
 | **FreeRTOS 移植** | AURIX TC397 + ARM M7 对照 | S0–S9 + SP Port 已定；port / CSA 两篇成稿 | [FreeRTOS_00_总体学习与实践方案.md](02_Middleware_中间件层/02_FreeRTOS/FreeRTOS_00_总体学习与实践方案.md) |
+| **AURIX TrapSim 实验** | TC397 TFT + FreeRTOS 工程 | `study/trap-sim` 分支；SYS 用例上板通过，OS 正常；其余 Phase A 待验证 | [AURIX_TC3xx_Core_TrapSim_00_任务跟踪与实验矩阵.md](01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_TrapSim_00_任务跟踪与实验矩阵.md) |
 | **具身智能视觉随动关节** | TC397 + Jetson Orin Nano Super 8GB | Phase 0 起步 | [Embodied_AI_INDEX.md](03_Application_应用层/01_Embodied_AI_具身智能/Embodied_AI_INDEX.md) |
 
 ## 实践工程
@@ -58,6 +60,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 | CAN FD | A | From Zero + S0/S1；两轮独立复核已修（14+7 条） | 按 From Zero 顺序学；S3 message RAM |
 | CAN BSW / MCAL | A | L0–L4 HTML + 逐位帧波形；内容/UX 两轮复核已处理（13+10 条） | 补 FlexCAN RM 细节；L5+ 暂缓 |
 | FreeRTOS | C | 路线 S0–S9 + SP 系列已定；port/CSA 两篇成稿 | 按 `FreeRTOS_01_学习TODO.md` 取下一支点 |
+| AURIX TrapSim | C | `study/trap-sim`；SYS 用例上板通过，OS 正常；其余 Phase A 待验证 | 逐案验证 MPN/ALN/IOPC/OVF/SOVF（每个复位）；再排 Phase B |
 | 具身智能 | C | INDEX 建立，硬件定稿；端侧平台官方资料已入库（约 30 MB） | Phase 0 硬件清单；先定 JetPack 6.x 还是 7.x |
 
 ## 挂起的问题
@@ -70,6 +73,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 
 | 日期 | 决策 |
 |---|---|
+| 2026-12-13 | TrapSim 用外工程独立分支 `study/trap-sim`；Phase A 安全 trap，Phase B/C 分批，master 不动 |
 | 2026-11-30 | 学习与项目分三类：**模块 IP / 单知识点**、**书籍系统学习**、**项目学习与实践** |
 | 2026-11-30 | 具身智能硬件定稿：TC397 + Jetson Orin Nano Super 8GB |
 | 2026-11-27 | 实践记录放各主题 INDEX；代码放外部工程 `TC397_Platform_Jason` |

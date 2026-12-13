@@ -1,0 +1,365 @@
+# AURIX TC3xx TrapSim 任务跟踪：Trap 模拟实验矩阵
+
+## 核心问题
+
+如何在 TC397 + FreeRTOS 工程里，用可控的编译期宏逐个触发 TriCore 的 trap 类/TIN，记录 `TCN/TIN/A11/PSW/PCXI/FCX/LCX` 等现场，系统验证 [Trap 笔记](AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md) 中的“类型—触发条件—响应机制”，同时不破坏 FreeRTOS 的 SYS call yield？
+
+## 结论
+
+1. **独立分支**：外工程 `TC397_Platform_Jason/ADS/FreeRTOS` 的 `study/trap-sim` 分支；master 不动。
+2. **宏模型**：`TRAP_SIM_ENABLE` + `TRAP_SIM_CASE` 选择单个 trap；`TRAP_SIM_SYSCALL_ID=0x55` 避开 FreeRTOS yield 的 TIN 0。
+3. **接入方式**：不改 iLLD；打开 `IFX_CFG_EXTEND_TRAP_HOOKS`，用 `Ifx_Cfg_Trap.h` 把类级 hook 收到 `TrapSim_OnTrap()`；SYS hook 保留 `vPortSyscallHandler()`。
+4. **裸机触发**：不做 FreeRTOS 任务；`core0_main()` 在 `vTaskStartScheduler()` 之前直接调用 `TrapSim_Run()`。SYS 用例返回后继续启动调度器，其余用例停在 `__debug()`。
+5. **Phase A 已上板（SYS）**：SYS / MPN / ALN / IOPC / OVF / SOVF 已编译；SYS 用例上板后 OS 正常启动，其余五个待逐案验证。
+6. **分批次**：Phase A 安全可停；Phase B 保护/总线；Phase C 上下文/ECC/NMI。能安全模拟的都要做，但 Batch C 必须先有复位/恢复流程。
+
+## 背景
+
+用户手上有 TC397 TFT 板，已有 FreeRTOS 工程和 Trap 笔记。目标不是写一个“万能 trap handler”，而是把每个 trap 的触发条件、向量入口、硬件现场和返回路径做成可重复实验，服务于硅前/硅后验证中的 trap 定位能力。工程是 TASKING/ADS；iLLD 已提供 trap 向量表和 hook，FreeRTOS 已占用 Class 6 TIN 0 做任务让出，必须避开。
+
+## 关键机制
+
+### 1 分支与文件
+
+| 项     | 内容                                                                          |
+| ------ | ----------------------------------------------------------------------------- |
+| 分支   | `study/trap-sim`（从 `master` 拉出）                                      |
+| 外工程 | `C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS`                  |
+| 新增   | `TrapSim/TrapSim_Cfg.h`、`TrapSim/TrapSim.h`、`TrapSim/TrapSim.c`       |
+| 新增   | `Configurations/Ifx_Cfg_Trap.h`                                             |
+| 修改   | `Configurations/Ifx_Cfg.h`（`IFX_CFG_EXTEND_TRAP_HOOKS` + SYS hook）      |
+| 修改   | `Cpu0_Main.c`（`TRAP_SIM_ENABLE` 时在调度器启动前调用 `TrapSim_Run()`） |
+
+### 2 宏与触发方式
+
+```c
+#define TRAP_SIM_ENABLE             1
+#define TRAP_SIM_CASE               TRAP_SIM_CASE_SYS
+#define TRAP_SIM_SYSCALL_ID         0x55
+#define TRAP_SIM_ALLOW_DESTRUCTIVE  0
+```
+
+- `TRAP_SIM_ENABLE=0`：普通 FreeRTOS 构建，不调用 TrapSim。
+- `TRAP_SIM_CASE`：每构建只选一个 case；Batch A 见 `TrapSim_Cfg.h`。
+- `TRAP_SIM_SYSCALL_ID=0x55`：SYS 模拟 ID；**0 是 FreeRTOS portYIELD**，不能占用。
+- **触发点**：`core0_main()` → `IfxCpu_waitEvent()` 之后、`xTaskCreate()` 之前 → `TrapSim_Run()`。不创建任务、不依赖调度器；SYS 用例返回后正常启动 FreeRTOS。
+
+### 3 Hook 链
+
+```text
+iLLD IfxCpu_Trap_vectorTable0
+  → IfxCpu_Trap_<class>Error()
+    → IFX_CFG_CPU_TRAP_*_HOOK
+      → TrapSim_OnTrap()       // 记录 g_trapSimLog
+    → IFX_CFG_CPU_TRAP_DEBUG   // 非 SYS：__debug() 停现场
+    → rslcx / rfe
+
+SYS:
+  → IFX_CFG_CPU_TRAP_SYSCALL_CPU0_HOOK
+    ├─ tId == 0 → vPortSyscallHandler(0)   // 直接调用，保持 CALL_DEPTH=2
+    └─ tId != 0 → TrapSim_OnSyscall()
+                    → TrapSim_OnTrap()
+                    → vPortSyscallHandler(tId)  // default 分支，不切换
+```
+
+**关键约束：ID 0 不能多一层函数调用。** FreeRTOS 端口用 `configSYSCALL_CALL_DEPTH=2` 从 CSA 链上定位被中断任务的上下文；它按“trap handler → `vPortSyscallHandler` → `vPortSyscallYield`”这条链校准。若 `TrapSim_OnSyscall` 插在中间，实际多一帧，`vPortSaveContext()` 会保存错误的 CSA，调度器启动后第一次 yield 就会破坏上下文，表现为 OS 不跑/跑飞。因此 `Ifx_Cfg.h` 对 ID 0 直接调 `vPortSyscallHandler(0)`，TrapSim 只处理非 0 的模拟 ID。
+
+### 4 现场记录
+
+`volatile TrapSim_Log g_trapSimLog` 字段：
+
+```text
+magic, seq, tAddr, tId, tClass, tCpu,
+psw, pcxi, fcx, lcx,
+dstr, datr, deadd
+```
+
+调试器 watch `g_trapSimLog`；`magic=0x54524150`（"TRAP"）。Phase A 先记录基础字段；DSTR/DATR/DEADD 已带读，Phase B/C 再按类别补 PSTR/PIE/DIE/SMU。
+
+**寄存器读取依据**：`__mfcr(CPU_DSTR/CPU_DATR/CPU_DEADD)` 使用 CSFR 地址 `0x9010/0x9018/0x901C`；TriCore TC1.6.2 Architecture vol1 Table 21「Core Special Function Registers (CSFR)」明确列出这三个地址（p.183–185）。本次编译生成 `mfcr d15,#36880/#36888/#36892`（即 0x9010/0x9018/0x901C，`Debug/TrapSim/TrapSim.src`），证明工具链接受该 CSFR 地址。iLLD 的内存映射别名 `CPU0_DSTR` @ `0xF8819010` 指向同一寄存器；`__mfcr` 读当前核，多核场景优于硬编码的 `CPU0_*` 别名。`Ifx_Cfg_Trap.h` 的类级 hook 在 iLLD 清标志之前调用，读到的是 trap 现场值。
+
+## 实验矩阵
+
+> 状态：✅ 已上板（SYS）· ✅ 已编译（其余 Phase A 待上板）· 🟡 计划中 · ❌ 不安全/不适用。
+> 触发方式以 TC397 + 当前 FreeRTOS 工程为准；“停现场”指 iLLD `__debug()` 停在 trap 入口。
+
+| Class | TIN    | 名称           | 触发方式                 | 批次 | 状态                           |
+| ----- | ------ | -------------- | ------------------------ | ---- | ------------------------------ |
+| 0     | 0/1    | VAF/VAP（MMU） | TC3xx 无 MMU             | —   | ❌ 不适用                      |
+| 1     | 1      | PRIV           | 用户模式执行特权指令     | B    | 🟡                             |
+| 1     | 2      | MPR            | MPU 读保护               | B    | 🟡                             |
+| 1     | 3      | MPW            | MPU 写保护               | B    | 🟡                             |
+| 1     | 4      | MPX            | MPU 取指保护             | B    | 🟡                             |
+| 1     | 5      | MPP            | User-0 访问外设段        | B    | 🟡                             |
+| 1     | 6      | MPN            | 读地址 0                 | A    | ✅                             |
+| 1     | 7      | GRWP           | 写全局寄存器             | B    | 🟡                             |
+| 2     | 1      | IOPC           | 非法 opcode `0x36`     | A    | ✅                             |
+| 2     | 2      | UOPC           | 未实现指令               | B    | 🟡                             |
+| 2     | 3      | OPD            | 奇寄存器对               | B    | 🟡                             |
+| 2     | 4      | ALN            | 非对齐 32-bit 访问       | A    | ✅                             |
+| 2     | 5      | MEM            | 跨段/CSFR/CSA 非法       | B    | 🟡                             |
+| 3     | 1      | FCD            | CSA 将耗尽               | C    | 🟡                             |
+| 3     | 2      | CDO            | 调用深度溢出             | C    | 🟡                             |
+| 3     | 3      | CDU            | 调用深度下溢             | C    | 🟡                             |
+| 3     | 4      | FCU            | FCX 空/上下文失败        | C    | ❌ 不可恢复，只做故障注入/复位 |
+| 3     | 5      | CSU            | PCX 空                   | C    | 🟡                             |
+| 3     | 6      | CTYP           | 上下文类型不符           | C    | 🟡                             |
+| 3     | 7      | NEST           | 调用深度非 0 时 RFE      | C    | 🟡                             |
+| 4     | 1      | PSE            | 非法取指/取指总线错      | B    | 🟡                             |
+| 4     | 2      | DSE            | 非法 load                | B    | 🟡                             |
+| 4     | 3      | DAE            | 非法 store               | B    | 🟡                             |
+| 4     | 4      | CAE            | 协处理器错误/FPU 异常    | B/C  | 🟡                             |
+| 4     | 5      | PIE            | 取指 ECC 不可纠          | C    | 🟡（需 MTU/SMU）               |
+| 4     | 6      | DIE            | 数据 ECC 不可纠          | C    | 🟡（需 MTU/SMU）               |
+| 4     | 7      | TAE            | 时间保护超时             | C    | 🟡（deprecated）               |
+| 5     | 1      | OVF            | 溢出后 `trapv`         | A    | ✅                             |
+| 5     | 2      | SOVF           | sticky 溢出后 `trapsv` | A    | ✅                             |
+| 6     | 0–255 | SYS            | `__syscall(0x55)`      | A    | ✅ 已上板                      |
+| 7     | 0      | NMI            | SMU alarm                | C    | 🟡（需 SMU 配置）              |
+
+## 实验记录：SYS（Class 6）
+
+| 项          | 内容                                                                                                                   |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 日期        | 2026-12-13                                                                                                             |
+| 工程 / 分支 | `TC397_Platform_Jason/ADS/FreeRTOS`，`study/trap-sim`                                                              |
+| 构建        | ELF 3,387,208 B / HEX 60,405 B（17:02:34）；analyze 41 pass / 1 warn / 0 fail                                          |
+| 用例        | `TRAP_SIM_CASE_SYS`，`__syscall(0x55)`                                                                             |
+| 触发点      | `core0_main()`，`vTaskStartScheduler()` 之前                                                                       |
+| 指令编码    | `0x008550AD`（小端 `AD 50 85 00`，字节按**地址从左到右递增**排列），`SYSCALL` RC 格式，TIN=`const9[7:0]` |
+| 预期        | Class 6，TIN=0x55；`TrapSim_OnSyscall()` 记录后 `rfe` 返回；OS 继续启动                                            |
+| 实测        | trap 记录后正常返回；FreeRTOS 调度器启动，OS 恢复运行                                                                  |
+| 结论        | ✅ SYS trap 路径与 FreeRTOS yield 共存正常                                                                             |
+
+> **字节序读法**：`AD 50 85 00` 按**地址从左到右递增**书写，即 `0x80001B84=AD`、`0x80001B85=50`、`0x80001B86=85`、`0x80001B87=00`；CPU 按小端把低地址字节当最低字节，拼回 32-bit 字 `0x008550AD`。
+
+### 现场寄存器（`g_trapSimLog`）
+
+> 2026-12-13 实测值，调试器 watch `g_trapSimLog`（对象地址 `0x70004068`）。
+
+| 字段       | 实测值         | 说明                                             |
+| ---------- | -------------- | ------------------------------------------------ |
+| `magic`  | `0x54524150` | "TRAP"，日志有效                                 |
+| `seq`    | `0x00000001` | 第 1 次 trap                                     |
+| `tAddr`  | `0x80001B88` | SYSCALL 后一条指令（返回 PC）                    |
+| `tId`    | `0x00000055` | 与 `TRAP_SIM_SYSCALL_ID` 一致                  |
+| `tClass` | `0x00000006` | Class 6 SYSCALL                                  |
+| `tCpu`   | `0x00000000` | CPU0                                             |
+| `psw`    | `0x0C000A82` | IO=2 supervisor，IS=1，CDE=1，CDC=2              |
+| `pcxi`   | `0x00170E75` | 解码 CSA 地址 `0x70039D40`                     |
+| `fcx`    | `0x00070E76` | 解码 CSA 地址 `0x70039D80`（下一个空闲）       |
+| `lcx`    | `0x00070EED` | 解码 CSA 地址 `0x7003BB40`（距 CSA 末尾 3 个） |
+| `dstr`   | `0x00000000` | SYS 不置数据错误位                               |
+| `datr`   | `0x00000000` | 与 SYS 无关                                      |
+| `deadd`  | `0x00000000` | 与 SYS 无关                                      |
+
+### 现场解读
+
+1. **`tAddr = 0x80001B88` 是返回地址，不是故障地址。** `SYSCALL` 位于 `0x80001B84`（4 字节编码），手册明确“trap return PC will be the instruction following the SYSCALL instruction”，实测 A11 正好是 `0x80001B84 + 4`。这与 ALN/MPN 等同步故障 trap 的 A11 语义不同，Phase A 后面要逐项对照。
+2. **PSW `0x0C000A82`**：`IO[11:10]=10b` 为 Supervisor；`IS[9]=1` 表示 trap 已切到共享中断栈；`CDE[7]=1`、`CDC[6:0]=2`，正好对应读取点之前的两层 C 调用：`IfxCpu_Trap_systemCall_Cpu0` → `TrapSim_OnSyscall` → `TrapSim_OnTrap`；`C/V/SV/AV=0`，`SAV=1`。
+3. **CSA 指针解码**：`PCXI → 0x70039D40`、`FCX → 0x70039D80`、`LCX → 0x7003BB40`，具体拆位与链表含义见下节。
+4. **DSTR/DATR/DEADD 全 0**：SYS 不是数据访问错误，三个数据 trap 现场寄存器不参与；后续 MPN/ALN 应能看到 DSTR 对应位置位。
+
+### CSA 指针解码（详细）
+
+**CSA 是什么**：Context Save Area，固定 **64 字节 = 16 字**，地址低 6 位恒为 0。每个 CSA 存一份 upper 或 lower context；`PCXI.UL` 标记类型（0=lower，1=upper）。
+
+**寄存器怎么存地址**：PCXI/FCX/LCX 不直接放 32 位地址，而是拆成两段：
+
+| 字段                           | 位域        | 宽度 | 作用                                       |
+| ------------------------------ | ----------- | ---: | ------------------------------------------ |
+| `PCXS` / `FCXS` / `LCXS` | `[19:16]` |    4 | 段地址（segment）                          |
+| `PCXO` / `FCXO` / `LCXO` | `[15:0]`  |   16 | 偏移，单位是 **64 字节**（CSA 大小） |
+
+换算公式（与 iLLD `pxPortCsaToAddress()` 一致）：
+
+```text
+addr = (S << 28) | (O << 6)
+```
+
+**三个实测值拆解**：
+
+| 寄存器   | 原始值         | S       |          O |       解码地址 | CSA 序号 |               含义 |  |
+| -------- | -------------- | ------- | ---------: | -------------: | -------- | -----------------: | - |
+| `PCXI` | `0x00170E75` | `0x7` | `0x0E75` | `0x70039D40` | 5        | 当前正在使用的 CSA |  |
+| `FCX`  | `0x00070E76` | `0x7` | `0x0E76` | `0x70039D80` | 6        |     下一个空闲 CSA |  |
+| `LCX`  | `0x00070EED` | `0x7` | `0x0EED` | `0x7003BB40` | 125      |         耗尽预警线 |  |
+
+计算过程：
+
+```text
+PCXI: 0x0E75 << 6 = 0x39D40 -> 0x70000000 | 0x39D40 = 0x70039D40
+FCX : 0x0E76 << 6 = 0x39D80 -> 0x70000000 | 0x39D80 = 0x70039D80
+LCX : 0x0EED << 6 = 0x3BB40 -> 0x70000000 | 0x3BB40 = 0x7003BB40
+```
+
+**“序号”怎么来的**：序号不是硬件字段，是我用 CSA 数组基址算出来的可视化编号。map 里：
+
+```text
+__CSA0     = 0x70039C00
+__CSA0_END = 0x7003BC00
+csa_tc0    = 0x2000 字节
+```
+
+每个 CSA 64 字节，所以：
+
+```text
+index = (解码地址 - 0x70039C00) / 0x40
+总 CSA 数 = 0x2000 / 0x40 = 128（index 0..127）
+
+PCXI: (0x70039D40 - 0x70039C00) = 0x140 -> 0x140/0x40 = 5
+FCX : (0x70039D80 - 0x70039C00) = 0x180 -> 0x180/0x40 = 6
+LCX : (0x7003BB40 - 0x70039C00) = 0x1F40 -> 0x1F40/0x40 = 125
+```
+
+也可以直接用 PCXO 算相对序号：数组基址对应的 PCXO 是 `0x70039C00 >> 6 = 0x0E70`，所以 `index = PCXO - 0x0E70`。例如 PCXI 的 `0x0E75 - 0x0E70 = 5`。两种算法结果一致。
+
+**PCXI 的其他位**（`0x00170E75`）：
+
+| 字段     | 位域        | 值              | 含义                                                 |
+| -------- | ----------- | --------------- | ---------------------------------------------------- |
+| `RES`  | `[31:30]` | `00`          | 保留                                                 |
+| `PCPN` | `[29:22]` | `0`           | 前一个 CPU 优先级                                    |
+| `PIE`  | `[21]`    | `0`           | 前一个中断使能状态                                   |
+| `UL`   | `[20]`    | **`1`** | **Upper Context**（CALL 保存的 upper context） |
+| `PCXS` | `[19:16]` | `7`           | 段 7                                                 |
+| `PCXO` | `[15:0]`  | `0x0E75`      | 偏移                                                 |
+
+注意：这里的 `PCXI` 指向的是**当前函数调用的 upper context**（`UL=1`），不是 trap 入口 `SVLCX` 保存的 lower context；lower context 在 CSA 链的更深处。这也是为什么读到的 `PSW.CDC=2`——链上确实有两层 C 调用。
+
+#### Upper / Lower Context 内容
+
+CSA 固定 16 字（64 字节），一个字都不浪费；word 0 固定是 Link Word（PCXI 格式）。两种上下文的字布局由 `STUCX` / `STLCX` 指令定义（vol2 `3-370` / `3-369`，PDF p.416 / p.415）：
+
+**Upper Context**（中断、trap、CALL 自动保存；`RFE`/`RET` 恢复）
+
+| word | 寄存器 | 说明 |
+|---:|---|---|
+| 0 | `PCXI` | Link Word |
+| 1 | `PSW` | 程序状态字 |
+| 2 | `A10` | SP |
+| 3 | `A11` | RA（返回地址） |
+| 4–7 | `D8`–`D11` | 数据寄存器 |
+| 8–11 | `A12`–`A15` | 地址寄存器 |
+| 12–15 | `D12`–`D15` | 数据寄存器 |
+
+**Lower Context**（`SVLCX`/`BISR` 显式保存；`RSLCX` 恢复）
+
+| word | 寄存器 | 说明 |
+|---:|---|---|
+| 0 | `PCXI` | Link Word |
+| 1 | `A11` | RA（返回地址） |
+| 2–3 | `A2`–`A3` | 地址寄存器 |
+| 4–7 | `D0`–`D3` | 数据寄存器 |
+| 8–11 | `A4`–`A7` | 地址寄存器 |
+| 12–15 | `D4`–`D7` | 数据寄存器 |
+
+几个容易混淆的点：
+
+- **trap 入口保存的是 upper context**（硬件自动），随后 iLLD 向量里的 `SVLCX` 再保存 lower context；退出时先 `RSLCX` 恢复 lower，再 `RFE` 恢复 upper。
+- **`PCXI.UL` 标记当前 CSA 里存的是 upper 还是 lower**：`UL=1` 是 upper，`UL=0` 是 lower。实测 `PCXI=0x00170E75` 的 `UL=1`，说明它指向的是当前 C 调用保存的 upper context；trap 现场更深的 lower context 在 PCX 链的下一环。
+- **两个 A11 不是同一个阶段的值**，这是最容易混淆的地方：
+
+  | 阶段 | A11 的内容 | 写入位置 |
+  |---|---|---|
+  | 事件发生前 | 当前代码的 LR（返回到它自己的调用者） | 当前 A11 |
+  | 保存 upper context | 上述 LR 被存进 upper CSA | upper CSA word 3 |
+  | 保存 upper 之后 | 硬件把 A11 更新为**本次事件的返回 PC** | 当前 A11 |
+  | 向量执行 `SVLCX` | 更新后的 A11 被存进 lower CSA | lower CSA word 1 |
+  | handler 读 `__getA11()` | 本次事件的返回 PC（与 lower CSA word 1 相同） | 当前 A11 |
+
+  更新规则（vol1 4-4，p.51）：CALL = 函数返回地址；同步故障 trap = faulting instruction 的 PC；SYSCALL / 异步 trap / 中断 = 下一条指令的 PC。
+
+  所以本用例里：
+
+  - **trap 入口由硬件保存的那份 upper context** 的 A11 是**被中断代码** `TrapSim_Trigger` 的 LR，即 `TrapSim_Run()` 里 `call TrapSim_Trigger` 的下一条指令 `0x80001B82`（`TrapSim_Run` 的 `ret`），**不是** trap 返回地址；
+  - lower context 的 A11 才是 SYSCALL 更新后的返回 PC `0x80001B88`；
+  - `TrapSim_OnTrap()` 里的 `__getA11()` 读的是当前 A11，也就是 lower 里保存的这个值。
+
+  补充：日志里的 `PCXI` 指向的是 `TrapSim_OnTrap` 自己的 upper context（CALL 保存），它的 A11 是返回到 `TrapSim_OnSyscall` 的 LR；trap 入口保存的那份 upper context 属于 `TrapSim_Trigger`，A11 是返回到 `TrapSim_Run` 的 LR。两份 upper 的 A11 都是“上一层代码的 LR”，都不是 `0x80001B88`；只有 lower 的 A11 是 SYSCALL 更新后的返回 PC。
+
+  退出时的顺序也对应：`RSLCX` 先恢复 lower（含 A11=`0x80001B88`），`RFE` 用这个 A11 分支回 SYSCALL 的下一条指令，同时恢复 upper context（其中 A11 恢复成被中断代码原来的 LR）。
+- **upper context 的寄存器不继承**：handler 入口只有 A10、A11、PSW、PCXI（trap 时还有 D15 的 TIN）有架构定义值，其他 upper 寄存器必须先写后读；lower context 的寄存器则像全局寄存器，handler 用到时必须自己保存/恢复。
+
+**FCX / LCX 的链表含义**：
+
+- `FCX` 是空闲 CSA 链表的**头**，总是指向一个可用 CSA；每个空闲 CSA 的第一个字存放“下一个空闲 CSA”的 PCXI 格式链接。
+- `CALL` / `SVLCX` / `BISR` 保存上下文时，从 `FCX` 摘走一个 CSA，`FCX` 前进到链表下一个；`PCXI` 指向刚摘走的 CSA。
+- `RET` / `RSLCX` / `RFE` 恢复上下文时，把 CSA 还回空闲链表。
+- `LCX` 是**耗尽预警线**：一次保存后如果 `FCX == LCX`，触发 Class 3 TIN 1 的 FCD（Free Context List Depletion）。
+- 本例 `PCXI` 与 `FCX` 正好相差 `0x40`（一个 CSA），说明当前调用刚摘走 index 5，空闲链头在 index 6；`LCX` 在 index 125，CSA 区共 `0x2000 / 0x40 = 128` 个，后面还留 index 126、127 两个余量，符合 iLLD 初始化时把 LCX 设在 `numOfCsa - 3` 的“last but 2”布局。
+- 因此当前 CSA 余量充足，距离 FCD 还很远；这也解释了为什么 SYS 用例可以安全返回。
+
+## Phase A 运行方法
+
+1. **编译**：关闭 ADS GUI，在知识库根目录运行
+   `py -3 .claude/skills/aurix-build-analyze/scripts/build.py --mode headless --analyze`
+   （技能说明见 `.claude/skills/aurix-build-analyze/SKILL.md`；非商业 TASKING 许可禁止脱离 IDE 单独跑 `cctc`，会报 `F104`。）
+   - 首次新增 `TrapSim/` 目录时，ADS 资源树不认识它，headless 会漏编并报 `unresolved external: TrapSim_Run`；需用 `-import file:/C:/.../FreeRTOS` 重新注册（本次已做一次，并已把 `_src_capture/` 排除出构建）。后续只改 `TRAP_SIM_CASE` 不需要再 import。
+   - 若构建进程卡住不退出，见技能 `gotchas.md` 第 16 条。
+2. 确认 `TrapSim/` 被编译、`Configurations/Ifx_Cfg.h` 已打开 `IFX_CFG_EXTEND_TRAP_HOOKS`。
+3. 选 case：修改 `TrapSim/TrapSim_Cfg.h` 的 `TRAP_SIM_CASE`，重新编译。
+4. 下载并运行；调试器 watch `g_trapSimLog`。
+5. 非 SYS case：`__debug()` 停在 trap 入口；记录后**复位**，不要继续跑（会重复触发）。
+6. SYS case：`tId=0x55` 记录后经 `rfe` 返回 `core0_main()`，继续创建任务并启动调度器；FreeRTOS yield 仍走 `tId=0`。
+7. 每个 case 记录：`TCN/TIN/A11/PSW/PCXI/FCX/LCX/DSTR/DATR/DEADD`，与 Trap 笔记的“现场记录建议”对照。
+
+## 风险与边界
+
+- **IOPC**：`__asm(".half 0x0036")` 依赖 TASKING 汇编器对 `.half` 的支持；若编译报错，需要换 raw halfword 写法。
+- **ALN/OVF/SOVF**：编译器优化可能改变指令序列；必须看反汇编确认 `ld.w`/`add`/`trapv` 真的生成，且 `PSW.V/SV` 未被中间指令清掉。
+- **MPN**：地址 0 访问必须用 `volatile` 防优化；若被拆成字节访问，可能不触发 MPN。
+- **非 SYS trap**：iLLD 的 `__debug()` 后仍会 `rslcx/rfe`；继续执行会重入。Batch A 以“停现场 + 复位”为准，不承诺恢复。
+- **Batch C**：FCD/FCU/CDO/CDU/NEST、PIE/DIE、NMI 可能丢上下文或复位；必须先有 `TRAP_SIM_ALLOW_DESTRUCTIVE` + 复位流程。
+- **FreeRTOS SYS**：TIN 0 必须由 `Ifx_Cfg.h` 直接调用 `vPortSyscallHandler(0)`，不能经 `TrapSim_OnSyscall` 多一层；`configSYSCALL_CALL_DEPTH=2` 按原始调用链校准，多一帧会让 `vPortSaveContext()` 取错 CSA，调度器启动后第一次 yield 就破坏上下文（本次已修）。
+
+## 进度与批次
+
+| 日期       | 批次    | 内容                                                                                                                                                                      | 状态             |
+| ---------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 2026-12-13 | 准备    | 读 Trap 笔记、iLLD trap hook、FreeRTOS SYS 端口；建 `study/trap-sim`                                                                                                    | ✅               |
+| 2026-12-13 | Phase A | 落 `TrapSim` 模块、`Ifx_Cfg_Trap.h`、`Cpu0_Main.c` 裸机调用                                                                                                         | ✅ 代码；⏳ 上板 |
+| 2026-12-13 | Phase A | headless 构建通过（ELF 3,387,016 B / HEX 60,364 B / map 1,303,950 B）；analyze 41 pass / 1 warn / 0 fail                                                                  | ✅ 编译          |
+| 2026-12-13 | Phase A | 修复 TIN 0 调用深度后重编（TrapSim 只收非 0 ID；删 `IfxCpu_Trap.src/.o` 强制重编）；ELF 3,387,208 B / HEX 60,405 B / map 1,303,967 B；analyze 41 pass / 1 warn / 0 fail | ✅ 编译          |
+| 2026-12-13 | Phase A | SYS 0x55 上板复测：trap 记录后正常返回，FreeRTOS 调度器启动，OS 恢复运行                                                                                                  | ✅ 上板          |
+| 2026-12-13 | Phase A | 切 MPN（Class 1 TIN 6），删 `Debug/TrapSim` 产物强制重编；ELF 3,387,336 B / HEX 60,417 B（18:23:43）；analyze 41/1/0                                                     | ✅ 编译，待上板 |
+| 待定       | Phase A | SYS/MPN/ALN/IOPC/OVF/SOVF 逐个验证                                                                                                                                        | ⏳               |
+| 待定       | Phase B | PRIV/MPR/MPW/MPX/MPP/GRWP/UOPC/OPD/MEM/PSE/DSE/DAE/CAE                                                                                                                    | ⏳               |
+| 待定       | Phase C | FCD/CDO/CDU/FCU/CSU/CTYP/NEST/PIE/DIE/TAE/NMI                                                                                                                             | ⏳               |
+
+## 待补充问题
+
+1. TASKING 对 `.half`、`trapv`、`trapsv`、`__syscall` 的实际编译结果；需要一次 build 验证（构建入口已固化为 `aurix-build-analyze` 技能的 headless 模式）。
+2. Phase B 的 MPU 区域/用户模式切换方案；PRIV 需要安全地从 Supervisor 切 User 再返回。
+3. DSE/DAE 的“安全非法地址”选择；不能选会挂总线或触发 SMU 复位的地址。
+4. PIE/DIE 是否用 MTU 注入；需要确认 TC397 的 MTU/SMU 路径和是否可恢复。
+5. NMI 的 SMU alarm 配置；是否会直接复位。
+6. 现场记录是否要加 `PSTR/PIETR/PIEAR/DIETR/DIEAR/SMU alarm`；按批次补，避免现场读错寄存器。
+
+## 应用场景
+
+- **Trap 机制学习**：逐个触发 SYS/MPN/ALN/IOPC/OVF/SOVF，现场对照 Trap 笔记的 TCN/TIN/A11/PSW/PCXI/FCX/LCX。
+- **硅前/硅后验证准备**：把“trap 类型 → 触发条件 → 现场寄存器 → 期望反应”做成可重复用例，后续可迁移到真实芯片验证。
+- **FreeRTOS 端口回归**：确认新增 trap hook 后，TIN 0 的任务让出仍然正常，不把调度打坏。
+- **新人训练/评审**：用同一分支和宏矩阵讲解“trap 与 interrupt 的区别、向量表、RFE 返回”。
+
+## 关联笔记
+
+- [AURIX TC3xx Trap 系统：类型、触发条件与响应机制](AURIX_TC3xx_Core_Trap_System_Types_Triggers_Handling.md)
+- [FreeRTOS 总体学习与实践方案](../../../02_Middleware_中间件层/02_FreeRTOS/FreeRTOS_00_总体学习与实践方案.md)
+- [WORKBENCH](../../../WORKBENCH.md)
+
+## 标签
+
+`#AURIX` `#TC3xx` `#Trap` `#TrapSim` `#FreeRTOS工程` `#验证实验` `#study/trap-sim`
+
+## Agent 整理记录
+
+- 2026-12-13：建 `study/trap-sim` 分支；落 Phase A 代码与 hook；建立本跟踪页。尚未编译/上板；Batch B/C 只列矩阵，不落破坏性触发。
+- 2026-12-13：按用户要求把 TrapSim 从 FreeRTOS 任务改为裸机入口 `TrapSim_Run()`，在 `core0_main()` 启动调度器前触发；`__mfcr(CPU_DSTR/DATR/DEADD)` 的 CSFR 地址依据 Architecture vol1 Table 21（p.183–185）核实。
+- 2026-12-13：headless 构建通过。踩到的坑已固化到 `aurix-build-analyze` 技能 gotchas 第 14–16 条（`_src_capture` 重复定义、新增目录漏编、`-import` URI 与进程挂起）。
+- 2026-12-13：定位上板后 OS 不跑的原因——`TrapSim_OnSyscall` 插进 FreeRTOS yield 路径，使 `configSYSCALL_CALL_DEPTH=2` 的 CSA 链错位；改为 `Ifx_Cfg.h` 对 TIN 0 直接调 `vPortSyscallHandler(0)`，TrapSim 只收非 0 ID，重新编译。
+- 2026-12-13：用户上板复测确认 SYS 用例后 OS 正常启动，修复有效。其余五个 Phase A 用例待逐案验证。
+- 2026-12-13：新增「实验记录：SYS」小节，记录构建、指令编码、预期/实测结论；`g_trapSimLog` 现场寄存器表待用户从调试器补入。
+- 2026-12-13：补入 SYS 实测值（`g_trapSimLog` @ `0x70004068`）：`tId=0x55`、`tClass=6`、`tAddr=0x80001B88`（SYSCALL 返回 PC）、`PSW=0x0C000A82`、`PCXI/FCX/LCX` 解码到 CSA 区、`DSTR/DATR/DEADD=0`；现场解读见该节。
+- 2026-12-13：切 MPN（Class 1 TIN 6），删 `TrapSim.src/.o/.d` 强制重编；生成代码为 `ld.w d15,0x0`（TrapSim_Trigger 0x80001B84，faulting load 预计 0x80001B86）；ELF/HEX 18:23:43，analyze 41/1/0。待上板记录 `tAddr/DSTR.MPE/DATR/DEADD`。
