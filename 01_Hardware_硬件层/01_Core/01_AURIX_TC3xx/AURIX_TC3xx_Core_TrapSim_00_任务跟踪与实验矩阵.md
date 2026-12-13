@@ -330,6 +330,58 @@ CSA 固定 16 字（64 字节），一个字都不浪费；word 0 固定是 Link
 4. **CSA 链也整体早一个 CSA**：MPN `PCXI index=4 / FCX index=5`，SYS 是 `5 / 6`；同样是一个 CALL 层的差异，PCXI/FCX 仍相差 `0x40`。这进一步验证了 CSA 链与调用深度的关系。
 5. **调用栈**：`TrapSim_OnTrap` ← `IfxCpu_Trap_internalProtectionError` ← `TrapSim_Trigger`（0x80001B86）← `TrapSim_Run` ← `core0_main`；与 Phase A 裸机触发点一致，调度器尚未启动（`pxCurrentTCB=0`、`xTickCount=0`）。
 
+### `DSTR.MPE`（bit19）是什么
+
+`DSTR` = **Data Synchronous Trap Register**，数据同步 trap 的原因寄存器；iLLD 里 `CPU_DSTR` 的 CSFR 地址是 `0x9010`，也可以用内存映射别名 `CPU0_DSTR` @ `0xF8819010` 读。本次是用 `__mfcr(CPU_DSTR)` 读的。
+
+`DSTR` 的关键位（`IfxCpu_regdef.h`）：
+
+| 位 | 字段 | 含义 |
+|---:|---|---|
+| 0 | `SRE` | Scratch Range Error |
+| 1 | `GAE` | Global Address Error |
+| 2 | `LBE` | Load Bus Error |
+| 3 | `DRE` | Local DLMU Range Error |
+| 6 | `CRE` | Cache Refill Error |
+| 14 | `DTME` | DTAG MSIST Error |
+| 15 | `LOE` | Load Overlay Error |
+| 16 | `SDE` | Segment Difference Error |
+| 17 | `SCE` | Segment Crossing Error |
+| 18 | `CAC` | CSFR Access Error |
+| **19** | **`MPE`** | **Memory Protection Error** |
+| 20 | `CLE` | Context Location Error |
+| 24 | `ALN` | Alignment Error |
+
+`0x00080000` 的二进制是：
+
+```text
+0000 0000 0000 1000 0000 0000 0000 0000
+                    ↑
+                  bit19
+```
+
+也就是 `1 << 19`，只有 `MPE` 置位。它的含义是：**这次数据访问触发了内存保护错误**。MPN 是“访问地址 0”的 null-address 保护错误，所以落在 `MPE` 这一类。
+
+但注意：**`MPE=1` 不能单独区分 MPN / MPR / MPW / MPX / MPP**——这几个 Class 1 数据保护 trap 都可能置 `MPE`，真正区分它们的是 `tId`（TIN）：
+
+| TIN | 名称 | 含义 |
+|---:|---|---|
+| 2 | MPR | MPU 读保护 |
+| 3 | MPW | MPU 写保护 |
+| 4 | MPX | MPU 取指保护 |
+| 5 | MPP | User-0 访问外设段 |
+| **6** | **MPN** | **访问地址 0** |
+
+所以本次判断链是：
+
+```text
+tClass = 1  → 内部保护类
+tId    = 6  → 具体是 MPN
+DSTR   = 0x00080000 → MPE=1，确认是数据内存保护错误
+```
+
+`DSTR` 的字段是 `rwh`（read / write-1-to-clear）：读出来是当前 trap 原因，写 1 清除对应位。iLLD 的 hook 在清标志之前调用，所以我们读到的是现场值。本次每个用例只触发一次 trap、随后复位，不存在多个 trap 标志叠加的问题；如果以后要连续捕获多个 trap，读完 `DSTR` 后要写 1 清掉，避免下一次看到旧标志。
+
 ### 与 SYS 的关键对照
 
 | 项 | SYS 实测 | MPN 实测 |
