@@ -60,7 +60,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 | CAN FD | A | From Zero + S0/S1；两轮独立复核已修（14+7 条） | 按 From Zero 顺序学；S3 message RAM |
 | CAN BSW / MCAL | A | L0–L4 HTML + 逐位帧波形；内容/UX 两轮复核已处理（13+10 条） | 补 FlexCAN RM 细节；L5+ 暂缓 |
 | FreeRTOS | C | 路线 S0–S9 + SP 系列已定；port/CSA 两篇成稿 | 按 `FreeRTOS_01_学习TODO.md` 取下一支点 |
-| AURIX TrapSim | C | `study/trap-sim`；SYS/MPN/ALN_R 上板通过；ALN_W 已编译待上板 | 烧 ALN_W，对比 DEADD/DATR；再切 MPN_W/IOPC |
+| AURIX TrapSim | C | `study/trap-sim`；SYS/MPN/ALN_R/ALN_W 上板通过；WORD_HALF_R 已编译待上板 | 烧 WORD_HALF_R/W 验证不 trap；再切 MPN_W/IOPC |
 | 具身智能 | C | INDEX 建立，硬件定稿；端侧平台官方资料已入库（约 30 MB） | Phase 0 硬件清单；先定 JetPack 6.x 还是 7.x |
 
 ## 挂起的问题

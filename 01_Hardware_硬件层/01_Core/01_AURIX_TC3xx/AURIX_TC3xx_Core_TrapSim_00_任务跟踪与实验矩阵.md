@@ -96,7 +96,7 @@ dstr, datr, deadd
 | 2     | 1      | IOPC           | 非法 opcode `0x36`     | A    | ✅                             |
 | 2     | 2      | UOPC           | 未实现指令               | B    | 🟡                             |
 | 2     | 3      | OPD            | 奇寄存器对               | B    | 🟡                             |
-| 2     | 4      | ALN            | 非对齐 32-bit 访问       | A    | ✅ 已上板（读）                |
+| 2     | 4      | ALN            | 非对齐 32-bit 访问       | A    | ✅ 已上板（读/写）            |
 | 2     | 5      | MEM            | 跨段/CSFR/CSA 非法       | B    | 🟡                             |
 | 3     | 1      | FCD            | CSA 将耗尽               | C    | 🟡                             |
 | 3     | 2      | CDO            | 调用深度溢出             | C    | 🟡                             |
@@ -139,11 +139,13 @@ MPN 和 ALN 都是**同步 trap**，且 **load 和 store 共用同一个 TIN**�
 | `MPN_R` | `value = *(volatile uint32 *)0x0u;` | 1 / 6 | 已做；`DSTR.MPE=1`、`DEADD=0` |
 | `MPN_W` | `*(volatile uint32 *)0x0u = 0x12345678u;` | 1 / 6 | store 的 `DSTR/DEADD/DATR` 是否与读不同 |
 | `ALN_R` | `value = *(volatile uint32 *)(buffer + 1);` | 2 / 4 | 已上板；`DSTR.ALN=1`、`DEADD=buffer+1` |
-| `ALN_W` | `*(volatile uint32 *)(buffer + 1) = 0x12345678u;` | 2 / 4 | 已编译待上板；对比 store 的 `DEADD/DATR` |
+| `ALN_W` | `*(volatile uint32 *)(buffer + 1) = 0x12345678u;` | 2 / 4 | 已上板；与读变体同 TIN/DSTR，DEADD 同样非零 |
+| `WORD_HALF_R` | `value = *(volatile uint32 *)(buffer + 2);` | 不应 trap | 控制实验：2 字节对齐的字读；待上板 |
+| `WORD_HALF_W` | `*(volatile uint32 *)(buffer + 2) = 0x12345678u;` | 不应 trap | 控制实验：2 字节对齐的字写；待上板 |
 
 实现计划：
 
-- `ALN_R` 已上板；`ALN_W` 已加入并编译，待上板。
+- `ALN_R` / `ALN_W` 均已上板；下一步做“半字对齐 + 32-bit 访问”的控制实验，确认不 trap。
 - `TRAP_SIM_CASE_MPN_W` 也已加入；ALN_W 之后切 MPN_W。
 - 每个变体记录后复位；MPN/ALN 在写入内存前就 trap，理论上没有副作用，但仍按“停现场 + 复位”处理。
 
@@ -572,37 +574,72 @@ ALN 的规则在 [Architecture vol1] **2.2.1 Alignment Requirements（p.2-4 / PD
 | 触发代码 | `volatile uint8 buffer[8]={0}; *(volatile uint32 *)(buffer+1) = 0x12345678u;` |
 | 生成代码 | `TrapSim_Trigger @0x80001B84`，size `0x28`；含对 `buffer+1` 的非对齐 store |
 | 预期 | Class 2 / TIN 4；A11 = faulting `st.w` 的 PC；`DSTR.ALN=1`；`DEADD` = buffer+1（非零） |
-| 实测 | 待上板 |
+| 实测 | ✅ 符合预期：`tAddr=0x80001BA6`、`tId=4`、`tClass=2`、`DSTR=0x01000000`、`DEADD=0x700395F9` |
 
 ### 现场寄存器（`g_trapSimLog`）
 
 | 字段 | 实测值 | 说明 |
 |---|---|---|
-| `magic` | 待测 | 应为 `0x54524150` |
-| `seq` | 待测 | 第几次 trap |
-| `tAddr` | 待测 | 期望指向非对齐 `st.w` |
-| `tId` | 待测 | 期望 `4` |
-| `tClass` | 待测 | 期望 `2` |
-| `tCpu` | 待测 | 期望 `0` |
-| `psw` | 待测 | 预计与 ALN_R 相同（CDC=1） |
-| `pcxi` | 待测 | 预计 index 4 |
-| `fcx` | 待测 | 预计 index 5 |
-| `lcx` | 待测 | 预计 index 125 |
-| `dstr` | 待测 | 期望 bit24 `ALN=1` |
-| `datr` | 待测 | 与 ALN_R 对比 |
-| `deadd` | 待测 | 期望 buffer+1（非零） |
+| `magic` | `0x54524150` | "TRAP"，日志有效 |
+| `seq` | `0x00000001` | 第 1 次 trap |
+| `tAddr` | `0x80001BA6` | 非对齐 `st.w` 的 PC |
+| `tId` | `0x00000004` | ALN |
+| `tClass` | `0x00000002` | Class 2 Instruction Errors |
+| `tCpu` | `0x00000000` | CPU0 |
+| `psw` | `0x0C000A81` | IO=2 supervisor，IS=1，CDE=1，CDC=1 |
+| `pcxi` | `0x00170E74` | 解码 CSA 地址 `0x70039D00`，index 4 |
+| `fcx` | `0x00070E75` | 解码 CSA 地址 `0x70039D40`，index 5 |
+| `lcx` | `0x00070EED` | 解码 CSA 地址 `0x7003BB40`，index 125 |
+| `dstr` | `0x01000000` | bit24 `ALN=1` |
+| `datr` | `0x00000000` | 未置数据错误位 |
+| `deadd` | `0x700395F9` | 非对齐数据地址（DSPR 栈区，末位 9） |
+
+### 现场解读
+
+1. **读写共用 TIN，但 A11 指令不同**：ALN_R 的 `tAddr=0x80001B9E` 对应 `ld.w`；ALN_W 的 `tAddr=0x80001BA6` 对应 `st.w`。`tId=4` / `tClass=2` 完全相同，说明方向不编码在 TIN 里。
+2. **`DSTR=0x01000000` 与 `DATR=0`**：读写都只置 `ALN` 位，不置 `DATR`。
+3. **`DEADD=0x700395F9`**：非零、奇地址、DSPR 栈区，与 `buffer+1` 一致；写变体同样更新 `DEADD`。
+4. **PSW/CSA 与 ALN_R/MPN 一致**：`CDC=1`、PCXI/FCX index 4/5；handler 深度相同，方向不影响上下文层数。
+5. **调用栈**：`TrapSim_OnTrap` ← `IfxCpu_Trap_instructionError` ← `TrapSim_Trigger`（0x80001BA6）← `TrapSim_Run` ← `core0_main`。
 
 ### ALN_R vs ALN_W 对照重点
 
-| 项 | ALN_R 实测 | ALN_W 预期 |
+| 项 | ALN_R 实测 | ALN_W 实测 |
 |---|---|---|
 | TIN / Class | 4 / 2 | 4 / 2（相同） |
-| A11 指令 | `ld.w d15,[a10]1` | 非对齐 `st.w` |
-| DSTR | `0x01000000` | 期望相同 |
-| DEADD | `0x700395F1` | 期望非零、同量级 |
-| DATR | `0` | 对比是否仍为 0 |
+| A11 指令 | `0x80001B9E`（`ld.w`） | `0x80001BA6`（`st.w`） |
+| DSTR | `0x01000000` | `0x01000000`（相同） |
+| DEADD | `0x700395F1` | `0x700395F9`（非零、同量级） |
+| DATR | `0` | `0` |
+| PSW.CDC / PCXI/FCX | `1` / `4/5` | `1` / `4/5` |
 
 > 写变体同样在真正写入内存前 trap；记录后复位。
+
+## 控制实验：半字对齐的 32-bit 读写
+
+目的：验证手册 2.2.1 的规则——**非外设空间的 32-bit 数据访问只要求 2 字节对齐**。`buffer+2` 是偶地址（2 字节对齐，但不是 4 字节对齐），预期 **不触发 ALN**。
+
+| 用例 | 触发代码 | 预期 |
+|---|---|---|
+| `TRAP_SIM_CASE_WORD_HALF_R` | `value = *(volatile uint32 *)(buffer + 2);` | 不 trap；marker 置位；OS 继续 |
+| `TRAP_SIM_CASE_WORD_HALF_W` | `*(volatile uint32 *)(buffer + 2) = 0x12345678u;` | 不 trap；marker 置位；OS 继续 |
+
+判定方法：
+
+- `g_trapSimLog.seq == 0`、`tId == 0`：没有 trap 进入 logger。
+- `g_trapSimControlDone == 0xC0DE0001`：控制访问确实执行到了（不是被优化掉）。
+- OS 继续运行（调度器启动）。
+- 如果反而看到 `seq=1`、`tId=4`、`tClass=2`、`DSTR=0x01000000`，说明该访问被硬件判成 ALN，和手册规则冲突，需要查生成的指令/地址。
+
+当前构建（`WORD_HALF_R`）：
+
+| 项 | 内容 |
+|---|---|
+| 构建 | ELF 3,387,960 B / HEX 60,534 B（21:11:01）；analyze 41 pass / 1 warn / 0 fail |
+| 生成代码 | `TrapSim_Trigger @0x80001B90`，size `0x34`；含 `ld.w d15,[a10]2`（2 字节对齐） |
+| 预期 | 不 trap；`seq=0`、`tId=0`、`g_trapSimControlDone=0xC0DE0001`；OS 正常运行 |
+
+> 对照：`buffer+1`（奇地址）触发 ALN_R/ALN_W；`buffer+2`（偶地址）应正常完成。这个控制实验把“2 字节对齐”规则从文档结论变成板上证据。
 
 ## Phase A 运行方法
 
@@ -641,6 +678,8 @@ ALN 的规则在 [Architecture vol1] **2.2.1 Alignment Requirements（p.2-4 / PD
 | 2026-12-13 | Phase A | 切 ALN（Class 2 TIN 4），强制重编；ELF 3,387,364 B / HEX 60,465 B（20:39:55）；生成 `ld.w d15,[a10]1`；analyze 41/1/0                                                   | ✅ 编译，待上板 |
 | 2026-12-13 | Phase A | ALN 上板：`tAddr=0x80001B9E`（faulting `ld.w`）、`tId=4`、`tClass=2`、`DSTR=0x01000000`（ALN）、`DEADD=0x700395F1` | ✅ 上板          |
 | 2026-12-13 | Phase A | 增加并编译 ALN_W（非对齐 store）；ELF 3,387,300 B / HEX 60,473 B（21:02:19）；analyze 41/1/0                                                     | ✅ 编译，待上板 |
+| 2026-12-13 | Phase A | ALN_W 上板：`tAddr=0x80001BA6`（`st.w`）、`tId=4`、`tClass=2`、`DSTR=0x01000000`、`DEADD=0x700395F9`；与 ALN_R 同 TIN/DSTR | ✅ 上板          |
+| 2026-12-13 | Phase A | 增加 WORD_HALF_R/W 控制实验并编译 R：`ld.w d15,[a10]2`；ELF 3,387,960 B / HEX 60,534 B（21:11:01）；analyze 41/1/0 | ✅ 编译，待上板 |
 | 待定       | Phase A | ALN/IOPC/OVF/SOVF 逐个验证                                                                                                                                                | ⏳               |
 | 待定       | Phase B | PRIV/MPR/MPW/MPX/MPP/GRWP/UOPC/OPD/MEM/PSE/DSE/DAE/CAE                                                                                                                    | ⏳               |
 | 待定       | Phase C | FCD/CDO/CDU/FCU/CSU/CTYP/NEST/PIE/DIE/TAE/NMI                                                                                                                             | ⏳               |
@@ -685,3 +724,5 @@ ALN 的规则在 [Architecture vol1] **2.2.1 Alignment Requirements（p.2-4 / PD
 - 2026-12-13：切 ALN（Class 2 TIN 4），强制重编；生成 `ld.w d15,[a10]1`（TrapSim_Trigger @0x80001B84，size 0x24）；ELF/HEX 20:39:55，analyze 41/1/0。待上板记录 `tAddr/DSTR.ALN/DEADD`。
 - 2026-12-13：ALN 上板实测：`tAddr=0x80001B9E`（faulting PC）、`tId=4`、`tClass=2`、`DSTR=0x01000000`（ALN）、`DEADD=0x700395F1`（buffer+1，非对齐）；CDC=1、PCXI/FCX 4/5 与 MPN 一致。DEADD 非零确认 ALN 更新数据错误地址。
 - 2026-12-13：增加 `TRAP_SIM_CASE_MPN_W` / `TRAP_SIM_CASE_ALN_W` 读写变体；当前切 ALN_W，生成非对齐 store，ELF/HEX 21:02:19，analyze 41/1/0。待上板对比 DEADD/DATR。
+- 2026-12-13：ALN_W 上板实测：`tAddr=0x80001BA6`（`st.w`）、`tId=4`、`tClass=2`、`DSTR=0x01000000`、`DATR=0`、`DEADD=0x700395F9`；与 ALN_R 同 TIN/DSTR/CDC/CSA，方向只体现在 A11 指令。
+- 2026-12-13：增加 WORD_HALF_R/W 控制实验（buffer+2，2 字节对齐的字读写），加 `g_trapSimControlDone=0xC0DE0001` 完成标记；当前编译 WORD_HALF_R，生成 `ld.w d15,[a10]2`，ELF/HEX 21:11:01。
