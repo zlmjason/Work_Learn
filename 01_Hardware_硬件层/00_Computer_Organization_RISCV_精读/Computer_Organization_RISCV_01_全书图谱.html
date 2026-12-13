@@ -445,8 +445,13 @@ T = IC × CPI / f
       <h2>处理器与流水线</h2>
       <div class="note"><b>核心问题：</b>单周期如何变成流水线？结构/数据/控制冒险如何保证正确？异常如何做到精确？</div>
       <div class="svgwrap">
-        <svg viewBox="0 0 980 300" role="img" aria-label="五级流水线：IF ID EX MEM WB，标注结构冒险、数据冒险、控制冒险">
-          <defs><marker id="arP" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7c8fae"/></marker></defs>
+        <svg viewBox="0 0 980 320" role="img" aria-label="五级流水线：IF ID EX MEM WB，标注结构冒险、数据冒险、控制冒险">
+          <defs>
+            <marker id="arP" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7c8fae"/></marker>
+            <marker id="arG" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#0b725f"/></marker>
+            <marker id="arR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#b42318"/></marker>
+            <marker id="arO" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#c26a00"/></marker>
+          </defs>
           <rect width="980" height="300" fill="#fbfdff"/>
           <g font-family="Segoe UI, Microsoft YaHei, sans-serif">
             <g>
@@ -477,13 +482,23 @@ T = IC × CPI / f
             <g stroke="#7c8fae" stroke-width="2" marker-end="url(#arP)">
               <path d="M180 125 L204 125"/><path d="M360 125 L384 125"/><path d="M540 125 L564 125"/><path d="M720 125 L744 125"/>
             </g>
+            <g fill="none" stroke-width="1.8" stroke-dasharray="5 4">
+              <path d="M645 90 L645 72 L465 72 L465 86" stroke="#0b725f" marker-end="url(#arG)"/>
+              <path d="M465 160 L465 190 L285 190 L285 164" stroke="#b42318" marker-end="url(#arR)"/>
+              <path d="M465 90 L465 50 L105 50 L105 86" stroke="#c26a00" marker-end="url(#arO)"/>
+            </g>
+            <g font-size="11" font-weight="700">
+              <text x="525" y="66" fill="#0b725f">forwarding</text>
+              <text x="300" y="207" fill="#b42318">load-use stall</text>
+              <text x="240" y="44" fill="#c26a00">flush</text>
+            </g>
             <g font-size="12" fill="#5b677d">
-              <text x="30" y="215" font-weight="800" fill="#1d4ed8">结构冒险</text>
-              <text x="30" y="234">同一硬件被两条指令同时使用 → stall / 加资源</text>
-              <text x="340" y="215" font-weight="800" fill="#0b725f">数据冒险</text>
-              <text x="340" y="234">后一条要用前一条的结果 → forwarding / stall</text>
-              <text x="650" y="215" font-weight="800" fill="#8a4b00">控制冒险</text>
-              <text x="650" y="234">分支改变 PC → 预测 / flush</text>
+              <text x="30" y="238" font-weight="800" fill="#1d4ed8">结构冒险</text>
+              <text x="30" y="257">同一硬件被两条指令同时使用 → stall / 加资源</text>
+              <text x="340" y="238" font-weight="800" fill="#0b725f">数据冒险</text>
+              <text x="340" y="257">后一条要用前一条的结果 → forwarding / stall</text>
+              <text x="650" y="238" font-weight="800" fill="#8a4b00">控制冒险</text>
+              <text x="650" y="257">分支改变 PC → 预测 / flush</text>
             </g>
           </g>
         </svg>

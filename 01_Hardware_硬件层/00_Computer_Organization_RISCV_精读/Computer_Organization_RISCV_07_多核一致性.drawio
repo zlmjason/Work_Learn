@@ -1,26 +1,19 @@
 <mxfile host="app.diagrams.net" modified="2026-12-13T00:00:00.000Z" agent="Work_Learn" version="24.0.0">
   <diagram id="coad-多核一致性" name="多核一致性">
-    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+    <mxGraphModel dx="1100" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="470" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
 <mxCell id="1" parent="0"/>
 <mxCell id="t1" value="多核一致性：coherence（值）与 consistency（顺序）是两个问题" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=15;fontColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="1000" height="30" as="geometry"/></mxCell>
-<mxCell id="n1" value="Core 0
-L1 / Store Buffer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0ff;strokeColor=#b9d0ff;fontColor=#1d4ed8;fontSize=15;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="60" y="90" width="220" height="80" as="geometry"/></mxCell>
-<mxCell id="n2" value="Core 1
-L1 / Store Buffer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0ff;strokeColor=#b9d0ff;fontColor=#1d4ed8;fontSize=15;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="800" y="90" width="220" height="80" as="geometry"/></mxCell>
-<mxCell id="n3" value="共享互连 / Bus
-snoop / directory" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f6f1;strokeColor=#bfe8dd;fontColor=#0b725f;fontSize=15;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="360" y="230" width="360" height="70" as="geometry"/></mxCell>
+<mxCell id="n1" value="Core 0&lt;br&gt;L1 / Store Buffer&lt;br&gt;MESI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0ff;strokeColor=#b9d0ff;fontColor=#1d4ed8;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="60" y="90" width="220" height="80" as="geometry"/></mxCell>
+<mxCell id="n2" value="Core 1&lt;br&gt;L1 / Store Buffer&lt;br&gt;MESI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f0ff;strokeColor=#b9d0ff;fontColor=#1d4ed8;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="800" y="90" width="220" height="80" as="geometry"/></mxCell>
+<mxCell id="n3" value="共享互连 / Bus&lt;br&gt;snoop / directory" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f6f1;strokeColor=#bfe8dd;fontColor=#0b725f;fontSize=15;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="360" y="230" width="360" height="70" as="geometry"/></mxCell>
 <mxCell id="n4" value="共享内存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e0;strokeColor=#f0d4a8;fontColor=#8a4b00;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="400" y="360" width="280" height="60" as="geometry"/></mxCell>
 <mxCell id="e10" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;" edge="1" parent="1" source="n1" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="e11" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="e12" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="t20" value="Coherence 问题
-两个核看到同一地址的不同值
-MESI：M / E / S / I" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;fontColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="60" y="230" width="260" height="80" as="geometry"/></mxCell>
-<mxCell id="t21" value="Consistency 问题
-读写顺序在不同核看来不一致
-屏障 / 原子操作 / 锁" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;fontColor=#8a4b00;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="760" y="230" width="280" height="80" as="geometry"/></mxCell>
+<mxCell id="t20" value="Coherence 问题&lt;br&gt;两个核看到同一地址的不同值&lt;br&gt;MESI：M / E / S / I" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;fontColor=#1d4ed8;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="60" y="230" width="260" height="80" as="geometry"/></mxCell>
+<mxCell id="t21" value="Consistency 问题&lt;br&gt;读写顺序在不同核看来不一致&lt;br&gt;屏障 / 原子操作 / 锁" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;fontColor=#8a4b00;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="760" y="230" width="280" height="80" as="geometry"/></mxCell>
       </root>
     </mxGraphModel>
   </diagram>

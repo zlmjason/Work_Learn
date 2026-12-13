@@ -175,6 +175,8 @@
 | `05_流水线冒险.drawio` | **图源：5 级流水线** | drawio 编辑；对应 HTML 的 S04 图 |
 | `06_存储层次.drawio` | **图源：存储层次** | drawio 编辑；对应 HTML 的 S05 图 |
 | `07_多核一致性.drawio` | **图源：多核一致性** | drawio 编辑；对应 HTML 的 S06 图 |
+| `08_解析索引.md` | **原书全文索引** | `full.md` 的章节行号地图、关键小节速查、OCR 质量 |
+| `09_评审记录.md` | **V1 评审与已知问题** | drawio/HTML/MD 的校验结果、修复项与待决问题 |
 
 **推荐阅读顺序**：
 
@@ -183,10 +185,14 @@
   → 01 全书图谱 HTML（先看总览 + S01）
     → 02 思维导图（XMind 或 MD，建立森林感）
       → 03 章节讲解（逐章细节）
+        → 08 解析索引（需要查原文时）
         → 04–07 drawio（需要改图时再打开）
+          → 09 评审记录（改图/接手前先看）
 ```
 
-一句话记忆：**HTML 是讲解层，MD 是底稿，drawio 是图源，XMind 是导图；00 是总入口。**
+一句话记忆：**HTML 是讲解层，MD 是底稿，drawio 是图源，XMind 是导图，08 是原文索引，09 是评审；00 是总入口。**
+
+> **drawio 与 HTML 的关系**：drawio 是图源，HTML 内嵌 SVG 是手工同步版本；改 drawio 不会自动更新 HTML。改完后要么按同一结构改 HTML 的 `<svg>`，要么从 drawio 导出 SVG 替换对应块。
 
 ## 配套图谱（V1）
 
@@ -195,6 +201,7 @@
 - [思维导图 XMind](Computer_Organization_RISCV_02_思维导图.xmind)：XMind 8/12 兼容格式（legacy `content.xml`），已含 56 个主题。
 - [章节讲解底稿](Computer_Organization_RISCV_03_章节讲解.md)：第 1 章完整，S02–S07 结构化占位。
 - [MinerU 解析索引](Computer_Organization_RISCV_08_解析索引.md)：`full.md` 的章节行号地图、关键小节速查与 OCR 质量说明。
+- [V1 评审记录](Computer_Organization_RISCV_09_评审记录.md)：drawio/HTML/MD 的校验结果、修复项与待决问题。
 - drawio 图源：[全书结构](Computer_Organization_RISCV_04_全书结构.drawio) · [流水线冒险](Computer_Organization_RISCV_05_流水线冒险.drawio) · [存储层次](Computer_Organization_RISCV_06_存储层次.drawio) · [多核一致性](Computer_Organization_RISCV_07_多核一致性.drawio)。
 
 ## 关联笔记

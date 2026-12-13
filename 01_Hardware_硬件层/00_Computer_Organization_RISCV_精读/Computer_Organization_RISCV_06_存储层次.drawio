@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" modified="2026-12-13T00:00:00.000Z" agent="Work_Learn" version="24.0.0">
   <diagram id="coad-存储层次" name="存储层次">
-    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+    <mxGraphModel dx="1100" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="520" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
 <mxCell id="1" parent="0"/>
@@ -10,10 +10,10 @@
 <mxCell id="n3" value="L2 / L3 Cache" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f6f1;strokeColor=#bfe8dd;fontColor=#0b725f;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="140" y="210" width="700" height="46" as="geometry"/></mxCell>
 <mxCell id="n4" value="主存 / Flash" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff4e0;strokeColor=#f0d4a8;fontColor=#8a4b00;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="190" y="280" width="600" height="46" as="geometry"/></mxCell>
 <mxCell id="n5" value="外部存储 / 网络" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1eaff;strokeColor=#dccbf7;fontColor=#5b2ea6;fontSize=14;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="240" y="350" width="500" height="46" as="geometry"/></mxCell>
-<mxCell id="e11" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;dashed=1;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e12" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;dashed=1;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e13" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;dashed=1;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e14" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;dashed=1;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e11" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e12" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e13" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e14" value="" style="endArrow=block;html=1;rounded=0;strokeColor=#7c8fae;strokeWidth=2;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
 <mxCell id="t20" value="AMAT = 命中时间 + 缺失率 × 缺失代价" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=16;fontColor=#0b725f;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="430" width="620" height="60" as="geometry"/></mxCell>
       </root>
     </mxGraphModel>
