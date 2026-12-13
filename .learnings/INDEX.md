@@ -12,14 +12,14 @@
 ## 统计概览
 
 - **总条目数**: 61
-- **按状态**: accepted: 3, active: 10, candidate: 3, open: 17, pending: 10, proposed: 1, resolved: 20, wont_fix: 1
+- **按状态**: accepted: 3, active: 10, candidate: 3, open: 17, pending: 9, proposed: 1, resolved: 21, wont_fix: 1
 
 ## 各文件汇总
 
 | 文件 | 条目数 | 状态分布 |
 |------|--------|----------|
 | [LEARNINGS.md](./LEARNINGS.md) | 29 | active: 10, open: 9, pending: 8, resolved: 4 |
-| [ERRORS.md](./ERRORS.md) | 26 | open: 8, pending: 2, resolved: 15, wont_fix: 1 |
+| [ERRORS.md](./ERRORS.md) | 26 | open: 8, pending: 1, resolved: 16, wont_fix: 1 |
 | [FEATURE_REQUESTS.md](./FEATURE_REQUESTS.md) | 0 | — |
 | [DECISIONS.md](./DECISIONS.md) | 3 | accepted: 3, proposed: 1 |
 | [PATTERNS.md](./PATTERNS.md) | 3 | candidate: 3, resolved: 1 |
@@ -101,4 +101,4 @@
 
 ---
 
-_Generated at: 2026-12-13T18:56:55.573838+08:00_
+_Generated at: 2026-12-13T19:12:47.359842+08:00_

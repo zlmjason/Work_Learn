@@ -10,7 +10,7 @@ Command failures and integration errors.
 
 **Logged**: 2026-12-13T19:00:00+08:00
 **Priority**: medium
-**Status**: pending
+**Status**: resolved
 **Area**: docs
 
 ### Summary
@@ -33,6 +33,9 @@ Command failures and integration errors.
 2. `setx MINERU_API_TOKEN "<新token>"`（脚本会读注册表，无需重启终端）
 3. 重新运行 `doc_to_md_split.py`，加 `--keep-parts`；切块已存在，可直接续跑/合并
 4. 不要把已切块的 `_parts/*.pdf` 提交进 git（大文件、版权材料）
+
+### Resolution
+2026-12-13：更新 Token 后，3 块全部解析完成并合并为 `full.md`（14,928 行、412 标题、740 图）；`full.md`/`images` 已入库，索引见 `Computer_Organization_RISCV_08_解析索引.md`。
 
 ---
 

@@ -27,7 +27,7 @@
 |---|---|---|
 | **SoC 设计基础教程** | 路线页 + 第 2 章（处理器子系统）；最后更新 2026-08-23 | [SoC_Book_00_学习路线与问题地图.md](01_Hardware_硬件层/00_SoC_Design_Book_精读/SoC_Book_00_学习路线与问题地图.md) |
 | **Cortex-M7 CPU 与总线架构** | 路线已建（S01–S06 + 按需/暂缓两阶段）；素材四份一手规范齐备 | [ARM_M7_Core_CPU_Bus_00_学习路线与问题地图.md](01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M7_Core_CPU_Bus_00_学习路线与问题地图.md) · 素材：`99_Attachments_附件/Processor_Architecture_处理器架构/`、`Bus_Architecture_总线架构/` |
-| **计算机组成与设计（RISC-V 版，第 5 版）** | 路线已建（S01–S07）；V1 全书图谱 + 第 1 章样板已出 | [全书图谱 HTML](01_Hardware_硬件层/00_Computer_Organization_RISCV_精读/Computer_Organization_RISCV_01_全书图谱.html) · [学习路线](01_Hardware_硬件层/00_Computer_Organization_RISCV_精读/Computer_Organization_RISCV_00_学习路线与问题地图.md) · [XMind 导图](01_Hardware_硬件层/00_Computer_Organization_RISCV_精读/Computer_Organization_RISCV_02_思维导图.xmind) · 素材：本地 PDF（216MB，不入 git；索引见路线） |
+| **计算机组成与设计（RISC-V 版，第 5 版）** | 路线 + V1 图谱 + MinerU 全文（14,928 行 / 740 图） | [全书图谱 HTML](01_Hardware_硬件层/00_Computer_Organization_RISCV_精读/Computer_Organization_RISCV_01_全书图谱.html) · [解析索引](01_Hardware_硬件层/00_Computer_Organization_RISCV_精读/Computer_Organization_RISCV_08_解析索引.md) · [XMind](01_Hardware_硬件层/00_Computer_Organization_RISCV_精读/Computer_Organization_RISCV_02_思维导图.xmind) · 原 PDF 本地不入 git |
 
 ### C. 项目学习与实践
 
