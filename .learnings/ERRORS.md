@@ -6,6 +6,36 @@ Command failures and integration errors.
 
 ---
 
+## [ERR-20261213-002] mineru_token_expired_and_flash_size_limit
+
+**Logged**: 2026-12-13T19:00:00+08:00
+**Priority**: medium
+**Status**: pending
+**Area**: docs
+
+### Summary
+用 MinerU 解析 495 页 RISC-V 原书：切块成功（195/195/105 页），但精准模式提交返回 401 Unauthorized（环境变量里的 Token 已过期）；改用 flash 免登录模式试第一块，又被 10 MB 单文件限制拒绝。
+
+### Error
+```text
+错误: 提交被拒（401 Unauthorized）
+[错误] 解析失败: file size exceeds lightweight API limit (10MB), please use the standard API or split the file (code: -30001)
+```
+
+### Context
+- PDF：`计算机组成与设计硬件软件接口risc-v中文.pdf`，216,562,293 B，495 页，扫描版
+- 切块目录：`99_Attachments_附件/Computer_Organization_RISCV_原书解析/_parts/`
+- 三块大小：83.4 MB / 87.4 MB / 45.7 MB，均远超 flash 10 MB 限制
+- `MINERU_API_TOKEN` 环境变量存在，但服务端判定无效/过期
+
+### Suggested Fix
+1. 到 https://mineru.net/apiManage/token 生成新 Token
+2. `setx MINERU_API_TOKEN "<新token>"`（脚本会读注册表，无需重启终端）
+3. 重新运行 `doc_to_md_split.py`，加 `--keep-parts`；切块已存在，可直接续跑/合并
+4. 不要把已切块的 `_parts/*.pdf` 提交进 git（大文件、版权材料）
+
+---
+
 ## [ERR-20261213-001] aurix_headless_build_stale_tree_and_capture
 
 **Logged**: 2026-12-13T16:50:00+08:00
