@@ -117,6 +117,38 @@ dstr, datr, deadd
 | 6     | 0–255 | SYS            | `__syscall(0x55)`      | A    | ✅ 已上板                      |
 | 7     | 0      | NMI            | SMU alarm                | C    | 🟡（需 SMU 配置）              |
 
+### 读/写变体：MPN 与 ALN
+
+MPN 和 ALN 都是**同步 trap**，且 **load 和 store 共用同一个 TIN**：
+
+| Trap | 触发范围 | TIN 是否区分读写 |
+|---|---|---|
+| MPN | 对有效地址 0 的 **load 或 store** | ❌ 都是 Class 1 TIN 6 |
+| ALN | 数据访问地址不满足对齐要求（**load 或 store**） | ❌ 都是 Class 2 TIN 4 |
+
+也就是说：
+
+- `tId` / `tClass` 只能告诉你“是 MPN/ALN”，不能告诉你“是读还是写”。
+- `DSTR` 的 `MPE` / `ALN` 是**错误类型位**，不是方向位；`DATR` 也没有“读/写”方向字段。
+- 要区分读/写，最直接的证据是 **A11 指向的 faulting instruction**：反汇编看它是 `ld.*` 还是 `st.*`。
+
+因此矩阵按读/写拆成四个变体，分别记录，不能只做读就下结论：
+
+| 变体 | 触发代码 | 预期 Class/TIN | 重点对比 |
+|---|---|---|---|
+| `MPN_R` | `value = *(volatile uint32 *)0x0u;` | 1 / 6 | 已做；`DSTR.MPE=1`、`DEADD=0` |
+| `MPN_W` | `*(volatile uint32 *)0x0u = 0x12345678u;` | 1 / 6 | store 的 `DSTR/DEADD/DATR` 是否与读不同 |
+| `ALN_R` | `value = *(volatile uint32 *)(buffer + 1);` | 2 / 4 | 当前已编译，待上板；`DSTR.ALN=1`、`DEADD=buffer+1` |
+| `ALN_W` | `*(volatile uint32 *)(buffer + 1) = 0x12345678u;` | 2 / 4 | store 的 `DEADD/DATR` 是否与读不同 |
+
+实现计划：
+
+- 当前先跑 `ALN_R`，不要改代码，避免把已编译的 HEX 作废。
+- 跑完后在 `TrapSim_Cfg.h` / `TrapSim.c` 增加 `TRAP_SIM_CASE_MPN_W`、`TRAP_SIM_CASE_ALN_W`，再逐案编译。
+- 每个变体记录后复位；MPN/ALN 在写入内存前就 trap，理论上没有副作用，但仍按“停现场 + 复位”处理。
+
+> 结论：**“同步”是 trap 的时序属性，不是读写属性；读写是否不同，要靠单独的用例和 A11 指向的指令来验证。**
+
 ## 实验记录：SYS（Class 6）
 
 | 项          | 内容                                                                                                                   |
