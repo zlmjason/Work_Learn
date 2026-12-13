@@ -382,6 +382,45 @@ DSTR   = 0x00080000 → MPE=1，确认是数据内存保护错误
 
 `DSTR` 的字段是 `rwh`（read / write-1-to-clear）：读出来是当前 trap 原因，写 1 清除对应位。iLLD 的 hook 在清标志之前调用，所以我们读到的是现场值。本次每个用例只触发一次 trap、随后复位，不存在多个 trap 标志叠加的问题；如果以后要连续捕获多个 trap，读完 `DSTR` 后要写 1 清掉，避免下一次看到旧标志。
 
+### `__debug()` 是什么、为什么非 SYS 用例会停住
+
+`__debug()` 是编译器 intrinsic，对应 TriCore 的 **`DEBUG` 指令**（指令集手册 vol2 `3-84`，PDF p.130）：
+
+```text
+If the Debug mode is enabled (DBGSR.DE == 1), cause a Debug Event;
+otherwise execute a NOP.
+```
+
+- **调试器已连接、`DBGSR.DE=1`**：`DEBUG` 触发 Debug Event，CPU 进入调试模式，调试器停在现场。
+- **没有调试器、`DBGSR.DE=0`**：`DEBUG` 当 NOP 执行。
+
+iLLD 的默认配置：
+
+```c
+#ifndef IFX_CFG_CPU_TRAP_DEBUG
+ #define IFX_CFG_CPU_TRAP_DEBUG __debug()
+#endif
+```
+
+非 SYS 的 trap handler 顺序：
+
+```c
+IFX_CFG_CPU_TRAP_*_HOOK(trapWatch);   // TrapSim_OnTrap() 记录
+IFX_CFG_CPU_TRAP_DEBUG;               // __debug() 停住
+__asm("rslcx");
+__asm("rfe");
+```
+
+为什么要有这一停：同步故障 trap 的 `rfe` 返回地址是 **faulting instruction**。如果不停，handler 直接 `rfe` 回去，会重新执行同一条故障指令，再次触发同一个 trap，形成死循环。所以 iLLD 默认让调试器停在 trap 现场，方便看 `g_trapSimLog`、CSA、PSW。
+
+SYS 是例外：SYSCALL 的返回地址是**下一条指令**，iLLD 的 `IfxCpu_Trap_systemCall_Cpu0()` 只调 hook，然后直接 `rslcx; rfe`，**没有** `IFX_CFG_CPU_TRAP_DEBUG`。所以 SYS 能记录后继续跑；MPN/ALN 等非 SYS 用例会停在 `__debug()`。
+
+实际影响：
+
+- 接调试器跑非 SYS 用例：停在 `__debug()`，记录后**复位**，不要点“继续”。
+- 不接调试器直接上电：`__debug()` 是 NOP，handler 会 `rfe` 回 faulting instruction，表现为反复 trap/卡死，不会自动恢复。
+- `__debug()` 只是调试辅助，不是恢复机制；产品代码不能靠它，应该复位、降级或进入安全状态。
+
 ### 与 SYS 的关键对照
 
 | 项 | SYS 实测 | MPN 实测 |
