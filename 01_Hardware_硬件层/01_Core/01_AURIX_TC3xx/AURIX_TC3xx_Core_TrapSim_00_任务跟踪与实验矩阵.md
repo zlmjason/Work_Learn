@@ -96,7 +96,7 @@ dstr, datr, deadd
 | 2     | 1      | IOPC           | 非法 opcode `0x36`     | A    | ✅                             |
 | 2     | 2      | UOPC           | 未实现指令               | B    | 🟡                             |
 | 2     | 3      | OPD            | 奇寄存器对               | B    | 🟡                             |
-| 2     | 4      | ALN            | 非对齐 32-bit 访问       | A    | ✅                             |
+| 2     | 4      | ALN            | 非对齐 32-bit 访问       | A    | ✅ 已编译，待上板              |
 | 2     | 5      | MEM            | 跨段/CSFR/CSA 非法       | B    | 🟡                             |
 | 3     | 1      | FCD            | CSA 将耗尽               | C    | 🟡                             |
 | 3     | 2      | CDO            | 调用深度溢出             | C    | 🟡                             |
@@ -343,6 +343,48 @@ CSA 固定 16 字（64 字节），一个字都不浪费；word 0 固定是 Link
 
 > 非 SYS 用例停在 iLLD 的 `__debug()`；记录后复位，不要继续跑——继续会重新执行 `ld.w d15,0x0`，再次触发 MPN。
 
+## 实验记录：ALN（Class 2 TIN 4）
+
+| 项 | 内容 |
+|---|---|
+| 日期 | 2026-12-13 |
+| 构建 | ELF 3,387,364 B / HEX 60,465 B（20:39:55）；analyze 41 pass / 1 warn / 0 fail |
+| 用例 | `TRAP_SIM_CASE_ALN` |
+| 触发代码 | `volatile uint8 buffer[8]={0}; volatile uint32 value = *(volatile uint32 *)(buffer+1);` |
+| 生成代码 | `TrapSim_Trigger @0x80001B84`，size `0x24`；含 `ld.w d15,[a10]1`（非对齐 load） |
+| 预期 | Class 2 / TIN 4；A11 = faulting `ld.w` 的 PC；`DSTR.ALN=1`（bit24）；`DEADD` = buffer+1（非零） |
+| 实测 | 待上板 |
+
+### 现场寄存器（`g_trapSimLog`）
+
+| 字段 | 实测值 | 说明 |
+|---|---|---|
+| `magic` | 待测 | 应为 `0x54524150` |
+| `seq` | 待测 | 第几次 trap |
+| `tAddr` | 待测 | 期望指向 `ld.w d15,[a10]1` |
+| `tId` | 待测 | 期望 `4` |
+| `tClass` | 待测 | 期望 `2` |
+| `tCpu` | 待测 | 期望 `0` |
+| `psw` | 待测 | 预计 IO=2、IS=1、CDC=1（与 MPN 同层） |
+| `pcxi` | 待测 | 预计 index 4（与 MPN 同层） |
+| `fcx` | 待测 | 预计 index 5 |
+| `lcx` | 待测 | 预计 index 125 |
+| `dstr` | 待测 | 重点看 bit24 `ALN` |
+| `datr` | 待测 | 是否有数据错误位 |
+| `deadd` | 待测 | 期望 buffer+1 的非零地址 |
+
+### 与 MPN 的关键对照
+
+| 项 | MPN 实测 | ALN 预期 |
+|---|---|---|
+| Class / TIN | 1 / 6 | 2 / 4 |
+| 故障类型 | 地址 0（MPN） | 非对齐地址（ALN） |
+| DSTR | `0x00080000`（MPE） | `0x01000000`（ALN） |
+| DEADD | 0（地址 0，歧义） | 非零 buffer+1，可确认 DEADD 是否更新 |
+| 返回 | `__debug()` 停住 | `__debug()` 停住，记录后复位 |
+
+> ALN 用例继续跑会重新执行那条非对齐 `ld.w`；记录后复位。
+
 ## Phase A 运行方法
 
 1. **编译**：关闭 ADS GUI，在知识库根目录运行
@@ -377,6 +419,7 @@ CSA 固定 16 字（64 字节），一个字都不浪费；word 0 固定是 Link
 | 2026-12-13 | Phase A | SYS 0x55 上板复测：trap 记录后正常返回，FreeRTOS 调度器启动，OS 恢复运行                                                                                                  | ✅ 上板          |
 | 2026-12-13 | Phase A | 切 MPN（Class 1 TIN 6），删 `Debug/TrapSim` 产物强制重编；ELF 3,387,336 B / HEX 60,417 B（18:23:43）；analyze 41/1/0                                                     | ✅ 编译，待上板 |
 | 2026-12-13 | Phase A | MPN 上板：`tAddr=0x80001B86`（faulting `ld.w`）、`tId=6`、`tClass=1`、`DSTR=0x00080000`（MPE）、CDC=1；停在 `__debug()`                                              | ✅ 上板          |
+| 2026-12-13 | Phase A | 切 ALN（Class 2 TIN 4），强制重编；ELF 3,387,364 B / HEX 60,465 B（20:39:55）；生成 `ld.w d15,[a10]1`；analyze 41/1/0                                                   | ✅ 编译，待上板 |
 | 待定       | Phase A | ALN/IOPC/OVF/SOVF 逐个验证                                                                                                                                                | ⏳               |
 | 待定       | Phase B | PRIV/MPR/MPW/MPX/MPP/GRWP/UOPC/OPD/MEM/PSE/DSE/DAE/CAE                                                                                                                    | ⏳               |
 | 待定       | Phase C | FCD/CDO/CDU/FCU/CSU/CTYP/NEST/PIE/DIE/TAE/NMI                                                                                                                             | ⏳               |
@@ -418,3 +461,4 @@ CSA 固定 16 字（64 字节），一个字都不浪费；word 0 固定是 Link
 - 2026-12-13：补入 SYS 实测值（`g_trapSimLog` @ `0x70004068`）：`tId=0x55`、`tClass=6`、`tAddr=0x80001B88`（SYSCALL 返回 PC）、`PSW=0x0C000A82`、`PCXI/FCX/LCX` 解码到 CSA 区、`DSTR/DATR/DEADD=0`；现场解读见该节。
 - 2026-12-13：切 MPN（Class 1 TIN 6），删 `TrapSim.src/.o/.d` 强制重编；生成代码为 `ld.w d15,0x0`（TrapSim_Trigger 0x80001B84，faulting load 预计 0x80001B86）；ELF/HEX 18:23:43，analyze 41/1/0。待上板记录 `tAddr/DSTR.MPE/DATR/DEADD`。
 - 2026-12-13：MPN 上板实测：`tAddr=0x80001B86`（faulting PC）、`tId=6`、`tClass=1`、`DSTR=0x00080000`（MPE）、`DATR/DEADD=0`；`PSW.CDC=1`、PCXI/FCX index 4/5，比 SYS 少一层 CALL/一个 CSA，符合预期。
+- 2026-12-13：切 ALN（Class 2 TIN 4），强制重编；生成 `ld.w d15,[a10]1`（TrapSim_Trigger @0x80001B84，size 0x24）；ELF/HEX 20:39:55，analyze 41/1/0。待上板记录 `tAddr/DSTR.ALN/DEADD`。
