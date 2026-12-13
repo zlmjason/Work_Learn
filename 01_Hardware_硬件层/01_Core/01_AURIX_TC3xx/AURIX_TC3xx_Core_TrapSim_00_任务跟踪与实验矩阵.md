@@ -10,7 +10,7 @@
 2. **宏模型**：`TRAP_SIM_ENABLE` + `TRAP_SIM_CASE` 选择单个 trap；`TRAP_SIM_SYSCALL_ID=0x55` 避开 FreeRTOS yield 的 TIN 0。
 3. **接入方式**：不改 iLLD；打开 `IFX_CFG_EXTEND_TRAP_HOOKS`，用 `Ifx_Cfg_Trap.h` 把类级 hook 收到 `TrapSim_OnTrap()`；SYS hook 保留 `vPortSyscallHandler()`。
 4. **裸机触发**：不做 FreeRTOS 任务；`core0_main()` 在 `vTaskStartScheduler()` 之前直接调用 `TrapSim_Run()`。SYS 用例返回后继续启动调度器，其余用例停在 `__debug()`。
-5. **Phase A 已上板（SYS）**：SYS / MPN / ALN / IOPC / OVF / SOVF 已编译；SYS 用例上板后 OS 正常启动，其余五个待逐案验证。
+5. **Phase A 已上板（SYS / MPN）**：SYS 返回后 OS 正常；MPN 记录到 faulting PC、`DSTR.MPE=1` 后停在 `__debug()`；ALN / IOPC / OVF / SOVF 待逐案验证。
 6. **分批次**：Phase A 安全可停；Phase B 保护/总线；Phase C 上下文/ECC/NMI。能安全模拟的都要做，但 Batch C 必须先有复位/恢复流程。
 
 ## 背景
@@ -91,7 +91,7 @@ dstr, datr, deadd
 | 1     | 3      | MPW            | MPU 写保护               | B    | 🟡                             |
 | 1     | 4      | MPX            | MPU 取指保护             | B    | 🟡                             |
 | 1     | 5      | MPP            | User-0 访问外设段        | B    | 🟡                             |
-| 1     | 6      | MPN            | 读地址 0                 | A    | ✅                             |
+| 1     | 6      | MPN            | 读地址 0                 | A    | ✅ 已上板                      |
 | 1     | 7      | GRWP           | 写全局寄存器             | B    | 🟡                             |
 | 2     | 1      | IOPC           | 非法 opcode `0x36`     | A    | ✅                             |
 | 2     | 2      | UOPC           | 未实现指令               | B    | 🟡                             |
@@ -300,33 +300,45 @@ CSA 固定 16 字（64 字节），一个字都不浪费；word 0 固定是 Link
 | 触发代码 | `volatile uint32 value = *(volatile uint32 *)0x0u;` |
 | 生成代码 | `TrapSim_Trigger @0x80001B84`：`sub.a` → `ld.w d15,0x0` → `st.w` → `ld.w` → `ret`；faulting load 预计 `0x80001B86` |
 | 预期 | Class 1 / TIN 6；A11 = faulting instruction 的 PC；`DSTR.MPE=1`；`__debug()` 停住 |
-| 实测 | 待上板 |
+| 实测 | ✅ 全部符合预期：`tAddr=0x80001B86`、`tId=6`、`tClass=1`、`DSTR=0x00080000` |
 
 ### 现场寄存器（`g_trapSimLog`）
 
+> 2026-12-13 实测，调试器 watch `g_trapSimLog`（对象地址 `0x70004068`）。
+
 | 字段 | 实测值 | 说明 |
 |---|---|---|
-| `magic` | 待测 | 应为 `0x54524150` |
-| `seq` | 待测 | 第几次 trap |
-| `tAddr` | 待测 | 期望 `0x80001B86`（faulting `ld.w`） |
-| `tId` | 待测 | 期望 `6` |
-| `tClass` | 待测 | 期望 `1` |
-| `tCpu` | 待测 | 期望 `0` |
-| `psw` | 待测 | 关注 IO/IS/CDE/CDC |
-| `pcxi` | 待测 | 解码 CSA 地址 |
-| `fcx` | 待测 | 下一个空闲 CSA |
-| `lcx` | 待测 | 耗尽预警线 |
-| `dstr` | 待测 | 重点看 bit19 `MPE` |
-| `datr` | 待测 | 是否有数据错误位 |
-| `deadd` | 待测 | 是否记录地址 0 |
+| `magic` | `0x54524150` | "TRAP"，日志有效 |
+| `seq` | `0x00000001` | 第 1 次 trap |
+| `tAddr` | `0x80001B86` | **faulting `ld.w` 的 PC**，不是下一条 |
+| `tId` | `0x00000006` | MPN |
+| `tClass` | `0x00000001` | Class 1 Internal Protection |
+| `tCpu` | `0x00000000` | CPU0 |
+| `psw` | `0x0C000A81` | IO=2 supervisor，IS=1，CDE=1，CDC=1 |
+| `pcxi` | `0x00170E74` | 解码 CSA 地址 `0x70039D00`，index 4 |
+| `fcx` | `0x00070E75` | 解码 CSA 地址 `0x70039D40`，index 5 |
+| `lcx` | `0x00070EED` | 解码 CSA 地址 `0x7003BB40`，index 125 |
+| `dstr` | `0x00080000` | bit19 `MPE=1` |
+| `datr` | `0x00000000` | MPN 不置数据错误位 |
+| `deadd` | `0x00000000` | 与故障地址 0 一致（无法区分“未更新”） |
+
+### 现场解读
+
+1. **A11 语义与 SYS 形成对照**：`tAddr=0x80001B86` 正好是 `TrapSim_Trigger` 里 `ld.w d15,0x0` 的地址（`0x80001B84+2`），符合“同步故障 trap 的 A11 = faulting instruction PC”；SYS 则是下一条指令 `0x80001B88`。
+2. **`DSTR=0x00080000`**：bit19 `MPE` 置位，正是 Memory Protection Error；`DATR/DEADD=0` 说明 MPN 不走数据错误地址寄存器路径，或者地址 0 与“未更新”同值，需后续非零地址用例（ALN/DSE）区分。
+3. **`PSW.CDC=1`，比 SYS 少 1**：MPN 的调用链是 `IfxCpu_Trap_internalProtectionError` → `TrapSim_OnTrap`（1 层 CALL）；SYS 是 `IfxCpu_Trap_systemCall_Cpu0` → `TrapSim_OnSyscall` → `TrapSim_OnTrap`（2 层 CALL）。CDC 正好反映这个差异。
+4. **CSA 链也整体早一个 CSA**：MPN `PCXI index=4 / FCX index=5`，SYS 是 `5 / 6`；同样是一个 CALL 层的差异，PCXI/FCX 仍相差 `0x40`。这进一步验证了 CSA 链与调用深度的关系。
+5. **调用栈**：`TrapSim_OnTrap` ← `IfxCpu_Trap_internalProtectionError` ← `TrapSim_Trigger`（0x80001B86）← `TrapSim_Run` ← `core0_main`；与 Phase A 裸机触发点一致，调度器尚未启动（`pxCurrentTCB=0`、`xTickCount=0`）。
 
 ### 与 SYS 的关键对照
 
-| 项 | SYS 实测 | MPN 预期 |
+| 项 | SYS 实测 | MPN 实测 |
 |---|---|---|
 | Class / TIN | 6 / 0x55 | 1 / 6 |
 | A11 语义 | SYSCALL 下一条指令 `0x80001B88` | faulting instruction `0x80001B86` |
-| DSTR | 0 | `MPE=1` |
+| DSTR | `0` | `0x00080000`（MPE=1） |
+| PSW.CDC | `2` | `1`（少一层 CALL） |
+| PCXI / FCX index | `5 / 6` | `4 / 5`（早一个 CSA） |
 | 返回 | `rfe` 返回，OS 继续 | `__debug()` 停住，记录后复位 |
 
 > 非 SYS 用例停在 iLLD 的 `__debug()`；记录后复位，不要继续跑——继续会重新执行 `ld.w d15,0x0`，再次触发 MPN。
@@ -364,7 +376,8 @@ CSA 固定 16 字（64 字节），一个字都不浪费；word 0 固定是 Link
 | 2026-12-13 | Phase A | 修复 TIN 0 调用深度后重编（TrapSim 只收非 0 ID；删 `IfxCpu_Trap.src/.o` 强制重编）；ELF 3,387,208 B / HEX 60,405 B / map 1,303,967 B；analyze 41 pass / 1 warn / 0 fail | ✅ 编译          |
 | 2026-12-13 | Phase A | SYS 0x55 上板复测：trap 记录后正常返回，FreeRTOS 调度器启动，OS 恢复运行                                                                                                  | ✅ 上板          |
 | 2026-12-13 | Phase A | 切 MPN（Class 1 TIN 6），删 `Debug/TrapSim` 产物强制重编；ELF 3,387,336 B / HEX 60,417 B（18:23:43）；analyze 41/1/0                                                     | ✅ 编译，待上板 |
-| 待定       | Phase A | SYS/MPN/ALN/IOPC/OVF/SOVF 逐个验证                                                                                                                                        | ⏳               |
+| 2026-12-13 | Phase A | MPN 上板：`tAddr=0x80001B86`（faulting `ld.w`）、`tId=6`、`tClass=1`、`DSTR=0x00080000`（MPE）、CDC=1；停在 `__debug()`                                              | ✅ 上板          |
+| 待定       | Phase A | ALN/IOPC/OVF/SOVF 逐个验证                                                                                                                                                | ⏳               |
 | 待定       | Phase B | PRIV/MPR/MPW/MPX/MPP/GRWP/UOPC/OPD/MEM/PSE/DSE/DAE/CAE                                                                                                                    | ⏳               |
 | 待定       | Phase C | FCD/CDO/CDU/FCU/CSU/CTYP/NEST/PIE/DIE/TAE/NMI                                                                                                                             | ⏳               |
 
@@ -404,3 +417,4 @@ CSA 固定 16 字（64 字节），一个字都不浪费；word 0 固定是 Link
 - 2026-12-13：新增「实验记录：SYS」小节，记录构建、指令编码、预期/实测结论；`g_trapSimLog` 现场寄存器表待用户从调试器补入。
 - 2026-12-13：补入 SYS 实测值（`g_trapSimLog` @ `0x70004068`）：`tId=0x55`、`tClass=6`、`tAddr=0x80001B88`（SYSCALL 返回 PC）、`PSW=0x0C000A82`、`PCXI/FCX/LCX` 解码到 CSA 区、`DSTR/DATR/DEADD=0`；现场解读见该节。
 - 2026-12-13：切 MPN（Class 1 TIN 6），删 `TrapSim.src/.o/.d` 强制重编；生成代码为 `ld.w d15,0x0`（TrapSim_Trigger 0x80001B84，faulting load 预计 0x80001B86）；ELF/HEX 18:23:43，analyze 41/1/0。待上板记录 `tAddr/DSTR.MPE/DATR/DEADD`。
+- 2026-12-13：MPN 上板实测：`tAddr=0x80001B86`（faulting PC）、`tId=6`、`tClass=1`、`DSTR=0x00080000`（MPE）、`DATR/DEADD=0`；`PSW.CDC=1`、PCXI/FCX index 4/5，比 SYS 少一层 CALL/一个 CSA，符合预期。

@@ -34,7 +34,7 @@
 | 项目 | 平台 | 状态 | 入口 |
 |---|---|---|---|
 | **FreeRTOS 移植** | AURIX TC397 + ARM M7 对照 | S0–S9 + SP Port 已定；port / CSA 两篇成稿 | [FreeRTOS_00_总体学习与实践方案.md](02_Middleware_中间件层/02_FreeRTOS/FreeRTOS_00_总体学习与实践方案.md) |
-| **AURIX TrapSim 实验** | TC397 TFT + FreeRTOS 工程 | `study/trap-sim` 分支；SYS 用例上板通过，OS 正常；其余 Phase A 待验证 | [AURIX_TC3xx_Core_TrapSim_00_任务跟踪与实验矩阵.md](01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_TrapSim_00_任务跟踪与实验矩阵.md) |
+| **AURIX TrapSim 实验** | TC397 TFT + FreeRTOS 工程 | `study/trap-sim` 分支；SYS/MPN 上板通过；ALN/IOPC/OVF/SOVF 待验证 | [AURIX_TC3xx_Core_TrapSim_00_任务跟踪与实验矩阵.md](01_Hardware_硬件层/01_Core/01_AURIX_TC3xx/AURIX_TC3xx_Core_TrapSim_00_任务跟踪与实验矩阵.md) |
 | **具身智能视觉随动关节** | TC397 + Jetson Orin Nano Super 8GB | Phase 0 起步 | [Embodied_AI_INDEX.md](03_Application_应用层/01_Embodied_AI_具身智能/Embodied_AI_INDEX.md) |
 
 ## 实践工程
@@ -60,7 +60,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 | CAN FD | A | From Zero + S0/S1；两轮独立复核已修（14+7 条） | 按 From Zero 顺序学；S3 message RAM |
 | CAN BSW / MCAL | A | L0–L4 HTML + 逐位帧波形；内容/UX 两轮复核已处理（13+10 条） | 补 FlexCAN RM 细节；L5+ 暂缓 |
 | FreeRTOS | C | 路线 S0–S9 + SP 系列已定；port/CSA 两篇成稿 | 按 `FreeRTOS_01_学习TODO.md` 取下一支点 |
-| AURIX TrapSim | C | `study/trap-sim`；SYS 用例上板通过，OS 正常；其余 Phase A 待验证 | 逐案验证 MPN/ALN/IOPC/OVF/SOVF（每个复位）；再排 Phase B |
+| AURIX TrapSim | C | `study/trap-sim`；SYS/MPN 上板通过；ALN/IOPC/OVF/SOVF 待验证 | 切 ALN 并强制重编，逐案记录 DSTR/DEADD；再排 Phase B |
 | 具身智能 | C | INDEX 建立，硬件定稿；端侧平台官方资料已入库（约 30 MB） | Phase 0 硬件清单；先定 JetPack 6.x 还是 7.x |
 
 ## 挂起的问题
