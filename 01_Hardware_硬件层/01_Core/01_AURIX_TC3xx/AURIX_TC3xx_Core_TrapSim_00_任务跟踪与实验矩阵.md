@@ -504,6 +504,50 @@ SYS 是例外：SYSCALL 的返回地址是**下一条指令**，iLLD 的 `IfxCpu
 4. **PSW/CSA 与 MPN 相同**：`CDC=1`、PCXI/FCX index 4/5。两者 handler 深度相同（`IfxCpu_Trap_*Error` → `TrapSim_OnTrap` 一层 CALL），所以 CDC 和 CSA 位置一致；与 SYS 的 CDC=2、5/6 形成对照。
 5. **调用栈**：`TrapSim_OnTrap` ← `IfxCpu_Trap_instructionError` ← `TrapSim_Trigger`（0x80001B9E）← `TrapSim_Run` ← `core0_main`；调度器未启动（`pxCurrentTCB=0`、`xTickCount=0`）。
 
+### ALN 对齐规则（TriCore）
+
+ALN 的规则在 [Architecture vol1] **2.2.1 Alignment Requirements（p.2-4 / PDF p.18）**，Table 1（非外设空间）和 Table 2（外设空间）。ALN trap 描述在 6.3.3（PDF p.78），明确指向这一节。
+
+**非外设空间**（DSPR/PSPR/LMU/Flash 等普通数据内存）：
+
+| 访问类型 | 访问宽度 | 地址对齐要求 |
+|---|---|---:|
+| Load/Store 数据寄存器 | Byte | 1 字节 |
+| Load/Store 数据寄存器 | Half-word | 2 字节 |
+| **Load/Store 数据寄存器** | **Word** | **2 字节** |
+| **Load/Store 数据寄存器** | **Double-word** | **2 字节** |
+| Load/Store 地址寄存器 | Word | 4 字节 |
+| Load/Store 地址寄存器 | Double-word | 4 字节 |
+| `SWAP.W` / `LDMST` | Word | 4 字节 |
+| `CMPSWAP.W` / `SWAPMSK.W` | Word | 4 字节 |
+| `ST.T` | Byte | 1 字节 |
+| Context load/store/restore/save | 16×32-bit | **64 字节** |
+
+**外设空间**（自然对齐，更严格）：
+
+| 访问类型 | 访问宽度 | 地址对齐要求 |
+|---|---|---:|
+| Load/Store 数据寄存器 | Byte | 1 字节 |
+| Load/Store 数据寄存器 | Half-word | 2 字节 |
+| Load/Store 数据寄存器 | Word | **4 字节** |
+| Load/Store 数据寄存器 | Double-word | **8 字节** |
+| Load/Store 地址寄存器 | Word | 4 字节 |
+| Load/Store 地址寄存器 | Double-word | 8 字节 |
+| `SWAP.W` / `LDMST` / `ST.T` | Word | 4 字节 |
+| `CMPSWAP.W` / `SWAPMSK.W` | Word | 4 字节 |
+| Context load/store/restore/save | 16×32-bit | **不允许** |
+
+几个容易踩的点：
+
+- **普通内存里的 32-bit `ld.w`/`st.w` 只要求 2 字节对齐，不要求 4 字节对齐**。所以 `buffer+2`（偶地址、非 4 字节对齐）不会触发 ALN；`buffer+1`（奇地址）才会。本次 ALN_R/ALN_W 用 `buffer+1`，正好违反 2 字节对齐。
+- **地址寄存器**的 load/store 要求 4 字节对齐；`SWAP.W`/`LDMST`/`CMPSWAP.W`/`SWAPMSK.W` 也要求 4 字节对齐。
+- **Context 操作**（`SVLCX`/`RSLCX`/`STLCX`/`LDLCX`/`STUCX`/`LDUCX`）要求 16 字（64 字节）对齐；CSA 本身就是 64 字节对齐。
+- **外设空间**必须自然对齐：word 4 字节、double-word 8 字节；context 操作在外设空间不允许。
+- 手册文字说“外设空间 double-word 可以 word 对齐”，但 Table 2 写 8 字节；这是一处 🟡 手册自身不一致，实际以 Table 2 和具体外设手册为准。
+- ALN 还可能由 **circular buffer** 的 size/length/index 不合法触发，见手册 “Circular Addressing”（p.9）。
+
+所以：**“数据读写有对齐需求”是对的，但不是简单粗暴的“32 位必须 4 字节对齐”**；TriCore 普通内存对数据寄存器访问只要求半字对齐，外设空间和原子/地址寄存器/Context 操作才更严格。
+
 ### 与 MPN 的关键对照
 
 | 项 | MPN 实测 | ALN 实测 |
