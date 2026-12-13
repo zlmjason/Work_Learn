@@ -139,12 +139,12 @@ MPN 和 ALN 都是**同步 trap**，且 **load 和 store 共用同一个 TIN**�
 | `MPN_R` | `value = *(volatile uint32 *)0x0u;` | 1 / 6 | 已做；`DSTR.MPE=1`、`DEADD=0` |
 | `MPN_W` | `*(volatile uint32 *)0x0u = 0x12345678u;` | 1 / 6 | store 的 `DSTR/DEADD/DATR` 是否与读不同 |
 | `ALN_R` | `value = *(volatile uint32 *)(buffer + 1);` | 2 / 4 | 已上板；`DSTR.ALN=1`、`DEADD=buffer+1` |
-| `ALN_W` | `*(volatile uint32 *)(buffer + 1) = 0x12345678u;` | 2 / 4 | store 的 `DEADD/DATR` 是否与读不同 |
+| `ALN_W` | `*(volatile uint32 *)(buffer + 1) = 0x12345678u;` | 2 / 4 | 已编译待上板；对比 store 的 `DEADD/DATR` |
 
 实现计划：
 
-- `ALN_R` 已上板；下一步加 `ALN_W` 写变体，再跑 `MPN_W`。
-- 跑完后在 `TrapSim_Cfg.h` / `TrapSim.c` 增加 `TRAP_SIM_CASE_MPN_W`、`TRAP_SIM_CASE_ALN_W`，再逐案编译。
+- `ALN_R` 已上板；`ALN_W` 已加入并编译，待上板。
+- `TRAP_SIM_CASE_MPN_W` 也已加入；ALN_W 之后切 MPN_W。
 - 每个变体记录后复位；MPN/ALN 在写入内存前就 trap，理论上没有副作用，但仍按“停现场 + 复位”处理。
 
 > 结论：**“同步”是 trap 的时序属性，不是读写属性；读写是否不同，要靠单独的用例和 A11 指向的指令来验证。**
@@ -518,6 +518,48 @@ SYS 是例外：SYSCALL 的返回地址是**下一条指令**，iLLD 的 `IfxCpu
 
 > ALN 用例继续跑会重新执行那条非对齐 `ld.w`；记录后复位。
 
+## 实验记录：ALN_W（Class 2 TIN 4，写变体）
+
+| 项 | 内容 |
+|---|---|
+| 日期 | 2026-12-13 |
+| 构建 | ELF 3,387,300 B / HEX 60,473 B（21:02:19）；analyze 41 pass / 1 warn / 0 fail |
+| 用例 | `TRAP_SIM_CASE_ALN_W` |
+| 触发代码 | `volatile uint8 buffer[8]={0}; *(volatile uint32 *)(buffer+1) = 0x12345678u;` |
+| 生成代码 | `TrapSim_Trigger @0x80001B84`，size `0x28`；含对 `buffer+1` 的非对齐 store |
+| 预期 | Class 2 / TIN 4；A11 = faulting `st.w` 的 PC；`DSTR.ALN=1`；`DEADD` = buffer+1（非零） |
+| 实测 | 待上板 |
+
+### 现场寄存器（`g_trapSimLog`）
+
+| 字段 | 实测值 | 说明 |
+|---|---|---|
+| `magic` | 待测 | 应为 `0x54524150` |
+| `seq` | 待测 | 第几次 trap |
+| `tAddr` | 待测 | 期望指向非对齐 `st.w` |
+| `tId` | 待测 | 期望 `4` |
+| `tClass` | 待测 | 期望 `2` |
+| `tCpu` | 待测 | 期望 `0` |
+| `psw` | 待测 | 预计与 ALN_R 相同（CDC=1） |
+| `pcxi` | 待测 | 预计 index 4 |
+| `fcx` | 待测 | 预计 index 5 |
+| `lcx` | 待测 | 预计 index 125 |
+| `dstr` | 待测 | 期望 bit24 `ALN=1` |
+| `datr` | 待测 | 与 ALN_R 对比 |
+| `deadd` | 待测 | 期望 buffer+1（非零） |
+
+### ALN_R vs ALN_W 对照重点
+
+| 项 | ALN_R 实测 | ALN_W 预期 |
+|---|---|---|
+| TIN / Class | 4 / 2 | 4 / 2（相同） |
+| A11 指令 | `ld.w d15,[a10]1` | 非对齐 `st.w` |
+| DSTR | `0x01000000` | 期望相同 |
+| DEADD | `0x700395F1` | 期望非零、同量级 |
+| DATR | `0` | 对比是否仍为 0 |
+
+> 写变体同样在真正写入内存前 trap；记录后复位。
+
 ## Phase A 运行方法
 
 1. **编译**：关闭 ADS GUI，在知识库根目录运行
@@ -554,6 +596,7 @@ SYS 是例外：SYSCALL 的返回地址是**下一条指令**，iLLD 的 `IfxCpu
 | 2026-12-13 | Phase A | MPN 上板：`tAddr=0x80001B86`（faulting `ld.w`）、`tId=6`、`tClass=1`、`DSTR=0x00080000`（MPE）、CDC=1；停在 `__debug()`                                              | ✅ 上板          |
 | 2026-12-13 | Phase A | 切 ALN（Class 2 TIN 4），强制重编；ELF 3,387,364 B / HEX 60,465 B（20:39:55）；生成 `ld.w d15,[a10]1`；analyze 41/1/0                                                   | ✅ 编译，待上板 |
 | 2026-12-13 | Phase A | ALN 上板：`tAddr=0x80001B9E`（faulting `ld.w`）、`tId=4`、`tClass=2`、`DSTR=0x01000000`（ALN）、`DEADD=0x700395F1` | ✅ 上板          |
+| 2026-12-13 | Phase A | 增加并编译 ALN_W（非对齐 store）；ELF 3,387,300 B / HEX 60,473 B（21:02:19）；analyze 41/1/0                                                     | ✅ 编译，待上板 |
 | 待定       | Phase A | ALN/IOPC/OVF/SOVF 逐个验证                                                                                                                                                | ⏳               |
 | 待定       | Phase B | PRIV/MPR/MPW/MPX/MPP/GRWP/UOPC/OPD/MEM/PSE/DSE/DAE/CAE                                                                                                                    | ⏳               |
 | 待定       | Phase C | FCD/CDO/CDU/FCU/CSU/CTYP/NEST/PIE/DIE/TAE/NMI                                                                                                                             | ⏳               |
@@ -597,3 +640,4 @@ SYS 是例外：SYSCALL 的返回地址是**下一条指令**，iLLD 的 `IfxCpu
 - 2026-12-13：MPN 上板实测：`tAddr=0x80001B86`（faulting PC）、`tId=6`、`tClass=1`、`DSTR=0x00080000`（MPE）、`DATR/DEADD=0`；`PSW.CDC=1`、PCXI/FCX index 4/5，比 SYS 少一层 CALL/一个 CSA，符合预期。
 - 2026-12-13：切 ALN（Class 2 TIN 4），强制重编；生成 `ld.w d15,[a10]1`（TrapSim_Trigger @0x80001B84，size 0x24）；ELF/HEX 20:39:55，analyze 41/1/0。待上板记录 `tAddr/DSTR.ALN/DEADD`。
 - 2026-12-13：ALN 上板实测：`tAddr=0x80001B9E`（faulting PC）、`tId=4`、`tClass=2`、`DSTR=0x01000000`（ALN）、`DEADD=0x700395F1`（buffer+1，非对齐）；CDC=1、PCXI/FCX 4/5 与 MPN 一致。DEADD 非零确认 ALN 更新数据错误地址。
+- 2026-12-13：增加 `TRAP_SIM_CASE_MPN_W` / `TRAP_SIM_CASE_ALN_W` 读写变体；当前切 ALN_W，生成非对齐 store，ELF/HEX 21:02:19，analyze 41/1/0。待上板对比 DEADD/DATR。
