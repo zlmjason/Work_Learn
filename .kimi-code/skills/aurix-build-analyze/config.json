@@ -39,7 +39,7 @@
     ],
     "trap_reference": {
       "symbol": "vPortSyscallHandler",
-      "referenced_by": "IfxCpu_Trap.o"
+      "referenced_by": ["IfxCpu_Trap.o", "TrapSim.o"]
     },
     "heap_section": "ucHeap"
   },

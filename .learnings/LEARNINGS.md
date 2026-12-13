@@ -8,6 +8,32 @@ Corrections, insights, and knowledge gaps captured during development.
 
 ---
 
+## [LRN-20261213-001] knowledge_gap
+
+**Logged**: 2026-12-13T17:05:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: freertos-port
+
+### Summary
+
+TC3 FreeRTOS 端口的 `configSYSCALL_CALL_DEPTH=2` 是按“trap handler → `vPortSyscallHandler` → `vPortSyscallYield`”这条调用链校准的。在 SYS hook 里插入任何包装函数都会多一帧，`vPortSaveContext()` 沿 CSA 链取错上下文，调度器启动后第一次 yield 就会破坏任务现场，表现为 OS 不跑或跑飞。
+
+### Details
+
+- 原 hook：`#define IFX_CFG_CPU_TRAP_SYSCALL_CPU0_HOOK(t) vPortSyscallHandler(t.tId)`
+- TrapSim 版本先改成 `TrapSim_OnSyscall(...)`，内部再调 `vPortSyscallHandler`，多一层 CALL
+- `vPortSaveContext(2)` 沿 CSA 链走两跳才到 `svlcx` 保存的低上下文；多一帧后目标变成中间帧
+- 现象：SYS 0x55 能记录并返回，但调度器启动后 OS 不跑
+- 修复：`Ifx_Cfg.h` 对 `tId == 0` 直接调 `vPortSyscallHandler(0)`，TrapSim 只收非 0 的模拟 ID
+- 附带发现：TASKING 两段式构建在只改头文件时可能不重编 `.c`，需 `--clean` 或删对应 `.src/.o`（见 ERR-20261213-001、技能 gotchas 第 17 条）
+
+### Suggested Action
+
+改 SYS hook 前先确认 `configSYSCALL_CALL_DEPTH` 对应的实际调用链；不要在 FreeRTOS yield 路径上加包装层。验证时检查 map 中 `vPortSyscallHandler` 的引用方是否同时包含 `IfxCpu_Trap.o` 与 `TrapSim.o`。
+
+---
+
 ## [LRN-20260717-001] correction
 
 **Logged**: 2026-07-17T14:45:00+08:00

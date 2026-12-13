@@ -31,6 +31,27 @@ py -3 .claude/skills/aurix-build-analyze/scripts/analyze.py --json
 py -3 .claude/skills/aurix-build-analyze/scripts/report_html.py --open
 ```
 
+## 本项目（TC397 FreeRTOS）一键构建
+
+| 项 | 值 |
+|---|---|
+| 工程 | `C:/Users/11064/Desktop/TC397_Platform_Jason/ADS/FreeRTOS` |
+| workspace | `C:/Users/11064/Desktop/TC397_Platform_Jason/ADS` |
+| 配置 | `Debug` |
+| 产物 | `Debug/FreeRTOS.elf`、`FreeRTOS.map`、`FreeRTOS.hex` |
+
+```bash
+# 先关闭 ADS GUI，再从知识库根目录执行
+py -3 .claude/skills/aurix-build-analyze/scripts/build.py --mode headless --analyze
+```
+
+- 非商业 TASKING 许可禁止独立 `cctc`（报 `F104`），必须走 headless 或 ADS GUI。
+- headless 会自动处理 `-perspective` 与 BoosterBuilder 两个兼容问题（见 `gotchas.md` 第 10、11 条）。
+- **新增源文件夹**（如 `TrapSim/`）必须先在 ADS GUI 刷新一次，或用 `-import <工程路径>` 重新注册；否则 headless 会漏编并报 `unresolved external`（见 `gotchas.md` 第 15 条）。
+- `_src_capture/` 是启动分析用的 `.src` 快照，已在 `.cproject` 中排除出构建；不要把它当源码编译（见第 14 条）。
+- **改了头文件**（`Ifx_Cfg.h`、`Ifx_Cfg_Trap.h` 等）后，增量构建可能只重汇编旧 `.src`，不重编 `.c`；必须 `--clean` 或删对应 `.src/.o/.d`，并核对对象时间戳（见第 17 条）。
+- TrapSim 实验：编译前改 `TrapSim/TrapSim_Cfg.h` 的 `TRAP_SIM_CASE`；烧录前确认三件产物时间戳已更新。
+
 ## 两种构建设式
 
 | 模式 | 命令 | 前提 | 说明 |

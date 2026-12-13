@@ -125,8 +125,8 @@ vPortEnterCritical, vPortExitCritical, vTaskSwitchContext
 
 两个条件同时满足才算通过：
 
-1. map 的 Cross References 中，`vPortSyscallHandler` 的 `Referenced in` 包含 `IfxCpu_Trap.o`
-2. `Configurations/Ifx_Cfg.h` 定义了 `IFX_CFG_CPU_TRAP_SYSCALL_CPU0_HOOK` 且指向 `vPortSyscallHandler`
+1. map 的 Cross References 中，`vPortSyscallHandler` 的 `Referenced in` 包含 `IfxCpu_Trap.o`（TrapSim 分支下允许 `TrapSim.o`；配置项 `referenced_by` 支持字符串或列表）
+2. `Configurations/Ifx_Cfg.h` 定义了 `IFX_CFG_CPU_TRAP_SYSCALL_CPU0_HOOK`，且指向 `vPortSyscallHandler` 或经 `TrapSim_OnSyscall` 转发
 
 **背景**：S0 阶段真实故障——缺少 hook 时，`portYIELD()` 的 syscall trap 变成空操作，Tmr Svc 空转独占 CPU，应用任务永远不运行。编译、链接、tick 全部正常，只有运行时表现为「任务不跑」。这项检查能在构建阶段就抓住它。
 

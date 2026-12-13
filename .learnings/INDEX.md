@@ -11,15 +11,15 @@
 
 ## 统计概览
 
-- **总条目数**: 57
-- **按状态**: accepted: 3, active: 10, candidate: 3, open: 17, pending: 9, proposed: 1, resolved: 17, wont_fix: 1
+- **总条目数**: 60
+- **按状态**: accepted: 3, active: 10, candidate: 3, open: 17, pending: 9, proposed: 1, resolved: 20, wont_fix: 1
 
 ## 各文件汇总
 
 | 文件 | 条目数 | 状态分布 |
 |------|--------|----------|
-| [LEARNINGS.md](./LEARNINGS.md) | 28 | active: 10, open: 9, pending: 8, resolved: 3 |
-| [ERRORS.md](./ERRORS.md) | 24 | open: 8, pending: 1, resolved: 14, wont_fix: 1 |
+| [LEARNINGS.md](./LEARNINGS.md) | 29 | active: 10, open: 9, pending: 8, resolved: 4 |
+| [ERRORS.md](./ERRORS.md) | 25 | open: 8, pending: 1, resolved: 15, wont_fix: 1 |
 | [FEATURE_REQUESTS.md](./FEATURE_REQUESTS.md) | 0 | — |
 | [DECISIONS.md](./DECISIONS.md) | 3 | accepted: 3, proposed: 1 |
 | [PATTERNS.md](./PATTERNS.md) | 3 | candidate: 3, resolved: 1 |
@@ -28,6 +28,7 @@
 
 ### LEARNINGS.md
 
+- [LRN-20261213-001] knowledge_gap
 - [LRN-20260717-001] correction
 - [LRN-20260711-002] correction
 - [LRN-20260711-001] best_practice
@@ -59,7 +60,7 @@
 
 ### ERRORS.md
 
-- [ERR-20261201-001] git_fetch_ssh_port22_reset_use_https
+- [ERR-20261213-001] aurix_headless_build_stale_tree_and_capture
 - [ERR-20261126-001] git_fetch_github_flaky_needs_local_proxy
 - [ERR-20261126-002] git_bash_cygwin_fork_add_item_error
 - [ERR-20260805-001] git_bash_minimal_path_python_grep_missing
@@ -83,6 +84,7 @@
 - [ERR-20261108-001] integration/github_raw_and_plugin_index_fetch_flaky
 - [ERR-20261108-002] integration/dsh-restart-port-conflict-invisible
 - [ERR-20261108-003] tools/ude_messageview_raw_win32_crash
+- [ERR-20261201-001] git_fetch_ssh_port22_reset_use_https
 
 ### DECISIONS.md
 
@@ -98,4 +100,4 @@
 
 ---
 
-_Generated at: 2026-11-26T11:07:46.552104+08:00_
+_Generated at: 2026-12-13T17:03:10.530277+08:00_

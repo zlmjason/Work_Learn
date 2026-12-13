@@ -6,6 +6,43 @@ Command failures and integration errors.
 
 ---
 
+## [ERR-20261213-001] aurix_headless_build_stale_tree_and_capture
+
+**Logged**: 2026-12-13T16:50:00+08:00
+**Priority**: high
+**Status**: resolved
+**Area**: build
+
+### Summary
+ADS headless 构建 TC397 FreeRTOS 工程连续失败：`_src_capture/*.src` 快照被当源码参与链接导致 `ltc E108` 重复定义；新增 `TrapSim/` 目录不在 Eclipse workspace 资源树中，makefile 漏编，链接报 `ltc E106 unresolved external: TrapSim_Run`；清空 `.tree` 后 `-import C:/...` 又把 `C:` 当成 URI scheme。最终排除 `_src_capture`、用 `-import file:/C:/...` 重新注册工程后构建通过。
+
+### Error
+```text
+ltc E108: multiple definitions of symbol "Ifx_Ssw_getCpuWatchdogPassword" in both "Ifx_Ssw_Infra.o" and "Ifx_Ssw_Infra.o"
+ltc E106: unresolved external: TrapSim_Run - (Cpu0_Main.o)
+org.eclipse.core.runtime.CoreException: No file system is defined for scheme: C
+WARNING: No Project matched "FreeRTOS/Debug". Skipping...
+```
+
+### Context
+- 工程：`C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS`（TC397 + FreeRTOS + TASKING port）
+- 工具链：ADS 1.7.2 捆绑 TASKING v1.1r8；非商业许可禁止命令行独立 `cctc`（`F104`）
+- `_src_capture/*.src` 是提交 `097e78e` 保存的启动分析汇编快照；入库后未再构建，问题被隐藏
+- headless 只读 Eclipse 资源树快照 `.metadata/.plugins/org.eclipse.core.resources/.root/<n>.tree`，不扫描 IDE 外新建的目录
+- `-import` 参数必须是 URI（`file:/C:/...`）
+
+### Suggested Fix
+1. `.cproject` 的 `sourceEntries` 首个 `excluding=` 列表加入 `_src_capture`，快照只作资料，不参与编译
+2. 新增源目录后：ADS GUI 刷新一次，或删除 `.tree` 后用 `-import file:/C:/...` 重新注册并 `-cleanBuild`
+3. 构建失败后检查残留 `AURIX-studioc.exe`，必要时 `taskkill /F /IM AURIX-studioc.exe`
+4. 已固化到 `aurix-build-analyze` 技能 `gotchas.md` 第 14–16 条
+
+### Metadata
+- Related: `.claude/skills/aurix-build-analyze/gotchas.md`
+- Repro: `py -3 .claude/skills/aurix-build-analyze/scripts/build.py --mode headless --analyze`
+
+---
+
 ## [ERR-20261126-001] git_fetch_github_flaky_needs_local_proxy
 
 **Logged**: 2026-11-26T00:00:00+08:00

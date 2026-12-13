@@ -828,23 +828,33 @@ def check_port_wiring(rep: Report, map_data: dict[str, Any], project: Path, cfg:
     """Catch the S0 failure mode: SYSCALL trap not wired to the FreeRTOS handler."""
     sym = cfg["expected"]["trap_reference"]["symbol"]
     expected_ref = cfg["expected"]["trap_reference"]["referenced_by"]
+    expected_refs = {expected_ref} if isinstance(expected_ref, str) else set(expected_ref)
     refs = [r for r in map_data["cross_refs"] if r["symbol"] == sym]
-    ref_files = {r["referenced_in"] for r in refs}
-    if expected_ref in ref_files:
-        rep.add("Port 接线", "SYSCALL trap", "pass", f"{sym} 被 {expected_ref} 引用")
+    # One map row can list several referencers: "TrapSim.o, IfxCpu_Trap.o".
+    ref_files = {
+        part.strip()
+        for r in refs
+        for part in r["referenced_in"].split(",")
+        if part.strip()
+    }
+    if expected_refs & ref_files:
+        rep.add("Port 接线", "SYSCALL trap", "pass", f"{sym} 被 {', '.join(sorted(expected_refs & ref_files))} 引用")
     else:
         rep.add(
             "Port 接线",
             "SYSCALL trap",
             "fail",
-            f"{sym} 未被 {expected_ref} 引用（引用方: {', '.join(sorted(ref_files)) or '无'}）——检查 Ifx_Cfg.h 的 TRAP_SYSCALL hook",
+            f"{sym} 未被 {', '.join(sorted(expected_refs))} 引用（引用方: {', '.join(sorted(ref_files)) or '无'}）——检查 Ifx_Cfg.h 的 TRAP_SYSCALL hook",
         )
 
     ifx_cfg = project / "Configurations" / "Ifx_Cfg.h"
     if ifx_cfg.exists():
         text = ifx_cfg.read_text(encoding="utf-8", errors="replace")
-        if "IFX_CFG_CPU_TRAP_SYSCALL_CPU0_HOOK" in text and "vPortSyscallHandler" in text:
-            rep.add("Port 接线", "Ifx_Cfg.h hook", "pass", "已定义 SYSCALL hook")
+        hook_direct = "IFX_CFG_CPU_TRAP_SYSCALL_CPU0_HOOK" in text and "vPortSyscallHandler" in text
+        hook_via_trapsim = "IFX_CFG_CPU_TRAP_SYSCALL_CPU0_HOOK" in text and "TrapSim_OnSyscall" in text
+        if hook_direct or hook_via_trapsim:
+            via = "（经 TrapSim 转发）" if hook_via_trapsim and not hook_direct else ""
+            rep.add("Port 接线", "Ifx_Cfg.h hook", "pass", f"已定义 SYSCALL hook{via}")
         else:
             rep.add("Port 接线", "Ifx_Cfg.h hook", "fail", "未定义 IFX_CFG_CPU_TRAP_SYSCALL_CPU0_HOOK")
     else:

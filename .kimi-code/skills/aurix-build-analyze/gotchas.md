@@ -136,3 +136,59 @@ PSPR 用于快速代码、DSPR 用于快速数据；单核设计把内核数据�
 ## 13. 分析器不替代编译器
 
 分析器只检查**链接结果的自洽性**，不能证明 C 代码逻辑正确。它擅长捕获：布局溢出、符号缺失、Port 接线断开、产物陈旧、HEX 损坏——这些正是"编译通过但运行异常"的高发原因。
+
+## 14. `_src_capture/` 的 `.src` 快照被当成源文件参与链接
+
+**症状**：
+
+```text
+ltc E108: multiple definitions of symbol "Ifx_Ssw_getCpuWatchdogPassword" in both "Ifx_Ssw_Infra.o" and "Ifx_Ssw_Infra.o"
+ltc E108: multiple definitions of symbol "_START" in both "Ifx_Ssw_Tc0.o" and "Ifx_Ssw_Tc0.o"
+```
+
+**原因**：`_src_capture/*.src` 是为启动流程分析保留的 TASKING 汇编快照（已入库）。托管构建会把 `.src` 当汇编源文件一起编译，与真实 C 源产生同名符号；链接报重复定义，且不产出 ELF/HEX。上次成功构建发生在这批快照入库之前，所以问题被隐藏了。
+
+**处理**：在 `.cproject` 的 `sourceEntries` 第一个 `excluding=` 列表里加 `_src_capture`（本工程已加）。不要删除快照目录，它是有意保留的分析资料。
+
+## 15. 新增源文件夹在 headless 构建中不可见
+
+**症状**：`TrapSim/TrapSim.c` 明明存在，但链接报
+
+```text
+ltc E106: unresolved external: TrapSim_Run - (Cpu0_Main.o)
+```
+
+且 `Debug/TrapSim/subdir.mk` 没有生成。
+
+**原因**：headless 构建不重新扫描磁盘，只使用 Eclipse workspace 的资源树快照（`.metadata/.plugins/org.eclipse.core.resources/.root/<n>.tree`）。在 IDE 外新建的文件夹不在快照里，托管构建生成 makefile 时直接漏掉。
+
+**处理**（任选其一）：
+- 打开 ADS GUI，选中工程按 F5 刷新一次，再关闭 IDE 重新构建；
+- 删除 `.metadata/.plugins/org.eclipse.core.resources/.root/*.tree`，然后必须用 `-import <工程路径>` 重新注册工程（只删 `.tree` 会导致 `No Project matched "FreeRTOS/Debug"`）：
+
+```bash
+AURIX-studioc.exe --launcher.ini <ADS>/AURIX-studio-headless.ini -nosplash \
+  -application org.eclipse.cdt.managedbuilder.core.headlessbuild \
+  -data <workspace> -import file:/C:/path/to/project -cleanBuild FreeRTOS/Debug
+```
+
+`-import` 的参数必须是 URI：`file:/C:/...`。直接写 `C:/...` 会被当成 scheme `C`，报 `No file system is defined for scheme: C`（exit 13）。
+
+## 16. 构建失败后 headless 进程可能不退出
+
+**症状**：控制台/输出文件长时间无内容，`tasklist` 里 `AURIX-studioc.exe` 仍在，但已无 `cctc`/`ltc`/`astc` 子进程；`build.py` 会一直等到 900 s 超时。
+
+**处理**：先看 `.metadata/.log` 和 `Debug/FreeRTOS.map` 的时间戳判断构建是否已结束；确认无子进程后 `taskkill /F /IM AURIX-studioc.exe` 释放进程，再读捕获的输出定位错误。重试前确认没有残留的 AURIX 进程和 workspace 锁。
+
+## 17. 改头文件后增量构建可能不重编
+
+**症状**：修改 `Ifx_Cfg.h`、`Ifx_Cfg_Trap.h` 等头文件后，增量 headless 构建 `exit 0`，但烧录后行为不变；`Debug/**/IfxCpu_Trap.o` 的时间戳仍是旧的，map 的 Cross References 也没变化。
+
+**原因**：TASKING 托管构建是两段式 `.c → .src → .o`。头文件依赖记录在 `IfxCpu_Trap.d` 里，但挂到的是 `.o` 目标；`.src` 规则只依赖 `.c` 和 `subdir.mk`。于是 make 发现 `.o` 过期后，只会用**旧的 `.src`** 重新汇编，不会回头重编 `.c`，头文件改动被吞掉。
+
+**处理**：
+1. 改了会影响代码的头文件后，用 `--clean` 全量重编；或
+2. 删除受影响源文件的 `Debug/<path>/<file>.src`、`.o`、`.d`，再增量构建；
+3. 构建后核对对象时间戳与 map 交叉引用（如 `vPortSyscallHandler` 应同时被 `IfxCpu_Trap.o`、`TrapSim.o` 引用），不要只看 `exit 0`。
+
+**教训**：`exit 0` + 产物存在 ≠ 代码已更新。头文件改动后必须验证实际重编范围。
