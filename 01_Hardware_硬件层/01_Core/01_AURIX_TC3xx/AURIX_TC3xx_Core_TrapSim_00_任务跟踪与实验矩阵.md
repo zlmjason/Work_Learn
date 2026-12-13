@@ -290,6 +290,47 @@ CSA 固定 16 字（64 字节），一个字都不浪费；word 0 固定是 Link
 - 本例 `PCXI` 与 `FCX` 正好相差 `0x40`（一个 CSA），说明当前调用刚摘走 index 5，空闲链头在 index 6；`LCX` 在 index 125，CSA 区共 `0x2000 / 0x40 = 128` 个，后面还留 index 126、127 两个余量，符合 iLLD 初始化时把 LCX 设在 `numOfCsa - 3` 的“last but 2”布局。
 - 因此当前 CSA 余量充足，距离 FCD 还很远；这也解释了为什么 SYS 用例可以安全返回。
 
+## 实验记录：MPN（Class 1 TIN 6）
+
+| 项 | 内容 |
+|---|---|
+| 日期 | 2026-12-13 |
+| 构建 | ELF 3,387,336 B / HEX 60,417 B（18:23:43）；analyze 41 pass / 1 warn / 0 fail |
+| 用例 | `TRAP_SIM_CASE_MPN`（`TRAP_SIM_ENABLE=1`） |
+| 触发代码 | `volatile uint32 value = *(volatile uint32 *)0x0u;` |
+| 生成代码 | `TrapSim_Trigger @0x80001B84`：`sub.a` → `ld.w d15,0x0` → `st.w` → `ld.w` → `ret`；faulting load 预计 `0x80001B86` |
+| 预期 | Class 1 / TIN 6；A11 = faulting instruction 的 PC；`DSTR.MPE=1`；`__debug()` 停住 |
+| 实测 | 待上板 |
+
+### 现场寄存器（`g_trapSimLog`）
+
+| 字段 | 实测值 | 说明 |
+|---|---|---|
+| `magic` | 待测 | 应为 `0x54524150` |
+| `seq` | 待测 | 第几次 trap |
+| `tAddr` | 待测 | 期望 `0x80001B86`（faulting `ld.w`） |
+| `tId` | 待测 | 期望 `6` |
+| `tClass` | 待测 | 期望 `1` |
+| `tCpu` | 待测 | 期望 `0` |
+| `psw` | 待测 | 关注 IO/IS/CDE/CDC |
+| `pcxi` | 待测 | 解码 CSA 地址 |
+| `fcx` | 待测 | 下一个空闲 CSA |
+| `lcx` | 待测 | 耗尽预警线 |
+| `dstr` | 待测 | 重点看 bit19 `MPE` |
+| `datr` | 待测 | 是否有数据错误位 |
+| `deadd` | 待测 | 是否记录地址 0 |
+
+### 与 SYS 的关键对照
+
+| 项 | SYS 实测 | MPN 预期 |
+|---|---|---|
+| Class / TIN | 6 / 0x55 | 1 / 6 |
+| A11 语义 | SYSCALL 下一条指令 `0x80001B88` | faulting instruction `0x80001B86` |
+| DSTR | 0 | `MPE=1` |
+| 返回 | `rfe` 返回，OS 继续 | `__debug()` 停住，记录后复位 |
+
+> 非 SYS 用例停在 iLLD 的 `__debug()`；记录后复位，不要继续跑——继续会重新执行 `ld.w d15,0x0`，再次触发 MPN。
+
 ## Phase A 运行方法
 
 1. **编译**：关闭 ADS GUI，在知识库根目录运行
