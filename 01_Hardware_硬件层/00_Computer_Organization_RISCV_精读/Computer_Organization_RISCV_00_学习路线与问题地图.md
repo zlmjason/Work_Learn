@@ -150,13 +150,15 @@
 | 文本层 | 无（`pypdf` 提取前 16 页均为 0 字符） |
 | 版本 | RISC-V Edition 第 5 版中文版；机械工业出版社（华章），2021（据 PDF 元数据/前言） |
 | SHA256 | `29983cbe9569fbb8d859c8a3bf54c570133d892fce031b015d9acf3e0c69244a` |
-| Git | **不入库**，仅本地保留；仓库只保留本索引 |
+| Git | 原 PDF **不入库**；`full.md` 与 `images/` 按库内解析产物惯例入库；`_parts/`、`full_part*.md` 不入库 |
 | 阅读方式 | 本地 PyMuPDF 按页渲染；结构化解析用 MinerU 云端（495 页 > 200 页，走 `doc_to_md_split.py` 分块）；扫描件 OCR 质量取决于原图 |
 | 阶段映射 | S01–S07，见上方路线表 |
+| 解析产物 | `99_Attachments_附件/Computer_Organization_RISCV_原书解析/full.md`（1.5 MB，14,928 行，412 个标题，740 张图 / 21 MB） |
+| 解析索引 | [Computer_Organization_RISCV_08_解析索引.md](Computer_Organization_RISCV_08_解析索引.md)（章节行号地图 + 关键小节速查 + OCR 质量） |
 
 > 移动/替换 PDF 后请同步更新本表；引用时用“章/节”，页码待与纸书目录核对。
 
-> **MinerU 解析状态（2026-12-13）**：已切 3 块（195/195/105 页，`99_Attachments_附件/Computer_Organization_RISCV_原书解析/_parts/`）；精准模式 Token 过期（401），flash 模式单文件 10 MB 限制拒绝；待更新 `MINERU_API_TOKEN` 后用 `doc_to_md_split.py --keep-parts` 续跑。切块和解析产物不入 git。
+> **MinerU 解析状态（2026-12-13）**：已完成。3 块（195/195/105 页）合并为 `full.md`，按行号索引见 [08_解析索引](Computer_Organization_RISCV_08_解析索引.md)。原 PDF、`_parts/` 与 `full_part*.md` 仅本地保留。
 
 ## 文件关系与阅读顺序
 
@@ -192,6 +194,7 @@
 - [思维导图大纲](Computer_Organization_RISCV_02_思维导图.md)：可导入 XMind / markmap。
 - [思维导图 XMind](Computer_Organization_RISCV_02_思维导图.xmind)：XMind 8/12 兼容格式（legacy `content.xml`），已含 56 个主题。
 - [章节讲解底稿](Computer_Organization_RISCV_03_章节讲解.md)：第 1 章完整，S02–S07 结构化占位。
+- [MinerU 解析索引](Computer_Organization_RISCV_08_解析索引.md)：`full.md` 的章节行号地图、关键小节速查与 OCR 质量说明。
 - drawio 图源：[全书结构](Computer_Organization_RISCV_04_全书结构.drawio) · [流水线冒险](Computer_Organization_RISCV_05_流水线冒险.drawio) · [存储层次](Computer_Organization_RISCV_06_存储层次.drawio) · [多核一致性](Computer_Organization_RISCV_07_多核一致性.drawio)。
 
 ## 关联笔记
