@@ -142,6 +142,7 @@ S06 互连与预算      多主仲裁、QoS、带宽延迟预算
 
 - [ARM_M7_Core_Exception_Model_Types_Entry_Return.md](ARM_M7_Core_Exception_Model_Types_Entry_Return.md) — 异常模型（S05 的故障链基础）
 - [ARM_M7_Core_FAULTMASK_Hardware_Mechanism_Use_Cases.md](ARM_M7_Core_FAULTMASK_Hardware_Mechanism_Use_Cases.md) — FAULTMASK 与 Lockup（S05 边界）
+- [ARM_M3M4_Core_Yiu_00_学习路线与问题地图.md](ARM_M3M4_Core_Yiu_00_学习路线与问题地图.md) — M3/M4 的 DSP/MPU/OS 支持对照（M7 的 M-profile 基线）
 - [ARM_M7_Core_Manual_Detailed_Mermaid.md](ARM_M7_Core_Manual_Detailed_Mermaid.md) — 早期 23 章概览稿，结论需按本路线逐条回规范核对
 - [Core_Comparison_CPU_Pipeline_M7_TC3xx_Engineering.md](../03_Comparison/Core_Comparison_CPU_Pipeline_M7_TC3xx_Engineering.md) — 流水线与性能诊断（S01 的前置）
 - [Core_Comparison_TriCore_Trap_vs_CortexM7_Exception.md](../03_Comparison/Core_Comparison_TriCore_Trap_vs_CortexM7_Exception.md) — 跨平台异常对照

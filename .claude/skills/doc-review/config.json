@@ -46,7 +46,7 @@
   ],
   "filenamePrefixes": [
     "HW_", "AUTOSAR_", "FreeRTOS_", "Safety_", "Tools_",
-    "AURIX_TC3xx_", "ARM_M7_", "Core_Comparison_",
+    "AURIX_TC3xx_", "ARM_M7_", "ARM_M3M4_", "Core_Comparison_",
     "Agent_", "AI_",
     "VF_", "COMMON_", "TC3xx_"
   ],
