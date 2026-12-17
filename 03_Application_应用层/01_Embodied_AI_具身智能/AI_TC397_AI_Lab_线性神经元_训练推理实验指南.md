@@ -123,6 +123,46 @@ g_ai.trace[20]
 4. 如果调试器不能实时刷新：等运行约 11 秒后暂停 CPU0，再展开 `g_ai` / `g_ai.trace` 查看；`g_ai.ticks` 应持续增加（即使暂停训练也增加）。
 5. **任务是否跑起来的判断**：`g_ai_task_status` 应为 `1`（`0`=还没执行到创建代码，`-1`=任务创建失败）；`g_ai.ticks` 应在涨；`g_ai.epoch` 应从 0 逐渐涨到 20。若 `g_ai_task_status=-1`，先查 FreeRTOS 堆余量（`configTOTAL_HEAP_SIZE=0x8000`）和任务栈。
 
+#### g_ai 每个参数是什么意思（含 trace）
+
+`g_ai` 是 `volatile AiLabState` 全局变量（大小约 484 B），调试器里展开即可看到全部字段。注意 `g_ai` 里没有 `task_status`，任务创建状态是独立的全局变量 `g_ai_task_status`（`0`=尚未创建、`1`=创建成功、`-1`=创建失败）。
+
+| 字段（`g_ai.` 下） | 类型 | 谁修改 | 含义 / 单位 / 典型值 |
+|---|---|---|---|
+| `adc` | `unsigned int` | 调试器/用户 | **模拟 ADC 读数（输入）**。有效范围 1000~3000；默认 2750（未参与训练的测试点）。每次推理刷新时读它。 |
+| `cmd` | `unsigned int` | 调试器/用户 | **控制命令（输入）**。取值 0~5：0=空闲，1=RESET，2=STEP（单轮训练），3=RUN，4=HOLD，5=MIRROR（见下表）。写入非 0 命令后，`AiLab_Tick()` 处理完会自动把它清回 0。 |
+| `prediction_deg` | `float` | `refresh_probe()` | **当前 adc 的推理预测角度（度）**。`adc` 越界时置 0（同时 `valid=0`，这个 0 不是有效预测）。 |
+| `epoch` | `unsigned int` | 训练/清空 | 已完成的训练轮数，0~20。初始 0；每完成一轮 `train_one_epoch()` 加 1；到 20 后 `running` 自动回 0。 |
+| `w` | `float` | 训练/清空 | 可学习的权重（weight），模型 `y = w*x + b` 的斜率参数。正向训练 20 轮后约 +19.94。 |
+| `b` | `float` | 训练/清空 | 可学习的偏置（bias），x=0（ADC=2000）时的预测角度，正向 20 轮后约 10.00。 |
+| `mse` | `float` | `record_model()` | 当前模型在 5 个训练点上的均方误差 `mean((预测-真实)^2)`，单位“度²”；初始 300，20 轮后约 0.00201。注意它比训练损失少乘了 0.5 系数。 |
+| `running` | `unsigned int` | 命令/训练 | 训练使能：`1`=每个 `AiLab_Tick()` 自动训练 1 轮；`0`=暂停训练，但推理刷新仍继续。到 epoch=20 自动清 0。 |
+| `mirrored` | `unsigned int` | `clear_model()` | 训练标签方向：`0`=正向（ADC 1000→-10° … 3000→30°）；`1`=反向（1000→30° … 3000→-10°）。只影响训练标签，不影响 `feature()`。 |
+| `valid` | `unsigned int` | `refresh_probe()` | `adc` 是否有效：`1`=在 1000~3000 内；`0`=越界，此时 `x` 和 `prediction_deg` 都置 0。 |
+| `x` | `float` | `refresh_probe()` | 当前 `adc` 归一化后的输入：`x = (adc - 2000) / 1000`，范围 [-1,1]；例如 adc=2750 时 x=0.75。 |
+| `last_dw` | `float` | `train_one_epoch()` | 最近一次训练对 `w` 的带符号更新量，即 `w += last_dw` 里的 `last_dw`；第 1 轮为 +5。暂停时保留最后值，不清零。 |
+| `last_db` | `float` | `train_one_epoch()` | 最近一次训练对 `b` 的带符号更新量，即 `b += last_db` 里的 `last_db`；第 1 轮为 +5。 |
+| `last_cmd` | `unsigned int` | `AiLab_Tick()` | 最近一次处理过的非 0 命令值（用于确认调试器写的命令是否被吃到）；例如写 2 后看它是否变成 2。 |
+| `bad_cmd` | `unsigned int` | `AiLab_Tick()` | 非法命令标志：`1`=最近写入的 `cmd` 不在 1~5；非法命令会置 1 并暂停训练（`running=0`）。 |
+| `ticks` | `unsigned int` | `AiLab_Tick()` | 心跳计数：每次 `AiLab_Tick()` 加 1（训练/推理/暂停都会加）。用于确认 500 ms 任务确实在跑。 |
+| `trace[21]` | `AiTrace` 数组 | `record_model()` / `clear_model()` | 第 0~20 轮的历史快照数组，每项对应一个 epoch 的 `{epoch, w, b, mse, at_2750_deg}`（字段见下表）。`trace[0]` 是初始状态，`trace[k]` 是第 k 轮训练后的状态。 |
+
+`g_ai.trace[i]`（`i = 0..20`）每个元素的字段：
+
+| `trace[i].` 字段 | 类型 | 含义 / 典型值 |
+|---|---|---|
+| `epoch` | `unsigned int` | 该快照对应的轮数（应等于下标 i：0~20）。 |
+| `w` | `float` | 第 i 轮结束时的权重 w；`trace[0].w=0`，`trace[1].w=5`，`trace[20].w≈19.94`。 |
+| `b` | `float` | 第 i 轮结束时的偏置 b；`trace[0].b=0`，`trace[1].b=5`，`trace[20].b≈10.00`。 |
+| `mse` | `float` | 第 i 轮结束时 5 个训练点的均方误差（度²）；`trace[0].mse=300`，`trace[20].mse≈0.00201`。 |
+| `at_2750_deg` | `float` | 第 i 轮结束时对固定测试输入 2750（x=0.75）的预测角度；`trace[0]=0`，`trace[1]=8.75`，`trace[20]≈24.95`。该测试点不参与训练梯度。 |
+
+关于 `trace` 的更新时机：
+- `AiLab_Init()`、`cmd=1`（RESET）或 `cmd=5`（MIRROR）会调用 `clear_model()`：清零整个 `trace[0..20]`，随后立刻 `record_model()` 写入 `trace[0]`（初始 `w=0,b=0,mse=300,at_2750_deg=0`）。
+- 每完成一轮 `train_one_epoch()` 后调用 `record_model()`，写 `trace[epoch]`；所以每轮只有对应下标被更新。
+- 推理（只改 `g_ai.adc`）只刷新 `x/valid/prediction_deg`，**不会修改 `trace` 或 `w/b/epoch/mse`**。
+- 调试器不能实时刷新时，暂停后展开 `g_ai.trace[0]`~`g_ai.trace[20]` 就能回看完整训练轨迹。
+
 ### 5. 实验步骤（按顺序做）
 
 #### 实验 0：确认默认现象（观察 10 秒）
@@ -157,11 +197,13 @@ g_ai.trace[20]
 | 写入 `g_ai.cmd` | 下一次 `AiLab_Tick()` 的行为 |
 |---:|---|
 | 0 | 无新请求，保持当前模式 |
-| 1 | 恢复正向数据，清空参数和 `trace`，停在第 0 轮；保留当前 `adc` |
-| 2 | 只训练 1 轮后暂停；已到 20 轮时不再增加 |
-| 3 | 从当前轮继续自动训练到第 20 轮 |
-| 4 | 暂停训练，推理仍继续 |
-| 5 | 清空参数，反转角度标签（`mirrored=1`），从头自动训练到第 20 轮 |
+| 1 | **RESET**：恢复正向数据，清空参数和 `trace`，停在第 0 轮；保留当前 `adc`；不训练 |
+| 2 | **STEP（单轮训练）**：只训练 1 轮后暂停（`running=0`）；已到 20 轮时不再增加 |
+| 3 | **RUN**：从当前轮继续自动训练到第 20 轮 |
+| 4 | **HOLD**：暂停训练，推理仍继续 |
+| 5 | **MIRROR**：清空参数，反转角度标签（`mirrored=1`），从头自动训练到第 20 轮 |
+
+> **单轮控制怎么用（重点）**：单轮训练命令是 **`g_ai.cmd = 2`**（`AI_STEP`），不是 1。写入 `2` 后，下一次 `AiLab_Tick()` 只执行一轮 `train_one_epoch()`：`epoch` 加 1、`w/b/mse/trace[epoch]` 更新、`running=0` 暂停；处理完命令后 `g_ai.cmd` **自动清回 0**。想再训练一轮，就再写一次 `2`。`cmd=1` 是 `AI_RESET`（清空并停在第 0 轮），不要当成单步使用。
 
 建议动手序列：
 
