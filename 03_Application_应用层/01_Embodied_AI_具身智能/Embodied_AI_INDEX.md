@@ -93,6 +93,7 @@ Phase 0 需要先产出的清单：
 
 - [embodied-ai-tc3xx-ros2-roadmap.html](embodied-ai-tc3xx-ros2-roadmap.html) — 项目主文档（架构 + 路线）
 - [TC397 AI Lab：线性神经元训练与推理实验指南](AI_TC397_AI_Lab_线性神经元_训练推理实验指南.md) — 零基础 AI 概念热身实验（外部工程 `study/ai-lab` 分支）
+- [TC397 线性神经元 vs DeepSeek-V4.1-Flash-1214 框图对照](AI_TC397_AI_Lab_vs_DeepSeek_V41Flash_1214.html) — 视觉化对比当前实验与大模型的概念框图（大模型部分为公开资料汇总，标 § 待核实）
 - **端侧平台资料**：[Jetson Orin Nano Super 8GB 资料清单](../../99_Attachments_附件/Jetson_Orin_Nano_Super_8GB/MANIFEST.md) — 官方 datasheet、载板规范、用户指南、L4T r36.5.2 / r39.2.2 开发者指南（2026-12-01 抓取）
 - FreeRTOS 路线：[FreeRTOS_00_总体学习与实践方案.md](../../02_Middleware_中间件层/02_FreeRTOS/FreeRTOS_00_总体学习与实践方案.md)
 - TC397 实时侧基础：[TC3xx_Mem_RAM_INDEX.md](../../01_Hardware_硬件层/02_Memory/01_RAM/TC3xx_Mem_RAM_INDEX.md)、[HW_Periph_Comm_QSPI_INDEX.md](../../01_Hardware_硬件层/05_Peripherals/01_Communication/01_SPI/HW_Periph_Comm_QSPI_INDEX.md)

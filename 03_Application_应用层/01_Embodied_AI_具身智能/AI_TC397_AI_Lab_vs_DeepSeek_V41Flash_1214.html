@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的 TC397 线性神经元 vs DeepSeek-V4.1-Flash-1214：框图对照</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--page-bg);
+    color: var(--text-primary);
+  }
+  .wrap {
+    color-scheme: light;
+    --surface: #ffffff;
+    --page-bg: #f5f6f8;
+    --text-primary: #191919;
+    --text-secondary: #5f6368;
+    --border: #e3e6ea;
+    --grid: #eceff2;
+    --blue: #257de0;
+    --blue-soft: #eaf3fd;
+    --orange: #f47230;
+    --orange-soft: #fff1e9;
+    --green: #008a17;
+    --green-soft: #eaf7ec;
+    --violet: #6a4ce2;
+    --violet-soft: #f1eefe;
+    --gray-soft: #f4f5f7;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 26px 20px 48px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .wrap {
+      color-scheme: dark;
+      --surface: #191919;
+      --page-bg: #101010;
+      --text-primary: #efefef;
+      --text-secondary: #a6a6a6;
+      --border: #2f3134;
+      --grid: #2a2c2f;
+      --blue: #338ced;
+      --blue-soft: #162536;
+      --orange: #e76624;
+      --orange-soft: #332016;
+      --green: #0aac23;
+      --green-soft: #13271a;
+      --violet: #9887ef;
+      --violet-soft: #221d37;
+      --gray-soft: #202224;
+    }
+  }
+  h1 { font-size: 23px; margin: 0 0 8px; font-weight: 680; letter-spacing: -0.01em; }
+  .lede { margin: 0 0 18px; color: var(--text-secondary); font-size: 13.5px; line-height: 1.65; max-width: 980px; }
+  .note {
+    background: var(--gray-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .common {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .common-title { font-size: 12px; color: var(--text-secondary); font-weight: 650; letter-spacing: .04em; margin-bottom: 10px; }
+  .common-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    border: 1px solid var(--border); background: var(--gray-soft);
+    border-radius: 8px; padding: 8px 11px; font-size: 12.5px; line-height: 1.35;
+  }
+  .pill b { font-weight: 650; }
+  .arrow { color: var(--text-secondary); font-size: 15px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.35fr); gap: 16px; align-items: start; }
+  @media (max-width: 980px) { .cols { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .card-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; margin-bottom: 4px; }
+  .card h2 { margin: 0; font-size: 16px; font-weight: 680; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; border-radius: 999px; padding: 2px 8px; border: 1px solid var(--border); color: var(--text-secondary); background: var(--gray-soft); white-space: nowrap; }
+  .card-sub { margin: 0 0 12px; font-size: 12px; color: var(--text-secondary); line-height: 1.55; }
+  .flow { display: flex; flex-direction: column; gap: 7px; }
+  .box {
+    border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px;
+    font-size: 12.5px; line-height: 1.5; background: var(--surface);
+  }
+  .box .t { font-weight: 650; }
+  .box .d { color: var(--text-secondary); font-size: 11.5px; margin-top: 2px; }
+  .box.blue { border-color: color-mix(in srgb, var(--blue) 40%, var(--border)); background: var(--blue-soft); }
+  .box.orange { border-color: color-mix(in srgb, var(--orange) 40%, var(--border)); background: var(--orange-soft); }
+  .box.green { border-color: color-mix(in srgb, var(--green) 35%, var(--border)); background: var(--green-soft); }
+  .box.violet { border-color: color-mix(in srgb, var(--violet) 38%, var(--border)); background: var(--violet-soft); }
+  .box.gray { background: var(--gray-soft); }
+  .down { text-align: center; color: var(--text-secondary); font-size: 13px; line-height: 1; margin: -1px 0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .loop {
+    margin-top: 10px; border: 1px dashed var(--text-secondary); border-radius: 9px; padding: 10px 11px;
+    background: transparent; font-size: 12px; line-height: 1.5;
+  }
+  .loop .t { font-weight: 650; margin-bottom: 5px; }
+  .loop-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: baseline; }
+  .loop-k { color: var(--text-secondary); white-space: nowrap; }
+  .loop-v { font-size: 12px; }
+  .block-expand { border: 1px dashed var(--border); border-radius: 9px; padding: 10px 11px; background: var(--gray-soft); }
+  .block-expand .hd { font-size: 11.5px; color: var(--text-secondary); font-weight: 650; margin-bottom: 7px; }
+  .micro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  @media (max-width: 620px) { .micro { grid-template-columns: 1fr; } }
+  .micro .box { font-size: 11.5px; padding: 7px 9px; }
+  .sidegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+  @media (max-width: 620px) { .sidegrid { grid-template-columns: 1fr; } }
+  .sidecard { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 11.5px; line-height: 1.5; background: var(--surface); }
+  .sidecard .t { font-weight: 650; font-size: 12px; }
+  .sidecard .d { color: var(--text-secondary); margin-top: 2px; }
+  .callout {
+    margin-top: 12px; border-left: 3px solid var(--blue); padding: 7px 10px; background: var(--blue-soft);
+    border-radius: 0 8px 8px 0; font-size: 12px; line-height: 1.55;
+  }
+  .compare {
+    margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+  }
+  .compare h3 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.5; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; font-size: 11.5px; }
+  td:first-child { color: var(--text-secondary); white-space: nowrap; }
+  .footer { margin-top: 16px; color: var(--text-secondary); font-size: 11.5px; line-height: 1.65; }
+  .footer a { color: var(--blue); text-decoration: none; }
+  .warn { color: var(--orange); font-weight: 600; }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>你的 TC397 线性神经元 vs DeepSeek-V4.1-Flash-1214：视觉化框图</h1>
+  <p class="lede">
+    左边是你在 TC397 上跑通的 2 参数线性神经元；右边是 DeepSeek-V4.1-Flash-1214 的公开资料汇总框图。先看骨架，再看规模差异：两者都遵循“前向计算 → 误差/损失 → 求梯度 → 更新参数；推理时冻结参数只做前向”，但大模型把深度、宽度、非线性和数据规模放大了十几个数量级。
+  </p>
+  <div class="note">
+    <b>说明：</b>右侧是基于公开报道、模型卡 / 技术报告摘录与社区架构整理绘制的<b>概念框图</b>，不是 DeepSeek 官方框图；不同来源对总参数（约 748B~763B）、KV 缓存字节数等口径有差异，具体以官方技术报告和权重 <code>config.json</code> 为准（§ 标注处为二手数字）。左侧 TC397 数据来自你当前 <code>study/ai-lab</code> 实验（<code>PC/trace.csv</code>）。2026-12-17 整理。
+  </div>
+
+  <div class="common">
+    <div class="common-title">共同骨架（你已经在 TC397 上亲眼看到的两条路径）</div>
+    <div class="common-flow">
+      <span class="pill"><b>输入</b></span><span class="arrow">→</span>
+      <span class="pill"><b>前向计算</b>（用当前权重算预测）</span><span class="arrow">→</span>
+      <span class="pill"><b>损失/误差</b>（预测 vs 目标）</span><span class="arrow">→</span>
+      <span class="pill"><b>反向传播 / 梯度</b></span><span class="arrow">→</span>
+      <span class="pill"><b>更新参数</b>（w ← w − lr·grad）</span>
+    </div>
+    <div class="common-flow" style="margin-top:8px">
+      <span class="pill"><b>推理</b>：冻结权重 → 只做前向计算 → 输出（不计算损失，不更新参数）</span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT: TC397 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>你的 TC397 实验：线性神经元</h2>
+        <div class="tags">
+          <span class="tag">2 个参数</span><span class="tag">1 层</span><span class="tag">FP32</span><span class="tag">g_ai = 484 B</span>
+        </div>
+      </div>
+      <p class="card-sub">外部工程 <code>study/ai-lab</code> · <code>AiLab.c</code> · 单核 CPU0 · 1 次 <code>w*x+b</code> 完成推理</p>
+
+      <div class="flow">
+        <div class="box blue">
+          <div class="t">输入：模拟 ADC 读数 <code>g_ai.adc</code></div>
+          <div class="d">有效范围 1000~3000；默认测试点 2750（不参与训练）</div>
+        </div>
+        <div class="down">↓ 特征归一化</div>
+        <div class="box">
+          <div class="t">x = (adc - 2000) / 1000</div>
+          <div class="d">1000→-1 · 1500→-0.5 · 2000→0 · 2500→0.5 · 3000→1 · 2750→0.75</div>
+        </div>
+        <div class="down">↓ 前向计算（推理）</div>
+        <div class="box green">
+          <div class="t">y = w · x + b</div>
+          <div class="d">只有 2 个 float 参数：<code>w</code>（权重/斜率）、<code>b</code>（偏置）</div>
+        </div>
+        <div class="down">↓</div>
+        <div class="box">
+          <div class="t">输出：<code>prediction_deg</code></div>
+          <div class="d">训练 20 轮后：w ≈ +19.94，b ≈ 10.00 → 2750 预测 ≈ +24.95°</div>
+        </div>
+      </div>
+
+      <div class="loop">
+        <div class="t">训练回路（每 500 ms 一轮，共 20 轮）</div>
+        <div class="loop-grid">
+          <span class="loop-k">数据</span><span class="loop-v">5 个标定点（ADC 1000…3000 → -10°…30°）</span>
+          <span class="loop-k">误差</span><span class="loop-v">error = 预测 − 标签</span>
+          <span class="loop-k">梯度</span><span class="loop-v">gw = mean(error·x)，gb = mean(error)</span>
+          <span class="loop-k">更新</span><span class="loop-v"><code>w += -0.5·gw</code>，<code>b += -0.5·gb</code></span>
+          <span class="loop-k">反向标签</span><span class="loop-v">cmd=5 时标签倒序，w 学成 ≈ -19.94</span>
+        </div>
+        <div class="callout" style="margin-top:8px">
+          <b>推理时</b>：只读 <code>w/b</code> 代入 <code>w*x+b</code>，改 <code>adc</code> 只改变 <code>x</code> 和 <code>prediction_deg</code>，不修改任何参数与 <code>trace</code>。
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: DeepSeek -->
+    <section class="card">
+      <div class="card-head">
+        <h2>DeepSeek-V4.1-Flash-1214（公开资料汇总框图）</h2>
+        <div class="tags">
+          <span class="tag">~552B MoE 主干 + ~196.6B Engram ≈ 763B 总参数 §</span><span class="tag">40 层（20 Enc + 20 Dec）</span><span class="tag">激活 8B prefill / 16B decode §</span><span class="tag">1M 上下文</span>
+        </div>
+      </div>
+      <p class="card-sub">MIT 开放权重（1214 是 V4.1-Flash 的中期 checkpoint，架构与 1017 相同，主要变化在后训练/智能体能力）§</p>
+
+      <div class="flow">
+        <div class="two">
+          <div class="box blue">
+            <div class="t">输入：文本 token</div>
+            <div class="d">词表 129,280；1,048,576 token 上下文</div>
+          </div>
+          <div class="box blue">
+            <div class="t">输入：图像（原生多模态）</div>
+            <div class="d">经 DeepSeek-ViT（2D-RoPE、3×3 pixel-unshuffle）+ 2 层 MLP projector</div>
+          </div>
+        </div>
+        <div class="down">↓ 嵌入</div>
+        <div class="box">
+          <div class="t">Embedding（hidden dim 5120）</div>
+          <div class="d">文本 + 图像特征进入残差流</div>
+        </div>
+        <div class="down">↓</div>
+        <div class="box violet">
+          <div class="t">Causal Encoder × 20 层</div>
+          <div class="d">处理输入 / prefill；激活约 8B 参数 §；decoder 的全局 KV 由其末层隐状态投影而来</div>
+        </div>
+        <div class="down">↓ 隐状态 / 全局 KV</div>
+        <div class="box violet">
+          <div class="t">Causal Decoder × 20 层</div>
+          <div class="d">逐 token 生成 / decode；激活约 16B 参数 §；CSA2 + SWA + 稀疏索引器</div>
+        </div>
+
+        <div class="block-expand">
+          <div class="hd">Transformer 层内部（概念示意，具体层配置以官方技术报告为准）</div>
+          <div class="micro">
+            <div class="box"><div class="t">CSA2 / SWA 注意力</div><div class="d">压缩稀疏注意力 2；128-token 局部滑窗；Full / Reindex / Reuse 三种静态模式；2 层仅 SWA、38 层 CSA2/SWA §</div></div>
+            <div class="box"><div class="t">MoE FFN</div><div class="d">384 个路由专家 + 1 个共享专家；每 token 激活 6 个路由专家；专家中间维 2304；MXFP4 量化 §</div></div>
+            <div class="box"><div class="t">Single-Pass mHC 残差</div><div class="d">4 条并行残差流；Sinkhorn 双随机组合矩阵（20 次迭代）；单 pass 更新 §</div></div>
+          </div>
+        </div>
+
+        <div class="sidegrid">
+          <div class="sidecard">
+            <div class="t">Engram 条件记忆（层 1 与 14）</div>
+            <div class="d">约 196.6B 参数的 n-gram 哈希查表（≤4-gram、8 个 hash head、每表约 384M 行 × 256 维），门控注入残差流 §</div>
+          </div>
+          <div class="sidecard">
+            <div class="t">KV Cache / 稀疏检索</div>
+            <div class="d">FP4（E2M1）主 KV，约 890 B/token §；SWA 有界重放；跨层 KV 与稀疏索引复用；层次化稀疏索引器限制长上下文成本</div>
+          </div>
+          <div class="sidecard">
+            <div class="t">输出头 + 采样</div>
+            <div class="d">LM Head：hidden 5120 → 词表 129,280 logits → 生成下一个 token；自回归循环直到结束</div>
+          </div>
+          <div class="sidecard">
+            <div class="t">DSpark 投机解码</div>
+            <div class="d">3 个 draft block、block size 5 的半自回归草稿 + 置信度调度验证，用来降低 decode 延迟 §</div>
+          </div>
+        </div>
+
+        <div class="box orange">
+          <div class="t">训练到推理的两种模式（和你的实验对应）</div>
+          <div class="d"><b>训练</b>：约 45T 多模态 token 预训练（稀疏注意力从 64K 训练、后扩到 1M）§，next-token 交叉熵损失 + 反向传播 + 优化器更新；<b>推理</b>：权重冻结（MXFP4 专家 / MXFP8 非专家 / BF16 embedding+head），按 token 做前向 + 采样，不更新权重。权重约 48 shards / ~510 GB §。</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="compare">
+    <h3>把两个框图叠在一起看：差在哪里</h3>
+    <table>
+      <thead><tr><th>维度</th><th>TC397 线性神经元</th><th>DeepSeek-V4.1-Flash-1214</th></tr></thead>
+      <tbody>
+        <tr><td>参数</td><td>2 个 float（w、b）</td><td>约 552B 主干 + 约 196.6B Engram ≈ 763B 总参数（每 token 只激活约 8B/16B）§</td></tr>
+        <tr><td>深度/宽度</td><td>1 层线性，hidden 维 = 1 个标量</td><td>40 层 Transformer（20 Enc + 20 Dec），hidden 5120，64 查询头/1 KV 头 §</td></tr>
+        <tr><td>非线性</td><td>无（纯线性回归）</td><td>Softmax 注意力、MoE 门控、残差混合、n-gram 门控等；没有非线性就退化成线性模型</td></tr>
+        <tr><td>输入/输出</td><td>1 个 ADC 整数 → 1 个角度 float</td><td>token + 图像 → 下一个 token 的概率分布，自回归生成序列</td></tr>
+        <tr><td>数据/训练</td><td>5 个标定点；批量梯度下降，20 步，学习率 0.5</td><td>约 45T 多模态 token；反向传播 + 分布式优化，检查点更新；1214 主要是后训练 checkpoint §</td></tr>
+        <tr><td>权重存放</td><td>RAM 里 484 B 状态（含 trace）</td><td>约 510 GB 权重分片 + 多 GPU/NPU 显存/主机内存 §</td></tr>
+        <tr><td>推理硬件</td><td>1 个 TC397 核，FPU 单精度，微秒级完成</td><td>多 GPU/NPU 集群（如 2×B300、4×H200 等配置 §），瓶颈常在显存带宽</td></tr>
+        <tr><td>共同点</td><td colspan="2"><b>都是“学习到的权重 + 前向计算”；训练都靠误差/损失 → 梯度 → 更新参数；推理都冻结权重只做前向。</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="footer">
+    § 标记的数字/结构来自 2026-12 前后公开报道、模型卡与技术报告摘录的二次整理，不同来源存在口径差异（如总参数 748B vs 763B、KV 缓存字节数），仅供建立视觉概念，不应当作精确规格引用；请以 DeepSeek 官方技术报告、Hugging Face 模型 README 与权重 <code>config.json</code> 为准。<br>
+    参考来源：<a href="https://api-docs.deepseek.com/news/news260910">DeepSeek API Docs：DeepSeek-V4.1-Flash</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash">Hugging Face：deepseek-ai/DeepSeek-V4.1-Flash</a> · <a href="https://sebastianraschka.com/llm-architecture-gallery/models/deepseek-v4-1-flash-1214/">Sebastian Raschka：DeepSeek-V4.1-Flash-1214 Architecture Gallery</a> · <a href="https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/DeepSeek-V4.1-Flash.html">vLLM Ascend：DeepSeek-V4.1-Flash</a> · <a href="https://www.infoq.cn/article/sbaJrAa8VTIRKIPCpKlo">InfoQ：DeepSeek V4.1-Flash 重构 KV Cache</a>
+  </p>
+</div>
+</body>
+</html>
