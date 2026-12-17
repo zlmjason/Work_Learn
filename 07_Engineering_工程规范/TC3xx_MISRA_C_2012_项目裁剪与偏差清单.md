@@ -21,9 +21,10 @@ MISRA C:2012 正本（规则全文、分类、理由和示例）是 MISRA 的付
 - `MISRA-C-2012-AMD2.pdf`（Amendment 2，41 页，2020-02）
 - `MISRA-C-2012-AMD3.pdf`（Amendment 3，57 页，2022-10）
 - `MISRA-Compliance-2020.pdf`（Compliance:2020，39 页，2020-02）
+- `MISRA-C-2012-Guidelines-3rd-Ed-2013.pdf`（2013 正本第三版，236 页；页面带个人许可水印 `Licensed to: LEE CHING MIN`，**仅本地个人学习/核对，不作为公司合规授权依据，不提交 git/不转发**）
 - `README_资料说明.md`
 
-如公司有合法购买的 MISRA C:2012 正本，请放入同目录并在 README 登记；本项目清单只写项目约束和规则族摘引，不替代正本。
+如公司有合法购买的 MISRA C:2012 正本，请放入同目录并在 README 登记；本项目清单只写项目约束和规则族摘引，不替代正本。正本（2013 原版）可配合附录使用：Appendix A 规则汇总、Appendix E 自动生成代码适用性、Appendix F 过程/工具检查单、Appendix G/H 实现定义/未定义行为、Appendix I 偏差记录示例。
 
 ## 关键机制
 
@@ -159,4 +160,4 @@ MISRA C:2012 正本（规则全文、分类、理由和示例）是 MISRA 的付
 
 ## Agent 整理记录
 
-- 2026-12-17：建立项目裁剪清单与偏差登记规则；下载官方免费 AMD2/AMD3/Compliance 2020 到本地标准库并登记（正本版权受限未下载）。
+- 2026-12-17：建立项目裁剪清单与偏差登记规则；下载官方免费 AMD2/AMD3/Compliance 2020 到本地标准库并登记（正本版权受限未下载）；用户提供的 MISRA C:2012 2013 原版 PDF（个人水印副本）从仓库根目录移入本地标准库并在 README 登记，未提交 git；抽查 Appendix A：15.1 Advisory、16.3/16.4/17.2/17.7/21.3/10.3/10.4/7.1/7.2/8.2 Required 与本清单引用一致。
