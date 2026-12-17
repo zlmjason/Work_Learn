@@ -81,6 +81,44 @@
   }
   .pill b { font-weight: 650; }
   .arrow { color: var(--text-secondary); font-size: 15px; }
+  .hier {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px 16px;
+    margin-bottom: 18px;
+  }
+  .hier h3 { margin: 0 0 4px; font-size: 14px; font-weight: 680; }
+  .hier .hsub { margin: 0 0 12px; color: var(--text-secondary); font-size: 12px; line-height: 1.55; }
+  .arch-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr); gap: 14px; align-items: start; }
+  @media (max-width: 980px) { .arch-grid { grid-template-columns: 1fr; } }
+  .arch-frame {
+    border: 1.5px solid color-mix(in srgb, var(--text-primary) 28%, var(--border));
+    border-radius: 10px;
+    padding: 10px 11px;
+    background: var(--surface);
+    min-width: 0;
+  }
+  .arch-root {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 13px; font-weight: 680; padding-bottom: 7px; border-bottom: 1px solid var(--grid); margin-bottom: 4px;
+  }
+  .arch-group {
+    border: 1px solid var(--border); border-left: 3px solid var(--blue);
+    border-radius: 8px; padding: 7px 9px; margin-top: 7px;
+  }
+  .arch-group.blue { border-left-color: var(--blue); background: color-mix(in srgb, var(--blue) 5%, var(--surface)); }
+  .arch-group.violet { border-left-color: var(--violet); background: color-mix(in srgb, var(--violet) 5%, var(--surface)); }
+  .arch-group.green { border-left-color: var(--green); background: color-mix(in srgb, var(--green) 5%, var(--surface)); }
+  .arch-group.orange { border-left-color: var(--orange); background: color-mix(in srgb, var(--orange) 5%, var(--surface)); }
+  .arch-group .gtitle { font-size: 12px; font-weight: 680; }
+  .arch-group .gdesc { font-size: 11.5px; color: var(--text-secondary); line-height: 1.5; margin-top: 2px; }
+  .arch-sub { margin: 5px 0 0 8px; padding-left: 10px; border-left: 1px dashed var(--border); }
+  .arch-item {
+    font-size: 11.5px; line-height: 1.5; padding: 4px 7px; margin-top: 4px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  }
+  .arch-item.inside { margin-left: 10px; background: var(--surface); }
   .cols { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.35fr); gap: 16px; align-items: start; }
   @media (max-width: 980px) { .cols { grid-template-columns: 1fr; } }
   .card {
@@ -168,6 +206,76 @@
       <span class="pill"><b>推理</b>：冻结权重 → 只做前向计算 → 输出（不计算损失，不更新参数）</span>
     </div>
   </div>
+
+  <section class="hier">
+    <h3>层级架构图（框套框：外层包含内层）</h3>
+    <p class="hsub">
+      这类“框套框、外层包含内层”的图一般叫 <b>层级架构框图</b> / <b>嵌套框图（hierarchical / nested block diagram）</b>；如果画成缩进的树形结构，也叫 <b>组件树（component tree）</b> 或 <b>树状层级图</b>；整体系统视角叫 <b>系统架构图（system architecture diagram）</b>。下面把两侧按“系统 → 模块 → 子模块”的包含关系展开，和上面的流程图互补：流程图看数据怎么走，层级图看东西由什么组成。
+    </p>
+    <div class="arch-grid">
+      <div class="arch-frame">
+        <div class="arch-root">TC397 AI Lab <span class="tag">1 个 FreeRTOS 任务 · g_ai 484 B</span></div>
+        <div class="arch-group blue">
+          <div class="gtitle">FreeRTOS 任务 task_ai_lab</div>
+          <div class="gdesc">优先级 1，栈 512 words；初始化后每 500 ms 调用一次 AiLab_Tick()</div>
+          <div class="arch-sub">
+            <div class="arch-item"><b>AiLab_Init()</b>：清空 w/b/trace，写 trace[0]，adc=2750，running=1</div>
+            <div class="arch-item"><b>AiLab_Tick()</b>
+              <div class="arch-item inside">① 命令分发：1 RESET · 2 STEP（单轮）· 3 RUN · 4 HOLD · 5 MIRROR</div>
+              <div class="arch-item inside">② 训练分支（running=1 或 STEP 时）：train_one_epoch() → error → gw/gb → last_dw/last_db → 更新 w、b → epoch++</div>
+              <div class="arch-item inside">③ 推理分支：AiLab_Predict(adc) → x=(adc-2000)/1000 → y=w*x+b → prediction_deg</div>
+              <div class="arch-item inside">④ 记录与收尾：record_model() 写 trace[epoch]；refresh_probe() 刷新输出；cmd 清 0；ticks++</div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-group green">
+          <div class="gtitle">全局状态 g_ai（AiLabState）</div>
+          <div class="arch-sub">
+            <div class="arch-item"><b>输入</b>：adc、cmd</div>
+            <div class="arch-item"><b>模型参数（2 个 float）</b>：w（权重）、b（偏置）</div>
+            <div class="arch-item"><b>输出/状态</b>：prediction_deg、x、valid、mse、epoch、running、mirrored、ticks</div>
+            <div class="arch-item"><b>调试/历史</b>：last_dw、last_db、last_cmd、bad_cmd、trace[0..20]（每轮 {w,b,mse,at_2750_deg}）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-frame">
+        <div class="arch-root">DeepSeek-V4.1-Flash-1214（概念层级） <span class="tag">§ 公开二手资料汇总</span></div>
+        <div class="arch-group blue">
+          <div class="gtitle">多模态前端</div>
+          <div class="gdesc">Tokenizer（词表 129,280）· DeepSeek-ViT（2D-RoPE、3×3 pixel-unshuffle）· 2 层 MLP projector → Embedding（hidden dim 5120）</div>
+        </div>
+        <div class="arch-group violet">
+          <div class="gtitle">主干：CED（Causal Encoder-Decoder）×40 层</div>
+          <div class="gdesc">约 552B MoE 主干；每 token 激活约 8B（prefill）/ 16B（decode）§</div>
+          <div class="arch-sub">
+            <div class="arch-item"><b>Causal Encoder ×20 层</b>：处理输入 / prefill</div>
+            <div class="arch-item"><b>Causal Decoder ×20 层</b>：逐 token decode；全局 KV 由 Encoder 末层隐状态投影</div>
+            <div class="arch-item"><b>层内组件（概念示意）</b>
+              <div class="arch-sub">
+                <div class="arch-item">CSA2 / SWA 注意力：128-token 局部滑窗；Full / Reindex / Reuse 静态模式；2 层仅 SWA、38 层 CSA2/SWA §；层次化稀疏索引器</div>
+                <div class="arch-item">MoE FFN：1 个 shared + 384 个 routed experts；每 token 激活 6 个 routed；expert 中间维 2304</div>
+                <div class="arch-item">Single-Pass mHC 残差：4 条并行残差流；Sinkhorn 双随机组合矩阵（20 次迭代）</div>
+                <div class="arch-item">Engram 条件记忆：在层 1、14 注入；约 196.6B 参数；≤4-gram 哈希表（8 个 hash head，约 384M 行 × 256 维）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-group green">
+          <div class="gtitle">输出与推理</div>
+          <div class="arch-sub">
+            <div class="arch-item"><b>LM Head</b>：hidden 5120 → 词表 129,280 logits → 采样下一个 token → 自回归循环</div>
+            <div class="arch-item"><b>DSpark 投机解码</b>：3 个 draft block，block size 5；置信度调度验证</div>
+            <div class="arch-item"><b>KV Cache / 长上下文</b>：FP4（E2M1）主 KV，约 890 B/token §；SWA 有界重放；跨层 KV / 索引复用；1,048,576 token 上下文</div>
+          </div>
+        </div>
+        <div class="arch-group orange">
+          <div class="gtitle">参数与权重</div>
+          <div class="gdesc">约 552B MoE 主干 + 约 196.6B Engram ≈ 763B 总参数 §；约 48 shards / ~510 GB；量化：MXFP4 routed experts、MXFP8 non-experts、BF16 embeddings + LM head</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="cols">
     <!-- LEFT: TC397 -->
