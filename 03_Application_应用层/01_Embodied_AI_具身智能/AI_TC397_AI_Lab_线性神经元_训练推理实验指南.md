@@ -323,6 +323,7 @@ g_ai.trace[20]
 - [具身智能视觉随动关节：项目索引](Embodied_AI_INDEX.md)
 - [训练曲线可视化（HTML）](AI_TC397_AI_Lab_trace_curves.html)
 - [TC397 线性神经元 vs DeepSeek-V4.1-Flash-1214 框图对照（HTML）](AI_TC397_AI_Lab_vs_DeepSeek_V41Flash_1214.html)
+- [等距 3D 概念架构图：TC397 线性神经元 vs DeepSeek-V4.1-Flash-1214（HTML）](AI_TC397_AI_Lab_3D_Isometric.html)
 - [WORKBENCH 工作台](../../../WORKBENCH.md)
 - [ARM Cortex-M3/M4 DSP、SIMD 与 FPU 笔记](../../01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M3M4_Core_DSP_SIMD_FPU.md)（浮点、Q 格式、硬件加速器背景）
 - [FreeRTOS 总体学习与实践方案](../../02_Middleware_中间件层/02_FreeRTOS/FreeRTOS_00_总体学习与实践方案.md)（任务、栈、Tick）
@@ -349,4 +350,4 @@ g_ai.trace[20]
 
 ## Agent 整理记录
 
-- 2026-12-17：检查 `TC397_AI_Lab.zip`；在外部工程创建 `study/ai-lab` 分支并集成 AI Lab，补详细中文注释（`AiLab.c/.h`、`Cpu0_Main.c`），修复 `.cproject` 的 `_src_capture` 排除项；完成 PC GCC 测试、ADS headless 构建与链接产物分析（通过，待上板），并整理本操作指南、向 `Embodied_AI_INDEX.md` 增加实践记录；补充 `g_ai`/`trace` 字段表与单轮训练说明；新增 `AI_TC397_AI_Lab_trace_curves.html` 交互曲线图（HTML 渲染截图检查通过，数据来自 `PC/trace.csv`）；新增 `AI_TC397_AI_Lab_vs_DeepSeek_V41Flash_1214.html` 框图对照（右侧 DeepSeek 架构为公开二手资料汇总并标注 § 待核实）；补充权重/偏置/梯度/学习率含义与前两轮手算说明。
+- 2026-12-17：检查 `TC397_AI_Lab.zip`；在外部工程创建 `study/ai-lab` 分支并集成 AI Lab，补详细中文注释（`AiLab.c/.h`、`Cpu0_Main.c`），修复 `.cproject` 的 `_src_capture` 排除项；完成 PC GCC 测试、ADS headless 构建与链接产物分析（通过，待上板），并整理本操作指南、向 `Embodied_AI_INDEX.md` 增加实践记录；补充 `g_ai`/`trace` 字段表与单轮训练说明；新增 `AI_TC397_AI_Lab_trace_curves.html` 交互曲线图（HTML 渲染截图检查通过，数据来自 `PC/trace.csv`）；新增 `AI_TC397_AI_Lab_vs_DeepSeek_V41Flash_1214.html` 框图对照（右侧 DeepSeek 架构为公开二手资料汇总并标注 § 待核实）；补充权重/偏置/梯度/学习率含义与前两轮手算说明；新增 `AI_TC397_AI_Lab_3D_Isometric.html` 等距 3D 概念架构图（HTML 渲染截图检查通过）。
