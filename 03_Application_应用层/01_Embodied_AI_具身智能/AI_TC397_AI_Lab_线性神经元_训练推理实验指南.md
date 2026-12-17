@@ -162,6 +162,7 @@ g_ai.trace[20]
 - 每完成一轮 `train_one_epoch()` 后调用 `record_model()`，写 `trace[epoch]`；所以每轮只有对应下标被更新。
 - 推理（只改 `g_ai.adc`）只刷新 `x/valid/prediction_deg`，**不会修改 `trace` 或 `w/b/epoch/mse`**。
 - 调试器不能实时刷新时，暂停后展开 `g_ai.trace[0]`~`g_ai.trace[20]` 就能回看完整训练轨迹。
+- **曲线图**：打开 [AI_TC397_AI_Lab_trace_curves.html](AI_TC397_AI_Lab_trace_curves.html) 查看 `w / b / mse / 2750 预测` 随 epoch 0~20 的变化曲线（正向 vs 反向，mse 用对数纵轴；悬停或用 ←/→ 键看每轮数值，底部有完整数据表）。图中数据来自 PC GCC 运行同一份 `AiLab.c` 的 `trace.csv`；板端 TASKING 浮点末位可能略有差异。
 
 ### 5. 实验步骤（按顺序做）
 
@@ -283,6 +284,7 @@ g_ai.trace[20]
 ## 关联笔记
 
 - [具身智能视觉随动关节：项目索引](Embodied_AI_INDEX.md)
+- [训练曲线可视化（HTML）](AI_TC397_AI_Lab_trace_curves.html)
 - [WORKBENCH 工作台](../../../WORKBENCH.md)
 - [ARM Cortex-M3/M4 DSP、SIMD 与 FPU 笔记](../../01_Hardware_硬件层/01_Core/02_ARM_Cortex/ARM_M3M4_Core_DSP_SIMD_FPU.md)（浮点、Q 格式、硬件加速器背景）
 - [FreeRTOS 总体学习与实践方案](../../02_Middleware_中间件层/02_FreeRTOS/FreeRTOS_00_总体学习与实践方案.md)（任务、栈、Tick）
@@ -309,4 +311,4 @@ g_ai.trace[20]
 
 ## Agent 整理记录
 
-- 2026-12-17：检查 `TC397_AI_Lab.zip`；在外部工程创建 `study/ai-lab` 分支并集成 AI Lab，补详细中文注释（`AiLab.c/.h`、`Cpu0_Main.c`），修复 `.cproject` 的 `_src_capture` 排除项；完成 PC GCC 测试、ADS headless 构建与链接产物分析（通过，待上板），并整理本操作指南、向 `Embodied_AI_INDEX.md` 增加实践记录。
+- 2026-12-17：检查 `TC397_AI_Lab.zip`；在外部工程创建 `study/ai-lab` 分支并集成 AI Lab，补详细中文注释（`AiLab.c/.h`、`Cpu0_Main.c`），修复 `.cproject` 的 `_src_capture` 排除项；完成 PC GCC 测试、ADS headless 构建与链接产物分析（通过，待上板），并整理本操作指南、向 `Embodied_AI_INDEX.md` 增加实践记录；补充 `g_ai`/`trace` 字段表与单轮训练说明；新增 `AI_TC397_AI_Lab_trace_curves.html` 交互曲线图（HTML 渲染截图检查通过，数据来自 `PC/trace.csv`）。

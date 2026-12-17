@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TC397 AI Lab：训练曲线（w / b / mse / 预测）</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: var(--page-bg);
+    color: var(--text-primary);
+  }
+  .viz-root {
+    color-scheme: light;
+    --surface-1: #ffffff;
+    --page-bg: #f5f6f8;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #e7e7e7;
+    --axis: #8f8f8f;
+    --border: #e6e8eb;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-1: #191919;
+      --page-bg: #101010;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --grid: #2f2f2f;
+      --axis: #777777;
+      --border: #2c2c2c;
+      --series-1: #338ced;
+      --series-2: #e76624;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --page-bg: #101010;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #2f2f2f;
+    --axis: #777777;
+    --border: #2c2c2c;
+    --series-1: #338ced;
+    --series-2: #e76624;
+  }
+  h1 { font-size: 24px; margin: 0 0 8px; font-weight: 650; letter-spacing: -0.01em; }
+  .lede { margin: 0 0 6px; color: var(--text-secondary); font-size: 14px; line-height: 1.65; max-width: 880px; }
+  .meta { margin: 0 0 22px; color: var(--text-secondary); font-size: 12.5px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 16px 12px;
+    min-width: 0;
+  }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .card h2 { font-size: 15px; font-weight: 650; margin: 0; }
+  .sub { color: var(--text-secondary); font-size: 12px; margin-top: 3px; line-height: 1.5; }
+  .legend { display: flex; gap: 14px; align-items: center; font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+  .legend .item { display: inline-flex; align-items: center; gap: 6px; }
+  .line-key { width: 18px; height: 0; border-top: 2px solid var(--series-1); border-radius: 2px; display: inline-block; }
+  .line-key.s2 { border-top-color: var(--series-2); }
+  .chart-wrap { position: relative; margin-top: 8px; }
+  svg.chart { display: block; width: 100%; height: auto; overflow: visible; outline: none; }
+  svg.chart:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; border-radius: 4px; }
+  .grid-line { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
+  .axis-line { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
+  .tick-text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .axis-title { fill: var(--text-secondary); font-size: 11px; }
+  .series-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .series-dot { stroke: var(--surface-1); stroke-width: 2; }
+  .end-label { fill: var(--text-primary); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .crosshair { stroke: var(--axis); stroke-width: 1; pointer-events: none; }
+  .hover-dot { stroke: var(--surface-1); stroke-width: 2; pointer-events: none; }
+  .tooltip {
+    position: absolute; z-index: 5; pointer-events: none;
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    font-size: 12px; line-height: 1.5; min-width: 130px;
+    color: var(--text-primary);
+    display: none;
+  }
+  .tooltip .tt-epoch { color: var(--text-secondary); font-size: 11.5px; margin-bottom: 3px; }
+  .tooltip .tt-row { display: flex; align-items: center; gap: 6px; justify-content: space-between; }
+  .tooltip .tt-key { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); }
+  .tooltip .tt-val { font-weight: 650; font-variant-numeric: tabular-nums; }
+  details { margin-top: 22px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  details summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+  tbody tr:hover { background: color-mix(in srgb, var(--series-1) 7%, transparent); }
+  .footnote { margin-top: 14px; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <h1>TC397 AI Lab：训练过程中关键参数随 epoch 的变化</h1>
+  <p class="lede">
+    模型 <code>y = w * x + b</code>，学习率 0.5，5 个训练点，20 轮。蓝色为正向标签（ADC 1000→-10° … 3000→30°），橙色为反向标签（<code>cmd=5</code>，1000→30° … 3000→-10°）。
+    推理就是拿训练得到的 w、b 代入公式算结果：改 <code>g_ai.adc</code> 只改变预测输入，不会改变 w、b。
+  </p>
+  <p class="meta">数据来源：PC GCC 运行同一份 <code>AiLab.c</code> 得到的 <code>PC/trace.csv</code>（正向 / 反向各 21 行）；板端 TASKING 浮点末位可能略有差异。悬停图表或聚焦后用 ←/→ 键查看每一轮数值；下方有完整数据表。</p>
+
+  <div class="grid" id="charts"></div>
+
+  <details>
+    <summary>数据表（epoch 0–20，正向与反向）</summary>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>epoch</th><th>w 正向</th><th>w 反向</th><th>b（两向相同）</th><th>mse（度²，两向相同）</th><th>预测 2750 正向（度）</th><th>预测 2750 反向（度）</th>
+          </tr>
+        </thead>
+        <tbody id="trace-table"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <p class="footnote">
+    读图要点：前几轮变化最快（误差大、梯度大）；w 收敛到 ±19.94 左右，b 收敛到 10.00；mse 从 300 降到约 0.002，用对数纵轴才能看清后段；对 2750 的预测最终到 +24.95°（反向为 -4.95°）。b 和 mse 对两组标签完全相同，所以只画一条线。500 ms / 轮是为了便于调试器观察，不代表真实计算耗时。
+  </p>
+</div>
+
+<script>
+(() => {
+  const CSV = `mirror,epoch,w,b,mse_deg2,prediction_at_2750_deg
+0,0,0.000000,0.000000,300.0000000,0.000000
+0,1,5.000000,5.000000,137.5000000,8.750000
+0,2,8.750000,7.500000,69.5312500,14.062500
+0,3,11.562500,8.750000,37.1582031,17.421875
+0,4,13.671875,9.375000,20.4132080,19.628906
+0,5,15.253906,9.687500,11.3603592,21.127930
+0,6,16.440430,9.843750,6.3596849,22.174072
+0,7,17.330322,9.921875,3.5696931,22.919617
+0,8,17.997742,9.960938,2.0060451,23.459244
+0,9,18.498306,9.980469,1.1279236,23.854198
+0,10,18.873730,9.990234,0.6343378,24.145531
+0,11,19.155296,9.995117,0.3567860,24.361589
+0,12,19.366472,9.997559,0.2006848,24.522413
+0,13,19.524855,9.998779,0.1128829,24.642420
+0,14,19.643641,9.999390,0.0634965,24.732121
+0,15,19.732731,9.999695,0.0357165,24.799244
+0,16,19.799549,9.999847,0.0200903,24.849510
+0,17,19.849663,9.999924,0.0113006,24.887171
+0,18,19.887247,9.999962,0.0063566,24.915398
+0,19,19.915436,9.999981,0.0035756,24.936558
+0,20,19.936577,9.999990,0.0020112,24.952423
+1,0,0.000000,0.000000,300.0000000,0.000000
+1,1,-5.000000,5.000000,137.5000000,1.250000
+1,2,-8.750000,7.500000,69.5312500,0.937500
+1,3,-11.562500,8.750000,37.1582031,0.078125
+1,4,-13.671875,9.375000,20.4132080,-0.878906
+1,5,-15.253906,9.687500,11.3603592,-1.752930
+1,6,-16.440430,9.843750,6.3596849,-2.486572
+1,7,-17.330322,9.921875,3.5696931,-3.075867
+1,8,-17.997742,9.960938,2.0060451,-3.537369
+1,9,-18.498306,9.980469,1.1279236,-3.893261
+1,10,-18.873730,9.990234,0.6343378,-4.165063
+1,11,-19.155296,9.995117,0.3567860,-4.371355
+1,12,-19.366472,9.997559,0.2006848,-4.527296
+1,13,-19.524855,9.998779,0.1128829,-4.644861
+1,14,-19.643641,9.999390,0.0634965,-4.733341
+1,15,-19.732731,9.999695,0.0357165,-4.799853
+1,16,-19.799549,9.999847,0.0200903,-4.849814
+1,17,-19.849663,9.999924,0.0113006,-4.887323
+1,18,-19.887247,9.999962,0.0063566,-4.915474
+1,19,-19.915436,9.999981,0.0035756,-4.936596
+1,20,-19.936577,9.999990,0.0020112,-4.952442`;
+  const lines = CSV.trim().split(/\r?\n/).slice(1);
+  const rows = lines.map(line => {
+    const [mirror, epoch, w, b, mse, pred] = line.split(',').map(Number);
+    return { mirror, epoch, w, b, mse, pred };
+  });
+  const fwd = rows.filter(r => r.mirror === 0).sort((a, b) => a.epoch - b.epoch);
+  const mir = rows.filter(r => r.mirror === 1).sort((a, b) => a.epoch - b.epoch);
+  const epochs = fwd.map(r => r.epoch);
+  const last = epochs.length - 1;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const W = 560, H = 292;
+  const M = { top: 16, right: 74, bottom: 38, left: 58 };
+  const plotW = W - M.left - M.right;
+  const plotH = H - M.top - M.bottom;
+  const fmt = (v, digits = 2) => (v >= 0 ? '+' : '') + v.toFixed(digits);
+  const fmtPlain = (v, digits = 3) => v.toFixed(digits);
+  const fmtMse = v => v >= 1 ? v.toFixed(3) : v.toPrecision(4);
+
+  const panels = [
+    {
+      id: 'w', title: '权重 w', sub: '正向上升、反向下降；w 就是 y = w·x + b 的斜率',
+      yMin: -22, yMax: 22, yTicks: [-20, -10, 0, 10, 20], yLabel: 'w',
+      series: [
+        { name: '正向', color: 'var(--series-1)', data: fwd.map(r => r.w), label: '+19.94' },
+        { name: '反向', color: 'var(--series-2)', data: mir.map(r => r.w), label: '-19.94' }
+      ],
+      format: v => v.toFixed(3),
+      aria: '权重 w 随 epoch 变化：正向从 0 升到 19.94，反向从 0 降到 -19.94'
+    },
+    {
+      id: 'b', title: '偏置 b', sub: '正向与反向完全相同（b 是 ADC=2000 即 x=0 时的预测角度）',
+      yMin: 0, yMax: 11, yTicks: [0, 2, 4, 6, 8, 10], yLabel: 'b',
+      series: [
+        { name: '正向 = 反向', color: 'var(--series-1)', data: fwd.map(r => r.b), label: '10.00' }
+      ],
+      format: v => v.toFixed(3),
+      aria: '偏置 b 随 epoch 变化：从 0 升到 10.00，正向与反向相同'
+    },
+    {
+      id: 'mse', title: '训练均方误差 mse（对数纵轴）', sub: '正向与反向完全相同；从 300 度² 降到约 0.002 度²',
+      log: true, yMin: 0.001, yMax: 1000, yTicks: [0.001, 0.01, 0.1, 1, 10, 100, 1000], yLabel: 'mse（度²）',
+      series: [
+        { name: '正向 = 反向', color: 'var(--series-1)', data: fwd.map(r => r.mse), label: '0.00201' }
+      ],
+      format: fmtMse,
+      aria: '训练均方误差 mse 随 epoch 变化：从 300 降到 0.00201，对数纵轴'
+    },
+    {
+      id: 'pred', title: '对测试点 2750 的预测（度）', sub: '训练过程中对未见点的推理结果；正向趋近 25°，反向趋近 -5°',
+      yMin: -8, yMax: 28, yTicks: [-5, 0, 5, 10, 15, 20, 25], yLabel: '预测角度（度）',
+      series: [
+        { name: '正向', color: 'var(--series-1)', data: fwd.map(r => r.pred), label: '+24.95' },
+        { name: '反向', color: 'var(--series-2)', data: mir.map(r => r.pred), label: '-4.95' }
+      ],
+      format: v => v.toFixed(3),
+      aria: '对测试点 2750 的预测角度随 epoch 变化：正向从 0 升到 24.95，反向从 0 降到 -4.95'
+    }
+  ];
+
+  const xScale = epoch => M.left + (epoch / last) * plotW;
+  const yScaleFor = p => {
+    if (p.log) {
+      const lo = Math.log10(p.yMin), hi = Math.log10(p.yMax);
+      return v => M.top + plotH - ((Math.log10(v) - lo) / (hi - lo)) * plotH;
+    }
+    return v => M.top + plotH - ((v - p.yMin) / (p.yMax - p.yMin)) * plotH;
+  };
+
+  function makeSvg(tag, attrs = {}) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    return el;
+  }
+
+  function drawPanel(p) {
+    const card = document.createElement('section');
+    card.className = 'card';
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    const titleWrap = document.createElement('div');
+    const h2 = document.createElement('h2');
+    h2.textContent = p.title;
+    const sub = document.createElement('div');
+    sub.className = 'sub';
+    sub.textContent = p.sub;
+    titleWrap.append(h2, sub);
+    head.append(titleWrap);
+    if (p.series.length > 1) {
+      const legend = document.createElement('div');
+      legend.className = 'legend';
+      p.series.forEach(s => {
+        const item = document.createElement('span');
+        item.className = 'item';
+        const key = document.createElement('span');
+        key.className = 'line-key';
+        if (s.color.includes('series-2')) key.classList.add('s2');
+        const txt = document.createElement('span');
+        txt.textContent = s.name;
+        item.append(key, txt);
+        legend.append(item);
+      });
+      head.append(legend);
+    }
+    card.append(head);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'chart-wrap';
+    const svg = makeSvg('svg', {
+      class: 'chart', viewBox: `0 0 ${W} ${H}`, role: 'img',
+      'aria-label': p.aria, tabindex: '0'
+    });
+    const yScale = yScaleFor(p);
+
+    // horizontal grid + y ticks
+    p.yTicks.forEach(t => {
+      const y = yScale(t);
+      svg.append(makeSvg('line', { class: 'grid-line', x1: M.left, x2: M.left + plotW, y1: y, y2: y }));
+      const label = makeSvg('text', { class: 'tick-text', x: M.left - 8, y: y + 4, 'text-anchor': 'end' });
+      label.textContent = p.log ? String(t) : String(t);
+      svg.append(label);
+    });
+    // x axis + ticks
+    const y0 = M.top + plotH;
+    svg.append(makeSvg('line', { class: 'axis-line', x1: M.left, x2: M.left + plotW + 0, y1: y0, y2: y0 }));
+    [0, 5, 10, 15, 20].forEach(e => {
+      const x = xScale(e);
+      svg.append(makeSvg('line', { class: 'axis-line', x1: x, x2: x, y1: y0, y2: y0 + 4 }));
+      const label = makeSvg('text', { class: 'tick-text', x, y: y0 + 18, 'text-anchor': 'middle' });
+      label.textContent = String(e);
+      svg.append(label);
+    });
+    const xTitle = makeSvg('text', { class: 'axis-title', x: M.left + plotW / 2, y: H - 4, 'text-anchor': 'middle' });
+    xTitle.textContent = 'epoch（训练轮数）';
+    svg.append(xTitle);
+
+    // series lines + end dots + direct labels
+    p.series.forEach(s => {
+      const pts = s.data.map((v, i) => [xScale(i), yScale(v)]);
+      const d = pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt[0].toFixed(2)},${pt[1].toFixed(2)}`).join(' ');
+      svg.append(makeSvg('path', { class: 'series-line', d, stroke: s.color }));
+      const end = pts[pts.length - 1];
+      svg.append(makeSvg('circle', { class: 'series-dot', cx: end[0], cy: end[1], r: 4.5, fill: s.color }));
+      const lbl = makeSvg('text', { class: 'end-label', x: end[0] + 8, y: end[1] + 4 });
+      lbl.textContent = s.label;
+      svg.append(lbl);
+    });
+
+    // hover layers
+    const cross = makeSvg('line', { class: 'crosshair', x1: 0, x2: 0, y1: M.top, y2: y0, visibility: 'hidden' });
+    svg.append(cross);
+    const hoverDots = p.series.map(s => {
+      const c = makeSvg('circle', { class: 'hover-dot', r: 4.5, fill: s.color, visibility: 'hidden' });
+      svg.append(c);
+      return c;
+    });
+    const hit = makeSvg('rect', {
+      x: M.left, y: M.top, width: plotW, height: plotH,
+      fill: 'transparent', style: 'cursor: crosshair'
+    });
+    svg.append(hit);
+
+    const tip = document.createElement('div');
+    tip.className = 'tooltip';
+    wrap.append(svg, tip);
+    card.append(wrap);
+
+    let activeEpoch = null;
+    function showAt(epoch, clientX, clientY) {
+      epoch = Math.max(0, Math.min(last, Math.round(epoch)));
+      activeEpoch = epoch;
+      const x = xScale(epoch);
+      cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('visibility', 'visible');
+      p.series.forEach((s, idx) => {
+        const y = yScale(s.data[epoch]);
+        hoverDots[idx].setAttribute('cx', x);
+        hoverDots[idx].setAttribute('cy', y);
+        hoverDots[idx].setAttribute('visibility', 'visible');
+      });
+      tip.replaceChildren();
+      const eh = document.createElement('div');
+      eh.className = 'tt-epoch';
+      eh.textContent = `epoch ${epoch}`;
+      tip.append(eh);
+      p.series.forEach(s => {
+        const row = document.createElement('div');
+        row.className = 'tt-row';
+        const key = document.createElement('span');
+        key.className = 'tt-key';
+        const sw = document.createElement('span');
+        sw.className = 'line-key';
+        if (s.color.includes('series-2')) sw.classList.add('s2');
+        const nm = document.createElement('span');
+        nm.textContent = s.name;
+        key.append(sw, nm);
+        const val = document.createElement('span');
+        val.className = 'tt-val';
+        val.textContent = p.id === 'b' || p.id === 'mse'
+          ? p.format(s.data[epoch])
+          : p.format(s.data[epoch]);
+        row.append(key, val);
+        tip.append(row);
+      });
+      tip.style.display = 'block';
+      const svgRect = svg.getBoundingClientRect();
+      const wrapRect = wrap.getBoundingClientRect();
+      let left = (x / W) * svgRect.width + (svgRect.left - wrapRect.left) + 12;
+      let top = 10;
+      if (clientX != null) {
+        top = Math.max(4, (clientY - wrapRect.top) - 30);
+        if (left + 170 > wrapRect.width) left = Math.max(4, left - 190);
+      }
+      tip.style.left = `${Math.max(4, Math.min(left, wrapRect.width - 160))}px`;
+      tip.style.top = `${top}px`;
+    }
+    function hide() {
+      activeEpoch = null;
+      cross.setAttribute('visibility', 'hidden');
+      hoverDots.forEach(d => d.setAttribute('visibility', 'hidden'));
+      tip.style.display = 'none';
+    }
+    function epochFromEvent(evt) {
+      const rect = svg.getBoundingClientRect();
+      const x = (evt.clientX - rect.left) / rect.width * W;
+      return ((x - M.left) / plotW) * last;
+    }
+    hit.addEventListener('pointermove', evt => showAt(epochFromEvent(evt), evt.clientX, evt.clientY));
+    hit.addEventListener('pointerleave', hide);
+    svg.addEventListener('focus', () => showAt(activeEpoch == null ? last : activeEpoch));
+    svg.addEventListener('blur', hide);
+    svg.addEventListener('keydown', evt => {
+      if (evt.key === 'ArrowLeft' || evt.key === 'ArrowRight') {
+        evt.preventDefault();
+        const base = activeEpoch == null ? last : activeEpoch;
+        showAt(base + (evt.key === 'ArrowRight' ? 1 : -1));
+      } else if (evt.key === 'Escape') {
+        hide();
+      }
+    });
+    return card;
+  }
+
+  const charts = document.getElementById('charts');
+  panels.forEach(p => charts.append(drawPanel(p)));
+
+  const tbody = document.getElementById('trace-table');
+  rows.filter(r => r.mirror === 0).sort((a, b) => a.epoch - b.epoch).forEach(f => {
+    const m = mir.find(r => r.epoch === f.epoch);
+    const tr = document.createElement('tr');
+    const vals = [
+      String(f.epoch), f.w.toFixed(4), m.w.toFixed(4), f.b.toFixed(4),
+      fmtMse(f.mse), f.pred.toFixed(4), m.pred.toFixed(4)
+    ];
+    vals.forEach(v => {
+      const td = document.createElement('td');
+      td.textContent = v;
+      tr.append(td);
+    });
+    tbody.append(tr);
+  });
+})();
+</script>
+</body>
+</html>
