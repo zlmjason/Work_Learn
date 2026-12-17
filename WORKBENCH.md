@@ -74,6 +74,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 
 | 日期 | 决策 |
 |---|---|
+| 2026-12-17 | 启用 [MCAL/CDD 研发规范](07_Engineering_工程规范/TC3xx_MCAL_CDD_研发流程与交付规范.md)：iLLD+FreeRTOS 类 MCAL+CDD 范围、L1/L2 双轨、设计+验收前置、MISRA C:2012 裁剪、功能分支+人工合并闸门、AI 不自动合入/烧板 |
 | 2026-12-13 | TrapSim 用外工程独立分支 `study/trap-sim`；Phase A 安全 trap，Phase B/C 分批，master 不动 |
 | 2026-11-30 | 学习与项目分三类：**模块 IP / 单知识点**、**书籍系统学习**、**项目学习与实践** |
 | 2026-11-30 | 具身智能硬件定稿：TC397 + Jetson Orin Nano Super 8GB |
