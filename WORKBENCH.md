@@ -63,6 +63,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 | FreeRTOS | C | 路线 S0–S9 + SP 系列已定；port/CSA 两篇成稿 | 按 `FreeRTOS_01_学习TODO.md` 取下一支点 |
 | AURIX TrapSim | C | `study/trap-sim`；SYS/MPN/ALN_R/ALN_W 上板通过；WORD_HALF_R 已编译待上板 | 烧 WORD_HALF_R/W 验证不 trap；再切 MPN_W/IOPC |
 | 具身智能 | C | INDEX 建立，硬件定稿；AI Lab 教学实验在外部工程 `study/ai-lab` 编译通过（待上板）；端侧平台官方资料已入库（约 30 MB） | 按 AI Lab 指南上板观察调试器变量；Phase 0 硬件清单；定 JetPack 6.x 还是 7.x |
+| TC397 工具链迁移（ACS+GCC+make） | C | `DOC-001` **已验证**；2026-12-18 用户决定停用 ADS/TASKING 日常链，`master` 已快进合并 `6d569f7`（GCC + Makefile + AI Lab + TrapSim + 自动化脚本 + TCF 调试）；master 构建/烧录/`debug-ai` 全 PASS，板子运行 master 固件 | 日常直接用 `tc397-loop` skill；`aurix-build-analyze` 降级为旧 ADS/TASKING 回退；可选 VS Code F5 验证 |
 
 ## 挂起的问题
 
@@ -74,6 +75,7 @@ C:\Users\11064\Desktop\TC397_Platform_Jason\ADS\FreeRTOS
 
 | 日期 | 决策 |
 |---|---|
+| 2026-12-18 | **TC397 主分支切到 GCC**：停用 ADS/TASKING 日常链；`master` 合入 AI Lab + TrapSim + GCC 构建/自动化/TCF 调试（`6d569f7`）；主流程用 `tc397-loop` skill |
 | 2026-12-17 | 启用 [MCAL/CDD 研发规范](07_Engineering_工程规范/TC3xx_MCAL_CDD_研发流程与交付规范.md)：iLLD+FreeRTOS 类 MCAL+CDD 范围、L1/L2 双轨、设计+验收前置、MISRA C:2012 裁剪、功能分支+人工合并闸门、AI 不自动合入/烧板 |
 | 2026-12-13 | TrapSim 用外工程独立分支 `study/trap-sim`；Phase A 安全 trap，Phase B/C 分批，master 不动 |
 | 2026-11-30 | 学习与项目分三类：**模块 IP / 单知识点**、**书籍系统学习**、**项目学习与实践** |

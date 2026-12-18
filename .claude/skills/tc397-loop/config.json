@@ -1,0 +1,47 @@
+{
+  "name": "tc397-loop",
+  "version": "0.1.0",
+  "note": "TC397（TC39xB）ACS GCC + Makefile 开发测试闭环；路径为当前工作站默认值。",
+  "project": {
+    "path": "C:/Users/11064/Desktop/TC397_Platform_Jason/ADS/FreeRTOS",
+    "script": "C:/Users/11064/Desktop/TC397_Platform_Jason/ADS/FreeRTOS/tools/tc397_loop.py",
+    "build_dir": "build_gcc",
+    "baseline_tasking_hex": "Debug/FreeRTOS.hex",
+    "pc_test": "PC/test_lab.c"
+  },
+  "toolchain": {
+    "acs_root": "C:/Infineon/AURIX-Configuration-Studio-1.0.24/eclipse",
+    "make": "C:/Infineon/AURIX-Configuration-Studio-1.0.24/eclipse/tools/make.exe",
+    "gcc_bin": "C:/Infineon/AURIX-Configuration-Studio-1.0.24/eclipse/tricore-gcc11/bin",
+    "flasher": "C:/Infineon/AURIX-Configuration-Studio-1.0.24/eclipse/plugins/com.ifx.ads2.flash_2.0.24/AurixFlasherSoftwareTool/3.1.0.0/AURIXFlasher.exe"
+  },
+  "flash": {
+    "requires_confirm": true,
+    "fixed_args": ["-id", "0", "-erase", "on", "-prog", "on", "-ver", "on", "-ucb", "off", "-connect", "6", "-start", "on"],
+    "forbidden_args": ["-erase all", "-ucb on", "-bmhd on"],
+    "ucb_range_hex": ["0xAF400000", "0xAF402000"]
+  },
+  "expected": {
+    "entry": "0xA0000000",
+    "traptab_cpu0": "0x80000100",
+    "inttab_cpu0": "0x802FE000",
+    "ustack0": "0x70039600",
+    "csa0": "0x70039C00",
+    "g_ai_size": 484
+  },
+  "debug": {
+    "tcf_agent": "C:/Infineon/AURIX-Configuration-Studio-1.0.24/eclipse/plugins/com.rt.hightec.tcf.agent.launcher_1.0.69/res/aurix-debugger.exe",
+    "svd": "C:/Infineon/AURIX-Configuration-Studio-1.0.24/libstore/DeviceFeatures/pack/0.0.0/SVD/TC39XBPD.svd",
+    "device_name_env": "TC397_DAS_DEVICE",
+    "vsix_extension_id": "zehuazhang.vscode-aurix-tcf-debug",
+    "tcf_port": 1534,
+    "ai_wait_ms": 11500,
+    "ai_expected": {
+      "epoch": 20,
+      "w": 19.93657684326172,
+      "b": 9.999990463256836,
+      "mse": 0.0020112483762204647,
+      "prediction_deg": 24.952423095703125
+    }
+  }
+}

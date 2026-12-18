@@ -11,6 +11,8 @@
 - 模板：
   - [TC3xx_MCAL_CDD_任务卡模板.md](templates/TC3xx_MCAL_CDD_任务卡模板.md)
   - [TC3xx_MCAL_CDD_评审检查单.md](templates/TC3xx_MCAL_CDD_评审检查单.md)
+- 任务记录：[TC3xx_DOC-001_ACS_GCC_Makefile_工具链迁移方案.md](tasks/TC3xx_DOC-001_ACS_GCC_Makefile_工具链迁移方案.md) — ACS 1.0.24 + GCC + Makefile 工具链迁移方案（已验证，master 已合入，Stage 0–6 完成记录）
+- 技术栈与自动化说明：[TC3xx_ACS_GCC_编译刷写调试技术栈与自动化说明.md](TC3xx_ACS_GCC_编译刷写调试技术栈与自动化说明.md) — 编译/刷写/调试/自动化的组件、流程、关键坑与安全闸门一页总览
 - 本地 MISRA 资料索引：`D:\TriCore_Manunal\Standards_标准规范\MISRA\README_资料说明.md`
 
 ## 关系

@@ -1,9 +1,11 @@
 ---
 name: aurix-build-analyze
-description: 编译 AURIX TC3xx（ADS/TASKING）工程并分析链接产物（map/ELF/HEX），确保链接正确性。Trigger when the user asks to build the TC397/TC3xx project, check linker output, validate the map file, verify link correctness, or mentions "编译工程", "分析 map", "链接检查", "产物校验", "构建分析".
+description: 旧 ADS/TASKING 工程回退：编译并分析 Debug/ 下的 TASKING map/ELF/HEX。仅当用户明确提到 ADS、TASKING、旧基线/回退或旧 Debug 产物时使用；当前 TC397 主构建（GCC+Makefile，master）请用 tc397-loop。
 ---
 
-# AURIX TC3xx 构建与链接产物分析
+# AURIX TC3xx 构建与链接产物分析（旧 ADS/TASKING 回退）
+
+> 2026-12-18 起 `master` 已迁到 ACS GCC + Makefile + TCF 调试（主构建用 `tc397-loop`）。本技能仅保留用于旧 ADS/TASKING 基线（`Debug/` 产物、旧分支回退、启动 `.src` 快照分析），不要用于日常构建/烧录。
 
 ## 用途
 
