@@ -254,7 +254,7 @@ AI_LAB_BOARD_CHECK=PASS
 |---|---|---|
 | `https://github.com/ZeZhan/vscode-aurix-tcf-debugger` | **直接借鉴并复用代码**（扩展 `package.json` 的 `repository` 指向此仓库，发布名 `zehuazhang.vscode-aurix-tcf-debug@0.1.38`） | 复用其 `out/tcfclient.js`、`out/tcf.js` 的 TCF 客户端实现（`tools/tc397_debug.js`/`tc397_trap_check.js` 直接 `require`，不启动 VS Code 界面）；借鉴其 DAS 设备发现（`lsmcdd.exe`）/TCF agent 启动参数/`launch.json` 配置思路（`type: aurix-tcf`、`targetDevice`、`svdFile`、`enableFlashing:false`、`flashDownload:false`）；VSIX 从其仓库发布文件下载并校验 Git blob SHA1；其依赖 `mcu-debug.peripheral-viewer@1.6.5`、`eclipse-cdt.memory-inspector@1.3.1` 从 VS Code Marketplace 安装。**未采用其默认自动烧录路径**（避免失败全片擦除风险），预停/等待/暂停/读内存校验均为自研脚本逻辑 |
 | `https://github.com/ZeZhan/aurix-ai-agent` | **方案调研参考，未引入代码/未安装** | 参考其 GCC + Makefile 构建链与 `aurix-mcp-server-py` 的 MCP/TCF 自动化思路，用于评估“自建脚本 vs 接入现成 MCP”；最终按本项目安全要求采用自研 `tools/tc397_loop.py` + Skill，未复制代码、未运行其 MCP server |
-| `https://github.com/zlmjason/TC397_FreeRTOS` | **工程自身远端（不是借鉴）** | 外部工程 `TC397_Platform_Jason/ADS/FreeRTOS` 的 `origin`；本次 GCC/AI Lab/TrapSim 提交均在本地 `master`（`6d569f7`），**截至 2026-12-18 尚未 push**（本地领先 `origin/master` 5 个 commit） |
+| `https://github.com/zlmjason/TC397_FreeRTOS` | **工程自身远端（不是借鉴）** | 外部工程 `TC397_Platform_Jason/ADS/FreeRTOS` 的 `origin`；本次 GCC/AI Lab/TrapSim 提交已在本地 `master`（`6d569f7`），**2026-12-18 已推送**至 `origin/master` |
 | Infineon ACS 1.0.24 随附组件 | 工具包来源（非 Git） | 编译器 TriCore GCC 11.3.1、GNU Make 4.2.1、AURIXFlasher 3.1.0.0、TCF agent 1.63、DAS 8.4.0、SVD `TC39XBPD.svd` |
 | 工程原有 iLLD / FreeRTOS | 上游组件（非本仓库代码） | iLLD 来自原 ADS TC397 工程；FreeRTOS V10.5.1 GCC/TC3 port 拷贝自本机 ADS 示例 `iLLD_TC375_ADS_FreeRTOS_Basic/OS/FreeRTOS/portable/GCC/TC3/`；仅修两处编译问题（见文件地图） |
 | 本机 MinGW | 主机测试工具（非 Git） | `C:\MinGW\bin\gcc.exe` 编译 `PC/test_lab.c` |
@@ -280,7 +280,7 @@ AI_LAB_BOARD_CHECK=PASS
 ## 待补充问题
 
 - ❓ VS Code F5 UI 调试路径未单独做自动化验证（后端 TCF agent + TCFClient 已由 `debug-ai` 实测）；若以后常用 F5，可补一次手工/半自动验证并记录。
-- 🟡 远端 `origin/master` 截至 2026-12-18 尚未推送（本地领先 5 个 commit）；需要时由用户确认后推送。
+- ✅ 外部工程 `master`（`6d569f7`）已于 2026-12-18 推送至 `origin/master`。
 - 🟡 GCC 已知非自研告警（FreeRTOS `always_inline`、iLLD 参数/枚举告警、ld RWX 提示）暂保留记录，未清理；如需严格 0 warning 再逐项处理/豁免。
 - ❓ 当前 master 默认 `TRAP_SIM_ENABLE=1`、`TRAP_SIM_CASE=WORD_HALF_R`（安全 control，不影响启动）；若希望日常默认纯 AI Lab，可在评审后改为 0。
 
